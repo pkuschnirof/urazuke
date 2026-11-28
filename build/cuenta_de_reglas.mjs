@@ -26,6 +26,14 @@
 //   C. SIMETRIA DEL REGISTRO. Toda exencion tiene que seguir salteando algo real. Una exencion que
 //      ya no selecciona nada es una guarda apagada sobre un texto que cambio de forma, y no se
 //      nota nunca porque sigue dando verde (la leccion de D-086).
+//   B bis. LA FRONTERA DE LA CIFRA MAS GRANDE (PND-092, medido el 2026-11-28). El deletreo que B
+//      busca no cuenta cuando es el PREFIJO de una cifra mas grande: ni seguido de la cola de su
+//      compuesta ("treinta y dos contratos"), ni adentro de un centenar o un millar ("ciento
+//      treinta mil tokens"), ni con otro numeral ideografico pegado (三十七). Entro porque la
+//      primera cuenta que cayo en una decena redonda --usabilidad en treinta, con las dos reglas
+//      de D-097-- dejaba cuarenta y tres hallazgos en los ocho idiomas y ninguno era real. No
+//      debilita la comprobacion: cuando la cuenta ES la compuesta, el deletreo que se busca ya es
+//      el de la compuesta, y las pruebas lo fijan en las dos direcciones.
 //
 // Lo que NO promete, dicho aca y no cuando falle:
 //   - No lee la prosa. Atrapa la cifra el dia que se ESCRIBE (B la ve en el acto, porque el autor
@@ -90,10 +98,40 @@ const SUSTANTIVO = {
   ja: '(?:規則|ルール)', zh: '(?:规则)',
 };
 const LETRA = 'A-Za-zÀ-ÿ';
+const IDEOGRAFO = '零一二三四五六七八九十百千万两両';
+
+/**
+ * Lo que una cifra MAS GRANDE pone alrededor del deletreo de la cuenta (PND-092, medido el
+ * 2026-11-28). El deletreo de una decena redonda es el PREFIJO de todas sus compuestas y de los
+ * centenares y millares que la contienen, y la comprobacion B solo llevaba las fronteras de letra:
+ * con la cuenta de usabilidad en treinta, "treinta y dos contratos", "ciento treinta mil tokens" y
+ * 三十七 salian como si la prosa hubiera escrito la cuenta de la coleccion -- cuarenta y tres
+ * hallazgos en los ocho idiomas, ninguno real. Mirarlo no debilita la comprobacion: cuando la
+ * cuenta ES la compuesta, el deletreo que se busca ya es el de la compuesta y la guarda la ve
+ * igual; lo que se saca es el acierto sobre un numero que no es esa cuenta. Los valores de las
+ * cuentas van de diez a noventa y nueve (lo fija `deletreos`), asi que un centenar o un millar
+ * alrededor del deletreo es, por construccion, otro numero.
+ */
+const SIGUE = {
+  es: '(?:\\s+y\\s+[a-zéíóA-Z]|\\s+mil(?:lones)?\\b)',
+  en: '(?:-[a-z]|\\s+(?:thousand|hundred|million)\\b)',
+  pt: '(?:\\s+e\\s+[a-zçA-Z]|\\s+mil(?:h[oõ]es)?\\b)',
+  fr: '(?:-[a-zéû]|\\s+et\\s+[a-zéû]|\\s+mill(?:e|ions?)\\b)',
+  de: '(?:\\s*(?:tausend|hundert)\\b)',
+  it: '(?:\\s+mil(?:a|ioni)\\b)',
+};
+const ANTES = {
+  es: '(?:cien|ciento)\\s+',
+  en: '(?:hundred|thousand|million)s?(?:\\s+and)?\\s+',
+  pt: '(?:cem|cento)(?:\\s+e)?\\s+',
+  fr: '(?:cent|mille)s?(?:\\s+et)?\\s+',
+  de: '(?:hundert|tausend)\\s*',
+  it: '(?:cento|mille)\\s*',
+};
 const VENTANA = { latino: 30, ideografico: 10 };
 
 /** Lo que un numero lleva al lado cuando NO es la cuenta de una coleccion: su unidad. */
-const UNIDAD = /(?:segundos?|seconds?|secondes?|Sekunden|secondi|minutos?|minutes?|Minuten|minuti|horas?|hours?|heures?|Stunden|ore|l[ií]neas?|lines?|lignes|Zeilen|righe|linhas|caracteres?|characters?|Zeichen|caratteri|bytes?|ms\b|%|por ciento|per cent|pour cent|Prozent|per cento)/i;
+const UNIDAD = /(?:segundos?|seconds?|secondes?|Sekunden|secondi|minutos?|minutes?|Minuten|minuti|horas?|hours?|heures?|Stunden|ore|l[ií]neas?|lines?|lignes|Zeilen|righe|linhas|caracteres?|characters?|Zeichen|caratteri|bytes?|ms\b|%|por ciento|per cent|pour cent|Prozent|per cento|a[nñ]os?|years?|ans\b|Jahre|anni|usuarios?|usu[aá]rios?|users?|utilisateurs?|Benutzer|utenti|年|人|用户)/i;
 
 /** Una cifra con su fecha al lado es un registro fechado y lleva las palabras de su dia. */
 const FECHA = /\b20\d\d-\d\d-\d\d\b/;
@@ -163,7 +201,7 @@ export function documentos(ruta = raiz) {
  */
 export const EXENTOS = [
   { id: 'cifra-fechada', donde: '*', cuando: (h) => FECHA.test(h.oracion), razon: 'una cifra con su fecha al lado es un registro fechado y lleva las palabras de su dia (D-053, D-061). Son las notas apiladas del anexo ("Y desde el 2026-11-07 son cincuenta y dos") en los ocho idiomas: la forma que se fecha a si misma no se vence.' },
-  { id: 'unidad-y-no-cuenta', donde: '*', cuando: (h) => UNIDAD.test(h.fragmento + ' ' + h.despues), razon: 'un numero seguido de su unidad -- segundos, lineas, por ciento -- no es la cuenta de una coleccion. Entra porque la ventana de treinta caracteres lo alcanza cuando el sustantivo esta cerca ("esta cara va a recibir: una corrida, quince segundos").' },
+  { id: 'unidad-y-no-cuenta', donde: '*', cuando: (h) => UNIDAD.test(h.fragmento + ' ' + h.despues), razon: 'un numero seguido de su unidad -- segundos, lineas, por ciento -- no es la cuenta de una coleccion. Entra porque la ventana de treinta caracteres lo alcanza cuando el sustantivo esta cerca ("esta cara va a recibir: una corrida, quince segundos"). El 2026-11-28 se le agregaron los anos y los usuarios en los ocho idiomas (PND-092): con la cuenta de usabilidad en treinta, "durante treinta anos" y "son treinta usuarios" eran los dos unicos aciertos que quedaban del arbol real, y una cuenta de reglas no lleva nunca ninguna de esas dos unidades al lado.' },
   { id: 'cuenta-del-contrato-de-convivencia', donde: /peldano-01-contrato-de-convivencia\.md$|MANUAL_CURSO(_EVOLUTIVO)?\.md$/, razon: 'la cuenta de reglas del contrato de convivencia (ocho minimas, trece en el camino heredado) y el umbral de su senal de alarma ("mas de veinte reglas") NO los declara el dato: viven en una sola copia, en la prosa del peldano 1, asi que no hay dos copias que se desincronicen. Cuando paso de seis a ocho con D-078, cambio en su unica fuente.' },
   { id: 'hecho-historico-de-pnd-039', donde: /ESCALERA_METODOLOGICA\.md$/, cuando: (h) => /veintisiete|twenty-seven|vinte e sete|vingt-sept|siebenundzwanzig|ventisette|二十七/i.test(h.fragmento), razon: 'el lector que adapto el metodo omitio veintisiete de las cuarenta y cinco reglas que existian ESE DIA (PND-039, D-061). Es un hecho fechado: derivarlo seria reescribir lo que paso.' },
   { id: 'medicion-de-pnd-111', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /二十八|veintiocho|twenty-eight|vinte e oito|vingt-huit|achtundzwanzig|ventotto/i.test(h.fragmento) && /CQ-24|forzad|forçad|forzat|forced|forc[eé]|erzwung|强制|強制/i.test(h.oracion), razon: 'la medicion que trajo CQ-24.1: veintiocho elementos del registro del brazo nombran el cierre forzado en su prosa. Es una cifra medida de otro sistema y coincide por casualidad con la cuenta de usabilidad.' },
@@ -205,8 +243,8 @@ export function comprobar(arbol, cuentas) {
       for (const forma of deletreos(valor, idioma)) {
         const esc = forma.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const cuerpo = ideo
-          ? '(?<![零一二三四五六七八九十百])' + esc
-          : '(?<![' + LETRA + '])' + esc + '(?![' + LETRA + '])';
+          ? '(?<![' + IDEOGRAFO + '])' + esc + '(?![' + IDEOGRAFO + '])'
+          : '(?<!' + ANTES[idioma] + ')(?<![' + LETRA + '])' + esc + '(?![' + LETRA + '])(?!' + SIGUE[idioma] + ')';
         formas.push({ comprobacion: 'B', cuenta, valor, re: new RegExp(cuerpo, ideo ? 'g' : 'giu') });
       }
     }

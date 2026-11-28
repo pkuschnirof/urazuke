@@ -10918,6 +10918,79 @@ propio: ninguno**.
 peldaño que todavía no contrata ese artefacto.
 
 ---
+
+## PND-133 — La guarda de la cuenta de reglas no distinguía una decena de su compuesta: la primera cuenta que cayó en treinta dejó cuarenta y tres hallazgos y ninguno era real *(propia, medida al escribir las dos reglas de D-097; destino: método)*
+
+- **Nodo:** `cadena/guardas` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al preparar las dos reglas nuevas del Anexo H (`PND-127` y
+  `PND-128`). Antes de escribir una línea del anexo corrí la cadena **con las cuentas que esas dos
+  reglas iban a dejar**, que es lo que el peldaño 7 pide: medir con el instrumento antes de
+  construir. La guarda de D-090 se puso roja, y no por el corpus.
+- **Grupo:** G-TRAZABILIDAD · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** nadie: es un defecto de forma de una guarda propia, medido contra el árbol. Se
+  arregla y se reporta.
+- **Estado: CERRADO** el 2026-11-28, en el commit que arregló la guarda, antes de que las dos reglas
+  entraran.
+
+**Qué estaba mal, medido.** `build/cuenta_de_reglas.mjs`, comprobación B, busca por la prosa el
+**deletreo** de cada cuenta que el dato declara. Hasta hoy el deletreo llevaba sólo fronteras de
+letra a los costados, y eso alcanzaba por casualidad: ninguna de las cuentas del Anexo H había caído
+nunca en una **decena redonda**. La cuenta de usabilidad pasa a treinta con `PND-128`, y el deletreo
+de una decena redonda —*treinta*, *thirty*, *trinta*, *trente*, *dreißig*, *trenta*, 三十— es el
+**prefijo** de todas sus compuestas y de todos los centenares y millares que la contienen. Corrido
+en memoria sobre el árbol commiteado con `usabilidad = 30`: **cuarenta y tres hallazgos en los ocho
+idiomas, ninguno real**. Los tres tipos: *«treinta y dos contratos»* (la cola de la compuesta),
+*«ciento treinta mil tokens»* (adentro de un centenar y un millar) y 三十七 (otro numeral
+ideográfico pegado). Y la comprobación C caía además por su cuenta, con razón: la exención
+`medicion-de-pnd-111` existía porque la cuenta de caras valía veintiocho, y al moverse la cuenta esa
+exención deja de saltear algo —que es exactamente el defecto de D-086 que la propia comprobación C
+persigue—.
+
+**Por qué el arreglo es en la guarda y no en la prosa.** Las cuarenta y tres son frases legítimas del
+método: los contratos, los tokens de una corrida medida, los años de oficio de un junior. Mover la
+prosa para que una guarda no se confunda es poner la cola delante del perro. Y mirar la frontera
+**no debilita** la comprobación: cuando la cuenta **es** la compuesta, el deletreo que la guarda
+busca ya es el de la compuesta, así que la sigue viendo. Eso está fijado en las dos direcciones y es
+lo que hace defendible el arreglo —con la cuenta en treinta y dos, la guarda sigue informando
+*«treinta y dos contratos»* en cinco idiomas—.
+
+**Si sos principiante.** La guarda busca por los documentos el número escrito en palabras. El
+problema es que *treinta* es el comienzo de *treinta y dos*, de *ciento treinta mil* y de *treinta y
+siete*: buscar la palabra suelta encuentra los pedazos de números más grandes, que no son el número
+que se buscaba. El arreglo es decirle que no cuente cuando lo que encontró es el **principio de otro
+número**.
+
+**Mi reproducción (2026-11-28).** Tres corridas sobre el árbol commiteado, con las funciones puras
+de la guarda y sin ensuciar el repositorio. Antes del arreglo, con `usabilidad = 30`: 43 hallazgos y
+la exención `medicion-de-pnd-111` sin uso. Después del arreglo, con las cuentas de hoy
+(`total=54 total_menos_uno=53 calidad=25 usabilidad=29 caras=28`): **0 hallazgos**, 278 documentos
+del universo, 10 exenciones con su razón. Después del arreglo, con `usabilidad = 30`: **0
+hallazgos**. Y el control en la otra dirección, con `usabilidad = 32`: **21 hallazgos**, todos de la
+comprobación B y de esa cuenta, en castellano, inglés, alemán, japonés y chino.
+
+**Qué entró con el arreglo.** La frontera de la cifra más grande en los seis alfabetos latinos y en
+las dos escrituras ideográficas; los años y los usuarios agregados al registro de unidades, que eran
+los dos únicos aciertos que quedaban del árbol real y que una cuenta de reglas no lleva nunca al
+lado; la cabecera de la guarda con la comprobación nueva declarada y su medición; y tres pruebas
+nuevas que fijan las dos direcciones —que no ve el prefijo de una compuesta, que **sí** ve la
+compuesta cuando la compuesta es la cuenta, y lo mismo en escritura ideográfica—.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado un lote que mueve la cuenta de reglas a una
+  decena redonda, cuando corre la cadena, entonces la guarda da cero hallazgos y no hay que leer
+  cuarenta y tres falsos positivos para encontrar los verdaderos.
+- *P5 (auditor):* dada la guarda arreglada, cuando pregunta si se la aflojó para que pasara el lote,
+  entonces encuentra la prueba que exige lo contrario: con la cuenta puesta en treinta y dos, la
+  compuesta escrita en la prosa se sigue informando.
+- *P1 (herramienta consumidora):* ninguno. Esto no toca el dato publicado ni la versión del
+  catálogo: es una guarda de la construcción.
+
+**Depende de:** nada. Es el antecedente de `PND-127` y `PND-128`: se arregló **antes** de que las dos
+reglas entraran, para que la cadena del lote siguiente fuera un verde de verdad y no un verde con un
+arreglo adentro.
+
+---
 ---
 
 # Resumen del estado
@@ -10935,10 +11008,10 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
 | G-METODO | 67 | 32 | 35 | 12 |
-| G-TRAZABILIDAD | 8 | 3 | 5 | 0 |
-| **total** | **132** | **55** | **77** | **17** |
+| G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
+| **total** | **133** | **55** | **78** | **17** |
 
-Ciento treinta y dos entradas, `PND-001` a `PND-132`. Veintidós vienen de la auditoría externa
+Ciento treinta y tres entradas, `PND-001` a `PND-133`. Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
 PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
 protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,

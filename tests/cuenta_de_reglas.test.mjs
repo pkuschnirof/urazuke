@@ -107,3 +107,34 @@ test('y SI la ve el dia que se escribe, que es la forma en que esa frase nacio',
   assert.equal(r.hallazgos[0].comprobacion, 'B');
   assert.equal(r.hallazgos[0].cuenta, 'total_menos_uno');
 });
+
+// LA FRONTERA DE LA CIFRA MAS GRANDE (PND-092, medido el 2026-11-28). El deletreo de una decena
+// redonda es el prefijo de todas sus compuestas y de los centenares y millares que la contienen,
+// y hasta este cambio la comprobacion B solo llevaba fronteras de letra: con la cuenta de
+// usabilidad en treinta, el arbol commiteado daba cuarenta y tres hallazgos en los ocho idiomas y
+// ninguno era real --"treinta y dos contratos", "ciento treinta mil tokens", 三十七--. Las dos
+// pruebas van juntas a proposito: la primera dice que no los ve, y la segunda que lo que se saco
+// no fue la comprobacion, porque cuando la cuenta ES la compuesta la sigue viendo escrita.
+test('una decena que es prefijo de una compuesta, o que vive adentro de un centenar, no es la cuenta', () => {
+  const r = comprobar(arbol, { ...cuentas, usabilidad: 30 });
+  assert.deepEqual(r.hallazgos.map((h) => h.archivo + ': ' + h.fragmento), []);
+});
+
+test('y cuando la cuenta ES la compuesta, la guarda la sigue viendo en la prosa', () => {
+  const r = comprobar(arbol, { ...cuentas, usabilidad: 32 });
+  assert.ok(r.hallazgos.length > 0, 'la guarda dejo de ver "treinta y dos" escrito en el corpus');
+  assert.ok(r.hallazgos.every((h) => h.comprobacion === 'B' && h.cuenta === 'usabilidad'),
+    'cayo por otra razon: ' + JSON.stringify(r.hallazgos.map((h) => [h.archivo, h.comprobacion, h.cuenta])));
+  for (const idioma of ['es', 'en', 'de', 'ja', 'zh']) {
+    assert.ok(r.hallazgos.some((h) => h.idioma === idioma), 'no la vio en ' + idioma);
+  }
+});
+
+test('en escritura ideografica, el numeral de una cifra mas grande tampoco es la cuenta', () => {
+  const c = { ...cuentas, usabilidad: 30 };
+  assert.deepEqual(comprobar({ 'docs/zh/ANEXO_HEURISTICAS.md': '一百一十行，三十七道闸门里四道红。\n' }, c).hallazgos, []);
+  const visto = comprobar({ 'docs/zh/ANEXO_HEURISTICAS.md': '横向的有三十个。\n' }, c).hallazgos;
+  assert.equal(visto.length, 1);
+  assert.equal(visto[0].comprobacion, 'B');
+  assert.equal(visto[0].cuenta, 'usabilidad');
+});
