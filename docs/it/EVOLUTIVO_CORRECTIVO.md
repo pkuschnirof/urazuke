@@ -234,6 +234,15 @@ non l'agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -265,6 +274,15 @@ non l'agente:
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
 >
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
+>
 > Rispondi nella mia lingua.
 
 Cosa gli sto chiedendo: che i prerequisiti si verifichino **facendo** (montare, leggere, scrivere
@@ -292,6 +310,15 @@ precedente si affronta adesso, dopo, o mai (e allora il sistema non è idoneo).
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [it]
 > Decisione: [va / va dopo questi progetti precedenti: … / non va]. Scrivi la scheda finale in
@@ -307,6 +334,15 @@ precedente si affronta adesso, dopo, o mai (e allora il sistema non è idoneo).
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 
 Verifica di completezza: ogni prerequisito ha la prova di qualcosa che l'agente **ha fatto**, non
 una risposta tua? Esiste `docs/FUNCTIONALITY_RECOVERED.md`, e l'hai letto come il proprietario:
@@ -364,6 +400,15 @@ verde in un pomeriggio per un sistema che nessuno capisce. L'agente ha risposto 
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [it]
 > Prima di toccare qualunque cosa, fisseremo il patto di convivenza fra te e me per un sistema che
@@ -391,6 +436,15 @@ verde in un pomeriggio per un sistema che nessuno capisce. L'agente ha risposto 
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 
 Cosa gli sto chiedendo: le otto regole di sempre, e cinque che esistono perché un modello di fronte
 a codice altrui fa tre cose per riflesso: lo riordina, lo "sistema" dove gli sembra sbagliato, e
@@ -470,6 +524,15 @@ non l'agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -497,6 +560,15 @@ non l'agente:
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -531,6 +603,15 @@ dimenticato; il sistema è sbagliato e si cambia; oppure resta aperta con una da
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [it]
 > Confermo questi nodi: [lista]. Correggi questi: [lista]. Le discrepanze si decidono così: [una
@@ -549,6 +630,15 @@ dimenticato; il sistema è sbagliato e si cambia; oppure resta aperta con una da
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 
 Cosa gli sto chiedendo: che la decisione su ogni discrepanza resti nei tre posti di sempre (il
 registro delle decisioni, la voce in sospeso se bisogna cambiare, l'albero se si conferma), e che
@@ -622,6 +712,15 @@ non l'agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -646,6 +745,15 @@ non l'agente:
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -735,6 +843,15 @@ non l'agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -762,6 +879,15 @@ non l'agente:
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -797,6 +923,15 @@ operabili chiusa prima o come parte di questa batteria.
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -820,6 +955,15 @@ operabili chiusa prima o come parte di questa batteria.
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -902,6 +1046,15 @@ non l'agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -928,6 +1081,15 @@ non l'agente:
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -997,6 +1159,15 @@ database.
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -1021,6 +1192,15 @@ database.
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -1096,6 +1276,15 @@ non l'agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -1123,6 +1312,15 @@ non l'agente:
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -1208,6 +1406,15 @@ riproduzione scritta, ogni giro sistema un sintomo diverso.
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -1240,6 +1447,15 @@ riproduzione scritta, ogni giro sistema un sintomo diverso.
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 
@@ -1293,6 +1509,15 @@ modo di tornare indietro (il backup di N0 o la versione precedente) pronto.
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [it]
@@ -1310,6 +1535,15 @@ modo di tornare indietro (il backup di N0 o la versione precedente) pronto.
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
 > Rispondi nella mia lingua.
 

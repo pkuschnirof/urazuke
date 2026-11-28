@@ -106,6 +106,15 @@
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [ja]
 > この保留項目を閉じるには、あなたの言葉ではなく証拠が必要です。(1) 項目が求めることを
@@ -145,6 +154,8 @@
 > 行以内の段落、取りうる答えに番号を振った問いそのもの、そしてあなたの推奨。プロジェクトが `commun
 > ication_depth` で宣言した技術的な深さで——`beginner`、`decision_maker`、`technical`——。宣言がなけ
 > れば `decision_maker` を使ってください。
+>
+> 必要なのが決定ではなく何かを知ること——利用者に何が役立つのか、設計がどんな形を取るべきか——であるときは、UX-29（`docs/ANEXO_HEURISTICAS.md`）の四つの要求を伴って、会話として開いて届けてほしい。番号を振った答えの一覧は要らない。その一覧を書くのはまだ分かっていない者だからである。何が分かっていないのか、なぜそれが大事なのかを名指し、一度に一つだけ。その開いた場を、どんな選択肢よりも先に、設計にも残してほしい。そして、設計が言っていない低水準の設計規則を埋める前に、何を推論しようとしているのか、それをどこから取っているのかを言い、私にそれについて自分の規則があるかを訊いてほしい。決めるのか知るのか迷ったときは、その問いを知る側のものとして扱ってほしい。
 
 **最初のブロックの赤。** 新規プロジェクトの最初のブロックには以前のコードがありません。新しいテストはモジュールが存在しないから失敗するのであって、その失敗はテストが振る舞いを見分けることを証明しません。そのため、以前のバージョンにモジュールがないときは、赤を**ミューテーションで**証明します。エージェントは書いたばかりの関数に意図的な欠陥を植え、その欠陥に対してテストが赤になるところを見せ（レシートには欠陥の diff が付くので、些細なものでなかったことが分かります）、元に戻して緑を見せます。保留項目ごとにミュータントひとつ、他のレシートと同じように実行して記録します。コードベース全体のミューテーションテストは、引き続き段 9 の任意の補強です。（決定 D-037。練習 Turnera から：「ファイルが読み込めない」としか言わない赤のレシートが六つ。）
 
@@ -181,6 +192,15 @@
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [ja]
 > ここまでに存在するすべてのフローの完全なエンドツーエンドのテスト群を、テスト環境で、
@@ -193,6 +213,8 @@
 > 行以内の段落、取りうる答えに番号を振った問いそのもの、そしてあなたの推奨。プロジェクトが `commun
 > ication_depth` で宣言した技術的な深さで——`beginner`、`decision_maker`、`technical`——。宣言がなけ
 > れば `decision_maker` を使ってください。
+>
+> 必要なのが決定ではなく何かを知ること——利用者に何が役立つのか、設計がどんな形を取るべきか——であるときは、UX-29（`docs/ANEXO_HEURISTICAS.md`）の四つの要求を伴って、会話として開いて届けてほしい。番号を振った答えの一覧は要らない。その一覧を書くのはまだ分かっていない者だからである。何が分かっていないのか、なぜそれが大事なのかを名指し、一度に一つだけ。その開いた場を、どんな選択肢よりも先に、設計にも残してほしい。そして、設計が言っていない低水準の設計規則を埋める前に、何を推論しようとしているのか、それをどこから取っているのかを言い、私にそれについて自分の規則があるかを訊いてほしい。決めるのか知るのか迷ったときは、その問いを知る側のものとして扱ってほしい。
 
 何を求めているか：エンドツーエンドテストの二つ目と三つ目の規模、正確なバージョンで（「最新」
 ではなく）、フローごとのバックエンドでの効果付きで、そして完全性の条項とともに：カバーされ
@@ -218,6 +240,15 @@
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [ja]
 > なぜテストできないのか、テストできるようにするには何を追加すべきかを説明し、そのための
@@ -228,6 +259,8 @@
 > 行以内の段落、取りうる答えに番号を振った問いそのもの、そしてあなたの推奨。プロジェクトが `commun
 > ication_depth` で宣言した技術的な深さで——`beginner`、`decision_maker`、`technical`——。宣言がなけ
 > れば `decision_maker` を使ってください。
+>
+> 必要なのが決定ではなく何かを知ること——利用者に何が役立つのか、設計がどんな形を取るべきか——であるときは、UX-29（`docs/ANEXO_HEURISTICAS.md`）の四つの要求を伴って、会話として開いて届けてほしい。番号を振った答えの一覧は要らない。その一覧を書くのはまだ分かっていない者だからである。何が分かっていないのか、なぜそれが大事なのかを名指し、一度に一つだけ。その開いた場を、どんな選択肢よりも先に、設計にも残してほしい。そして、設計が言っていない低水準の設計規則を埋める前に、何を推論しようとしているのか、それをどこから取っているのかを言い、私にそれについて自分の規則があるかを訊いてほしい。決めるのか知るのか迷ったときは、その問いを知る側のものとして扱ってほしい。
 
 何を求めているか：「テストできない」が会話の終わりではなく保留項目の始まりであること。
 テスト不可能性は負債であり、負債は記録される。

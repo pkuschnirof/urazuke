@@ -90,6 +90,15 @@ the agent:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 What I am asking for: the four layers of scanning (dependencies, code, secrets in the history,
@@ -120,6 +129,15 @@ which is the one that avoids the broken Friday.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 What I am asking for: one pending item per fix, with the red of step 8 where it is possible (a
 vulnerability fixed without a test comes back with the next refactor); the repeated scan as

@@ -98,6 +98,15 @@ the agent:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 **The tool's errors are not the system's errors.** Centralized capture separates by source: the errors of the system and those of the tools that watch it (the panel, the resident agent, the monitoring itself) are stored under different sources, the report lists them in separate sections, and only the system's errors open pending items. In the Turnera practice, the first cyclic report opened six "bugs" that were the Forge panel talking to a server that was off. (Decision D-038.)
@@ -128,6 +137,15 @@ the two rules; and the end-to-end demonstration, from the browser to the report.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 What I am asking for: the discipline of the cycle, and the rule of the error that disappears,
 which is the most counter-intuitive and the most valuable: an error that went away on its own

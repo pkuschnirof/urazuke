@@ -1,7 +1,7 @@
 {
   "what": "The header of the prompt corpus published as an API: the version a project freezes. Declared BY HAND, for the same reason as the gate catalogue (gates/catalog.json): a project starts and finishes with the same version of the method, so what it froze has to read back the same two years from now.",
-  "corpus_version": "2026.10.12",
-  "declared_at": "2026-11-07",
+  "corpus_version": "2026.10.13",
+  "declared_at": "2026-11-28",
   "published_as": "docs/html/api/prompts.json",
   "version_scheme": {
     "recipe": "gates/schema.json#version_scheme",
@@ -109,6 +109,13 @@
       "decision": "D-089",
       "content_hash": "03e340a3f135f966258824522feb1fb221e05d0f0d4ebf8ee7915d31a100dbc0",
       "changed": "Four prompts gain what D-089 asks of their steps, and the wording is one English piece identical in the eight languages, like every other prompt. Step 14 asks for the inventory of the third-party code the system EXECUTES -- not the code it imports -- with the privilege of each entry and a DECISION per entry, because an inventory whose entries nobody resolved verifies nothing (CQ-22.4). Step 19 asks for the CONTRAST: the thresholds the project declared, the ones the measurement met, and the condition under which each one holds, with the figure that does not meet its threshold written as red and not as measured, and the missing condition asked of the owner instead of assumed (CQ-22.1, CQ-22.2). Step 20 asks for a real restore drill: the acceptable window of data loss, which the owner answers; the cadence of the backup contrasted against it; and a run that destroyed the database and restored it from the backup, with the rows counted before and after and the migration the schema was left at -- plus the instruction to report the absence of a backup as a red instead of closing the step (CQ-22.3). Step 22 asks to prove that from ONE real error the system can say what it was, followed from where it was thrown to its line in the register, because counting errors is not seeing them (CQ-19.2). No existing prompt lost a line, and the UX-28 clause stays where it was in all four."
+    },
+    {
+      "corpus_version": "2026.10.13",
+      "date": "2026-11-28",
+      "decision": "D-096",
+      "content_hash": "972453ef92a856cc530318f10239330cbea584bde1bd1fef04ba1e8d1838806d",
+      "changed": "Every prompt of the corpus gains a SECOND clause about the form of the question, and it is one English piece identical in the eight languages, like the first one. The first clause, which did not lose a line and was not edited, governs the question that DECIDES: the four parts of UX-28, with the possible answers numbered. The new one governs the question that LEARNS (UX-29, D-096): when what the agent needs is not to choose between paths that already exist but to find out what serves the users or what shape the design has to take, it asks open, as talk, with no numbered list of answers -- because the list would be written by whoever does not know yet and the answer nobody named never arrives --, naming what it does not know and why it matters, one thing at a time; it leaves that open space in the design too, before any option; and before it fills in a low-level design rule the design does not state, it says what it is about to infer and where it takes it from, and asks the owner whether he has his own rules for it. In doubt between deciding and learning, the question is treated as one that learns. The clause is bounded like the other one -- it names its rule and the four things the rule demands of the form of the question, and nothing else -- and the full statement of both still lives only once, in the annex. What does NOT change: the clause of completeness, the UX-28 clause, the closing line of each prompt and the English piece of every prompt, which travels identical in the eight versions (D-096, PND-130)."
     }
   ]
 }

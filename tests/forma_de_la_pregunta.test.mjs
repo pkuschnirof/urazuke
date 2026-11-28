@@ -15,26 +15,32 @@ import assert from 'node:assert/strict';
 import { cargarFuentes } from '../build/gates_lib.mjs';
 import {
   IDIOMAS, CLAUSULA_EN, TRADUCCIONES, CAMPO,
-  bloquesDeCita, clausulasQueFaltan, simetriaConElDato, leerArbol, contar,
+  CLAUSULA_DESCUBRIR_EN, TRADUCCIONES_DESCUBRIR, CLAUSULAS,
+  bloquesDeCita, clausulasQueFaltan, simetriaConElDato, simetriaConElCatalogo,
+  leerArbol, contar,
 } from '../build/forma_de_la_pregunta.mjs';
 
 const arbol = leerArbol();
 const fuentes = cargarFuentes();
 
-test('A: la clausula inglesa esta en todos los prompts de los ocho idiomas', () => {
+test('A: las dos clausulas inglesas estan en todos los prompts de los ocho idiomas', () => {
   const hallazgos = clausulasQueFaltan(arbol).filter((h) => h.includes('clausula inglesa'));
-  assert.deepEqual(hallazgos, [], 'la pieza inglesa es una sola y esta en todos');
+  assert.deepEqual(hallazgos, [], 'cada pieza inglesa es una sola y esta en todos');
   const { prompts } = contar(arbol);
   assert.equal(prompts, 576, 'setenta y dos prompts por ocho idiomas');
+  assert.deepEqual(CLAUSULAS.map((c) => c.regla), ['UX-28', 'UX-29'],
+    'la que decide y la que descubre: dos reglas sobre la conversacion (D-096)');
 });
 
-test('B: cada bloque de traduccion lleva la clausula de su idioma', () => {
+test('B: cada bloque de traduccion lleva las dos clausulas de su idioma', () => {
   const hallazgos = clausulasQueFaltan(arbol).filter((h) => h.includes('la traduccion ['));
   assert.deepEqual(hallazgos, []);
   const { traducciones } = contar(arbol);
   assert.equal(traducciones, 504, 'setenta y dos por los siete idiomas que traducen la pieza');
-  assert.deepEqual(Object.keys(TRADUCCIONES).sort(), IDIOMAS.filter((i) => i !== 'en').sort(),
-    'el ingles no traduce su propia pieza: el prompt ya esta en ingles');
+  for (const c of CLAUSULAS) {
+    assert.deepEqual(Object.keys(c.traducciones).sort(), IDIOMAS.filter((i) => i !== 'en').sort(),
+      'el ingles no traduce su propia pieza: el prompt ya esta en ingles (' + c.regla + ')');
+  }
 });
 
 test('C: los tres niveles de la clausula son los que declara el dato', () => {
@@ -56,6 +62,42 @@ test('la regla existe en el dato con la severidad y el instrumento que el anexo 
   assert.deepEqual(r.anchor.steps, [1], 'se ancla donde nace el contrato de convivencia');
 });
 
+test('D: cada clausula nombra una regla que el catalogo declara, en B6 y avisando', () => {
+  assert.deepEqual(simetriaConElCatalogo(fuentes.heuristics), []);
+});
+
+test('la regla que descubre existe en el dato con sus cinco caras (D-096)', () => {
+  const r = fuentes.heuristics.rules.find((x) => x.id === 'UX-29');
+  assert.ok(r, 'UX-29 esta en gates/heuristics.json');
+  assert.equal(r.group, 'usability');
+  assert.equal(r.family, 'B6', 'la misma familia que UX-28: la pregunta al dueno');
+  assert.equal(r.initial_severity, 'warns', 'avisa: ninguna prueba puede mirar una pregunta concreta');
+  assert.equal(r.human_red, true);
+  assert.equal(r.timing.value, 'pending_close');
+  assert.equal(r.checker_declared_by, 'owner');
+  assert.deepEqual(r.anchor.steps, [1], 'se ancla donde nace el contrato de convivencia, como UX-28');
+  assert.deepEqual(r.faces.map((c) => c.id),
+    ['UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5']);
+  for (const c of r.faces) {
+    assert.equal(c.since_version, r.since_version, 'las cinco entraron con la regla');
+    assert.equal(c.statement.section, '5', 'el enunciado vive en el anexo y el dato lleva el puntero');
+  }
+});
+
+test('el texto de UX-28 no se toco: la clausula que decide sigue byte a byte (D-061)', () => {
+  assert.ok(CLAUSULA_EN.startsWith('When you need a decision from me, ask it with the four parts of UX-28'));
+  assert.ok(CLAUSULA_EN.includes('the question itself with its possible answers numbered'),
+    'UX-28 sigue pidiendo las respuestas enumeradas: lo que cambio es su alcance, no su texto');
+  assert.ok(CLAUSULA_DESCUBRIR_EN.includes('no numbered list of answers'),
+    'y la que descubre pide lo contrario, para la pregunta que descubre');
+  assert.ok(CLAUSULA_DESCUBRIR_EN.includes('in the design too'),
+    'el espacio de charla no enumerada tambien en el diseno (UX-29.3)');
+  assert.ok(CLAUSULA_DESCUBRIR_EN.includes('say what you are about to infer'),
+    'la inferencia declarada (UX-29.4)');
+  assert.ok(CLAUSULA_DESCUBRIR_EN.includes('ask me whether I have my own rules'),
+    'y quien pide puede saber mas que el agente (UX-29.5)');
+});
+
 /* ---------- los rojos deliberados ---------- */
 
 test('rojo deliberado: a un prompt le falta la clausula', () => {
@@ -64,6 +106,42 @@ test('rojo deliberado: a un prompt le falta la clausula', () => {
   const hallazgos = clausulasQueFaltan(roto);
   assert.ok(hallazgos.some((h) => h.includes('no lleva la clausula inglesa')),
     'tiene que caer nombrando el archivo y el bloque: ' + JSON.stringify(hallazgos.slice(0, 2)));
+});
+
+test('rojo deliberado: a un prompt le falta la clausula que descubre', () => {
+  const roto = JSON.parse(JSON.stringify(arbol));
+  roto.en[0].texto = roto.en[0].texto.replace(CLAUSULA_DESCUBRIR_EN.slice(0, 40),
+    'When what you need is not a decision, improvise');
+  const hallazgos = clausulasQueFaltan(roto);
+  assert.ok(hallazgos.some((h) => h.includes('no lleva la clausula inglesa de UX-29')),
+    JSON.stringify(hallazgos.slice(0, 2)));
+  assert.ok(!hallazgos.some((h) => h.includes('de UX-28')), 'y la de UX-28 sigue en su lugar');
+});
+
+test('rojo deliberado: una traduccion perdio la clausula que descubre', () => {
+  const roto = JSON.parse(JSON.stringify(arbol));
+  // El trozo declarado se mide sobre el bloque ya normalizado, asi que la mutacion se hace
+  // sobre una pieza que si esta literal en el arbol: la linea viene cortada en el markdown.
+  roto.de[0].texto = roto.de[0].texto.replaceAll('vier Forderungen', 'vier Bedingungen');
+  assert.ok(!roto.de[0].texto.includes('vier Forderungen'), 'la mutacion entro');
+  const hallazgos = clausulasQueFaltan(roto);
+  assert.ok(hallazgos.some((h) => h.includes('la traduccion [de] no lleva la clausula de UX-29')),
+    JSON.stringify(hallazgos.slice(0, 2)));
+});
+
+test('rojo deliberado: una clausula nombra una regla que el catalogo no tiene', () => {
+  const hallazgos = simetriaConElCatalogo({ rules: [] }, CLAUSULAS);
+  assert.ok(hallazgos.some((h) => h.includes('nombra UX-28, que el catalogo del anexo no declara')),
+    JSON.stringify(hallazgos));
+  assert.ok(hallazgos.some((h) => h.includes('nombra UX-29, que el catalogo del anexo no declara')));
+});
+
+test('rojo deliberado: la regla de la conversacion entro bloqueando', () => {
+  const heuristics = {
+    rules: [{ id: 'UX-29', family: 'B6', initial_severity: 'blocks', human_red: true }],
+  };
+  const hallazgos = simetriaConElCatalogo(heuristics, [CLAUSULAS[1]]);
+  assert.ok(hallazgos.some((h) => h.includes('severidad "blocks"')), JSON.stringify(hallazgos));
 });
 
 test('rojo deliberado: una traduccion perdio la clausula', () => {

@@ -89,22 +89,23 @@ test('las severidades iniciales son las que fijo D-048, regla por regla', () => 
   assert.deepEqual(ids((x) => x.group === 'usability' && x.initial_severity === 'records'), ['UX-06'], 'UX-06 solo registra');
   // UX-28 entro el 2026-10-27 (D-070) y es la quinta de rojo humano: la forma de la pregunta la
   // juzga el dueno al cierre del pendiente, por el mismo motivo que la captura de UX-27.
-  assert.deepEqual(ids((x) => x.human_red), ['CQ-12', 'CQ-14', 'UX-22', 'UX-27', 'UX-28'], 'cinco reglas se verifican con rojo humano');
-  assert.deepEqual(ids((x) => x.group === 'usability' && x.initial_severity === 'warns' && x.human_red), ['UX-28'],
-    'UX-28 es la unica que avisa y ademas se verifica a mano: ninguna prueba puede mirar una pregunta concreta');
+  assert.deepEqual(ids((x) => x.human_red), ['CQ-12', 'CQ-14', 'UX-22', 'UX-27', 'UX-28', 'UX-29'], 'seis reglas se verifican con rojo humano');
+  assert.deepEqual(ids((x) => x.group === 'usability' && x.initial_severity === 'warns' && x.human_red), ['UX-28', 'UX-29'],
+    'las dos de la conversacion avisan y se verifican a mano: ninguna prueba puede mirar una pregunta concreta');
 });
 
-test('el conteo correcto es cincuenta y tres: 25 de calidad y 28 de usabilidad', () => {
+test('el conteo correcto es cincuenta y cuatro: 25 de calidad y 29 de usabilidad', () => {
   // Era cuarenta y cinco hasta el 2026-10-27, cuando entro UX-28 (D-070); cuarenta y seis hasta
   // el 2026-11-01, cuando entraron CQ-19 y CQ-20 (D-078); cuarenta y ocho hasta el 2026-11-03,
   // cuando entro CQ-21 (D-087); y cuarenta y nueve hasta el 2026-11-07, cuando entraron CQ-22,
-  // CQ-23 y CQ-24 (D-089); y cincuenta y dos hasta el 2026-11-08, cuando entro CQ-25 (D-095). La
+  // CQ-23 y CQ-24 (D-089); cincuenta y dos hasta el 2026-11-08, cuando entro CQ-25 (D-095); y
+  // cincuenta y tres hasta el 2026-11-28, cuando entro UX-29, la pregunta que descubre (D-096). La
   // cuenta se congela aca a proposito: es el unico lugar del arbol que cae si una regla entra o
   // sale sin decision.
-  assert.equal(fuentes.heuristics.rules.length, 53);
+  assert.equal(fuentes.heuristics.rules.length, 54);
   assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'code_quality').length, 25);
-  assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'usability').length, 28);
-  assert.equal(fuentes.heuristics.counts.total, 53, 'la cuenta declarada es la real');
+  assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'usability').length, 29);
+  assert.equal(fuentes.heuristics.counts.total, 54, 'la cuenta declarada es la real');
 });
 
 test('todo enunciado se resuelve contra el anexo, y ninguno esta transcrito en los datos', () => {
@@ -115,18 +116,18 @@ test('todo enunciado se resuelve contra el anexo, y ninguno esta transcrito en l
     assert.ok(!('text' in r.statement), 'la regla ' + r.id + ' trae el texto transcrito en los datos');
     assert.ok(!('document' in r.statement), 'la regla ' + r.id + ' repite la ruta del anexo');
   }
-  assert.equal(anexo.reglas.size, 53, 'el anexo declara ' + anexo.reglas.size + ' reglas');
+  assert.equal(anexo.reglas.size, 54, 'el anexo declara ' + anexo.reglas.size + ' reglas');
   assert.deepEqual(anexo.problemas, []);
 });
 
 // Las caras (D-078). Se congelan aca por la misma razon que la cuenta de reglas: una cara que
 // entra o sale sin decision tiene que hacer caer algo, y lo que una cara habilita --apagar una
 // sola comprobacion de una regla-- es justo lo que no se puede dejar aparecer en silencio.
-test('las caras son veintitres, cuelgan de su regla y su enunciado se extrae del anexo', () => {
+test('las caras son veintiocho, cuelgan de su regla y su enunciado se extrae del anexo', () => {
   const conCaras = fuentes.heuristics.rules.filter((r) => r.faces);
-  assert.deepEqual(conCaras.map((r) => r.id), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25'], 'las siete reglas con caras');
-  assert.deepEqual(conCaras.map((r) => r.faces.length), [4, 2, 4, 4, 3, 2, 4], 'cuatro, dos, cuatro, cuatro, tres, dos y cuatro caras');
-  assert.equal(anexo.caras.size, 23, 'el anexo declara ' + anexo.caras.size + ' caras');
+  assert.deepEqual(conCaras.map((r) => r.id), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'UX-29'], 'las ocho reglas con caras');
+  assert.deepEqual(conCaras.map((r) => r.faces.length), [4, 2, 4, 4, 3, 2, 4, 5], 'cuatro, dos, cuatro, cuatro, tres, dos, cuatro y cinco caras');
+  assert.equal(anexo.caras.size, 28, 'el anexo declara ' + anexo.caras.size + ' caras');
   for (const r of conCaras) {
     for (const c of r.faces) {
       assert.ok(c.id.startsWith(r.id + '.'), 'la cara ' + c.id + ' cuelga de ' + r.id);

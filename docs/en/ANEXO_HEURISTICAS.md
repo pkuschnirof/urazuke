@@ -271,10 +271,29 @@ The method orders the model to **ask** in more than half of its prompts: twenty-
 | id | Statement | Verifies | Severity |
 |---|---|---|---|
 | UX-28 | When the agent needs a decision from the owner, the question arrives with its four parts and in this order: the data that makes it necessary, listed; one paragraph of no more than five lines that links that data and lets the question be seen; the question with its possible answers numbered; and the agent recommendation. And at the technical depth the project declared. A loose question leaves the owner the work of reconstructing why they are being asked. | Owner review at pending close | WARNS |
+| UX-29 | When what the agent needs is not to choose between paths that already exist but to **learn** -- what serves the user, or what shape the design has to take --, the question arrives open: with no closed list of answers, naming what is not known yet and inviting talk about what is best for the users of the application. The list would be written by whoever does not know yet, and the answer nobody named never arrives. UX-28 governs the question that decides; this one governs the question that learns, and when in doubt between the two the question is one that learns. | Owner review at pending close | WARNS |
 
 **The three depth levels, and where they come from.** The project declares one and the agent speaks at that level: `beginner` (everyday language, outcome-oriented, no file names and no jargon), `decision_maker` (measured numbers and consequences, no file paths: the one the method uses by default) and `technical` (file, line and command). They were not invented for this rule: the beginner level is already the form of the whole method (D-025) and the distinction between speaking to the owner and speaking to whoever builds was already in practice. The parameter name and the three values live in the data level, in `project_config.communication_depth`, because that is what a consuming tool has to read without guessing.
 
 **What this rule does not promise, and it is better said here than when it fails.** A gate can verify that the clause is in the seventy-two prompts and in the eight languages -- and it does; no test can verify that a concrete question a model wrote on a Tuesday has its four parts. That is judged by the owner, which is why the rule warns and does not block, and why its verification says "owner review". A rule that blocks and that nobody can verify is worse than a rule that warns: it is the same declared limitation CQ-12 and CQ-14 already have.
+
+**The question that decides and the question that learns (D-096).** UX-29 entered on 2026-11-28 and the owner asked for it, and it is worth saying where it came from, because it did not come from a system that failed: it came from contrasting the method against a set of rules from outside that the owner brought, one of which demands the opposite of what UX-28 demands -- that no answer be a choice between a, b and c, and that the conversation invite talk about what is best for the users of the application. The clash is real and is measured in `PND-130`. The way out was not to pick one of the two: it was to see that these are **two different questions** and that the method had only written one of them down. When the thing to do is choose between paths that already exist, numbering saves the owner time, and that is what UX-28 is for and why it works. When the thing to do is learn what serves the user, numbering is the mistake, and the damage is silent, which is the worst thing it can be: the agent manufactures three plausible options, the conversation feels efficient and orderly, and the fourth answer -- the one the owner had in mind and nobody named -- never arrives, because the list was written by whoever does not know yet.
+
+**And the text of UX-28 was not touched.** That is deliberate and it is D-061: a decision carries the words of its day. UX-28 is left **bounded** to the question that decides, and what bounds it is UX-29, which says so in its own statement; rewriting UX-28 to add the word "decision" would have been editing a decision so that it looked as if it had always said what we know today. What changes with a new rule is the catalogue, not the history of the catalogue.
+
+**The three faces the owner added while this was being written, with his reason.** `UX-29.3` is his and it is about design: design has to have **its space of unnumbered talk** before any option, because the shape of what is going to be built is talked through and not picked from a list. And `UX-29.4` and `UX-29.5` come out of something the owner measured in his own practice: in specific designs the agent **cannot detect on its own** the low-level design rules -- the ones the design does not state and the agent fills in with its own judgement -- so the survey has to be intense and has to ask outright whether whoever asks is a specialist who can model rules the agent does not know. The two faces are the two sides of that: declaring what is about to be inferred and where it comes from (`UX-29.4`), and writing down as given the rule the specialist dictates (`UX-29.5`), because the agent cannot know what it does not know, and an inference nobody saw is indistinguishable from a requirement somebody gave.
+
+**What this rule does not promise, said here and not when it fails.** The same as UX-28, and for the same reason: a gate can demand that the clause be in the prompts of the eight languages, and no test can look at a concrete question and say whether it was learning or deciding. That is judged by the owner at pending close, which is why it warns and does not block, and why it stays outside the percentage of the scoreboard along with everything else only a person can judge.
+
+#### The five faces of UX-29
+
+| id | Face | Statement |
+|---|---|---|
+| UX-29.1 | The closed list | A question that learns does not arrive with its possible answers numbered, because the list is written by whoever does not know yet and the answer nobody named never arrives. |
+| UX-29.2 | The open question | It arrives naming what is not known and why it needs to be known, one thing at a time, and it invites talk about what is best for the users of the application. |
+| UX-29.3 | Design is talked through too | Design has its space of unnumbered talk before any option: the shape of what is going to be built is talked through and not picked from a list. |
+| UX-29.4 | The declared inference | Before filling in with its own judgement a design rule the design does not state, the agent declares what it is about to infer and where it takes it from, so whoever asks can correct it before anything is built on it. |
+| UX-29.5 | Whoever asks may know more than the agent | The design survey is intense and asks outright whether whoever asks has low-level design rules of their own; if they do, those rules are written down as given and not argued against the agent judgement, because the agent cannot know what it does not know. |
 
 ## 6. Where it hooks, and what artifacts it produces
 
@@ -285,6 +304,8 @@ The annex does not invent new steps: it hangs from the ones that exist. That avo
 **How it hooks (D-044).** One canonical source, five anchors and two previous entries. The text of the rules lives only here and the prompts cite it; they never copy it. Repeating the rules inside the eight prompts of the loop dilutes them (they compete with the work of each step and the agent obeys them differently each time), drifts them (two copies of the same text drift apart on their own, which is the antipattern step 11 pursues) and does not make them more transversal: what makes a rule transversal is that every block passes through the same gate, not that the rule is written everywhere.
 
 **The only rule that does enter the prompt, and why (D-070).** UX-28 is the written exception to the above, and it is worth saying how it differs from the rest: those are demands on **the system being built**, and the gate measures them over artifacts the project leaves written; UX-28 is a demand on **the conversation in which it gets built**, and the only way for the model to obey it is for it to be in what the model reads. It enters narrowly -- it names the four parts and the parameter, and nothing else -- in a single English wording identical across the eight languages, which is the same rule that already governs every prompt; the full statement still lives once, here. What this exception does **not** authorize is copying any of the others: the argument of D-044 stands whole for everything a gate can look at.
+
+**And since 2026-11-28 there are two of them, and the exception belongs to a class and not to a rule (D-096).** UX-29 enters the prompt by the same argument UX-28 entered by, and it is better said this way than by adding one exception at a time: what the exception covers is not "UX-28" but **the rules about the conversation**, which are the ones no gate can measure on an artifact, because their only place of obedience is what the model reads. The rest stay out, whole: the argument of D-044 holds entire for everything a gate can look at, and this note does not authorise copying any rule about the system into the prompt. Both clauses enter bounded -- each one names its rule and what its rule demands of the form of the question, and nothing else -- and the full statement of both still lives only once, here.
 
 | Moment | What is added | Why there |
 |---|---|---|
@@ -373,6 +394,15 @@ The two zeros are deliberate and they are the part that matters: the minimum cov
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 **Usability.**
 
@@ -384,6 +414,15 @@ The two zeros are deliberate and they are the part that matters: the minimum cov
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 ## 9. What this proposal does not do
 
@@ -415,6 +454,8 @@ The two questions that were blocking the writing of the prompts are already answ
 2. **The formatter, the linter, size and complexity are not loosened.** An earlier version of this recommendation sent them to "warns" so as not to block projects with inherited debt. It cannot be: step 9 already blocks them today, and this extension extends it, it does not replace it. Inherited debt is resolved with a declared exception - with reason and review date - or with the ratchet baseline, not by lowering the severity of the rule.
 
 **And since 2026-11-08 they are fifty-three.** CQ-25 entered with D-095 and the count moved to 25 of quality and 28 of usability; it is the seventh rule with **faces**, and the first one that comes not from a system built with the method but from two breakages of the site where the method is published.
+
+**And since 2026-11-28 they are fifty-four.** UX-29 entered with D-096 and the count moved to 25 of quality and 29 of usability; it is the eighth rule with **faces** -- five of them --, the second of family B6, and the first one that comes neither from a system nor from a breakage but from contrasting the method against a set of rules from outside that the owner brought.
 
 **And since 2026-11-07 they are fifty-two.** CQ-22, CQ-23 and CQ-24 entered with D-089 and the count moved to 24 of quality and 28 of usability; they are the fourth, the fifth and the sixth rule with **faces**, and in the same change CQ-21 received its fourth face, which is the first time a published rule gains a face after having entered.
 
@@ -473,7 +514,7 @@ The reason there are two: switching a rule off **raises** compliance and **lower
 
 **Ratchet.** Compliance does not go down from one block to the next without a recorded decision that explains it. It is the same mechanism that test coverage already has in CQ-08: today's number is tomorrow's floor. Going down is not forbidden; going down without a record is.
 
-**What does not enter the count.** What only a person can judge - the first-click test (UX-07), the task test (UX-06), the screenshot (UX-27), the form of the question (UX-28) and all the manual cases - is recorded as passed or failed, per block, with name and date, and is reported separately as human verification coverage. It does not enter the compliance percentage. If they are mixed, the result is a number that is sixty per cent measurement and forty per cent opinion, and nobody can say which is which. That is why section 9 still holds: the dashboard does not invent a usability grade, it counts rules.
+**What does not enter the count.** What only a person can judge - the first-click test (UX-07), the task test (UX-06), the screenshot (UX-27), the form of the question (UX-28 and UX-29) and all the manual cases - is recorded as passed or failed, per block, with name and date, and is reported separately as human verification coverage. It does not enter the compliance percentage. If they are mixed, the result is a number that is sixty per cent measurement and forty per cent opinion, and nobody can say which is which. That is why section 9 still holds: the dashboard does not invent a usability grade, it counts rules.
 
 **How it is falsified.** It extends the acceptance test of section 11:
 

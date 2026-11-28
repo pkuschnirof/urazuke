@@ -1,9 +1,9 @@
 {
-  "what": "The fifty-three rules of Annex H as data: 25 of code quality (CQ-01 to CQ-25) and 28 of usability (UX-01 to UX-28). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+  "what": "The fifty-four rules of Annex H as data: 25 of code quality (CQ-01 to CQ-25) and 29 of usability (UX-01 to UX-29). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
   "counts": {
     "code_quality": 25,
-    "usability": 28,
-    "total": 53
+    "usability": 29,
+    "total": 54
   },
   "decisions": [
     "D-043",
@@ -32,7 +32,7 @@
     },
     {
       "id": "usability",
-      "range": "UX-01..UX-28",
+      "range": "UX-01..UX-29",
       "switch": {
         "lives_in": "the project configuration",
         "read_by": "the gate",
@@ -1876,6 +1876,84 @@
         "section": "5",
         "row": "UX-28"
       }
+    },
+    {
+      "id": "UX-29",
+      "since_schema": 2,
+      "since_version": "2026.10.19",
+      "group": "usability",
+      "family": "B6",
+      "instrument": [
+        "manual_case"
+      ],
+      "initial_severity": "warns",
+      "timing": {
+        "value": "pending_close",
+        "source": "rule"
+      },
+      "human_red": true,
+      "checker_declared_by": "owner",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          1
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "5",
+        "row": "UX-29"
+      },
+      "faces": [
+        {
+          "id": "UX-29.1",
+          "since_schema": 2,
+          "since_version": "2026.10.19",
+          "statement": {
+            "section": "5",
+            "row": "UX-29.1"
+          }
+        },
+        {
+          "id": "UX-29.2",
+          "since_schema": 2,
+          "since_version": "2026.10.19",
+          "statement": {
+            "section": "5",
+            "row": "UX-29.2"
+          }
+        },
+        {
+          "id": "UX-29.3",
+          "since_schema": 2,
+          "since_version": "2026.10.19",
+          "statement": {
+            "section": "5",
+            "row": "UX-29.3"
+          }
+        },
+        {
+          "id": "UX-29.4",
+          "since_schema": 2,
+          "since_version": "2026.10.19",
+          "statement": {
+            "section": "5",
+            "row": "UX-29.4"
+          }
+        },
+        {
+          "id": "UX-29.5",
+          "since_schema": 2,
+          "since_version": "2026.10.19",
+          "statement": {
+            "section": "5",
+            "row": "UX-29.5"
+          }
+        }
+      ]
     }
   ],
   "faces": {

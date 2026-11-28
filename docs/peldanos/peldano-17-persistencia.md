@@ -89,6 +89,15 @@ el agente:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [es]
@@ -111,6 +120,15 @@ el agente:
 > pregunta con sus respuestas posibles enumeradas; y tu recomendación. Decilo a la profundidad
 > técnica que el proyecto declaró en `communication_depth` —`beginner`, `decision_maker` o
 > `technical`—; si el proyecto no declaró ninguna, usá `decision_maker`.
+>
+> Cuando lo que necesitás no es una decisión sino averiguar algo —qué les sirve a los usuarios, o
+> qué forma tiene que tomar el diseño—, pedilo abierto, como charla, con las cuatro exigencias de
+> la UX-29 (`docs/ANEXO_HEURISTICAS.md`): sin lista de respuestas numeradas, porque la lista la
+> escribiría quien todavía no sabe; nombrando lo que no sabés y por qué importa, de a una cosa a la
+> vez; dejando ese espacio abierto también en el diseño, antes de cualquier opción; y antes de
+> completar una regla de diseño de bajo nivel que el diseño no dice, decime qué vas a inferir y de
+> dónde lo sacás, y preguntame si tengo reglas propias para eso. En la duda entre decidir y
+> averiguar, tratá la pregunta como de las que averiguan.
 >
 > Respondé en mi idioma.
 
@@ -145,6 +163,15 @@ pidió.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [es]
 > Aplicá los cambios aprobados [lista], un commit cada uno. Para cada uno mostrame el medidor
@@ -160,6 +187,15 @@ pidió.
 > pregunta con sus respuestas posibles enumeradas; y tu recomendación. Decilo a la profundidad
 > técnica que el proyecto declaró en `communication_depth` —`beginner`, `decision_maker` o
 > `technical`—; si el proyecto no declaró ninguna, usá `decision_maker`.
+>
+> Cuando lo que necesitás no es una decisión sino averiguar algo —qué les sirve a los usuarios, o
+> qué forma tiene que tomar el diseño—, pedilo abierto, como charla, con las cuatro exigencias de
+> la UX-29 (`docs/ANEXO_HEURISTICAS.md`): sin lista de respuestas numeradas, porque la lista la
+> escribiría quien todavía no sabe; nombrando lo que no sabés y por qué importa, de a una cosa a la
+> vez; dejando ese espacio abierto también en el diseño, antes de cualquier opción; y antes de
+> completar una regla de diseño de bajo nivel que el diseño no dice, decime qué vas a inferir y de
+> dónde lo sacás, y preguntame si tengo reglas propias para eso. En la duda entre decidir y
+> averiguar, tratá la pregunta como de las que averiguan.
 
 Qué le estoy pidiendo: un commit por cambio, para que el antes y el después sean atribuibles; el
 mismo medidor sobre los mismos datos (si cambian los datos, el número no dice nada); el

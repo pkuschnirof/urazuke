@@ -94,6 +94,15 @@ machst es, nicht der Agent:
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
 >
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
 > Reply in my language.
 
 > [de]
@@ -118,6 +127,15 @@ machst es, nicht der Agent:
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 >
 > Antworte in meiner Sprache.
 
@@ -153,6 +171,15 @@ am meisten „verbessert“ wird, was niemand verlangt hat.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [de]
 > Wende die freigegebenen Änderungen [Liste] an, ein Commit pro Stück. Zeig mir für jede das
@@ -170,6 +197,15 @@ am meisten „verbessert“ wird, was niemand verlangt hat.
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 
 Was ich hier verlange: ein Commit pro Änderung, damit das Vorher und das Nachher zuordenbar sind;
 dasselbe Messgerät auf denselben Daten (wenn sich die Daten ändern, sagt die Zahl nichts); das

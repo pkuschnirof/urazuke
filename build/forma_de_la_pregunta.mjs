@@ -1,4 +1,5 @@
-// La forma de la pregunta esta en todos los prompts, y en los ocho idiomas (UX-28, D-070).
+// La forma de la pregunta esta en todos los prompts, y en los ocho idiomas (UX-28, D-070;
+// UX-29, D-096).
 //
 // Por que existe. El metodo les ordena a sus prompts PREGUNTAR: veintidos veces, en quince de
 // los veintisiete archivos del corpus publicado. Y hasta el 2026-10-27 no decia en ninguna parte
@@ -7,14 +8,23 @@
 // existe (UX-28) y la clausula entra en los prompts, que es lo unico que el modelo lee como
 // instruccion. Esta guarda exige que siga ahi.
 //
+// Y desde el 2026-11-28 son DOS clausulas y no una (D-096). UX-28 rige la pregunta que decide
+// --sus cuatro partes, con las respuestas enumeradas-- y UX-29 rige la pregunta que DESCUBRE:
+// sin lista cerrada, abierta, con su espacio en el diseno y con la inferencia declarada. Las dos
+// son reglas sobre la conversacion, que es la clase que la excepcion escrita cubre, y por eso las
+// dos viven en el prompt y las dos se vigilan igual.
+//
 // Lo que exige, y es lo unico que una maquina puede exigir de esto:
-//   A. cada prompt del corpus lleva la clausula inglesa, BYTE A BYTE la misma, en los ocho
-//      idiomas. Es la misma regla que ya rige a los prompts (D-013): una sola pieza inglesa.
-//   B. cada bloque de traduccion `> [xx]` lleva la clausula traducida de SU idioma.
-//   C. simetria productor/consumidor con el dato: los tres niveles que la clausula nombra son
-//      exactamente los que declara `enums.communication_depth`, y el contrato de configuracion
-//      de proyecto declara el campo. Si el dato cambiara un valor y la clausula no, el modelo
-//      escribiria un nivel que la herramienta no sabe leer.
+//   A. cada prompt del corpus lleva las DOS clausulas inglesas, BYTE A BYTE las mismas, en los
+//      ocho idiomas. Es la misma regla que ya rige a los prompts (D-013): una sola pieza inglesa.
+//   B. cada bloque de traduccion `> [xx]` lleva las dos clausulas traducidas de SU idioma.
+//   C. simetria productor/consumidor con el dato: los tres niveles que la clausula de UX-28
+//      nombra son exactamente los que declara `enums.communication_depth`, y el contrato de
+//      configuracion de proyecto declara el campo. Si el dato cambiara un valor y la clausula no,
+//      el modelo escribiria un nivel que la herramienta no sabe leer.
+//   D. simetria con el catalogo: cada clausula nombra una regla, y el Anexo H como dato la
+//      declara --misma familia, misma severidad-- con sus caras. Una clausula que nombra una
+//      regla que el catalogo no tiene le pide al modelo obedecer algo que no existe.
 //
 // Lo que NO exige, dicho aca y no cuando falle: que una pregunta concreta que un modelo escribio
 // un martes tenga sus cuatro partes. Eso no lo puede mirar ninguna prueba y lo juzga el dueno al
@@ -55,6 +65,37 @@ export const TRADUCCIONES = {
   ja: 'UX-28（`docs/ANEXO_HEURISTICAS.md`）の四つの部分',
   zh: 'UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分',
 };
+
+/** La pieza inglesa de UX-29: la pregunta que descubre (D-096). Tambien una sola. */
+export const CLAUSULA_DESCUBRIR_EN = 'When what you need is not a decision but to learn '
+  + 'something -- what serves the users, or what shape the design should take -- ask it open, as '
+  + 'talk, with the four demands of UX-29 (`docs/ANEXO_HEURISTICAS.md`): no numbered list of '
+  + 'answers, because the list would be written by whoever does not know yet; name what you do '
+  + 'not know and why it matters, one thing at a time; leave that open space in the design too, '
+  + 'before any option; and before you fill in a low-level design rule the design does not state, '
+  + 'say what you are about to infer and where you take it from, and ask me whether I have my own '
+  + 'rules for it. When in doubt between deciding and learning, treat the question as one that '
+  + 'learns.';
+
+/** El trozo traducido de la clausula de UX-29, por idioma. Mismo criterio que arriba. */
+export const TRADUCCIONES_DESCUBRIR = {
+  es: 'las cuatro exigencias de la UX-29',
+  pt: 'as quatro exigências da UX-29',
+  fr: "les quatre exigences de l'UX-29",
+  de: 'den vier Forderungen von UX-29',
+  it: 'le quattro esigenze della UX-29',
+  ja: 'UX-29（`docs/ANEXO_HEURISTICAS.md`）の四つの要求',
+  zh: 'UX-29（`docs/ANEXO_HEURISTICAS.md`）的四项要求',
+};
+
+/**
+ * Las dos clausulas, con la regla que cada una nombra. El orden es el de la lectura: primero
+ * la que decide, despues la que descubre.
+ */
+export const CLAUSULAS = [
+  { regla: 'UX-28', en: CLAUSULA_EN, traducciones: TRADUCCIONES },
+  { regla: 'UX-29', en: CLAUSULA_DESCUBRIR_EN, traducciones: TRADUCCIONES_DESCUBRIR },
+];
 
 /** El nombre del campo de configuracion y el nombre del enum, en el dato. */
 export const CAMPO = 'communication_depth';
@@ -104,16 +145,43 @@ export function clausulasQueFaltan(arbol) {
       bloquesDeCita(texto).forEach((b, i) => {
         const donde = idioma + ' ' + ruta + ' bloque ' + (i + 1);
         if (!b.etiqueta) {
-          if (!b.texto.includes(normalizar(CLAUSULA_EN))) {
-            hallazgos.push(donde + ': el prompt no lleva la clausula inglesa de UX-28');
+          for (const c of CLAUSULAS) {
+            if (!b.texto.includes(normalizar(c.en))) {
+              hallazgos.push(donde + ': el prompt no lleva la clausula inglesa de ' + c.regla);
+            }
           }
           return;
         }
-        const trozo = TRADUCCIONES[b.etiqueta];
-        if (!trozo) { hallazgos.push(donde + ': etiqueta de idioma "' + b.etiqueta + '" que no esta declarada'); return; }
-        if (!b.texto.includes(trozo)) hallazgos.push(donde + ': la traduccion [' + b.etiqueta + '] no lleva la clausula de UX-28');
+        if (!(b.etiqueta in TRADUCCIONES)) {
+          hallazgos.push(donde + ': etiqueta de idioma "' + b.etiqueta + '" que no esta declarada');
+          return;
+        }
+        for (const c of CLAUSULAS) {
+          const trozo = c.traducciones[b.etiqueta];
+          if (!trozo) { hallazgos.push(donde + ': la traduccion [' + b.etiqueta + '] no tiene trozo declarado para ' + c.regla); continue; }
+          if (!b.texto.includes(trozo)) hallazgos.push(donde + ': la traduccion [' + b.etiqueta + '] no lleva la clausula de ' + c.regla);
+        }
       });
     }
+  }
+  return hallazgos;
+}
+
+/**
+ * La comprobacion D: cada clausula nombra una regla que el Anexo H como dato declara, en la
+ * familia de la pregunta al dueno y con la severidad que su propia seccion dice. Nace medida:
+ * una clausula puede quedar nombrando una regla que nunca entro al catalogo, y el modelo
+ * obedeceria un identificador que no existe.
+ */
+export function simetriaConElCatalogo(heuristics, clausulas = CLAUSULAS) {
+  const hallazgos = [];
+  for (const c of clausulas) {
+    if (!c.en.includes(c.regla)) { hallazgos.push('la clausula de ' + c.regla + ' no nombra su propia regla'); continue; }
+    const r = (heuristics.rules ?? []).find((x) => x.id === c.regla);
+    if (!r) { hallazgos.push('la clausula nombra ' + c.regla + ', que el catalogo del anexo no declara'); continue; }
+    if (r.family !== 'B6') hallazgos.push(c.regla + ' no esta en la familia de la pregunta al dueno (B6), sino en ' + r.family);
+    if (r.initial_severity !== 'warns') hallazgos.push(c.regla + ' entro con severidad "' + r.initial_severity + '": una regla que ninguna prueba puede mirar no bloquea');
+    if (r.human_red !== true) hallazgos.push(c.regla + ' no declara rojo humano, y la juzga una persona');
   }
   return hallazgos;
 }
@@ -165,9 +233,15 @@ export function contar(arbol) {
 
 if (esLineaDeComandos(import.meta.url)) {
   const arbol = leerArbol();
-  const hallazgos = [...clausulasQueFaltan(arbol), ...simetriaConElDato(cargarFuentes().schema)];
+  const fuentes = cargarFuentes();
+  const hallazgos = [
+    ...clausulasQueFaltan(arbol),
+    ...simetriaConElDato(fuentes.schema),
+    ...simetriaConElCatalogo(fuentes.heuristics),
+  ];
   const { prompts, traducciones } = contar(arbol);
-  const resumen = IDIOMAS.length + ' idiomas, ' + prompts + ' prompts, ' + traducciones + ' traducciones';
+  const resumen = IDIOMAS.length + ' idiomas, ' + CLAUSULAS.length + ' clausulas, ' + prompts
+    + ' prompts, ' + traducciones + ' traducciones';
   if (!hallazgos.length) {
     console.log('forma de la pregunta: comprobado -- ' + resumen + ', 0 hallazgos');
     process.exit(0);

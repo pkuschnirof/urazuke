@@ -76,6 +76,15 @@ machst es, nicht der Agent:
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [de]
 > Bevor wir Code schreiben, legen wir die Arbeitsvereinbarung zwischen dir und mir fest. Schreibe
@@ -103,6 +112,15 @@ machst es, nicht der Agent:
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 
 Was ich hier verlange: die acht Mindestregeln, jede mit dem Fehler, den sie verhindert (das ist
 es, was sie zu Regeln macht und nicht zu Ratschlägen); dass er projekteigene Regeln vorschlägt,
@@ -133,6 +151,15 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [de]
 > Ich akzeptiere die Regeln 1 bis 8 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
@@ -146,6 +173,15 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 
 Was ich hier verlange: dass er die Vereinbarung mit Datum und Version abschließt und sie in die
 Projektdatei einhängt, damit sie in jeder Sitzung gelesen wird. Ohne dieses Einhängen existiert die

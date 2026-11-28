@@ -79,6 +79,15 @@ el agente:
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [es]
 > Todo cambio que modifique lo que el usuario ve, lo que el operador hace, o cómo se despliega el
@@ -93,6 +102,15 @@ el agente:
 > pregunta con sus respuestas posibles enumeradas; y tu recomendación. Decilo a la profundidad
 > técnica que el proyecto declaró en `communication_depth` —`beginner`, `decision_maker` o
 > `technical`—; si el proyecto no declaró ninguna, usá `decision_maker`.
+>
+> Cuando lo que necesitás no es una decisión sino averiguar algo —qué les sirve a los usuarios, o
+> qué forma tiene que tomar el diseño—, pedilo abierto, como charla, con las cuatro exigencias de
+> la UX-29 (`docs/ANEXO_HEURISTICAS.md`): sin lista de respuestas numeradas, porque la lista la
+> escribiría quien todavía no sabe; nombrando lo que no sabés y por qué importa, de a una cosa a la
+> vez; dejando ese espacio abierto también en el diseño, antes de cualquier opción; y antes de
+> completar una regla de diseño de bajo nivel que el diseño no dice, decime qué vas a inferir y de
+> dónde lo sacás, y preguntame si tengo reglas propias para eso. En la duda entre decidir y
+> averiguar, tratá la pregunta como de las que averiguan.
 
 Qué le estoy pidiendo: la regla del mismo commit, que es la única que mantiene un manual al día;
 el cierre de bloque como momento en que los pendientes cerrados se vuelven manual y diario de
@@ -140,6 +158,15 @@ cambios; y la pregunta cuando no está claro a qué manual va.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [es]
 > Generá tres manuales a partir del sistema tal como está hoy en el entorno de prueba: el manual
@@ -166,6 +193,15 @@ cambios; y la pregunta cuando no está claro a qué manual va.
 > pregunta con sus respuestas posibles enumeradas; y tu recomendación. Decilo a la profundidad
 > técnica que el proyecto declaró en `communication_depth` —`beginner`, `decision_maker` o
 > `technical`—; si el proyecto no declaró ninguna, usá `decision_maker`.
+>
+> Cuando lo que necesitás no es una decisión sino averiguar algo —qué les sirve a los usuarios, o
+> qué forma tiene que tomar el diseño—, pedilo abierto, como charla, con las cuatro exigencias de
+> la UX-29 (`docs/ANEXO_HEURISTICAS.md`): sin lista de respuestas numeradas, porque la lista la
+> escribiría quien todavía no sabe; nombrando lo que no sabés y por qué importa, de a una cosa a la
+> vez; dejando ese espacio abierto también en el diseño, antes de cualquier opción; y antes de
+> completar una regla de diseño de bajo nivel que el diseño no dice, decime qué vas a inferir y de
+> dónde lo sacás, y preguntame si tengo reglas propias para eso. En la duda entre decidir y
+> averiguar, tratá la pregunta como de las que averiguan.
 >
 > Respondé en mi idioma.
 

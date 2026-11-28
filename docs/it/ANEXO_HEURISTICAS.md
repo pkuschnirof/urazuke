@@ -270,11 +270,30 @@ Il metodo ordina al modello di **chiedere** in più della metà dei suoi prompt:
 | id | Enunciato | Verifica | Severità |
 |---|---|---|---|
 | UX-28 | Quando l'agente ha bisogno di una decisione del proprietario, la domanda arriva con le sue quattro parti e in questo ordine: i dati che la rendono necessaria, elencati; un paragrafo di non più di cinque righe che li colleghi e lasci vedere l'interrogativo; la domanda con le sue possibili risposte numerate; e la raccomandazione dell'agente. E alla profondità tecnica che il progetto ha dichiarato. Una domanda sciolta lascia al proprietario il lavoro di ricostruire perché gliela fanno. | Revisione del proprietario alla chiusura della pendenza | AVVISA |
+| UX-29 | Quando quello di cui l'agente ha bisogno non è scegliere fra strade che esistono già ma **scoprire** — cosa serve all'utente, o che forma deve prendere la progettazione —, la domanda arriva aperta: senza lista chiusa di risposte, nominando quello che ancora non si sa e invitando a conversare su quello che è meglio per gli utenti dell'applicazione. La lista la scriverebbe chi ancora non sa, e la risposta che nessuno ha nominato non entra mai. UX-28 regge la domanda che decide; questa regge quella che scopre, e nel dubbio fra le due la domanda è di quelle che scoprono. | Revisione del proprietario alla chiusura della pendenza | AVVISA |
 
 **I tre livelli di profondità, e da dove vengono.** Il progetto ne dichiara uno e l'agente parla a quel livello: `beginner` (linguaggio di tutti i giorni, orientato al risultato, senza nomi di file né gergo), `decision_maker` (numeri misurati e conseguenze, senza percorsi di file: quello che il metodo usa per default) e `technical` (file, riga e comando). Non sono stati inventati per questa regola: il livello principiante è già la forma di tutto il metodo (D-025). Il nome del parametro e i tre valori vivono nel livello dei dati, in `project_config.communication_depth`, perché è quello che uno strumento consumatore deve leggere senza indovinare.
 
 **Cosa questa regola non promette.** Un cancello può verificare che la clausola sia nei settantadue prompt e negli otto idiomi -- e lo fa; nessun test può verificare che una domanda concreta che un modello ha scritto un martedì abbia le sue quattro parti. Quello lo giudica il proprietario, ed è per questo che la regola avvisa e non blocca. Una regola che blocca e che nessuno può verificare è peggio di una regola che avvisa: è la stessa limitazione dichiarata che CQ-12 e CQ-14 hanno già.
 
+
+**La domanda che decide e la domanda che scopre (D-096).** UX-29 è entrata il 2026-11-28 e l'ha chiesta il proprietario, e conviene dire da dove è uscita, perché non è uscita da un sistema che ha fallito: è uscita dal contrasto del metodo contro un insieme di regole di fuori che il proprietario ha portato, e una di quelle regole esige il contrario di quello che esige UX-28 — che nessuna risposta sia scegliere fra a, b e c, e che la conversazione inviti a parlare di quello che è meglio per gli utenti dell'applicazione. Lo scontro è reale ed è misurato in `PND-130`. L'uscita non è stata scegliere una delle due: è stata vedere che sono **due domande diverse** e che il metodo ne aveva scritta una sola. Quando si deve scegliere fra strade che esistono già, enumerare fa risparmiare tempo al proprietario, ed è per questo che UX-28 esiste e per questo funziona. Quando si deve scoprire cosa serve all'utente, enumerare è l'errore, e il danno è silenzioso, che è il peggio che possa essere: l'agente fabbrica tre opzioni plausibili, la conversazione sembra efficiente e ordinata, e la quarta risposta — quella che il proprietario aveva in testa e che nessuno ha nominato — non entra mai, perché la lista l'ha scritta chi ancora non sa.
+
+**E il testo di UX-28 non si è toccato.** È deliberato ed è D-061: una decisione porta le parole del suo giorno. UX-28 resta **circoscritta** alla domanda che decide, e quella che la circoscrive è UX-29, che lo dice nel suo enunciato; riscrivere UX-28 per aggiungerle la parola «decisione» sarebbe stato editare una decisione perché sembrasse che ha sempre detto quello che oggi sappiamo. Quello che cambia con una regola nuova è il catalogo, non la storia del catalogo.
+
+**Le tre facce che il proprietario ha aggiunto mentre questo si scriveva, con il suo motivo.** `UX-29.3` è sua ed è della progettazione: la progettazione deve avere **il suo spazio di chiacchiera non enumerata** prima di qualsiasi opzione, perché la forma di quello che si va a costruire si conversa e non si sceglie da una lista. E `UX-29.4` e `UX-29.5` escono da qualcosa che il proprietario ha misurato nella sua pratica: in progettazioni specifiche l'agente **non può rilevare da solo** le regole di progettazione di basso livello — quelle che la progettazione non dice e che l'agente completa con il suo criterio —, quindi il rilevamento deve essere intenso e deve chiedere in faccia se chi chiede è uno specialista che può modellare regole che l'agente non conosce. Le due facce sono i due lati di questo: dichiarare cosa si va a inferire e da dove esce (`UX-29.4`), e scrivere come data la regola che lo specialista detta (`UX-29.5`), perché l'agente non può sapere qual è quello che non sa, e un'inferenza che nessuno ha visto non si distingue da un requisito che qualcuno ha dato.
+
+**Quello che questa regola non promette, detto qui e non quando fallirà.** Lo stesso che UX-28, e per lo stesso motivo: una porta può esigere che la clausola sia nei prompt degli otto idiomi, e nessuna prova può guardare una domanda concreta e dire se stava scoprendo o decidendo. Questo lo giudica il proprietario alla chiusura della pendenza, che è per cui avvisa e non blocca, e per cui resta fuori dalla percentuale del tabellone insieme al resto di quello che solo una persona può giudicare.
+
+#### Le cinque facce di UX-29
+
+| id | Faccia | Enunciato |
+|---|---|---|
+| UX-29.1 | La lista chiusa | Una domanda che scopre non arriva con le sue possibili risposte numerate, perché la lista la scrive chi ancora non sa e la risposta che nessuno ha nominato non entra mai. |
+| UX-29.2 | La domanda aperta | Arriva nominando quello che non si sa e perché serve saperlo, una cosa alla volta, e invita a conversare su quello che è meglio per gli utenti dell'applicazione. |
+| UX-29.3 | Anche la progettazione si conversa | La progettazione ha il suo spazio di chiacchiera non enumerata prima di qualsiasi opzione: la forma di quello che si va a costruire si conversa e non si sceglie da una lista. |
+| UX-29.4 | L'inferenza dichiarata | Prima di completare con il suo criterio una regola di progettazione che la progettazione non dice, l'agente dichiara cosa va a inferire e da dove lo prende, perché chi chiede possa correggerlo prima che si costruisca con quello. |
+| UX-29.5 | Chi chiede può sapere più dell'agente | Il rilevamento della progettazione è intenso e chiede in faccia se chi chiede ha regole di progettazione di basso livello proprie; se le ha, si scrivono come date e non si discutono contro il criterio dell'agente, perché l'agente non può sapere qual è quello che non sa. |
 
 ## 6. Dove si aggancia, e quali artefatti produce
 
@@ -285,6 +304,8 @@ L'allegato non inventa gradini nuovi: si appende a quelli che esistono. Questo e
 **Come si aggancia (D-044).** Una fonte canonica, cinque ancore e due ingressi precedenti. Il testo delle regole vive solo qui e i prompt lo citano; non lo copiano mai. Ripetere le regole dentro gli otto prompt del ciclo le diluisce (competono con il lavoro proprio di ogni gradino e l'agente le obbedisce diversamente ogni volta), le deriva (due copie dello stesso testo si disallineano da sole, che è l'antipattern che persegue il gradino 11) e non le rende più trasversali: quello che rende trasversale una regola è che ogni blocco passi per lo stesso cancello, non che la regola sia scritta dappertutto.
 
 **L'unica regola che entra nel prompt, e perché (D-070).** UX-28 è l'eccezione scritta a quanto sopra, e conviene dire in cosa differisce dalle altre: quelle sono esigenze sul **sistema che si costruisce**, e il cancello le misura su artefatti che il progetto lascia scritti; UX-28 è un'esigenza sulla **conversazione in cui si costruisce**, e il solo modo perché il modello la obbedisca è che stia in ciò che il modello legge. Entra ristretta -- nomina le quattro parti e il parametro, e nient'altro -- in una sola redazione inglese identica negli otto idiomi. Ciò che questa eccezione **non** autorizza è copiare nessuna delle altre: l'argomento di D-044 resta intero per tutto ciò che un cancello può guardare.
+
+**E dal 2026-11-28 sono due, e l'eccezione è di una classe e non di una regola (D-096).** UX-29 entra nel prompt per lo stesso argomento con cui entrò UX-28, e conviene dirlo così invece di aggiungere un'eccezione ogni volta: quello che l'eccezione copre non è «UX-28» ma **le regole sulla conversazione**, che sono quelle che nessuna porta può misurare su un artefatto, perché il loro unico luogo di obbedienza è quello che il modello legge. Le altre restano fuori, intere: l'argomento di D-044 vale completo per tutto quello che una porta può guardare, e questa nota non autorizza a copiare nel prompt nessuna regola sul sistema. Le due clausole entrano circoscritte — ognuna nomina la sua regola e quello che la sua regola esige della forma della domanda, e nulla di più — e l'enunciato completo delle due continua a vivere una sola volta, qui.
 
 | Momento | Cosa si aggiunge | Perché lì |
 |---|---|---|
@@ -373,6 +394,15 @@ Gli due zeri sono deliberati e sono la parte che conta: la copertura minima la f
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [it]
 > Prepara e mantieni il cancello di qualità del codice del progetto, configurato per la sua famiglia di frontend. Le regole del nucleo sono le stesse in ogni progetto; quello che cambia è con cosa si misura ciascuna e con quale soglia. Installa un solo formattatore e un solo linter con configurazione condivisa; fai rispettare limiti di dimensione per file e per funzione, complessità per funzione, duplicazione, codice morto, dipendenze dichiarate e usate, verifica dei tipi dove il linguaggio lo permette, copertura con cricchetto e scansione dei segreti. Dove il progetto ha utenti reali, aggiungi prove di mutazione limitate alle righe cambiate e registra il punteggio per blocco. Poi estendi il cancello al fronte: nessuna regola di business dentro una schermata, un client tipizzato unico per ogni chiamata al server, un solo posto per lo stato condiviso, nessun testo visibile fuori dal catalogo delle traduzioni, identificatore stabile e ruolo su ogni elemento interattivo, stili solo tramite token e verifica automatica dell'accessibilità di base. Ogni regola ha identificatore stabile, severità (blocca, avvisa, registra) e verificatore nominato. Le soglie e le eccezioni le dichiara il proprietario in un file di configurazione; una regola spenta senza eccezione scritta è un guasto del cancello, non una decisione. Riporta il risultato per regola in `docs/CODE_QUALITY.md`, non come numero unico.
@@ -384,6 +414,15 @@ Gli due zeri sono deliberati e sono la parte che conta: la copertura minima la f
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 
 **Usabilità.**
 
@@ -395,6 +434,15 @@ Gli due zeri sono deliberati e sono la parte che conta: la copertura minima la f
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [it]
 > Costruisci i criteri di usabilità del progetto prima di scrivere la prima schermata, e falli rispettare dove il metodo ha già agganci. Raggruppa le funzionalità per quello che la persona è venuta a fare, mai per il modulo interno né per l'entità di dati: ogni gruppo del menu si nomina con un lavoro dell'utente nel glossario del progetto, ogni funzionalità ha esattamente una casa canonica, nessuna resta orfana e ogni gruppo si raggiunge in non più di tre passi dalla schermata d'ingresso. Poi dichiari l'accessibilità in una sola matrice e ne derivi tutto: ogni funzionalità elenca quali profili la hanno, ogni funzionalità ha almeno un profilo, ogni profilo ha almeno una funzionalità e un punto d'ingresso proprio, la navigazione si genera dalla matrice invece di scriverla a mano, e ogni rotta verifica il permesso lato server perché nascondere una voce non è proteggerla. Verifica la matrice per profilo con una prova end-to-end che confronti il raggiungibile con la riga della matrice: né meno né più. Esigi i quattro stati in ogni elenco (con dati, vuoto, in caricamento, con errore), un indicatore visibile di lavoro in corso con possibilità di annullare quello lungo, un messaggio di errore che dica cosa è successo e cosa fare senza perdere il caricato, un'azione principale per schermata, conferma o annulla nelle azioni distruttive e un modulo che conservi lo scritto. Esegui ogni caso di prova manuale una volta per profilo colpito, esegui la prova del primo clic alla chiusura di ogni blocco ed esigi una cattura reale dell'ambiente di prova in ogni pendenza che tocchi una schermata. Registra il risultato per regola, con le eccezioni dichiarate dal proprietario, in `docs/USABILITY.md`, e mantieni la matrice in `docs/PROFILE_MATRIX.md` come fonte unica di verità.
@@ -406,6 +454,15 @@ Gli due zeri sono deliberati e sono la parte che conta: la copertura minima la f
 > Dillo alla profondità tecnica che il progetto ha dichiarato in `communication_depth`
 > —`beginner`, `decision_maker` o `technical`—; se il progetto non ne ha dichiarata nessuna, usa
 > `decision_maker`.
+>
+> Quando quello che ti serve non è una decisione ma scoprire qualcosa — cosa serve agli utenti, o
+> che forma deve prendere la progettazione —, chiedilo aperto, come chiacchiera, con le quattro
+> esigenze della UX-29 (`docs/ANEXO_HEURISTICAS.md`): senza lista di risposte numerate, perché la
+> lista la scriverebbe chi ancora non sa; nominando quello che non sai e perché importa, una cosa
+> alla volta; lasciando quello spazio aperto anche nella progettazione, prima di qualsiasi opzione;
+> e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
+> dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
+> fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 
 ## 9. Cosa questa proposta non fa
 
@@ -437,6 +494,8 @@ Le due domande che bloccavano la scrittura dei prompt hanno già risposta: la 1 
 2. **Il formattatore, il linter, la dimensione e la complessità non si allentano.** Una versione precedente di questa raccomandazione li mandava ad "avvisa" per non bloccare progetti con debito ereditato. Non può essere: il gradino 9 già li blocca oggi, e questa estensione lo estende, non lo sostituisce. Il debito ereditato si risolve con un'eccezione dichiarata — con motivo e data di revisione — o con la linea base del cricchetto, non abbassando la severità della regola.
 
 **E dal 2026-11-08 sono cinquantatré.** CQ-25 è entrata con D-095 e il conto è passato a 25 di qualità e 28 di usabilità; è la settima regola con **facce**, e la prima che non esce da un sistema costruito con il metodo ma da due rotture del sito dove il metodo si pubblica.
+
+**E dal 2026-11-28 sono cinquantaquattro.** UX-29 è entrata con D-096 e il conto è passato a 25 di qualità e 29 di usabilità; è l’ottava regola con **facce** — cinque —, la seconda della famiglia B6, e la prima che non esce da un sistema né da una rottura ma dal contrasto del metodo contro un insieme di regole di fuori che il proprietario ha portato.
 
 **E dal 2026-11-07 sono cinquantadue.** CQ-22, CQ-23 e CQ-24 sono entrate con D-089 e il conto è passato a 24 di qualità e 28 di usabilità; sono la quarta, la quinta e la sesta regola con **facce**, e nello stesso cambio CQ-21 ha ricevuto la sua quarta faccia, che è la prima volta che una regola pubblicata guadagna una faccia dopo essere entrata.
 
@@ -495,7 +554,7 @@ La ragione per cui sono due: spegnere una regola **alza** la conformità e **abb
 
 **Cricchetto.** La conformità non scende da un blocco al successivo senza una decisione registrata che lo spieghi. È lo stesso meccanismo che la copertura delle prove ha già in CQ-08: il numero di oggi è il pavimento di domani. Scendere non è proibito; scendere senza registro, sì.
 
-**Cosa non entra nel conto.** Quello che solo una persona può giudicare — la prova del primo clic (UX-07), la prova di attività (UX-06), la cattura (UX-27), UX-28 e tutti i casi manuali — si registra come passato o fallito, per blocco, con nome e data, e si riporta a parte come copertura di verifica umana. Non entra nella percentuale di conformità. Se si mescolano, il risultato è un numero che è sessanta per cento misurazione e quaranta per cento opinione, e nessuno può dire quale sia quale. Per questo la sezione 9 vale ancora: il cruscotto non inventa un voto di usabilità, conta regole.
+**Cosa non entra nel conto.** Quello che solo una persona può giudicare — la prova del primo clic (UX-07), la prova di attività (UX-06), la cattura (UX-27), UX-28, UX-29 e tutti i casi manuali — si registra come passato o fallito, per blocco, con nome e data, e si riporta a parte come copertura di verifica umana. Non entra nella percentuale di conformità. Se si mescolano, il risultato è un numero che è sessanta per cento misurazione e quaranta per cento opinione, e nessuno può dire quale sia quale. Per questo la sezione 9 vale ancora: il cruscotto non inventa un voto di usabilità, conta regole.
 
 **Come si falsifica.** Amplia la prova di accettazione della sezione 11:
 

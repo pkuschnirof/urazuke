@@ -72,6 +72,15 @@ o agente:
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [pt]
 > Antes de escrever código, vamos fixar o contrato de convivência entre você e eu. Escreva
@@ -96,6 +105,15 @@ o agente:
 > com as suas respostas possíveis enumeradas; e a sua recomendação. Diga-o na profundidade técnica
 > que o projeto declarou em `communication_depth` —`beginner`, `decision_maker` ou `technical`—;
 > se o projeto não declarou nenhuma, use `decision_maker`.
+>
+> Quando o que precisas não é uma decisão mas averiguar algo — o que serve aos usuários, ou que
+> forma o desenho tem de tomar —, pede-o aberto, como conversa, com as quatro exigências da UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): sem lista de respostas numeradas, porque a lista seria escrita por
+> quem ainda não sabe; nomeando o que não sabes e por que importa, uma coisa de cada vez; deixando
+> esse espaço aberto também no desenho, antes de qualquer opção; e antes de completar uma regra de
+> desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
+> pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
+> pergunta como das que averiguam.
 
 O que estou pedindo: as oito regras mínimas, cada uma com a falha que evita (isso é o que as
 torna regras e não conselhos); que proponha regras próprias do projeto mas as marque como
@@ -124,6 +142,15 @@ vai trabalhar.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [pt]
 > Aceito as regras 1 a 8 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
@@ -136,6 +163,15 @@ vai trabalhar.
 > com as suas respostas possíveis enumeradas; e a sua recomendação. Diga-o na profundidade técnica
 > que o projeto declarou em `communication_depth` —`beginner`, `decision_maker` ou `technical`—;
 > se o projeto não declarou nenhuma, use `decision_maker`.
+>
+> Quando o que precisas não é uma decisão mas averiguar algo — o que serve aos usuários, ou que
+> forma o desenho tem de tomar —, pede-o aberto, como conversa, com as quatro exigências da UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): sem lista de respostas numeradas, porque a lista seria escrita por
+> quem ainda não sabe; nomeando o que não sabes e por que importa, uma coisa de cada vez; deixando
+> esse espaço aberto também no desenho, antes de qualquer opção; e antes de completar uma regra de
+> desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
+> pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
+> pergunta como das que averiguam.
 
 O que estou pedindo: que feche o contrato com data e versão, e que o engate ao arquivo de projeto
 para que seja lido em cada sessão. Sem esse engate o contrato existe mas não age.

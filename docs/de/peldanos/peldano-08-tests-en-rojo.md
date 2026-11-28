@@ -117,6 +117,15 @@ machst es, nicht der Agent:
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [de]
 > Um diesen offenen Posten zu schließen, brauche ich Belege, nicht dein Wort. (1) Schreib den
@@ -161,6 +170,15 @@ machst es, nicht der Agent:
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 
 **Das Rot des ersten Blocks.** Im ersten Block eines neuen Projekts gibt es keinen vorherigen Code: der neue Test schlägt fehl, weil das Modul nicht existiert, und dieser Fehlschlag beweist nicht, dass der Test Verhalten unterscheidet. Deshalb wird, wenn die vorherige Version das Modul nicht hat, das Rot **durch Mutation** bewiesen: der Agent pflanzt absichtlich einen Fehler in die gerade geschriebene Funktion, zeigt den Test rot gegen diesen Fehler (der Beleg trägt den Diff des Fehlers, damit du siehst, dass er nicht trivial war), macht ihn rückgängig und zeigt das Grün. Ein Mutant pro offenem Punkt, ausgeführt und aufgezeichnet wie jeder andere Beleg; Mutationstests über die ganze Codebasis bleiben die optionale Verstärkung der Stufe 9. (Entscheidung D-037, aus der Übung Turnera: sechs rote Belege, die nur "die Datei lädt nicht" sagten.)
 
@@ -199,6 +217,15 @@ hinterlässt den Beleg dort, wo der Code lebt.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [de]
 > Lass die vollständige Ende-zu-Ende-Batterie aller bisher existierenden Flüsse laufen, in der
@@ -213,6 +240,15 @@ hinterlässt den Beleg dort, wo der Code lebt.
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 
 Was ich hier verlange: den zweiten und dritten Maßstab der Ende-zu-Ende-Tests, mit der exakten
 Version (nicht „der neuesten“), mit der Wirkung im Backend pro Fluss, und mit der
@@ -240,6 +276,15 @@ geht nicht als abgedeckt durch.
 > the question itself with its possible answers numbered; and your recommendation. Say it at the
 > technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
 > `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
 
 > [de]
 > Erkläre, warum es sich nicht testen lässt, was hinzugefügt werden müsste, damit es geht, und
@@ -252,6 +297,15 @@ geht nicht als abgedeckt durch.
 > Sage es in der technischen Tiefe, die das Projekt in `communication_depth` erklärt hat
 > —`beginner`, `decision_maker` oder `technical`—; hat das Projekt keine erklärt, nimm
 > `decision_maker`.
+>
+> Wenn du keine Entscheidung brauchst, sondern etwas herausfinden musst — was den Benutzern dient
+> oder welche Form der Entwurf annehmen soll —, frag offen, als Gespräch, mit den vier Forderungen
+> von UX-29 (`docs/ANEXO_HEURISTICAS.md`): ohne durchnummerierte Antwortliste, denn die Liste würde
+> der schreiben, der es noch nicht weiß; benenne, was du nicht weißt und warum es wichtig ist, eine
+> Sache auf einmal; lass diesen offenen Raum auch im Entwurf, vor jeder Option; und bevor du eine
+> Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
+> schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
+> Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 
 Was ich hier verlange: dass „lässt sich nicht testen“ nicht das Ende des Gesprächs ist, sondern
 der Anfang eines offenen Postens. Nicht-Testbarkeit ist Schuld, und Schulden werden registriert.

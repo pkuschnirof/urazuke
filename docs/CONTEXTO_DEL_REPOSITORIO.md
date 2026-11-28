@@ -1078,6 +1078,49 @@ juzga el dueño y queda fuera del porcentaje del tablero. Y **la cláusula y el 
 par**: los tres niveles que la cláusula nombra son exactamente los que declara
 `enums.communication_depth`, y la guarda cae si uno cambia sin el otro.
 
+## La pregunta que descubre: `UX-29`
+
+D-096 (`PND-130`), y la pidió el dueño. Es la primera regla del anexo cuyo origen no es un sistema
+que falló ni una rotura del propio sitio: sale de **contrastar el método contra un conjunto de
+reglas de afuera** que el dueño trajo el 2026-11-28. Una de esas reglas exige que ninguna respuesta
+sea elegir entre a, b y c y que la conversación invite a hablar de lo mejor para los usuarios de la
+aplicación —lo contrario, palabra por palabra, de la tercera parte de `UX-28`—. El choque era real
+y la salida no fue elegir una de las dos: son **dos preguntas distintas** y el método tenía escrita
+una sola. Cuando hay que elegir entre caminos que ya existen, enumerar le ahorra tiempo al dueño;
+cuando hay que descubrir qué le sirve al usuario, enumerar es el error, porque la lista la escribe
+quien todavía no sabe y la respuesta que nadie nombró no entra nunca, mientras la conversación se
+siente eficiente y ordenada. Es SQ 0.3 —cero daño silencioso— en la capa de la conversación.
+
+**`UX-28` no se tocó**, y eso es D-061: una decisión lleva las palabras de su día, así que lo que la
+acota a la pregunta que **decide** es el enunciado de la regla nueva y no una reescritura de la
+vieja. `UX-29` entra en la familia **B6**, AVISA, con rojo humano, anclada al peldaño 1 —la misma
+forma que su hermana— y con **cinco caras**, porque cada una se apaga sola: la lista cerrada, la
+pregunta abierta, y tres que el dueño agregó **mientras esto se escribía**. La tercera es del
+diseño: tiene que tener su espacio de charla no enumerada antes de cualquier opción, porque la
+forma de lo que se va a construir se conversa y no se elige de una lista. Las dos últimas salen de
+algo que el dueño midió en su propia práctica: en diseños específicos el agente **no puede detectar
+solo** las reglas de diseño de bajo nivel, así que la inferencia se **declara** —qué va a inferir y
+de dónde lo saca— antes de construir con ella, y el relevamiento pregunta de frente si quien pide
+es un especialista que puede modelar reglas que el agente desconoce; si las tiene, se escriben
+**como dadas** y no se discuten contra el criterio del agente, porque el agente no puede saber qué
+es lo que no sabe y una inferencia que nadie vio no se distingue de un requisito que alguien dio.
+
+**Y la excepción escrita a D-044 pasó a ser de una clase y no de una regla.** `UX-29` entra al
+prompt por el mismo argumento con el que entró `UX-28`, y queda dicho así en vez de agregar una
+excepción cada vez: lo que la excepción cubre son las reglas sobre la **conversación**, que son las
+que ninguna compuerta puede medir sobre un artefacto porque su único lugar de obediencia es lo que
+el modelo lee. Todas las demás siguen afuera, enteras, y esto **no autoriza** copiar al prompt
+ninguna regla sobre el sistema. Los prompts llevan ahora **dos** cláusulas, cada una acotada a
+nombrar su regla y lo que su regla exige de la forma de la pregunta, y
+`build/forma_de_la_pregunta.mjs` vigila las dos con una comprobación más: que cada cláusula nombre
+una regla que el catálogo tenga, en su familia y con su severidad —una cláusula puede quedar
+nombrando un identificador que nunca entró, y el modelo obedecería algo que no existe—. El anexo
+pasa a cincuenta y cuatro reglas y a veintiocho caras; el catálogo, a `2026.10.19`; el de textos, a
+`2026.10.6`; el corpus de prompts, a `2026.10.13`. Lo que **no** promete, escrito en su propia
+sección del anexo: ninguna prueba puede mirar una pregunta concreta y decir si estaba descubriendo o
+decidiendo; eso lo juzga el dueño al cierre del pendiente, y por eso las dos avisan y ninguna
+bloquea.
+
 ## «Servido no es publicado» es una regla del método: `CQ-25`
 
 D-095 (`PND-124`), y la pidió el dueño. Es la primera regla del Anexo H que **no sale de un sistema

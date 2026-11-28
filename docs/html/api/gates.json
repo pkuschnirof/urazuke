@@ -1,6 +1,6 @@
 {
   "what": "The mechanical definition of the gates of the Urazuke method, published as data. The method owns it; a tool consumes it. Whatever an installation cannot measure is reported as declared and not measured, never as green. And about the content hash, said plainly: a content hash is self-consistent, so whoever can edit a file can recompute it. It detects truncation, a bad merge and hand editing, which is exactly what its own note promises; it does not protect against an adversary who controls the host that served the file. The anchors that do not live on that host are the version ledger of each resource, which lives in the method repository and records the pair (version -> hash) append-only, and the transport security of the connection. There is no cryptographic signature: that is a written decision with its cost on the table, not an oversight.",
-  "catalog_version": "2026.10.18",
+  "catalog_version": "2026.10.19",
   "schema_version": 2,
   "content_hash": {
     "algo": "sha256",
@@ -32,19 +32,19 @@
       "license",
       "content_hash"
     ],
-    "value": "3efa805d932c73ca80cb435408f994529fd010efa341239196454f1db15b9bf5",
+    "value": "fee1b5793ccb7af3eaa682f44e220956da22a487d7c33af9cb3dbec3c75e8afc",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "ac3c521",
+  "git_commit": "6f6ca20",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-08T14:03:48.700Z",
+  "generated_at": "2026-11-28T19:45:30.901Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "Apache-2.0",
   "counts": {
     "steps": 24,
     "stations": 8,
-    "rules": 53,
-    "faces": 23,
+    "rules": 54,
+    "faces": 28,
     "evaluators": 12
   },
   "languages": {
@@ -2095,11 +2095,11 @@
     "note": "A legacy system enters the Construction Loop at step 5, so from there the five anchors of Annex H rule exactly as they do in a new project (D-023 + D-043). The two prior inputs are recovered by self-discovery with a source mark, like every input of an earlier stage on this path."
   },
   "heuristics": {
-    "what": "The fifty-three rules of Annex H as data: 25 of code quality (CQ-01 to CQ-25) and 28 of usability (UX-01 to UX-28). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+    "what": "The fifty-four rules of Annex H as data: 25 of code quality (CQ-01 to CQ-25) and 29 of usability (UX-01 to UX-29). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
     "counts": {
       "code_quality": 25,
-      "usability": 28,
-      "total": 53
+      "usability": 29,
+      "total": 54
     },
     "decisions": [
       "D-043",
@@ -2128,7 +2128,7 @@
       },
       {
         "id": "usability",
-        "range": "UX-01..UX-28",
+        "range": "UX-01..UX-29",
         "switch": {
           "lives_in": "the project configuration",
           "read_by": "the gate",
@@ -4329,6 +4329,109 @@
           "family_label": "B6",
           "verification_label": "Owner review at pending close"
         }
+      },
+      {
+        "id": "UX-29",
+        "since_schema": 2,
+        "since_version": "2026.10.19",
+        "group": "usability",
+        "family": "B6",
+        "instrument": [
+          "manual_case"
+        ],
+        "initial_severity": "warns",
+        "timing": {
+          "value": "pending_close",
+          "source": "rule"
+        },
+        "human_red": true,
+        "checker_declared_by": "owner",
+        "applies_to": {
+          "declared_by": "project",
+          "value": null
+        },
+        "anchor": {
+          "steps": [
+            1
+          ],
+          "source": "annex"
+        },
+        "statement": {
+          "section": "5",
+          "row": "UX-29",
+          "language": "en",
+          "text": "When what the agent needs is not to choose between paths that already exist but to **learn** -- what serves the user, or what shape the design has to take --, the question arrives open: with no closed list of answers, naming what is not known yet and inviting talk about what is best for the users of the application. The list would be written by whoever does not know yet, and the answer nobody named never arrives. UX-28 governs the question that decides; this one governs the question that learns, and when in doubt between the two the question is one that learns.",
+          "extracted": true,
+          "family_label": "B6",
+          "verification_label": "Owner review at pending close"
+        },
+        "faces": [
+          {
+            "id": "UX-29.1",
+            "since_schema": 2,
+            "since_version": "2026.10.19",
+            "statement": {
+              "section": "5",
+              "row": "UX-29.1",
+              "language": "en",
+              "text": "A question that learns does not arrive with its possible answers numbered, because the list is written by whoever does not know yet and the answer nobody named never arrives.",
+              "extracted": true,
+              "face_label": "The closed list"
+            }
+          },
+          {
+            "id": "UX-29.2",
+            "since_schema": 2,
+            "since_version": "2026.10.19",
+            "statement": {
+              "section": "5",
+              "row": "UX-29.2",
+              "language": "en",
+              "text": "It arrives naming what is not known and why it needs to be known, one thing at a time, and it invites talk about what is best for the users of the application.",
+              "extracted": true,
+              "face_label": "The open question"
+            }
+          },
+          {
+            "id": "UX-29.3",
+            "since_schema": 2,
+            "since_version": "2026.10.19",
+            "statement": {
+              "section": "5",
+              "row": "UX-29.3",
+              "language": "en",
+              "text": "Design has its space of unnumbered talk before any option: the shape of what is going to be built is talked through and not picked from a list.",
+              "extracted": true,
+              "face_label": "Design is talked through too"
+            }
+          },
+          {
+            "id": "UX-29.4",
+            "since_schema": 2,
+            "since_version": "2026.10.19",
+            "statement": {
+              "section": "5",
+              "row": "UX-29.4",
+              "language": "en",
+              "text": "Before filling in with its own judgement a design rule the design does not state, the agent declares what it is about to infer and where it takes it from, so whoever asks can correct it before anything is built on it.",
+              "extracted": true,
+              "face_label": "The declared inference"
+            }
+          },
+          {
+            "id": "UX-29.5",
+            "since_schema": 2,
+            "since_version": "2026.10.19",
+            "statement": {
+              "section": "5",
+              "row": "UX-29.5",
+              "language": "en",
+              "text": "The design survey is intense and asks outright whether whoever asks has low-level design rules of their own; if they do, those rules are written down as given and not argued against the agent judgement, because the agent cannot know what it does not know.",
+              "extracted": true,
+              "face_label": "Whoever asks may know more than the agent"
+            }
+          }
+        ]
       }
     ],
     "faces": {
@@ -4540,7 +4643,7 @@
       "immutable_url_pattern": "<canonical base>/<resource folder>/<version>.json -- one folder per resource, because each resource declares its own version line and a folder named after one version would be naming the other resource's content with it.",
       "immutable_url_what": "The address that returns THIS version and only this version, for as long as the method publishes. The canonical URL keeps serving whatever is current, so a tool that points at it is updated in silence and the hash moves under its feet. A project that pinned a version re-reads that exact version here, by address, instead of having to keep a copy of its own and instead of searching a repository history.",
       "immutable_url_where": "Declared, never derived, and NOT in this file: the index of this data interface declares per resource the base, the address of the current version and the full list of versions that have one, under resources[].immutable. This file declares only its own path relative to that base, in immutable_path. The reason it stops there is measured and not stylistic: the data layer of this method names no tool, no protocol and no host (see the neutrality claim the method publishes with the command that counts the occurrences), and an absolute address carries the host name. A derived address is an invented address (D-069), so the absolute one is declared -- in the one file whose job is to be a directory.",
-      "immutable_path": "gates/2026.10.18.json",
+      "immutable_path": "gates/2026.10.19.json",
       "first_version_with_an_address": "2026.10.1",
       "no_purge": "Versions are never removed. An immutable address that disappears one day is worse than never having published it, because it breaks exactly whoever trusted the promise. The growth is about 165 KB per version, which is not a problem worth solving.",
       "what_is_promised": "The covered payload of THAT version, not the bytes, and not more than that version's own hash covered. The keys a hash excludes are publication metadata and a regeneration can move them, so promising the bytes would be promising something the first regeneration breaks; recompute the hash and compare, which is what a consumer does anyway. And the scope is per version, measured, because the coverage grew: for this catalogue the versions from 2026.10.1 to 2026.10.5 do not cover `what` and `counts`, which 2026.10.6 closed, so for one of those versions an address can only promise what that version could prove. That is a property of a hash already published, which is never edited, and not something a later version can repair backwards.",

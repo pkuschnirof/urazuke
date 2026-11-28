@@ -10715,7 +10715,9 @@ versiones** y el escaneo de una sola vez no lo ve. Una capa más de las que ya r
   dueño ya tomó, y por eso no toqué nada.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño, y no hay lectura en la que no sea suya: `UX-28` la pidió él.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-28, con D-096, en el commit que escribió `UX-29` y sus cinco
+  caras en el dato, en el Anexo H de los ocho idiomas y en la segunda cláusula de los 576
+  prompts.
 
 **El choque, textual y sin suavizarlo.** `UX-28` (D-070) exige que toda pregunta que necesita una
 decisión del dueño llegue con sus cuatro partes y en ese orden, y la tercera es **«la pregunta con sus
@@ -10748,6 +10750,48 @@ falta. La 3 está descartada por D-061 y la nombro sólo para que la lista esté
 **Nota de alcance, dicha para que no parezca que la ignoro.** Mientras esto no se resuelva, mis
 propias preguntas siguen saliendo en la forma vieja —con sus respuestas enumeradas—, porque `UX-28`
 sigue vigente. Una regla en evaluación no es una regla suspendida.
+
+**El cierre, y lo que el dueño decidió (2026-11-28, D-096).** Eligió la salida 2, con estas
+palabras: *«en el relevamiento no tiene que haber enumeración sino charla abierta — UX-28 queda
+intacta pero acotada a las preguntas de decisión, y entra una regla hermana que para las de
+relevamiento prohíba la lista cerrada y exija la pregunta abierta. Nada se edita, todo entra como
+regla nueva, y el método gana una distinción que hoy no tiene escrita»*. Y pidió que la pregunta
+de este turno se la hiciera **coloquialmente**, que es la propia regla aplicándose antes de existir:
+lo anoto porque es lo que el dueño prefiere en la práctica y no una preferencia que yo le supuse.
+
+**Lo que entró, medido.** `UX-29` en `gates/heuristics.json`, familia B6, AVISA, rojo humano,
+anclada al peldaño 1 —la misma forma que `UX-28`— con **cinco caras**, cada una con su
+`since_schema` y su `since_version`; el enunciado de la regla y de las cinco caras en el Anexo H de
+los ocho idiomas, que es la única copia porque el build la extrae; una **segunda cláusula** en los
+576 prompts de los ocho idiomas y su traducción en los 504 bloques `[xx]`; y la guarda
+`build/forma_de_la_pregunta.mjs` extendida, que ahora vigila **dos** cláusulas y agrega una
+comprobación nueva —que cada cláusula nombre una regla que el catálogo tenga, en su familia y con
+su severidad—, con cuatro rojos deliberados nuevos. `UX-28` no se editó: lo dice una prueba.
+
+**Las tres caras que no estaban en mi propuesta y que el dueño agregó mientras esto se escribía.**
+`UX-29.3`, que el **diseño** tenga su espacio de charla no enumerada antes de cualquier opción. Y
+`UX-29.4` y `UX-29.5`, de algo que midió en su propia práctica y que yo no tenía: en diseños
+específicos el agente **no puede detectar solo** las reglas de diseño de bajo nivel, así que el
+relevamiento tiene que ser intenso, la inferencia tiene que declararse antes de construir con ella,
+y hay que preguntar de frente si quien pide es un especialista que puede modelar reglas que el
+agente desconoce —y entonces esas reglas se escriben **como dadas** y no se discuten contra el
+criterio del agente, porque el agente no puede saber qué es lo que no sabe—.
+
+**La excepción escrita a D-044 pasó a ser de una clase y no de una regla**, y eso es lo que este
+cierre deja para el que venga: lo que la excepción cubre son las reglas sobre la **conversación**,
+que son las que ninguna compuerta puede medir sobre un artefacto. Todas las demás siguen afuera,
+enteras. Si un día entra una tercera, entra por ese argumento y no por una excepción nueva.
+
+**Lo verificado, con su cadena.** `node build/gates_validate.mjs` → 24 peldaños, 8 estaciones, 54
+reglas. `node build/build.mjs` completo en verde: la forma de la pregunta con 2 cláusulas, 576
+prompts y 504 traducciones y 0 hallazgos; las cifras derivadas y la cuenta de reglas en 0 hallazgos
+con `total=54` y `caras=28`; el catálogo de textos en 8 idiomas × 142 ids = 1.136 textos
+extraídos. `node --test` en verde. Catálogo de compuertas `2026.10.19`, de textos `2026.10.6`,
+corpus de prompts `2026.10.13`, cada uno con su huella y su línea de changelog append-only.
+
+**Lo que este cierre NO promete.** Que una pregunta concreta que un modelo escribió un martes
+estuviera descubriendo y no decidiendo. Eso no lo mira ninguna prueba y lo juzga el dueño al cierre
+del pendiente, que es por qué las dos reglas avisan y ninguna bloquea.
 
 **Criterios de aceptación por perfil (Anexo H, ancla 1).**
 
@@ -10890,9 +10934,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 17 | 13 | 4 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 67 | 33 | 34 | 12 |
+| G-METODO | 67 | 32 | 35 | 12 |
 | G-TRAZABILIDAD | 8 | 3 | 5 | 0 |
-| **total** | **132** | **56** | **76** | **17** |
+| **total** | **132** | **55** | **77** | **17** |
 
 Ciento treinta y dos entradas, `PND-001` a `PND-132`. Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,

@@ -141,32 +141,40 @@ Anexo H o la cadena**; acá queda sólo la obligación. Las decisiones completas
 - **El Anexo H.** Se nombra en la Parte A, en la apertura de la Parte C y en la **ficha** de cada
   peldaño que lo ancla, en los ocho idiomas; una ruta que el dato declara, el contrato de su peldaño
   la nombra; una regla con cualquier cara apagada **no se informa como cumplida**.
-- **Las reglas nuevas (D-070 UX-28, D-078, D-087, D-089, D-095).** Entran como reglas **nuevas** con su
-  procedencia y sus caras, y lo que una máquina mira es **la declaración**: la verdad de la
-  declaración la decide una persona leyendo. Eso va escrito en el anexo y en el contrato, en los ocho
-  idiomas, en vez de simulado. UX-28 es la **única** excepción escrita a D-044 (una regla adentro de
-  un prompt) y **no autoriza copiar ninguna otra**.
+- **Las reglas nuevas (D-070 UX-28, D-078, D-087, D-089, D-095, D-096 UX-29).** Entran como reglas
+  **nuevas** con su procedencia y sus caras, y lo que una máquina mira es **la declaración**: la
+  verdad de la declaración la decide una persona leyendo. Eso va escrito en el anexo y en el
+  contrato, en los ocho idiomas, en vez de simulado. La excepción escrita a D-044 (una regla adentro
+  de un prompt) es de una **clase y no de una regla** (D-096): cubre las reglas sobre la
+  **conversación** —hoy UX-28 y UX-29, las dos acotadas— y **no autoriza copiar ninguna regla sobre
+  el sistema**.
 - **Las claves de configuración** van en inglés, en ASCII puro, con el nombre exacto que el dato
   declara e idénticas en los ocho idiomas; los **valores** que escribe una persona, en su idioma
   (D-075).
 
-## La forma de la pregunta (UX-28)
+## La forma de la pregunta (UX-28 para decidir, UX-29 para descubrir)
 
 D-070, y la pidió el dueño. Toda pregunta que necesita una decisión del dueño llega con sus cuatro
 partes y **en este orden**: los datos que la hacen necesaria, enumerados; un párrafo de no más de
 cinco líneas que los enlace y deje ver el interrogante; la pregunta con sus respuestas posibles
 enumeradas; y la recomendación. Y a la profundidad que el proyecto declaró en
 `project_config.communication_depth` —`beginner`, `decision_maker` o `technical`—, y sin declarar
-significa `decision_maker` **diciendo cuál se usó**. Tres cosas no se negocian. **Entra adentro de
-los prompts**, que es lo que D-044 argumenta que no se hace, y es la **única** excepción escrita:
-acotada —nombra las cuatro partes y el parámetro, nada más— porque las demás reglas son exigencias
-sobre el sistema y ésta es una exigencia sobre la conversación, cuyo único lugar de obediencia es lo
-que el modelo lee; la excepción **no autoriza** copiar ninguna otra regla al prompt. **Avisa y no
-bloquea**: una compuerta puede exigir que la cláusula esté en los prompts de los ocho idiomas
-—`build/forma_de_la_pregunta.mjs` lo hace, con su paso en el flujo— y ninguna prueba puede verificar
-que una pregunta concreta tenga sus cuatro partes; eso lo juzga el dueño y queda fuera del porcentaje
-del tablero. Y **la cláusula y el dato son un solo par**: los tres niveles que la cláusula nombra son
-exactamente los que declara `enums.communication_depth`, y la guarda cae si uno cambia sin el otro.
+significa `decision_maker` **diciendo cuál se usó**. Eso vale para la pregunta que **decide**: desde
+D-096 la que **descubre** —qué le sirve al usuario, qué forma toma el diseño— es `UX-29` y pide lo
+contrario, sin lista cerrada, abierta, con su espacio en el diseño y con la inferencia declarada
+antes de completar una regla de diseño de bajo nivel que el diseño no dice; en la duda, la pregunta
+es de las que descubren. Tres cosas no se negocian. **Entran adentro de los prompts** —dos cláusulas,
+una por regla—, que es lo que D-044 argumenta que no se hace, y es la excepción escrita, que es de
+una **clase**: acotada —cada una nombra su regla y lo que su regla exige, nada más— porque las demás
+reglas son exigencias sobre el sistema y éstas son exigencias sobre la conversación, cuyo único lugar
+de obediencia es lo que el modelo lee; la excepción **no autoriza** copiar al prompt ninguna regla
+sobre el sistema. **Avisan y no bloquean**: una compuerta puede exigir que las dos cláusulas estén
+en los prompts de los ocho idiomas —`build/forma_de_la_pregunta.mjs` lo hace, con su paso en el
+flujo— y ninguna prueba puede verificar que una pregunta concreta tenga sus cuatro partes ni que
+estuviera descubriendo; eso lo juzga el dueño y queda fuera del porcentaje del tablero. Y **la
+cláusula y el dato son un solo par**: los tres niveles que la cláusula de UX-28 nombra son
+exactamente los que declara `enums.communication_depth`, cada cláusula nombra una regla que el
+catálogo declara, y la guarda cae si uno cambia sin el otro.
 
 ## Los prompts del curso son una versión didáctica declarada
 
