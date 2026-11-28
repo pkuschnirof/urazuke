@@ -10391,6 +10391,489 @@ otra por uno que no elegimos (D-094)—, y las dos las encontró el método apli
 existe y la regla sigue siendo cierta con cualquier hospedaje.
 
 ---
+
+# Abiertos — los ocho hallazgos del contraste contra un conjunto de reglas de afuera
+
+*El 2026-11-28 el dueño trajo un conjunto de reglas de desarrollo escrito por fuera de este método
+—quince exigencias sobre especificación, pruebas, revisión visual, arquitectura, licencias y forma
+de la conversación— y pidió una sola cosa: decirle si alguna aportaba algo a algún peldaño o
+ameritaba construir otro. Lo que sigue es el resultado de ese contraste, entrada por entrada. Nueve
+de las quince ya estaban en el método y no dejaron pendiente. Las ocho que siguen sí: cinco son
+huecos del método —cosas que el método no pide y debería—, y tres son choques entre la regla de
+afuera y una decisión que este proyecto ya tomó, que es trabajo de decisión y no de redacción.*
+
+*Lo que estas ocho entradas tienen en común, y conviene decirlo una vez: ninguna salió de un fallo
+de un sistema de un cliente ni de un brazo del experimento. Salieron de **leer el método completo al
+lado de las exigencias de otra persona**, que es una fuente que este registro no había usado todavía.
+Las dos que más rinden —`PND-126` y `PND-127`— son contradicciones internas que llevaban meses
+escritas y que nadie había visto porque nadie había leído esas dos piezas juntas.*
+
+---
+
+## PND-125 — La matriz de funcionalidades no dice qué prueba cubre cada funcionalidad, así que «cuántas quedaron cubiertas» no se puede derivar de ningún dato *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al contrastar la exigencia de afuera *«declarar cada
+  funcionalidad atómica en la especificación, agrupada por módulo, cada una con su prueba mecánica
+  asociada»* contra lo que la matriz del Anexo H pide hoy.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** se hace y se reporta. No es una regla nueva ni sube la versión del catálogo: es
+  una columna más de una matriz que ya existe, y el enunciado sigue viviendo una sola vez en el anexo.
+- **Estado: abierto**
+
+**Qué está mal.** La matriz de funcionalidades por perfil —el instrumento de la familia B2, el que
+`UX-08` a `UX-12` consultan— tiene cuatro columnas y el anexo dice explícitamente que no lleva más.
+Las cuatro dicen qué funcionalidad es, de qué módulo, qué perfiles la tienen y por dónde se entra.
+**Ninguna dice qué prueba la cubre.** El método pide las funcionalidades en un lugar y pide las
+pruebas en otro —el peldaño 8 las pone en rojo, el 9 las mide, el 10 escribe los casos manuales—, y
+no hay ninguna pieza del dato que ate una funcionalidad a la prueba que la verifica.
+
+**Por qué eso importa más de lo que parece.** La consecuencia no es estética: es que **nadie puede
+responder «cuántas funcionalidades están cubiertas» sin contarlo a mano**. Y una cifra contada a mano
+al lado del nombre de una colección es exactamente lo que este proyecto ya decidió dos veces que no
+se hace: D-077 y D-090, la segunda medida después de tener que mover la cuenta de reglas del Anexo H
+a mano en veinte lugares el 2026-11-03 y en noventa y seis el 2026-11-07. Con la quinta columna, esa
+cifra **se deriva del dato**. Sin ella, es una afirmación que se vence sola y nadie se entera.
+
+**Si sos principiante.** Una matriz, acá, es una tabla: una fila por cada cosa que el sistema sabe
+hacer. Hoy esa tabla dice quién puede usar cada cosa, pero no dice qué comprobación automática
+demuestra que esa cosa funciona. Son dos listas separadas, y cuando dos listas tienen que
+corresponderse y nadie las ata, se desacoplan: aparece una funcionalidad que nadie prueba y no hay
+forma mecánica de notarlo.
+
+**Mi reproducción (2026-11-28).** Leída la sección de la matriz en `docs/ANEXO_HEURISTICAS.md`: las
+columnas declaradas son cuatro y el texto cierra la lista. Leídas las reglas `UX-08` a `UX-12`:
+las cinco consultan la matriz y ninguna menciona pruebas. Buscada en el corpus castellano cualquier
+exigencia que ate una fila de la matriz a un identificador de prueba: **ninguna**.
+
+**La salida, y por qué es la más barata de las cinco.** Una columna más en la matriz: *qué prueba
+cubre esta funcionalidad*. Una fila sin prueba declarada no cierra, igual que hoy una fila sin perfil
+no existe (`UX-08`). No toca `gates/baseline.json`, no mueve la cuenta de reglas, no inventa ningún
+umbral, y habilita entera la definición de terminado que el conjunto de afuera propone, incluida la
+parte que pide declarar cuántas funcionalidades quedaron cubiertas.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el Anexo H, cuando abre la matriz, entonces
+  cada funcionalidad declara qué prueba la cubre, y una fila sin prueba no le cierra el bloque.
+- *P6 (lector que entra por el documento principal):* dado el documento principal, cuando llega a la
+  matriz, entonces el instrumento que ahí se describe es el mismo que el anexo define, con las cinco
+  columnas y no con cuatro.
+- *P1 (herramienta consumidora):* dada la cuenta de funcionalidades cubiertas, cuando la pide,
+  entonces la obtiene **derivada** de las filas del dato, sin ninguna cifra escrita a mano.
+
+**Depende de:** nada.
+
+---
+
+## PND-126 — El peldaño 3 se llama «antes de diseñar la arquitectura» y ningún peldaño contrata ese diseño: la forma del sistema se decide en el aire entre el 3 y el 4 *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/peldanos/03` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al buscar dónde pide el método lo que el conjunto de afuera
+  exige: *«definir la arquitectura en relación a la volumetría y al tamaño funcional del proyecto
+  —monolito, microservicios, capa de persistencia partida, con o sin middleware ni colas»*.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Un prompt nuevo en un contrato es contenido del método y, además,
+  **nombra un artefacto nuevo**, así que la ruta tiene que entrar al dato y el contrato tiene que
+  nombrarla. Es la misma frontera de `PND-122` y `PND-124`.
+- **Estado: abierto**
+
+**Qué está mal, y es una contradicción interna que llevaba meses escrita.** El peldaño 3 se llama
+**«Dimensionar antes de diseñar la arquitectura»**. Produce `SIZING.md`, que son los números: cuántas
+entidades, cuántos eventos por año, cuántas filas por evento, qué retención, qué hardware. Y el
+diseño que su propio título anuncia **no lo contrata ningún peldaño de los veinticuatro**. El
+peldaño 4 arranca con el esqueleto ya decidido. Entre los dos peldaños hay una decisión enorme —qué
+forma tiene el sistema— que el método nombra en un título, no pide en ninguna parte, y no deja escrita
+en ningún artefacto que una compuerta pueda mirar.
+
+**Mi reproducción (2026-11-28).** Buscado `ARCHITECTURE` en todo `docs/`: **cero archivos**. Buscadas
+las palabras de la forma del sistema —monolito, microservicio, middleware, cola de mensajes,
+multicapa— en el contrato del peldaño 3 y en el del 4: **cero apariciones en los dos**. El título
+del 3 promete un diseño que el corpus no pide.
+
+**Si sos principiante.** «Arquitectura», acá, es la forma gruesa del sistema: si es un solo programa
+o varios que se hablan, si la base de datos es una o varias, si entre las partes hay una cola que
+amortigua los picos. Es la decisión más cara de cambiar después, porque todo lo demás se apoya en
+ella. Y es justamente la que el método hoy no pide escribir.
+
+**La salida que recomiendo, y por qué NO es un peldaño nuevo.** Los identificadores de peldaño son
+append-only —se agregan, no se renombran ni se reciclan— y «veinticuatro peldaños y cuatro tramos»
+viaja en los ocho idiomas, en el dato y en los dos manuales del curso. Un peldaño 25 cuesta mucho más
+de lo que resuelve. Va como **segundo prompt del peldaño 3**, con su artefacto declarado, encadenado
+al `SIZING.md` que el primer prompt acaba de producir: la forma del sistema se elige **contra los
+números que el peldaño acaba de medir**, que es precisamente lo que hoy no está escrito en ninguna
+parte y lo que el título ya promete. Y de paso cierra algo que el conjunto de afuera también pide y
+el método tampoco tiene nombrado: qué hace un sistema de demanda alta para no saturar su propia pila.
+
+**Qué entra con ella, y es lo que la vuelve trabajo y no una línea.** Un prompt es **una pieza en
+inglés idéntica en las ocho versiones** —`build/prompts.mjs` la extrae y falla si una traducción la
+alteró—, con su bloque «Antes de enviar el prompt», su traducción `> [xx]` y su «Qué le estoy
+pidiendo» en cada idioma; más la ruta del artefacto nombrada por el contrato y declarada por el dato;
+más `prompts/*.en.md` regenerado y `prompts/catalog.json` a mano, que es la identidad de lo publicado.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el contrato del peldaño 3, cuando lo termina,
+  entonces eligió la forma del sistema contra los números que acaba de medir, y no por gusto.
+- *P7 (lector que adapta el método):* dado el peldaño 3 cerrado, cuando busca el artefacto de
+  arquitectura, entonces existe en la ruta que el contrato nombra y el dato declara.
+- *P1 (herramienta consumidora):* dado el prompt nuevo, cuando pide la interfaz de prompts, entonces
+  la pieza inglesa es idéntica en las ocho versiones y la versión declarada subió con su huella.
+
+**Depende de:** nada. Es independiente de las cuatro reglas nuevas de este lote.
+
+---
+
+## PND-127 — Ninguna regla del método mira la geometría de lo que se dibuja: el método exige la captura de pantalla y no exige nada sobre lo que la captura muestra *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al contrastar la exigencia de afuera *«en cada estado el frente
+  se captura y se revisa por visión: distribución, tamaños, jerarquía, contraste, elementos cortados
+  o superpuestos, y tamaño usable para una persona»* contra lo que las reglas del anexo miran hoy.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Entra como **regla nueva** del Anexo H con su procedencia y sus caras,
+  así que **sube la versión del catálogo** y entra al changelog append-only. Misma frontera que
+  `PND-124`: los identificadores de regla no se reciclan y una versión servida no se edita, así que
+  el texto se elige **antes** de escribirlo, no después.
+- **Estado: abierto**
+
+**Qué está mal, y es el hueco más grande de los cinco.** `UX-27` ya exige la captura: *«Cada
+pendiente que toca una pantalla entrega la captura real del entorno de prueba, y el dueño la mira
+antes de cerrar»*. Y la sección 9 del anexo declara, bien, que esa mirada es humana. El problema es
+lo que viene después: **de todas las reglas publicadas, ninguna dice nada sobre lo que la captura
+muestra**. Un botón cortado por el borde de la pantalla, un modal que tapa el campo que hay que
+llenar, un elemento interactivo que se superpone con otro, un texto por debajo del tamaño en que una
+persona lo lee: las cuatro cosas pasan la escalera completa en verde. `CQ-18` cubre la accesibilidad
+básica —contraste de color, etiquetas en los campos, foco visible, navegación por teclado, texto
+alternativo— y eso se mira sobre el árbol del documento. **Dónde cae cada caja y cuánto mide no lo
+mira nadie.** El método pide la foto y no pide nada de la foto.
+
+**Mi reproducción (2026-11-28).** Buscados en `docs/ANEXO_HEURISTICAS.md` los once términos de la
+geometría —recortado, superpuesto, «se sale», desborda, área táctil, tamaño mínimo, viewport,
+pantalla chica, responsive— : **cero apariciones de cada uno**. Buscados en `gates/heuristics.json`
+los equivalentes del nivel de datos —viewport, clipped, overlap, cut off, font size, tap target, min
+size, breakpoint—: **cero apariciones de cada uno**. Las ocho apariciones de «contraste» y «legible»
+en el anexo son `CQ-18` (contraste de color, que sí está cubierto) y `CQ-22` (contrastar un número
+contra su umbral, que es otra cosa y es un falso amigo del castellano).
+
+**Si sos principiante.** Hay dos formas de mirar una pantalla. Una es leer la lista de elementos que
+la componen: hay un botón, tiene etiqueta, se puede alcanzar con el teclado. La otra es mirar **dónde
+terminó cada cosa cuando se dibujó**: si el botón quedó medio afuera, si dos cosas se pisan, si la
+letra salió de cuatro píxeles. El método hoy sabe hacer la primera y no la segunda, y los defectos
+que un usuario ve primero son casi siempre de la segunda.
+
+**Por qué va como compuerta y no como juicio, que es la parte que la hace posible.** Lo medible de
+esa lista **no necesita opinión**: el recorte contra el borde de la pantalla, la superposición entre
+elementos interactivos, y el tamaño de texto y de área táctil por debajo del mínimo que el proyecto
+declaró salen todos del modelo de cajas —la geometría que el navegador ya calculó— y son
+deterministas. Se mide en las medidas de pantalla que el proyecto declaró, con el denominador de
+`CQ-19.1`: no haber podido mirar es rojo y nunca verde. El umbral de tamaño mínimo **lo declara el
+dueño del proyecto y el método no lo inventa**: si no lo declaró, se publica nulo. La parte que sí es
+juicio —si la distribución acompaña, si la jerarquía deja ver qué importa— es el pendiente hermano,
+`PND-128`, y va por separado justamente para que esta pueda bloquear.
+
+**Qué entra con ella.** La entrada en `gates/heuristics.json` con su `since_schema`, su
+`since_version` y sus caras; el enunciado en el Anexo H en los **ocho idiomas**, que es la única
+copia del texto porque el build lo extrae (D-044); el contrato del peldaño que la ancle nombrando la
+ruta que el dato declare; `docs/COMPUERTAS.md` regenerado; y la versión del catálogo con su
+`content_hash` y su línea de changelog. En inglés y ASCII puro, sin nombrar ninguna herramienta ni
+ningún protocolo (D-051, D-055) —y eso último importa acá más que en otras reglas, porque la
+tentación de nombrar al navegador de pruebas que el conjunto de afuera propone es grande y sería la
+primera regla del método que nombra un producto.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado un pendiente que toca una pantalla, cuando un
+  elemento interactivo queda cortado por el borde en una de las medidas declaradas, entonces la
+  compuerta lo informa con su medida y su pantalla, y la regla no se informa como cumplida.
+- *P6 (lector que entra por el documento principal):* dado el Anexo H, cuando busca qué exige el
+  método sobre lo que se dibuja, entonces encuentra la regla, con sus caras y con la frontera entre
+  lo mecánico y lo que juzga una persona dicha explícitamente.
+- *P1 (herramienta consumidora):* dada la regla nueva, cuando pide el dato publicado, entonces la
+  obtiene con su identificador, sus caras y su `since_version`, y `gates/baseline.json` quedó sin
+  editar.
+- *P5 (auditor):* dado un umbral de tamaño que el dueño no declaró, cuando lee el publicado,
+  entonces lo encuentra **nulo** y no inventado.
+
+**Depende de:** nada mecánicamente, pero conviene escribirla **junto con** `PND-128`: separar lo
+medible de lo juzgado es la decisión que vuelve posibles a las dos, y escribir una sin la otra deja
+la mitad del enunciado sin su frontera.
+
+---
+
+## PND-128 — Si la distribución y la jerarquía de una pantalla acompañan no lo puede verificar ninguna prueba, y hoy no existe como regla: entra declarada, avisando, con el precedente de la revisión semántica *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, y es la mitad no mecánica del mismo hallazgo de `PND-127`.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño, por lo mismo que `PND-127`: es regla nueva y sube la versión.
+- **Estado: abierto**
+
+**Qué está mal.** La exigencia de afuera pide evaluar si *«la distribución y la accesibilidad para
+personas están bien»*. La parte mecánica es `PND-127`. Esta parte —si la distribución acompaña, si la
+jerarquía visual deja ver qué es lo importante, si el conjunto se puede usar— **no es mecánica y
+ninguna prueba puede verificarla**. Hoy no existe como regla: la sección 9 del anexo declara que la
+mirada sobre la captura es humana, y ahí se termina. No se pide que esa mirada quede escrita, ni
+quién miró, ni con qué medidas de pantalla, ni qué dijo.
+
+**Por qué entra declarada y no simulada, y con qué precedente propio.** Este proyecto ya resolvió
+exactamente este caso: `docs/REVISION_SEMANTICA_INTERFAZ.md` arranca diciendo que la revisión la hizo
+un modelo, **y lo dice arriba porque cambia cómo se lee**. Ésa es la forma. La regla no exige que
+nadie juzgue bien; exige que **quede escrito quién miró, con qué medidas, en qué fecha y qué dijo**.
+Lo que una máquina mira es **la declaración**; la verdad de la declaración la decide una persona
+leyendo. Es la misma frontera de D-078, D-087, D-089 y D-095, y es lo que separa a una regla honesta
+de una que se informa como cumplida porque alguien escribió un párrafo.
+
+**Avisa, y queda fuera del porcentaje del tablero.** Por la misma razón que `UX-28`: ninguna
+comprobación puede verificar que un juicio sea correcto, y contar en el puntaje una regla que se
+satisface escribiendo un párrafo es peor que no tenerla —produce un número que es mitad medición y
+mitad opinión, que es justo lo que D-047 decidió no hacer.
+
+**Mi reproducción (2026-11-28).** La misma del hallazgo anterior, por el otro lado: `UX-27` exige la
+captura y la mirada del dueño antes de cerrar, y no exige que de esa mirada quede constancia escrita
+de ningún tipo. Buscado en el corpus castellano cualquier exigencia de declarar quién revisó una
+pantalla y con qué medidas: **ninguna**. El único lugar del repositorio donde esa declaración existe
+es el encabezado de `docs/REVISION_SEMANTICA_INTERFAZ.md`, y está ahí porque lo decidí al escribirlo,
+no porque el método lo pida.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado un bloque cerrado, cuando no existe la
+  declaración de quién miró las pantallas y qué dijo, entonces la regla avisa y lo dice, sin
+  bloquearle el cierre.
+- *P6 (lector que entra por el documento principal):* dada una declaración presente, cuando la lee,
+  entonces nombra quién miró, con qué medidas de pantalla, en qué fecha y cuál fue el juicio.
+- *P1 (herramienta consumidora):* dado el tablero, cuando calcula su porcentaje, entonces esta regla
+  queda afuera del cálculo y eso está declarado en el dato, no sólo en la prosa.
+
+**Depende de:** se escribe junto con `PND-127`, por lo que esa entrada explica.
+
+---
+
+## PND-129 — La licencia de lo que el proyecto arrastra no aparece en ninguno de los veinticuatro contratos: el peldaño 18 recorre cuatro capas y ninguna es ésa *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/peldanos/18` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al buscar dónde pide el método lo que el conjunto de afuera
+  exige en una línea: *«sólo usaremos software de licencia permisiva»*.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño, porque la **lista de licencias aceptadas** no la puede fijar el método:
+  qué es permisivo depende de cómo se distribuye el producto, y eso es del proyecto. El método pide
+  que la lista exista y la publica nula si nadie la declaró.
+- **Estado: abierto**
+
+**Qué está mal.** El peldaño 18 escanea y resuelve vulnerabilidades en la cadena de suministro, con
+calendario, y recorre cuatro capas: **dependencias, código, secretos en el historial y
+configuración**. Ninguna de las cuatro es la licencia de lo que el proyecto arrastra. Un proyecto
+puede subir los veinticuatro peldaños, pasar todas las compuertas en verde, y tener adentro una
+dependencia con copyleft fuerte que lo obliga a abrir su código entero cuando lo distribuya. No es un
+detalle de forma: es un riesgo legal que el método hoy **no mira en ningún peldaño**.
+
+**Mi reproducción (2026-11-28).** Buscada la raíz «licenc» en los veinticuatro contratos castellanos
+de `docs/peldanos/`: **cero apariciones, en los veinticuatro**. Leído el contrato del peldaño 18: las
+capas que su prompt enumera son las cuatro de arriba, y la cláusula de «no escaneado» que el contrato
+exige es sobre vulnerabilidades, no sobre licencias.
+
+**La ironía que conviene dejar escrita, porque es el argumento más fuerte.** Este repositorio hace
+**exactamente** lo que la regla de afuera pide: `LICENCIA.md` reparte CC BY-SA 4.0 para la prosa y
+Apache-2.0 para lo que una máquina ejecuta o consume, el campo `license` de cada recurso publicado lo
+declara, y `tests/licencias_declaradas.test.mjs` lo vigila en cada corrida. El método **lo practica
+sobre sí mismo y no se lo exige a sus lectores**. Es la forma de D-063 y D-064 —una distancia entre lo
+que se hace y lo que se pide— leída al revés de lo habitual.
+
+**Si sos principiante.** Toda pieza de software que uno usa sin escribirla viene con un permiso que
+dice qué se puede hacer con ella. Algunos permisos son anchos: usala, vendela, no nos reclames. Otros
+piden algo a cambio, y el más exigente pide que si distribuís tu programa, publiques tu código
+entero. Enterarse de eso cuando el producto ya está vendido es carísimo, y enterarse se hace en un
+minuto si alguien lo pide.
+
+**La salida: una capa más del 18, no un peldaño.** Es la misma pieza de trabajo que el peldaño 18 ya
+hace —recorrer el árbol de dependencias con una herramienta y resolver lo que aparece— y el 18 ya
+tiene el calendario que hace falta, **porque la licencia de una dependencia puede cambiar entre dos
+versiones** y el escaneo de una sola vez no lo ve. Una capa más de las que ya recorre.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el contrato del peldaño 18, cuando lee las
+  capas que el escaneo recorre, entonces la licencia de cada dependencia es una de ellas, con su
+  calendario.
+- *P7 (lector que adapta el método):* dada una dependencia con una licencia fuera de la lista que
+  declaró, cuando corre el escaneo, entonces la ve con su nombre, su versión y su licencia, y el
+  peldaño no le cierra.
+- *P5 (auditor):* dado un proyecto donde nadie declaró qué licencias acepta, cuando lee el dato
+  publicado, entonces encuentra la lista **nula** y no una inventada por el método.
+- *P1 (herramienta consumidora):* dada la clave de configuración de la lista, cuando la pide,
+  entonces está en inglés y ASCII puro, con el mismo nombre en los ocho idiomas (D-075).
+
+**Depende de:** nada.
+
+---
+
+## PND-130 — «Que ninguna respuesta sea elegir entre a, b y c» choca de frente con `UX-28`, que exige las respuestas posibles enumeradas *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28. Es el único de los tres choques que toca una decisión que el
+  dueño ya tomó, y por eso no toqué nada.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño, y no hay lectura en la que no sea suya: `UX-28` la pidió él.
+- **Estado: abierto**
+
+**El choque, textual y sin suavizarlo.** `UX-28` (D-070) exige que toda pregunta que necesita una
+decisión del dueño llegue con sus cuatro partes y en ese orden, y la tercera es **«la pregunta con sus
+respuestas posibles enumeradas»**. Es la **única** excepción escrita a D-044 —una regla metida adentro
+de un prompt— y la excepción dice, con todas las letras, que no autoriza copiar ninguna otra. La
+regla de afuera pide lo contrario: que las respuestas **no** sean elegir entre a, b y c, y que
+inviten a conversar sobre lo mejor para los usuarios de la aplicación.
+
+**Mi lectura, que ofrezco y no apliqué.** Las dos son compatibles si se separa **decidir** de
+**relevar**. Cuando hay que elegir entre caminos que ya existen, enumerar le ahorra tiempo al dueño, y
+es exactamente para eso que `UX-28` existe y por eso funciona. Cuando hay que **descubrir qué le
+sirve al usuario**, enumerar es el error: el agente fabrica tres opciones plausibles y la cuarta —la
+buena, la que el dueño tenía en la cabeza y nadie nombró— no entra nunca en la lista, porque la lista
+la escribió quien todavía no sabe. Y el daño es silencioso, que es lo peor que puede ser: la
+conversación se siente eficiente, rápida, ordenada; y el relevamiento quedó cerrado sobre lo que un
+modelo imaginó. Es la familia de SQ 0.3, cero daño silencioso, en la capa de la conversación.
+
+**Las tres salidas posibles.**
+
+1. Dejar `UX-28` como está y descartar la regla de afuera.
+2. **Acotar `UX-28` a las preguntas de decisión** y agregar una regla hermana para las de
+   relevamiento, que prohíba las opciones enumeradas y exija la pregunta abierta.
+3. Reescribir `UX-28`, que significa editar una decisión —y D-061 ya fijó que una decisión lleva las
+   palabras de su día y no se edita.
+
+**Recomiendo la 2.** No edita ninguna decisión, entra como regla nueva con su procedencia como todas
+las demás, y convierte el choque en una distinción que el método todavía no tiene escrita y que le
+falta. La 3 está descartada por D-061 y la nombro sólo para que la lista esté completa.
+
+**Nota de alcance, dicha para que no parezca que la ignoro.** Mientras esto no se resuelva, mis
+propias preguntas siguen saliendo en la forma vieja —con sus respuestas enumeradas—, porque `UX-28`
+sigue vigente. Una regla en evaluación no es una regla suspendida.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dada una pregunta de relevamiento, cuando el agente
+  la hace, entonces no le ofrece una lista cerrada de respuestas sobre algo que todavía no se sabe.
+- *P6 (lector que entra por el documento principal):* dado el anexo, cuando lee la forma de la
+  pregunta, entonces distingue la pregunta de decisión de la de relevamiento, y el texto de D-070
+  quedó intacto.
+- *P1 (herramienta consumidora):* dada la cláusula dentro de los prompts, cuando se la verifica,
+  entonces la cláusula y el dato siguen siendo un solo par y la guarda pasa en los ocho idiomas.
+
+**Depende de:** nada, y conviene resolverlo **antes** que los otros siete: es el único que cambia la
+forma en que le pregunto el resto.
+
+---
+
+## PND-131 — Simular todo lo externo y no tener salida a internet apaga `CQ-21.1` y deja a `CQ-25` sin instrumento, tres semanas después de haberla creado *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al contrastar cuatro exigencias de afuera que viajan juntas:
+  toda interfaz externa simulada, sin salida a internet, sin servicios de inteligencia artificial
+  adentro del sistema, y un solo comando que levanta el sistema con sus simuladores.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. La alternativa de aceptar la regla de afuera tal cual significa apagar
+  `CQ-25` tres semanas después de haberla creado, y eso es una decisión suya y no una corrección mía.
+- **Estado: abierto**
+
+**Lo que la regla de afuera acierta, y hay que decirlo primero.** Como regla de desarrollo y de
+prueba es excelente: vuelve la suite reproducible, barata, corrible sin credenciales y sin pedirle
+permiso a nadie, y el comando único que levanta todo con sus simuladores es una exigencia que este
+método no tiene y debería. Nada de eso está en discusión.
+
+**El choque.** El método tiene dos reglas que **sólo se pueden verificar contra lo real**.
+
+`CQ-21.1` mira el código de terceros que el sistema **ejecuta**. Con todo simulado, el tercero que se
+mide es el simulador, que por definición es propio: la regla se informa como cumplida sobre una pila
+que **no es la que el usuario recibe**.
+
+`CQ-25` es el caso grave, y es del mes pasado. Entró el 2026-11-08 con D-095, dice **«servido no es
+publicado»**, y entró justamente porque se midió dos veces que el árbol no muestra lo que un servidor
+agrega en el camino: el hospedaje inyectaba un script ajeno en las ochenta y cuatro páginas
+publicadas y ninguna guarda que lea el árbol lo veía. Por eso `build/sonda_publicado.mjs` le pregunta
+a producción **por red**. Si no hay salida a internet, `CQ-25` **no tiene instrumento**, y lo que la
+hizo nacer vuelve a quedar invisible.
+
+**La salida que recomiendo: no elegir una de las dos, sino declarar dos momentos.** El desarrollo y
+la suite corren con todo simulado y sin red —ahí la regla de afuera gana entera, incluido el comando
+único—. La verificación de lo publicado corre **contra producción, por red, después de desplegar**, y
+es el único momento en que la red es obligatoria. La pieza ya existe en este repositorio: la sonda,
+con su propio flujo programado. Lo que falta es que el método **escriba** que son dos momentos
+distintos y que **ninguno sustituye al otro**. D-057 ya tiene la mitad del argumento escrita: no haber
+podido mirar es rojo y nunca verde.
+
+**Mi reproducción (2026-11-28).** `CQ-25` y sus cuatro caras están en el anexo y en el dato, y la
+cara `CQ-25.1` exige el contraste **por red** contra la dirección publicada, comparando bytes. La
+cara `CQ-25.4` dice que no haber podido mirar es rojo. Las dos juntas vuelven mecánicamente
+incompatible un entorno sin salida a internet con un verde en `CQ-25`: no es una interpretación mía,
+es lo que el dato declara.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el método, cuando lee qué necesita red y qué
+  no, entonces encuentra los dos momentos declarados y que ninguno sustituye al otro.
+- *P7 (lector que adapta el método):* dado un sistema sin salida a internet en ningún momento, cuando
+  se evalúa `CQ-25`, entonces el resultado es **rojo por no haber podido mirar**, y nunca verde.
+- *P6 (lector que entra por el documento principal):* dado el desarrollo, cuando corre la suite,
+  entonces corre con todo simulado, sin red y con un solo comando, y el método lo pide así.
+
+**Depende de:** nada.
+
+---
+
+## PND-132 — Una fase de especificación global sería una tercera copia de la misma verdad, contra el peldaño 5, que declara que la lista de pendientes ES el plan *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
+
+- **Nodo:** `corpus/peldanos/05` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al contrastar la organización en fases que el conjunto de afuera
+  propone —especificación, diseño, desarrollo, prueba final— con la forma de la escalera.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño, porque toca la forma de la escalera. Es el más chico de los tres
+  choques y el que se resuelve más fácil.
+- **Estado: abierto**
+
+**El choque.** La regla de afuera pide una fase de especificación con sus turnos: funcionalidad,
+perfiles, seguridad, flujo operativo, arquitectura, definición de la pila, pruebas de rendimiento,
+pruebas de vulnerabilidad, y la construcción de la especificación. El método ya tiene todo eso, pero
+**repartido**: el 2 define y lee, el 3 dimensiona, el 5 es el registro de pendientes, el 18 las
+vulnerabilidades, el 19 el rendimiento. Y el peldaño 5 declara, con todas las letras, que **la lista
+de pendientes es el plan**, que no hay plan por un lado y tareas por otro, y que la especificación
+detallada vive **en cada pendiente**.
+
+**Por qué una especificación global sería un retroceso, y no es una opinión.** Hoy la verdad del
+trabajo vive en dos lugares: este registro y los contratos de los peldaños. Un documento de
+especificación global hace un **tercero**, y un tercero se desincroniza. Es el defecto que este
+proyecto ya midió dos veces: la tabla del resumen de este mismo archivo decía tres cerrados cuando
+ya eran ocho (2026-10-24), y la cuenta de reglas del anexo hubo que moverla a mano en veinte lugares
+y después en noventa y seis, que es lo que decidió D-090. Una copia más de la misma verdad es deuda,
+no orden.
+
+**Lo que sí vale de la regla de afuera, y recomiendo tomar.** No el documento: **la lista de turnos**.
+Que los nueve temas de relevamiento estén nombrados en algún lado como la lista de lo que hay que
+haber relevado antes de construir, **con el peldaño donde cada uno vive**. Eso no crea una copia:
+crea un índice. Y de paso resuelve algo real que encontré al hacer el contraste: los perfiles y el
+flujo operativo están pedidos en el Anexo H y en los criterios de aceptación por perfil, pero **la
+seguridad como tema de relevamiento propio no tiene ningún peldaño que la nombre** —el 18 mira
+vulnerabilidades de la cadena, que es otra cosa y llega mucho después.
+
+**Mi reproducción (2026-11-28).** Recorridos los veinticuatro contratos buscando los nueve temas:
+funcionalidad (peldaño 2), perfiles (Anexo H, familia B2), flujo operativo (B2 y el peldaño 10),
+arquitectura (**ninguno**, que es `PND-126`), pila (peldaño 4, parcial), rendimiento (19),
+vulnerabilidades (18), construcción de la especificación (5), y **seguridad como relevamiento
+propio: ninguno**.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el arranque de un proyecto, cuando quiere saber
+  qué tiene que haber relevado antes de construir, entonces encuentra la lista completa con el
+  peldaño de cada tema.
+- *P6 (lector que entra por el documento principal):* dado el índice, cuando lo lee, entonces cada
+  tema remite a su peldaño y **no reproduce** su contenido, así que no hay una tercera copia.
+- *P7 (lector que adapta el método):* dado el tema de la seguridad, cuando busca su peldaño, entonces
+  el índice le dice cuál es, o declara que no tiene y por qué.
+
+**Depende de:** `PND-126`, para el renglón de la arquitectura: el índice no puede apuntar a un
+peldaño que todavía no contrata ese artefacto.
+
+---
 ---
 
 # Resumen del estado
@@ -10407,11 +10890,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 17 | 13 | 4 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 59 | 25 | 34 | 12 |
+| G-METODO | 67 | 33 | 34 | 12 |
 | G-TRAZABILIDAD | 8 | 3 | 5 | 0 |
-| **total** | **124** | **48** | **76** | **17** |
+| **total** | **132** | **56** | **76** | **17** |
 
-Ciento veinticuatro entradas, `PND-001` a `PND-124`. Veintidós vienen de la auditoría externa
+Ciento treinta y dos entradas, `PND-001` a `PND-132`. Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
 PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
 protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,
@@ -10826,3 +11309,17 @@ escondería el costo; y queda dicho acá para que nadie lea la fila de G-METODO 
 de normalización abierto y **en rojo** —la estación N0 no cerró—, y la normalización prohíbe tocar
 el sistema. Es un evolutivo-correctivo deliberado por encima de la normalización, por decisión del
 dueño. N0 no avanza mientras tanto, y eso está bien: lo que no se puede es no haberlo dicho.
+
+**Y las ocho de `PND-125` a `PND-132` son la fuente más nueva de este registro: un conjunto de
+reglas de desarrollo escrito por fuera del método.** El 2026-11-28 el dueño trajo quince exigencias
+ajenas y pidió contrastarlas contra la escalera. Nueve ya estaban y no dejaron entrada. De las ocho
+que quedaron, cinco son huecos —`PND-125` a `PND-129`— y tres son choques con decisiones que este
+proyecto ya tomó —`PND-130` a `PND-132`—, que es trabajo de decisión y no de redacción. Lo que esta
+fuente tiene de distinto conviene decirlo, porque cambia dónde conviene buscar la próxima vez:
+ninguna de las ocho salió de un sistema que falló. Las dos que más rinden, `PND-126` —el peldaño 3
+anuncia en su título un diseño que ningún peldaño contrata— y `PND-127` —el método exige la captura
+de pantalla y no exige nada sobre lo que la captura muestra—, son **contradicciones internas que
+llevaban meses escritas** y que ninguna compuerta podía ver, porque una compuerta compara el dato con
+la prosa y éstas aparecen al leer dos piezas del corpus una al lado de la otra. Las encontró una
+exigencia de afuera obligando a preguntar *¿dónde pide el método esto?*, que es una pregunta que el
+propio método no se hace.
