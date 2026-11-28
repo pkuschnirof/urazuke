@@ -78,8 +78,8 @@ test('las severidades iniciales son las que fijo D-048, regla por regla', () => 
   const ids = (f) => r.filter(f).map((x) => x.id).sort();
   assert.deepEqual(
     ids((x) => x.group === 'code_quality' && x.initial_severity === 'blocks' && !x.applies_if),
-    ['CQ-01', 'CQ-02', 'CQ-03', 'CQ-04', 'CQ-05', 'CQ-06', 'CQ-08', 'CQ-11', 'CQ-12', 'CQ-13', 'CQ-14', 'CQ-15', 'CQ-16', 'CQ-17', 'CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25'],
-    'en calidad bloquean veintiuna desde el dia uno: catorce desde D-048, las dos del recibo desde D-078, la del alcance desde D-087, las tres de D-089 y la de lo servido de D-095');
+    ['CQ-01', 'CQ-02', 'CQ-03', 'CQ-04', 'CQ-05', 'CQ-06', 'CQ-08', 'CQ-11', 'CQ-12', 'CQ-13', 'CQ-14', 'CQ-15', 'CQ-16', 'CQ-17', 'CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26'],
+    'en calidad bloquean veintidos desde el dia uno: catorce desde D-048, las dos del recibo desde D-078, la del alcance desde D-087, las tres de D-089, la de lo servido de D-095 y la de la geometria de D-097');
   assert.deepEqual(ids((x) => x.group === 'code_quality' && x.initial_severity === 'warns'), ['CQ-07', 'CQ-10', 'CQ-18'], 'avisan tres, y solo tres');
   assert.equal(r.find((x) => x.id === 'CQ-09').applies_if, 'real_users', 'CQ-09 bloquea donde hay usuarios reales');
   assert.deepEqual(
@@ -89,23 +89,24 @@ test('las severidades iniciales son las que fijo D-048, regla por regla', () => 
   assert.deepEqual(ids((x) => x.group === 'usability' && x.initial_severity === 'records'), ['UX-06'], 'UX-06 solo registra');
   // UX-28 entro el 2026-10-27 (D-070) y es la quinta de rojo humano: la forma de la pregunta la
   // juzga el dueno al cierre del pendiente, por el mismo motivo que la captura de UX-27.
-  assert.deepEqual(ids((x) => x.human_red), ['CQ-12', 'CQ-14', 'UX-22', 'UX-27', 'UX-28', 'UX-29'], 'seis reglas se verifican con rojo humano');
-  assert.deepEqual(ids((x) => x.group === 'usability' && x.initial_severity === 'warns' && x.human_red), ['UX-28', 'UX-29'],
-    'las dos de la conversacion avisan y se verifican a mano: ninguna prueba puede mirar una pregunta concreta');
+  assert.deepEqual(ids((x) => x.human_red), ['CQ-12', 'CQ-14', 'UX-22', 'UX-27', 'UX-28', 'UX-29', 'UX-30'], 'siete reglas se verifican con rojo humano');
+  assert.deepEqual(ids((x) => x.group === 'usability' && x.initial_severity === 'warns' && x.human_red), ['UX-28', 'UX-29', 'UX-30'],
+    'las dos de la conversacion y la de la mirada avisan y se verifican a mano: ninguna prueba puede mirar una pregunta concreta ni decidir si una pantalla acompana');
 });
 
-test('el conteo correcto es cincuenta y cuatro: 25 de calidad y 29 de usabilidad', () => {
+test('el conteo correcto es cincuenta y seis: 26 de calidad y 30 de usabilidad', () => {
   // Era cuarenta y cinco hasta el 2026-10-27, cuando entro UX-28 (D-070); cuarenta y seis hasta
   // el 2026-11-01, cuando entraron CQ-19 y CQ-20 (D-078); cuarenta y ocho hasta el 2026-11-03,
   // cuando entro CQ-21 (D-087); y cuarenta y nueve hasta el 2026-11-07, cuando entraron CQ-22,
   // CQ-23 y CQ-24 (D-089); cincuenta y dos hasta el 2026-11-08, cuando entro CQ-25 (D-095); y
-  // cincuenta y tres hasta el 2026-11-28, cuando entro UX-29, la pregunta que descubre (D-096). La
-  // cuenta se congela aca a proposito: es el unico lugar del arbol que cae si una regla entra o
-  // sale sin decision.
-  assert.equal(fuentes.heuristics.rules.length, 54);
-  assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'code_quality').length, 25);
-  assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'usability').length, 29);
-  assert.equal(fuentes.heuristics.counts.total, 54, 'la cuenta declarada es la real');
+  // cincuenta y tres hasta el 2026-11-28, cuando entro UX-29, la pregunta que descubre (D-096); y
+  // cincuenta y cuatro hasta ese mismo dia, en el segundo lote, cuando entraron CQ-26 y UX-30, las
+  // dos mitades de la geometria de lo dibujado (D-097). La cuenta se congela aca a proposito: es el
+  // unico lugar del arbol que cae si una regla entra o sale sin decision.
+  assert.equal(fuentes.heuristics.rules.length, 56);
+  assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'code_quality').length, 26);
+  assert.equal(fuentes.heuristics.rules.filter((r) => r.group === 'usability').length, 30);
+  assert.equal(fuentes.heuristics.counts.total, 56, 'la cuenta declarada es la real');
 });
 
 test('todo enunciado se resuelve contra el anexo, y ninguno esta transcrito en los datos', () => {
@@ -116,18 +117,18 @@ test('todo enunciado se resuelve contra el anexo, y ninguno esta transcrito en l
     assert.ok(!('text' in r.statement), 'la regla ' + r.id + ' trae el texto transcrito en los datos');
     assert.ok(!('document' in r.statement), 'la regla ' + r.id + ' repite la ruta del anexo');
   }
-  assert.equal(anexo.reglas.size, 54, 'el anexo declara ' + anexo.reglas.size + ' reglas');
+  assert.equal(anexo.reglas.size, 56, 'el anexo declara ' + anexo.reglas.size + ' reglas');
   assert.deepEqual(anexo.problemas, []);
 });
 
 // Las caras (D-078). Se congelan aca por la misma razon que la cuenta de reglas: una cara que
 // entra o sale sin decision tiene que hacer caer algo, y lo que una cara habilita --apagar una
 // sola comprobacion de una regla-- es justo lo que no se puede dejar aparecer en silencio.
-test('las caras son veintiocho, cuelgan de su regla y su enunciado se extrae del anexo', () => {
+test('las caras son treinta y seis, cuelgan de su regla y su enunciado se extrae del anexo', () => {
   const conCaras = fuentes.heuristics.rules.filter((r) => r.faces);
-  assert.deepEqual(conCaras.map((r) => r.id), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'UX-29'], 'las ocho reglas con caras');
-  assert.deepEqual(conCaras.map((r) => r.faces.length), [4, 2, 4, 4, 3, 2, 4, 5], 'cuatro, dos, cuatro, cuatro, tres, dos, cuatro y cinco caras');
-  assert.equal(anexo.caras.size, 28, 'el anexo declara ' + anexo.caras.size + ' caras');
+  assert.deepEqual(conCaras.map((r) => r.id), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-29', 'UX-30'], 'las diez reglas con caras');
+  assert.deepEqual(conCaras.map((r) => r.faces.length), [4, 2, 4, 4, 3, 2, 4, 4, 5, 4], 'cuatro, dos, cuatro, cuatro, tres, dos, cuatro, cuatro, cinco y cuatro caras');
+  assert.equal(anexo.caras.size, 36, 'el anexo declara ' + anexo.caras.size + ' caras');
   for (const r of conCaras) {
     for (const c of r.faces) {
       assert.ok(c.id.startsWith(r.id + '.'), 'la cara ' + c.id + ' cuelga de ' + r.id);
@@ -149,8 +150,8 @@ test('ningun umbral esta inventado: valor nulo si y solo si no esta declarado', 
   for (const u of fuentes.adapters.thresholds) assert.equal(u.value === null, u.declared === false, 'el umbral ' + u.id);
   assert.deepEqual(
     fuentes.adapters.thresholds.filter((u) => u.declared).map((u) => [u.id, u.value]),
-    [['lines_per_file', 300], ['lines_per_function', 40]],
-    'los dos unicos umbrales que el anexo declara son los del tamano');
+    [['lines_per_file', 300], ['lines_per_function', 40], ['layout_proportion', 'golden_ratio']],
+    'los umbrales que el anexo declara son los dos del tamano y el criterio de la distribucion, que entro con UX-30 (D-097) y es el unico SUGERIDO: el proyecto puede declarar otra proporcion o ninguna, y apartarse de la sugerida no es un hallazgo');
 });
 
 test('las fuentes de gates/ son ASCII puro', () => {

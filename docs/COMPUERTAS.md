@@ -8,8 +8,8 @@ of the translated corpus of the method, and whatever is not translated is publis
 canonical language of the profession. Translating for the comprehension of an end user is the job
 of the consumer tool, not of this document.
 
-Catalog version: **2026.10.19** - schema **2**
-- content fingerprint `fee1b5793ccb7af3...` - published at `docs/html/api/gates.json`.
+Catalog version: **2026.10.20** - schema **2**
+- content fingerprint `7fe36295cc3a0864...` - published at `docs/html/api/gates.json`.
 
 ## What this is, and why it lives here
 
@@ -25,7 +25,7 @@ What a project pins, and what it costs to change it. A project pins ONE catalog_
 
 For that to be possible, what is published has to be identifiable and stable:
 
-- **`catalog_version`** (`2026.10.19`): declared by hand by the method. It is what a project freezes, and
+- **`catalog_version`** (`2026.10.20`): declared by hand by the method. It is what a project freezes, and
   what has to read back the same two years from now.
 - **`content_hash`** (`sha256`): computed by the build over the enforceable content, with the keys sorted
   and without the publication metadata. The consumer **recomputes it and compares**: if it only read
@@ -61,6 +61,7 @@ The ledger: gates/catalog.json#changelog records, for each catalog_version, the 
 - **2026.10.17** (2026-11-07, D-089) -- `c8aacd1f4e360435...`
 - **2026.10.18** (2026-11-08, D-095) -- `3efa805d932c73ca...`
 - **2026.10.19** (2026-11-28, D-096) -- `fee1b5793ccb7af3...`
+- **2026.10.20** (2026-11-28, D-097) -- `7fe36295cc3a0864...`
 
 ## Pinning: what a tool that freezes the method owes
 
@@ -84,7 +85,7 @@ and every declared version also has an address of its own: `<canonical base>/<re
 
 - The address that returns THIS version and only this version, for as long as the method publishes. The canonical URL keeps serving whatever is current, so a tool that points at it is updated in silence and the hash moves under its feet. A project that pinned a version re-reads that exact version here, by address, instead of having to keep a copy of its own and instead of searching a repository history.
 - Where it is declared: Declared, never derived, and NOT in this file: the index of this data interface declares per resource the base, the address of the current version and the full list of versions that have one, under resources[].immutable. This file declares only its own path relative to that base, in immutable_path. The reason it stops there is measured and not stylistic: the data layer of this method names no tool, no protocol and no host (see the neutrality claim the method publishes with the command that counts the occurrences), and an absolute address carries the host name. A derived address is an invented address (D-069), so the absolute one is declared -- in the one file whose job is to be a directory.
-- This version lives at `gates/2026.10.19.json` under the canonical base, and the first version with an address is **2026.10.1**.
+- This version lives at `gates/2026.10.20.json` under the canonical base, and the first version with an address is **2026.10.1**.
 - No purge: Versions are never removed. An immutable address that disappears one day is worse than never having published it, because it breaks exactly whoever trusted the promise. The growth is about 165 KB per version, which is not a problem worth solving.
 - What the address promises: The covered payload of THAT version, not the bytes, and not more than that version's own hash covered. The keys a hash excludes are publication metadata and a regeneration can move them, so promising the bytes would be promising something the first regeneration breaks; recompute the hash and compare, which is what a consumer does anyway. And the scope is per version, measured, because the coverage grew: for this catalogue the versions from 2026.10.1 to 2026.10.5 do not cover `what` and `counts`, which 2026.10.6 closed, so for one of those versions an address can only promise what that version could prove. That is a property of a hash already published, which is never edited, and not something a later version can repair backwards.
 - Not guaranteed: Byte identity is not promised, only the covered content, for the reason above. And an address on this host is not a substitute for the ledger: if this host is compromised, both the file and its hash can be rewritten together, so the pair (version -> hash) is still checked against the ledger, which lives elsewhere.
@@ -734,21 +735,21 @@ called steps) and only then enters the Construction Loop at step 5.
 
 - Cada pendiente de deuda esta emparejado con el modulo que el pedido toca?
 
-## Annex H: 54 rules
+## Annex H: 56 rules
 
 The statement of every rule lives **only** in Annex H: it is extracted from there on every build,
 never transcribed. The published statement comes from [the English version](en/ANEXO_HEURISTICAS.md); the
 [Spanish one](ANEXO_HEURISTICAS.md) is the source of truth of the method, and the build demands that both carry
 the same rules with the same severities. What this data adds is the mechanical part: the group, the
-instrument, the initial severity, when it is looked at and the step where it hooks. There are 25 of
-code quality and 29 of usability.
+instrument, the initial severity, when it is looked at and the step where it hooks. There are 26 of
+code quality and 30 of usability.
 
 The two switches (`code_quality` and `usability`) are turned on and off separately,
 they live in the project configuration and the gate reads them: never inside the prompt.
 Switching a rule off is valid only as a recorded decision with reason, authorized_by, review_date.
 Switched off without a record: red: switching a rule off without a written reason is a failure of the gate, not the absence of a rule. A switched-off group is never read as fulfilled.
 
-### Code quality (CQ-01..CQ-25)
+### Code quality (CQ-01..CQ-26)
 
 Result per rule in `docs/CODE_QUALITY.md`.
 
@@ -779,8 +780,9 @@ Result per rule in `docs/CODE_QUALITY.md`.
 | CQ-23 | provenance | A verdict is worth something for where it ran, when it ran and where it was written down: over the tree that stays, after the last change that affects what it measures, over artefacts of this work, and with its output in a place that outlives the run. A green that cannot say those four things is not an old green: it is the green of something else. | automatic gate + manual case | on every push and at block close | BLOCKS | 8, 9, 12 |
 | CQ-24 | register | A register answers the question it exists for, over the whole of its stretch: the fields that answer that question are written by the path that produces the fact, and the stretch that fell outside its scope is reported as outside its scope and never as zero. | automatic gate + manual case | on every push and at block close | BLOCKS | 5, 11, 23 |
 | CQ-25 | served | What a system publishes is verified against WHAT IS SERVED, over the network, not against the repository. A check that only reads the tree cannot establish it in either direction: something committed may never reach the reader, and something nobody committed may reach them. | automatic gate + manual case | on every push and at block close | BLOCKS | 14 |
+| CQ-26 | geometry | What was drawn is verified on its resolved geometry -- where every box ended up and how big it is -- and not on the element tree: no interactive element clipped, none overlapping another, and no text and no tap target below the minimum the project declared, in every one of the screen measures it declared. A screen with all its elements present and properly labelled can be unusable because of where each box ended up. | automatic gate + manual case | on every push and at block close | BLOCKS | 9 |
 
-### Usability (UX-01..UX-29)
+### Usability (UX-01..UX-30)
 
 Result per rule in `docs/USABILITY.md`.
 
@@ -815,17 +817,18 @@ Result per rule in `docs/USABILITY.md`.
 | UX-27 | B5 | Every pending item that touches a screen delivers the real screenshot of the test environment, and the owner looks at it before closing. The screenshot is not optional and it is not a mock-up. | manual case | at the close of the pending item | BLOCKS (human red) | 10 * |
 | UX-28 | B6 | When the agent needs a decision from the owner, the question arrives with its four parts and in this order: the data that makes it necessary, listed; one paragraph of no more than five lines that links that data and lets the question be seen; the question with its possible answers numbered; and the agent recommendation. And at the technical depth the project declared. A loose question leaves the owner the work of reconstructing why they are being asked. | manual case | at the close of the pending item | WARNS (human red) | 1 |
 | UX-29 | B6 | When what the agent needs is not to choose between paths that already exist but to **learn** -- what serves the user, or what shape the design has to take --, the question arrives open: with no closed list of answers, naming what is not known yet and inviting talk about what is best for the users of the application. The list would be written by whoever does not know yet, and the answer nobody named never arrives. UX-28 governs the question that decides; this one governs the question that learns, and when in doubt between the two the question is one that learns. | manual case | at the close of the pending item | WARNS (human red) | 1 |
+| UX-30 | B5 | Of the capture UX-27 demands there is a **written record**: who looked, in which screen measures, on what date and what they said -- and what they said is a verdict that names what does not work, not a paragraph of praise. The criterion the method **suggests** for looking at the distribution is the golden ratio, and that the magnitude of each element follow its visual importance; it is a suggestion and not a requirement, so departing from it is not a finding. Nobody can verify that a judgement was right: what is verified is that the judgement **exists**, with its author and its date, because a look that was never written down cannot be told apart from one that never happened. | manual case | at the close of the pending item | WARNS (human red) | 10 * |
 
 The rules marked with `*` in the step column are not anchored by the annex explicitly: the hook is
 derived from their instrument (the manual case runs at step 10, the automatic gate runs at step 9)
 and is declared as derived, not as a decision of the method.
 
-A **human red** is carried by six of the fifty-four rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29 -- and those are tested by no tool
+A **human red** is carried by seven of the fifty-six rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30 -- and those are tested by no tool
 at all: they are verified at the close of the pending item, with the manual case in front, and
-never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and two warn (UX-28, UX-29):
+never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and three warn (UX-28, UX-29, UX-30):
 a human red says who verifies a rule, not how hard it hits.
 
-### The twenty-eight faces, and how a single one is switched off
+### The thirty-six faces, and how a single one is switched off
 
 A face is a cut of the statement of one rule with an identifier of its own (CQ-19.1). Faces exist for a mechanical reason and not a drafting one: without an identifier a single one cannot be switched off, and a rule that can only be switched off whole pushes towards switching off too much. Their statement lives only in Annex H, like the statement of a rule, and the build extracts it (D-044).
 
@@ -854,17 +857,25 @@ A face is a cut of the statement of one rule with an identifier of its own (CQ-1
 | CQ-25.2 | The schedule that ran | It runs on a schedule and not only on a commit, because what the serving side adds or removes changes with no commit. The last run carries its date, and a run that is missing or stale is red. | CQ-25 |
 | CQ-25.3 | Both ways | The contrast runs both ways: something committed that never arrives falls, and a declared injection that stopped being there falls too. | CQ-25 |
 | CQ-25.4 | Not having been able to look | Not having been able to look is red and never green. It is CQ-19.1 applied to this contrast, named here because "the endpoint did not answer" reads as "nothing was added". | CQ-25 |
+| CQ-26.1 | The clip | No interactive element, and no text you have to read in order to use it, is cut off by the edge of the screen or by a container that hides what does not fit. What is reported carries the screen measure it showed up in, because the same design fits at one width and clips at another. | CQ-26 |
+| CQ-26.2 | The overlap | No interactive element is covered by another or by a layer that cannot be closed. Two boxes sitting on top of each other are not a cosmetic defect: they are an action that cannot be performed, and they look exactly like a healthy screen to any verification that reads the element tree. | CQ-26 |
+| CQ-26.3 | The minimum is declared by the project | The minimum size of visible text and of the area you have to hit are declared by the project, under the names the data declares, and the method invents neither. Undeclared they are reported as an undeclared threshold -- nobody looked at them -- and never as fulfilled. | CQ-26 |
+| CQ-26.4 | The measures it ran on | The verification runs on every one of the screen measures the project declared and states how many it covered next to how many it expected to cover; a measure it could not draw is red and never green. It is CQ-19.1 applied to this verification, named here because "I could not draw that screen" reads the same as "that screen is fine". | CQ-26 |
 | UX-29.1 | The closed list | A question that learns does not arrive with its possible answers numbered, because the list is written by whoever does not know yet and the answer nobody named never arrives. | UX-29 |
 | UX-29.2 | The open question | It arrives naming what is not known and why it needs to be known, one thing at a time, and it invites talk about what is best for the users of the application. | UX-29 |
 | UX-29.3 | Design is talked through too | Design has its space of unnumbered talk before any option: the shape of what is going to be built is talked through and not picked from a list. | UX-29 |
 | UX-29.4 | The declared inference | Before filling in with its own judgement a design rule the design does not state, the agent declares what it is about to infer and where it takes it from, so whoever asks can correct it before anything is built on it. | UX-29 |
 | UX-29.5 | Whoever asks may know more than the agent | The design survey is intense and asks outright whether whoever asks has low-level design rules of their own; if they do, those rules are written down as given and not argued against the agent judgement, because the agent cannot know what it does not know. | UX-29 |
+| UX-30.1 | The look is written down | Of the screens a block touches there is a written record of who looked, in which screen measures, on what date and what they said. A look that was never written down cannot be told apart from one that never happened, and the next block has no way of knowing whether anybody did it. | UX-30 |
+| UX-30.2 | Who looked is said at the top | If the one who looked was a model and not a person, the record says so at the beginning and not at the end, because it changes how everything that follows reads. A review that does not declare who did it reads as if a person had. | UX-30 |
+| UX-30.3 | The verdict names what does not work | What the look leaves written is a verdict -- it works or it does not -- and it names the screen and the part that does not work. A paragraph saying that everything looks fine satisfies the shape and reports nothing, which is the same trap CQ-22.4 describes for inventories. | UX-30 |
+| UX-30.4 | The criterion is suggested, and it is said to be | The criterion the method suggests is the golden ratio in the distribution of the elements and the magnitude of each element according to its visual importance, and it is published AS a suggestion: the project may declare another criterion or none, and departing from the suggested one is not a finding. A suggestion reported as a requirement turns a design criterion into a gate nobody can defend. | UX-30 |
 
 Switching one off: The record of project_config.switch_off_record, with the id of a face written in its `rule` field. A record whose id resolves neither to a rule nor to a face is a dangling switch-off: red, by the same criterion as a rule switched off without a record.
 A rule with any face switched off is never reported as fulfilled. The report says "three of four faces, one switched off with its reason" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.
 On the scoreboard: For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.
 
-Eight of the fifty-four rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, UX-29: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
+Ten of the fifty-six rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
 
 ### The five anchors and the two prior inputs
 
@@ -907,6 +918,10 @@ Layer 2 of Annex H: per frontend family, with what each rule is measured and wit
 | `mutation_target` | CQ-09 | - | **no** | the owner, once the project has real users |
 | `end_users_outside_the_organisation` | CQ-18 | - | **no** | the owner |
 | `acceptable_data_loss_window` | CQ-22 | - | **no** | the owner |
+| `minimum_text_size` | CQ-26 | - | **no** | the owner |
+| `minimum_tap_target` | CQ-26 | - | **no** | the owner |
+| `screen_sizes` | CQ-26 | - | **no** | the owner |
+| `layout_proportion` | UX-30 | golden_ratio | yes, annex | the core of the annex |
 
 **it is reported as an undeclared threshold. No approximating, no silent inheriting and no inventing: the same rule as the sizing of the architecture step.**
 
@@ -944,7 +959,7 @@ so with a single figure the shortest path to a better number is to stop measurin
 
 Ruleset fingerprint on every record: `catalog_version`, `rules_active`, `rules_switched_off`, `adapter`, `tool_versions`.
 Ratchet over compliance: it goes down only with a recorded decision.
-Out of the percentage, because a person judges it: UX-06, UX-07, UX-27, every manual case.
+Out of the percentage, because a person judges it: UX-06, UX-07, UX-27, UX-30, every manual case.
 The scoreboard **does not close blocks**, and an invalid ruleset emits no figures at all.
 
 Order in the step 12 report: binary verdict -> the two figures -> what is switched off and until when -> movement against the previous block with its cause.

@@ -25,9 +25,9 @@
     "value": "972453ef92a856cc530318f10239330cbea584bde1bd1fef04ba1e8d1838806d",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "version": "2303bb3",
+  "version": "3d465dd",
   "version_note": "Informative, and kept for the consumers that already print it. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: the identity of what is published is corpus_version + content_hash, and no comparison looks at this.",
-  "generated_at": "2026-11-28T23:15:16.116Z",
+  "generated_at": "2026-11-28T23:38:58.284Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "language": "en",

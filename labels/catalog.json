@@ -1,6 +1,6 @@
 {
   "what": "The header of the catalogue of texts by identifier: the version a project freezes. Declared BY HAND, for the same reason as the gate catalogue (gates/catalog.json) and the prompt corpus (prompts/catalog.json): a project starts and finishes with the same version of the method, so what it froze has to read back the same two years from now.",
-  "labels_version": "2026.10.6",
+  "labels_version": "2026.10.7",
   "declared_at": "2026-11-28",
   "published_as": "docs/html/api/labels.json",
   "extracted_from": {
@@ -76,6 +76,13 @@
         "decision": "D-096",
         "content_hash": "e26c4b983a69c1ed3d482e48daa872f1cc70e9a3b46cdf890a721f0dfbce6d24",
         "changed": "The statement of UX-29 comes in, plus its five faces, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The rule is the question that LEARNS -- the one the agent asks when it does not yet know what serves the user or what shape the design has to take -- and it comes in next to the question that decides, whose text was not edited (D-096)."
+    },
+    {
+        "labels_version": "2026.10.7",
+        "date": "2026-11-28",
+        "decision": "D-097",
+        "content_hash": "ba64123ff08f15500d3f39a08709100300aca0e2f32c645978f35cca88387b9b",
+        "changed": "The statements of CQ-26 and UX-30 come in, plus their eight faces -- four each --, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The two rules are the two halves of the same gap: the geometry of what was drawn, which is measured and blocks, and the look at the screen, which is declared and warns. And in the same change the sentence of the scoreboard section that leaves what only a person can judge out of the percentage was completed in Japanese and Chinese: it had never named the form of the question, so two of the eight versions were saying less than the other six (D-097)."
     }
   ]
 }

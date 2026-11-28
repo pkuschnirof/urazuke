@@ -10535,7 +10535,9 @@ más `prompts/*.en.md` regenerado y `prompts/catalog.json` a mano, que es la ide
   así que **sube la versión del catálogo** y entra al changelog append-only. Misma frontera que
   `PND-124`: los identificadores de regla no se reciclan y una versión servida no se edita, así que
   el texto se elige **antes** de escribirlo, no después.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-28, con D-097, en el commit que escribió `CQ-26` y sus cuatro caras
+  en el dato, en el Anexo H de los ocho idiomas y en el ejemplo de configuración, con sus tres
+  umbrales en nulo.
 
 **Qué está mal, y es el hueco más grande de los cinco.** `UX-27` ya exige la captura: *«Cada
 pendiente que toca una pantalla entrega la captura real del entorno de prueba, y el dueño la mira
@@ -10599,6 +10601,48 @@ primera regla del método que nombra un producto.
 medible de lo juzgado es la decisión que vuelve posibles a las dos, y escribir una sin la otra deja
 la mitad del enunciado sin su frontera.
 
+**El cierre, y lo que el dueño contestó (2026-11-28, D-097).** La pregunta que le hice fue abierta
+—la regla recién estrenada aplicándose a sí misma— y separaba lo medible de lo juzgado. Contestó
+por el lado del juicio, con sus palabras: *proporción áurea en la distribución de elementos*,
+*magnitud de acuerdo a la importancia visual del mismo*, y *sugerida, no obligatoria*. **Las
+medidas de pantalla no las declaró**, y eso también es una respuesta: el umbral que el dueño no
+declaró se publica nulo, que es lo que esta entrada pedía desde el principio. Así que la parte
+mecánica entró con sus tres umbrales en nulo y con sus ids, y la sugerida entró en `PND-128`.
+
+**Lo que entró, medido.** `CQ-26` en `gates/heuristics.json` —familia Geometría, BLOQUEA, rojo de
+máquina, anclada al peldaño 9, instrumento compuerta más caso manual— con **cuatro caras**, cada
+una con su `since_schema` y su `since_version`: el recorte, la superposición, el mínimo que declara
+el proyecto y las medidas en que corrió. El enunciado de la regla y de las cuatro caras en el Anexo
+H de los **ocho idiomas**, que es la única copia porque el build la extrae (D-044); la fila de la
+tabla de calidad, el párrafo de origen con su medición, el párrafo de lo que la regla **no**
+promete, y la regla agregada a la enumeración de las severidades iniciales. Tres umbrales nuevos en
+`gates/adapters.json` —`minimum_text_size`, `minimum_tap_target` y `screen_sizes`—, los tres en
+nulo y los tres con el id propio que D-076 enseñó que hacía falta, más sus cuatro claves en el
+ejemplo de configuración de la sección 7 de los ocho idiomas y su párrafo que dice quién las
+declara. `gates/catalog.json` en `2026.10.20` con su huella y su línea de changelog, y
+`labels/catalog.json` en `2026.10.7`, que publica los textos nuevos en los ocho idiomas.
+
+**Y no nombra ninguna herramienta, que era el riesgo que esta entrada anunciaba.** El conjunto de
+afuera propone por nombre propio un navegador de pruebas que mira las pantallas con visión. El
+enunciado dice **qué** se verifica —la geometría resuelta, dónde quedó cada caja y cuánto mide— y
+nunca con qué; con qué se mide es del adaptador y es ilustrativo, igual que las nueve claves de
+`measured_by`. Tampoco entró un evaluador nuevo, por la razón que D-081, D-084, D-087, D-089 y
+D-096 ya registraron: el vocabulario es append-only y un nombre que una instalación no conoce le
+frena el peldaño a todos los consumidores.
+
+**Lo verificado, con su cadena.** `node build/gates_validate.mjs` → 24 peldaños, 8 estaciones, **56
+reglas**. `node build/build.mjs` completo en verde con la línea medida de cada paso: 8 idiomas x 160
+ids = 1280 textos extraídos, las cuatro guardas de cifras derivando `total=56` y `caras=36` con 0
+hallazgos, `docs/COMPUERTAS.md` regenerado y coincidente, y 40 copias inmutables con su huella.
+`node --test` en 590 de 590. El diferencial de la fijación cuenta **catorce** entradas nuevas para un
+proyecto que suba de `2026.10.19` a `2026.10.20`: dos reglas, ocho caras y cuatro umbrales.
+
+**Y una cosa que esta entrada no previó y que hay que decir.** Antes de escribir una línea del anexo
+corrí la cadena con las cuentas que las dos reglas iban a dejar, y la guarda de D-090 se puso roja:
+cuarenta y tres hallazgos, ninguno real, porque la cuenta de usabilidad cayó por primera vez en una
+**decena redonda**. Se arregló en la guarda y **antes** de este lote, con sus rojos deliberados en
+las dos direcciones, y quedó medido en `PND-133`.
+
 ---
 
 ## PND-128 — Si la distribución y la jerarquía de una pantalla acompañan no lo puede verificar ninguna prueba, y hoy no existe como regla: entra declarada, avisando, con el precedente de la revisión semántica *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
@@ -10607,7 +10651,8 @@ la mitad del enunciado sin su frontera.
 - **Origen:** propia, el 2026-11-28, y es la mitad no mecánica del mismo hallazgo de `PND-127`.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño, por lo mismo que `PND-127`: es regla nueva y sube la versión.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-28, con D-097, en el mismo commit que `PND-127`: se escribieron
+  juntas, que es lo que esta entrada pedía.
 
 **Qué está mal.** La exigencia de afuera pide evaluar si *«la distribución y la accesibilidad para
 personas están bien»*. La parte mecánica es `PND-127`. Esta parte —si la distribución acompaña, si la
@@ -10647,6 +10692,41 @@ no porque el método lo pida.
   queda afuera del cálculo y eso está declarado en el dato, no sólo en la prosa.
 
 **Depende de:** se escribe junto con `PND-127`, por lo que esa entrada explica.
+
+**El cierre, y las palabras del dueño (2026-11-28, D-097).** Contestó la pregunta abierta de
+`PND-127` por este lado, que es el que no se puede medir, y lo hizo en tres mensajes: *proporción
+áurea en la distribución de elementos*; *y magnitud de acuerdo a la importancia visual del mismo*;
+y, el que define la regla, *sugerida, no obligatoria*. Las tres frases están en el anexo de los
+ocho idiomas y en el dato, y la tercera es la que cambia la forma de la regla: el criterio **no es
+una exigencia**, así que apartarse de la proporción áurea **no es un hallazgo**.
+
+**Lo que entró, medido.** `UX-30` en `gates/heuristics.json` —familia B5, al lado de `UX-27`, que es
+la regla que exige la captura; AVISA, rojo humano, anclada al peldaño 10, instrumento caso manual—
+con **cuatro caras**: la mirada queda escrita, quién miró se dice arriba, el veredicto nombra lo que
+no acompaña, y el criterio es sugerido y se dice que lo es. El enunciado de la regla y de las cuatro
+caras en el Anexo H de los ocho idiomas; el párrafo de origen con el precedente propio; el renglón
+del cierre de cada bloque en la tabla de la sección 6; y la oración de la sección 12 que deja fuera
+del porcentaje lo que sólo puede juzgar una persona. Y el criterio en `gates/adapters.json` como
+`layout_proportion`, con valor `golden_ratio`, `declared: true` y `source: "annex"` —la misma forma
+que el límite de líneas por archivo de `CQ-03`, que arranca en trescientas y el proyecto puede
+cambiar—, que es la forma que el nivel de datos ya tenía para un valor **sugerido** y no preguntado.
+Es el primer valor del adaptador que se publica declarado como sugerencia, y una prueba lo fija.
+
+**Lo que queda escrito del tablero, que era el criterio P1 de esta entrada.** `UX-30` está en
+`scoreboard.human_outside_the_percentage` **por su id** y no sólo cubierta por «todo caso manual»:
+una herramienta que calcula el porcentaje la encuentra nombrada en el dato, que es lo que esta
+entrada pedía.
+
+**Y el defecto que apareció al escribirla, que es el valor de haber tenido que leer los ocho
+idiomas.** La oración de la sección 12 —la que enumera lo que queda fuera del porcentaje— **nunca**
+había recibido `UX-28` ni `UX-29` en japonés y en chino: seis versiones nombraban la forma de la
+pregunta y dos no. Se completó en el mismo acto, con `UX-30` al lado, y quedó medido en `PND-134`.
+Es la tercera vez que una edición de los ocho idiomas se hizo en siete o en seis, y las tres las
+encontró una persona leyendo y ninguna guarda.
+
+**Lo verificado.** La misma cadena que `PND-127`, que es la de su mismo commit: validador en verde
+con 56 reglas, construcción completa en verde con la línea medida de cada paso, `node --test` en 590
+de 590 y el diferencial de la fijación contando catorce entradas nuevas.
 
 ---
 
@@ -10991,6 +11071,60 @@ reglas entraran, para que la cadena del lote siguiente fuera un verde de verdad 
 arreglo adentro.
 
 ---
+
+## PND-134 — La oración del tablero no nombraba la forma de la pregunta en japonés ni en chino: seis versiones decían más que dos *(propia, encontrada al escribir UX-30 en los ocho idiomas; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-28, al escribir `UX-30` en la oración de la sección 12 del Anexo H
+  —la que enumera lo que queda **fuera** del porcentaje del tablero— en los ocho idiomas. No la
+  trajo ninguna guarda: la trajo tener que leer la misma oración ocho veces.
+- **Grupo:** G-IDIOMA · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** nadie: es un defecto medido contra el corpus publicado.
+- **Estado: CERRADO** el 2026-11-28, con D-097, en el mismo commit que lo encontró.
+
+**Qué estaba mal, medido.** La sección 12 del anexo declara qué no entra en la cifra de
+cumplimiento: *«lo que sólo puede juzgar una persona —la prueba del primer clic (UX-07), la prueba
+de tarea (UX-06), la captura (UX-27), la forma de la pregunta (UX-28 y UX-29) y todos los casos
+manuales»*. Leídas las ocho versiones: el castellano, el inglés, el portugués, el francés, el
+alemán y el italiano nombran las dos reglas de la conversación; **el japonés y el chino nombran la
+captura y salta directo a «todos los casos manuales»**. `UX-28` entró el 2026-10-27 y `UX-29` el
+2026-11-28, y en esas dos versiones ninguna de las dos llegó nunca a esta oración.
+
+**Por qué ninguna guarda lo vio, y por qué eso es lo interesante.** Es exactamente el hueco de
+`PND-116`, en otra oración y un mes después. Las guardas que existen miran el **enunciado** de cada
+regla y de cada cara —y lo extraen del anexo en los ocho idiomas, así que una regla que falta en una
+traducción frena la publicación entera—, pero esta frase **no es el enunciado de ninguna regla**: es
+la prosa de la sección del tablero. Y la guarda de la cuenta de reglas no la puede ver porque lo que
+falta no es una cifra: es una enumeración incompleta. Lo que la encuentra es una persona leyendo la
+misma oración en ocho archivos, que es lo que hubo que hacer para escribir `UX-30`.
+
+**Si sos principiante.** El documento existe en ocho idiomas y tiene que decir lo mismo en los ocho.
+Hay comprobaciones automáticas que verifican las partes **estructuradas** —las filas de una tabla,
+el texto de cada regla—, y no hay ninguna que verifique que un párrafo suelto diga lo mismo en los
+ocho. Cuando se agrega algo a una enumeración de un párrafo, y se agrega en seis idiomas y no en
+ocho, nadie se entera hasta que alguien vuelve a leer ese párrafo.
+
+**Mi reproducción (2026-11-28).** Buscada la oración en los ocho archivos del anexo:
+`docs/ANEXO_HEURISTICAS.md` y las siete traducciones. Seis nombran `UX-28` y `UX-29`; `docs/ja` y
+`docs/zh` no nombran ninguna de las dos. La corrección entró en el mismo commit, con `UX-30`
+agregada en las ocho.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P6 (lector que entra por el documento principal, en japonés o en chino):* dada la sección del
+  tablero, cuando lee qué queda fuera del porcentaje, entonces encuentra las mismas reglas que
+  encuentra el lector del castellano.
+- *P7 (lector que adapta el método):* dado el párrafo en su idioma, cuando cuenta lo que queda
+  afuera, entonces la lista no es más corta que la del castellano por una omisión de traducción.
+- *P5 (auditor):* dado este defecto, cuando pregunta qué guarda lo va a cazar la próxima vez,
+  entonces la respuesta escrita es **ninguna**, y por qué: no es el enunciado de una regla ni una
+  cifra, y ninguna comprobación de las que existen mira la prosa de una sección. Lo cazó una persona
+  leyendo, como las dos veces anteriores.
+
+**Depende de:** nada. `PND-116` es su antecedente y está cerrado; la diferencia es que aquél era una
+cifra vencida y éste es una enumeración incompleta, y por eso ni la guarda de D-090 lo alcanzaba.
+
+---
 ---
 
 # Resumen del estado
@@ -11004,14 +11138,14 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 |---|---:|---:|---:|---:|
 | G-API | 24 | 6 | 18 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
-| G-IDIOMA | 17 | 13 | 4 | 3 |
+| G-IDIOMA | 18 | 13 | 5 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 67 | 32 | 35 | 12 |
+| G-METODO | 67 | 30 | 37 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **133** | **55** | **78** | **17** |
+| **total** | **134** | **53** | **81** | **17** |
 
-Ciento treinta y tres entradas, `PND-001` a `PND-133`. Veintidós vienen de la auditoría externa
+Ciento treinta y cuatro entradas, `PND-001` a `PND-134`. Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
 PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
 protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,

@@ -1,6 +1,6 @@
 {
   "what": "The texts of the Urazuke method by stable identifier, in the languages its prose is published in. It exists because the gate catalogue tells a consumer not to print its texts and to take them from its own catalogue instead, and until this resource there was no catalogue to take them from: the instruction was right and impossible to obey, so every tool ended up writing its own translations of the titles of the method. Nothing here is translated by this file. Every string is EXTRACTED from the prose of the method, which already carries the translations; if a text is not in the prose, publication is refused instead of inventing it. Read the opaque id from the gate catalogue and look it up here under the language you are rendering for. And about the content hash, said plainly: a content hash is self-consistent, so whoever can edit a file can recompute it. It detects truncation, a bad merge and hand editing, which is exactly what its own note promises; it does not protect against an adversary who controls the host that served the file. The anchors that do not live on that host are the version ledger of each resource, which lives in the method repository and records the pair (version -> hash) append-only, and the transport security of the connection. There is no cryptographic signature: that is a written decision with its cost on the table, not an oversight.",
-  "labels_version": "2026.10.6",
+  "labels_version": "2026.10.7",
   "content_hash": {
     "algo": "sha256",
     "encoding": "hex_lower",
@@ -22,22 +22,22 @@
       "license",
       "content_hash"
     ],
-    "value": "e26c4b983a69c1ed3d482e48daa872f1cc70e9a3b46cdf890a721f0dfbce6d24",
+    "value": "ba64123ff08f15500d3f39a08709100300aca0e2f32c645978f35cca88387b9b",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "2303bb3",
+  "git_commit": "3d465dd",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-28T23:15:16.409Z",
+  "generated_at": "2026-11-28T23:38:58.527Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "counts": {
     "languages": 8,
-    "ids_per_language": 142,
+    "ids_per_language": 160,
     "steps": 24,
     "stations": 8,
-    "rules": 54,
-    "faces": 28,
-    "strings": 1136
+    "rules": 56,
+    "faces": 36,
+    "strings": 1280
   },
   "keyed_by": "labels.<language>.<kind>.<id>, where <language> is one of the entries of `languages.published`, <kind> is one of steps, stations, rules, faces or face_titles, and <id> is the opaque identifier the gate catalogue declares for that node. The ids are the key, not the order: they are append-only and never renamed.",
   "scope": {
@@ -158,6 +158,7 @@
         "CQ-23": "Un veredicto vale por dónde corrió, cuándo corrió y dónde quedó escrito: sobre el árbol que queda, después del último cambio que afecta lo que mide, sobre artefactos de este trabajo, y con su salida en un lugar que sobrevive a la corrida. Un verde que no puede decir esas cuatro cosas no es un verde viejo: es el verde de otra cosa.",
         "CQ-24": "Un registro contesta la pregunta para la que existe, sobre todo su recorrido: los campos con los que se contesta esa pregunta los escribe el camino que produce el hecho, y el tramo que quedó fuera de su alcance se informa como fuera de alcance y nunca como cero.",
         "CQ-25": "Toda afirmación sobre lo que un sistema publica se verifica contra LO QUE SE SIRVE, por red, y no contra el repositorio. Una comprobación que sólo lee el árbol no la puede establecer en ninguna de las dos direcciones: algo commiteado puede no llegarle nunca al lector, y algo que nadie commiteó puede llegarle.",
+        "CQ-26": "Lo dibujado se verifica por su geometría resuelta —dónde quedó cada caja y cuánto mide— y no por el árbol de elementos: ningún elemento interactivo recortado, ninguno superpuesto con otro, y ningún texto ni área de toque por debajo del mínimo que el proyecto declaró, en cada una de las medidas de pantalla que declaró. Una pantalla con todos sus elementos presentes y bien etiquetados puede ser inusable por dónde terminó cada caja.",
         "UX-01": "Cada grupo del menú se nombra con un trabajo del usuario (en su vocabulario, con el glosario del proyecto), nunca con un módulo técnico ni con una entidad de datos.",
         "UX-02": "Cada funcionalidad tiene exactamente una casa canónica. Si sirve a dos grupos, se elige una casa y desde la otra se enlaza; no se duplica la entrada.",
         "UX-03": "No hay huérfanas: toda funcionalidad declarada es alcanzable desde la pantalla de entrada en no más de tres pasos.",
@@ -186,7 +187,8 @@
         "UX-26": "Los estados no se comunican solo por color; toda imagen informativa tiene texto alternativo; los textos se leen a tamaño normal sin zoom.",
         "UX-27": "Cada pendiente que toca una pantalla entrega la captura real del entorno de prueba, y el dueño la mira antes de cerrar. La captura no es opcional ni es un maqueta.",
         "UX-28": "Cuando el agente necesita una decisión del dueño, la pregunta llega con sus cuatro partes y en este orden: los datos que la hacen necesaria, enumerados; un párrafo de no más de cinco líneas que los enlace y deje ver el interrogante; la pregunta con sus respuestas posibles enumeradas; y la recomendación del agente. Y a la profundidad técnica que el proyecto declaró. Una pregunta suelta le deja al dueño el trabajo de reconstruir por qué se la hacen.",
-        "UX-29": "Cuando lo que el agente necesita no es elegir entre caminos que ya existen sino **descubrir** —qué le sirve al usuario, o qué forma tiene que tomar el diseño—, la pregunta llega abierta: sin lista cerrada de respuestas, nombrando lo que todavía no se sabe e invitando a conversar sobre lo mejor para los usuarios de la aplicación. La lista la escribiría quien todavía no sabe, y la respuesta que nadie nombró no entra nunca. UX-28 rige la pregunta que decide; ésta rige la que descubre, y en la duda entre las dos la pregunta es de las que descubren."
+        "UX-29": "Cuando lo que el agente necesita no es elegir entre caminos que ya existen sino **descubrir** —qué le sirve al usuario, o qué forma tiene que tomar el diseño—, la pregunta llega abierta: sin lista cerrada de respuestas, nombrando lo que todavía no se sabe e invitando a conversar sobre lo mejor para los usuarios de la aplicación. La lista la escribiría quien todavía no sabe, y la respuesta que nadie nombró no entra nunca. UX-28 rige la pregunta que decide; ésta rige la que descubre, y en la duda entre las dos la pregunta es de las que descubren.",
+        "UX-30": "De la captura que UX-27 exige queda **constancia escrita**: quién miró, en qué medidas de pantalla, en qué fecha y qué dijo —y lo que dijo es un veredicto que nombra lo que no acompaña, no un párrafo de elogio—. El criterio que el método **sugiere** para mirar la distribución es la proporción áurea, y que la magnitud de cada elemento acompañe su importancia visual; es una sugerencia y no una exigencia, así que apartarse de ella no es un hallazgo. Nadie puede verificar que un juicio sea acertado: lo que se verifica es que el juicio **exista**, con su autor y su fecha, porque una mirada que no quedó escrita no se distingue de una que no ocurrió."
       },
       "faces": {
         "CQ-19.1": "Toda medición que recorre un conjunto declara cuántos elementos esperaba recorrer al lado de cuántos recorrió, y falla cerrado cuando recorrió menos. No alcanza con distinguir el cero que es \"no hay\" del cero que es \"no pude mirar\": hay que distinguir el \"menos porque no miré todo\", que es el que se lee igual que la salud.",
@@ -212,11 +214,19 @@
         "CQ-25.2": "Corre con calendario y no sólo con un commit, porque lo que el lado que sirve agrega o quita cambia sin un commit. La última corrida lleva su fecha, y una corrida ausente o vieja es roja.",
         "CQ-25.3": "El contraste corre en los dos sentidos: cae algo commiteado que no llega, y cae también una inyección declarada que dejó de estar.",
         "CQ-25.4": "No haber podido mirar es rojo y nunca verde. Es CQ-19.1 aplicada a este contraste, nombrada acá porque \"la dirección no contestó\" se lee como \"no se agregó nada\".",
+        "CQ-26.1": "Ningún elemento interactivo, y ningún texto que haya que leer para usarlo, queda cortado por el borde de la pantalla ni por un contenedor que esconde lo que sobra. Lo que se informa lleva la medida de pantalla en la que apareció, porque el mismo diseño entra a un ancho y se corta en otro.",
+        "CQ-26.2": "Ningún elemento interactivo queda tapado por otro ni por una capa que no se puede cerrar. Dos cajas que se pisan no son un defecto estético: son una acción que no se puede ejecutar, y se ven igual que una pantalla sana en cualquier verificación que lea el árbol de elementos.",
+        "CQ-26.3": "El tamaño mínimo del texto visible y el del área que hay que acertar los declara el proyecto, con los nombres que el dato declara, y el método no los inventa. Sin declarar se informan como umbral no declarado —nadie los miró— y nunca como cumplidos.",
+        "CQ-26.4": "La verificación corre en cada una de las medidas de pantalla que el proyecto declaró y dice cuántas recorrió al lado de cuántas esperaba recorrer; una medida que no se pudo dibujar es roja y nunca verde. Es CQ-19.1 aplicada a esta verificación, nombrada acá porque «no pude dibujar esa pantalla» se lee igual que «esa pantalla está bien».",
         "UX-29.1": "Una pregunta que descubre no llega con sus respuestas posibles enumeradas, porque la lista la escribe quien todavía no sabe y la respuesta que nadie nombró no entra nunca.",
         "UX-29.2": "Llega nombrando lo que no se sabe y por qué hace falta saberlo, de a una cosa a la vez, e invita a conversar sobre lo mejor para los usuarios de la aplicación.",
         "UX-29.3": "El diseño tiene su espacio de charla no enumerada antes de cualquier opción: la forma de lo que se va a construir se conversa y no se elige de una lista.",
         "UX-29.4": "Antes de completar con su propio criterio una regla de diseño que el diseño no dice, el agente declara qué va a inferir y de dónde lo saca, para que quien pide pueda corregirlo antes de que se construya con eso.",
-        "UX-29.5": "El relevamiento del diseño es intenso y pregunta de frente si quien pide tiene reglas de diseño de bajo nivel propias; si las tiene, se escriben como dadas y no se discuten contra el criterio del agente, porque el agente no puede saber qué es lo que no sabe."
+        "UX-29.5": "El relevamiento del diseño es intenso y pregunta de frente si quien pide tiene reglas de diseño de bajo nivel propias; si las tiene, se escriben como dadas y no se discuten contra el criterio del agente, porque el agente no puede saber qué es lo que no sabe.",
+        "UX-30.1": "De las pantallas que un bloque toca queda constancia escrita de quién miró, en qué medidas de pantalla, en qué fecha y qué dijo. Una mirada que no quedó escrita no se distingue de una que no ocurrió, y el bloque siguiente no tiene forma de saber si alguien la hizo.",
+        "UX-30.2": "Si quien miró fue un modelo y no una persona, la constancia lo dice al principio y no al final, porque cambia cómo se lee todo lo que viene después. Una revisión que no declara quién la hizo se lee como si la hubiera hecho una persona.",
+        "UX-30.3": "Lo que la mirada deja escrito es un veredicto —acompaña o no acompaña— y nombra la pantalla y la parte que no acompaña. Un párrafo que dice que todo se ve bien cumple la forma y no informa nada, que es la misma trampa que CQ-22.4 describe para los inventarios.",
+        "UX-30.4": "El criterio que el método sugiere es la proporción áurea en la distribución de los elementos y la magnitud de cada elemento según su importancia visual, y se publica COMO sugerencia: el proyecto puede declarar otro criterio o ninguno, y apartarse del sugerido no es un hallazgo. Una sugerencia informada como exigencia convierte un criterio de diseño en una compuerta que nadie puede defender."
       },
       "face_titles": {
         "CQ-19.1": "El denominador",
@@ -242,11 +252,19 @@
         "CQ-25.2": "El calendario que corrió",
         "CQ-25.3": "Las dos direcciones",
         "CQ-25.4": "No haber podido mirar",
+        "CQ-26.1": "El recorte",
+        "CQ-26.2": "La superposición",
+        "CQ-26.3": "El mínimo lo declara el proyecto",
+        "CQ-26.4": "Las medidas en que corrió",
         "UX-29.1": "La lista cerrada",
         "UX-29.2": "La pregunta abierta",
         "UX-29.3": "El diseño también se conversa",
         "UX-29.4": "La inferencia declarada",
-        "UX-29.5": "Quien pide puede saber más que el agente"
+        "UX-29.5": "Quien pide puede saber más que el agente",
+        "UX-30.1": "La mirada queda escrita",
+        "UX-30.2": "Quién miró se dice arriba",
+        "UX-30.3": "El veredicto nombra lo que no acompaña",
+        "UX-30.4": "El criterio es sugerido, y se dice que lo es"
       }
     },
     "en": {
@@ -312,6 +330,7 @@
         "CQ-23": "A verdict is worth something for where it ran, when it ran and where it was written down: over the tree that stays, after the last change that affects what it measures, over artefacts of this work, and with its output in a place that outlives the run. A green that cannot say those four things is not an old green: it is the green of something else.",
         "CQ-24": "A register answers the question it exists for, over the whole of its stretch: the fields that answer that question are written by the path that produces the fact, and the stretch that fell outside its scope is reported as outside its scope and never as zero.",
         "CQ-25": "What a system publishes is verified against WHAT IS SERVED, over the network, not against the repository. A check that only reads the tree cannot establish it in either direction: something committed may never reach the reader, and something nobody committed may reach them.",
+        "CQ-26": "What was drawn is verified on its resolved geometry -- where every box ended up and how big it is -- and not on the element tree: no interactive element clipped, none overlapping another, and no text and no tap target below the minimum the project declared, in every one of the screen measures it declared. A screen with all its elements present and properly labelled can be unusable because of where each box ended up.",
         "UX-01": "Every menu group is named with a user job (in their vocabulary, with the project glossary), never with a technical module nor with a data entity.",
         "UX-02": "Every functionality has exactly one canonical home. If it serves two groups, one home is chosen and the other links to it; the entry is not duplicated.",
         "UX-03": "There are no orphans: every declared functionality is reachable from the entry screen in no more than three steps.",
@@ -340,7 +359,8 @@
         "UX-26": "States are not communicated by colour alone; every informative image has alternative text; texts are read at normal size without zoom.",
         "UX-27": "Every pending item that touches a screen delivers the real screenshot of the test environment, and the owner looks at it before closing. The screenshot is not optional and it is not a mock-up.",
         "UX-28": "When the agent needs a decision from the owner, the question arrives with its four parts and in this order: the data that makes it necessary, listed; one paragraph of no more than five lines that links that data and lets the question be seen; the question with its possible answers numbered; and the agent recommendation. And at the technical depth the project declared. A loose question leaves the owner the work of reconstructing why they are being asked.",
-        "UX-29": "When what the agent needs is not to choose between paths that already exist but to **learn** -- what serves the user, or what shape the design has to take --, the question arrives open: with no closed list of answers, naming what is not known yet and inviting talk about what is best for the users of the application. The list would be written by whoever does not know yet, and the answer nobody named never arrives. UX-28 governs the question that decides; this one governs the question that learns, and when in doubt between the two the question is one that learns."
+        "UX-29": "When what the agent needs is not to choose between paths that already exist but to **learn** -- what serves the user, or what shape the design has to take --, the question arrives open: with no closed list of answers, naming what is not known yet and inviting talk about what is best for the users of the application. The list would be written by whoever does not know yet, and the answer nobody named never arrives. UX-28 governs the question that decides; this one governs the question that learns, and when in doubt between the two the question is one that learns.",
+        "UX-30": "Of the capture UX-27 demands there is a **written record**: who looked, in which screen measures, on what date and what they said -- and what they said is a verdict that names what does not work, not a paragraph of praise. The criterion the method **suggests** for looking at the distribution is the golden ratio, and that the magnitude of each element follow its visual importance; it is a suggestion and not a requirement, so departing from it is not a finding. Nobody can verify that a judgement was right: what is verified is that the judgement **exists**, with its author and its date, because a look that was never written down cannot be told apart from one that never happened."
       },
       "faces": {
         "CQ-19.1": "Every measurement that walks a set declares how many elements it expected to walk next to how many it walked, and fails closed when it walked fewer. Telling the zero that means \"there are none\" from the zero that means \"I could not look\" is not enough: what has to be told apart is the \"fewer because I did not look at all of it\", which is the one that reads like health.",
@@ -366,11 +386,19 @@
         "CQ-25.2": "It runs on a schedule and not only on a commit, because what the serving side adds or removes changes with no commit. The last run carries its date, and a run that is missing or stale is red.",
         "CQ-25.3": "The contrast runs both ways: something committed that never arrives falls, and a declared injection that stopped being there falls too.",
         "CQ-25.4": "Not having been able to look is red and never green. It is CQ-19.1 applied to this contrast, named here because \"the endpoint did not answer\" reads as \"nothing was added\".",
+        "CQ-26.1": "No interactive element, and no text you have to read in order to use it, is cut off by the edge of the screen or by a container that hides what does not fit. What is reported carries the screen measure it showed up in, because the same design fits at one width and clips at another.",
+        "CQ-26.2": "No interactive element is covered by another or by a layer that cannot be closed. Two boxes sitting on top of each other are not a cosmetic defect: they are an action that cannot be performed, and they look exactly like a healthy screen to any verification that reads the element tree.",
+        "CQ-26.3": "The minimum size of visible text and of the area you have to hit are declared by the project, under the names the data declares, and the method invents neither. Undeclared they are reported as an undeclared threshold -- nobody looked at them -- and never as fulfilled.",
+        "CQ-26.4": "The verification runs on every one of the screen measures the project declared and states how many it covered next to how many it expected to cover; a measure it could not draw is red and never green. It is CQ-19.1 applied to this verification, named here because \"I could not draw that screen\" reads the same as \"that screen is fine\".",
         "UX-29.1": "A question that learns does not arrive with its possible answers numbered, because the list is written by whoever does not know yet and the answer nobody named never arrives.",
         "UX-29.2": "It arrives naming what is not known and why it needs to be known, one thing at a time, and it invites talk about what is best for the users of the application.",
         "UX-29.3": "Design has its space of unnumbered talk before any option: the shape of what is going to be built is talked through and not picked from a list.",
         "UX-29.4": "Before filling in with its own judgement a design rule the design does not state, the agent declares what it is about to infer and where it takes it from, so whoever asks can correct it before anything is built on it.",
-        "UX-29.5": "The design survey is intense and asks outright whether whoever asks has low-level design rules of their own; if they do, those rules are written down as given and not argued against the agent judgement, because the agent cannot know what it does not know."
+        "UX-29.5": "The design survey is intense and asks outright whether whoever asks has low-level design rules of their own; if they do, those rules are written down as given and not argued against the agent judgement, because the agent cannot know what it does not know.",
+        "UX-30.1": "Of the screens a block touches there is a written record of who looked, in which screen measures, on what date and what they said. A look that was never written down cannot be told apart from one that never happened, and the next block has no way of knowing whether anybody did it.",
+        "UX-30.2": "If the one who looked was a model and not a person, the record says so at the beginning and not at the end, because it changes how everything that follows reads. A review that does not declare who did it reads as if a person had.",
+        "UX-30.3": "What the look leaves written is a verdict -- it works or it does not -- and it names the screen and the part that does not work. A paragraph saying that everything looks fine satisfies the shape and reports nothing, which is the same trap CQ-22.4 describes for inventories.",
+        "UX-30.4": "The criterion the method suggests is the golden ratio in the distribution of the elements and the magnitude of each element according to its visual importance, and it is published AS a suggestion: the project may declare another criterion or none, and departing from the suggested one is not a finding. A suggestion reported as a requirement turns a design criterion into a gate nobody can defend."
       },
       "face_titles": {
         "CQ-19.1": "The denominator",
@@ -396,11 +424,19 @@
         "CQ-25.2": "The schedule that ran",
         "CQ-25.3": "Both ways",
         "CQ-25.4": "Not having been able to look",
+        "CQ-26.1": "The clip",
+        "CQ-26.2": "The overlap",
+        "CQ-26.3": "The minimum is declared by the project",
+        "CQ-26.4": "The measures it ran on",
         "UX-29.1": "The closed list",
         "UX-29.2": "The open question",
         "UX-29.3": "Design is talked through too",
         "UX-29.4": "The declared inference",
-        "UX-29.5": "Whoever asks may know more than the agent"
+        "UX-29.5": "Whoever asks may know more than the agent",
+        "UX-30.1": "The look is written down",
+        "UX-30.2": "Who looked is said at the top",
+        "UX-30.3": "The verdict names what does not work",
+        "UX-30.4": "The criterion is suggested, and it is said to be"
       }
     },
     "pt": {
@@ -466,6 +502,7 @@
         "CQ-23": "Um veredito vale por onde correu, quando correu e onde ficou escrito: sobre a árvore que fica, depois da última mudança que afeta o que mede, sobre artefatos deste trabalho, e com a sua saída num lugar que sobrevive à corrida. Um verde que não pode dizer essas quatro coisas não é um verde velho: é o verde de outra coisa.",
         "CQ-24": "Um registro responde à pergunta para a qual existe, sobre todo o seu percurso: os campos com que se responde a essa pergunta escreve-os o caminho que produz o fato, e o trecho que ficou fora do seu alcance informa-se como fora de alcance e nunca como zero.",
         "CQ-25": "Toda afirmação sobre o que um sistema publica verifica-se contra O QUE É SERVIDO, pela rede, e não contra o repositório. Uma comprovação que só lê a árvore não a pode estabelecer em nenhuma das duas direções: algo commitado pode nunca chegar ao leitor, e algo que ninguém commitou pode chegar-lhe.",
+        "CQ-26": "O que foi desenhado verifica-se pela sua geometria resolvida — onde ficou cada caixa e quanto mede — e não pela árvore de elementos: nenhum elemento interativo cortado, nenhum sobreposto a outro, e nenhum texto nem área de toque abaixo do mínimo que o projeto declarou, em cada uma das medidas de tela que declarou. Uma tela com todos os seus elementos presentes e bem etiquetados pode ser inusável por onde terminou cada caixa.",
         "UX-01": "Todo grupo do menu se nomeia com um trabalho do usuário (no vocabulário dele, com o glossário do projeto), nunca com um módulo técnico nem com uma entidade de dados.",
         "UX-02": "Toda funcionalidade tem exatamente uma casa canônica. Se serve dois grupos, se escolhe uma casa e o outro aponta para ela; não se duplica a entrada.",
         "UX-03": "Não há órfãs: toda funcionalidade declarada é alcançável desde a tela de entrada em no máximo três passos.",
@@ -494,7 +531,8 @@
         "UX-26": "Os estados não se comunicam só por cor; toda imagem informativa tem texto alternativo; os textos se leem em tamanho normal sem zoom.",
         "UX-27": "Todo pendente que toca uma tela entrega a captura real do ambiente de teste, e o dono a olha antes de fechar. A captura não é opcional e não é um mockup.",
         "UX-28": "Quando o agente precisa de uma decisão do dono, a pergunta chega com as suas quatro partes e nesta ordem: os dados que a tornam necessária, enumerados; um parágrafo de no máximo cinco linhas que os ligue e deixe ver a dúvida; a pergunta com as suas respostas possíveis enumeradas; e a recomendação do agente. E na profundidade técnica que o projeto declarou. Uma pergunta solta deixa para o dono o trabalho de reconstruir por que lhe perguntam.",
-        "UX-29": "Quando o que o agente precisa não é escolher entre caminhos que já existem mas **descobrir** — o que serve ao usuário, ou que forma o desenho tem de tomar —, a pergunta chega aberta: sem lista fechada de respostas, nomeando o que ainda não se sabe e convidando a conversar sobre o melhor para os usuários da aplicação. A lista seria escrita por quem ainda não sabe, e a resposta que ninguém nomeou nunca entra. UX-28 rege a pergunta que decide; esta rege a que descobre, e na dúvida entre as duas a pergunta é das que descobrem."
+        "UX-29": "Quando o que o agente precisa não é escolher entre caminhos que já existem mas **descobrir** — o que serve ao usuário, ou que forma o desenho tem de tomar —, a pergunta chega aberta: sem lista fechada de respostas, nomeando o que ainda não se sabe e convidando a conversar sobre o melhor para os usuários da aplicação. A lista seria escrita por quem ainda não sabe, e a resposta que ninguém nomeou nunca entra. UX-28 rege a pergunta que decide; esta rege a que descobre, e na dúvida entre as duas a pergunta é das que descobrem.",
+        "UX-30": "Da captura que UX-27 exige fica **constância escrita**: quem olhou, em que medidas de tela, em que data e o que disse — e o que disse é um veredicto que nomeia o que não acompanha, não um parágrafo de elogio. O critério que o método **sugere** para olhar a distribuição é a proporção áurea, e que a magnitude de cada elemento acompanhe a sua importância visual; é uma sugestão e não uma exigência, de modo que afastar-se dela não é um achado. Ninguém pode verificar que um juízo seja acertado: o que se verifica é que o juízo **exista**, com o seu autor e a sua data, porque um olhar que não ficou escrito não se distingue de um que não ocorreu."
       },
       "faces": {
         "CQ-19.1": "Toda medição que percorre um conjunto declara quantos elementos esperava percorrer ao lado de quantos percorreu, e falha fechado quando percorreu menos. Não basta distinguir o zero que é \"não há\" do zero que é \"não pude olhar\": há que distinguir o \"menos porque não olhei tudo\", que é o que se lê igual à saúde.",
@@ -520,11 +558,19 @@
         "CQ-25.2": "Corre com calendário e não só com um commit, porque o que o lado que serve acrescenta ou retira muda sem um commit. A última corrida leva a sua data, e uma corrida ausente ou velha é vermelha.",
         "CQ-25.3": "O contraste corre nos dois sentidos: cai algo commitado que não chega, e cai também uma injeção declarada que deixou de estar.",
         "CQ-25.4": "Não ter podido olhar é vermelho e nunca verde. É CQ-19.1 aplicada a este contraste, nomeada aqui porque \"o endereço não respondeu\" lê-se como \"não se acrescentou nada\".",
+        "CQ-26.1": "Nenhum elemento interativo, e nenhum texto que haja que ler para o usar, fica cortado pela borda da tela nem por um contentor que esconde o que sobra. O que se informa leva a medida de tela em que apareceu, porque o mesmo desenho entra numa largura e corta-se noutra.",
+        "CQ-26.2": "Nenhum elemento interativo fica tapado por outro nem por uma camada que não se pode fechar. Duas caixas que se pisam não são um defeito estético: são uma ação que não se pode executar, e vêem-se igual a uma tela sã em qualquer verificação que leia a árvore de elementos.",
+        "CQ-26.3": "O tamanho mínimo do texto visível e o da área que há que acertar declara-os o projeto, com os nomes que o dado declara, e o método não os inventa. Sem declarar informam-se como limiar não declarado — ninguém os olhou — e nunca como cumpridos.",
+        "CQ-26.4": "A verificação corre em cada uma das medidas de tela que o projeto declarou e diz quantas percorreu ao lado de quantas esperava percorrer; uma medida que não se pôde desenhar é vermelha e nunca verde. É CQ-19.1 aplicada a esta verificação, nomeada aqui porque «não pude desenhar essa tela» lê-se igual a «essa tela está bem».",
         "UX-29.1": "Uma pergunta que descobre não chega com as suas respostas possíveis enumeradas, porque a lista é escrita por quem ainda não sabe e a resposta que ninguém nomeou nunca entra.",
         "UX-29.2": "Chega nomeando o que não se sabe e por que faz falta sabê-lo, uma coisa de cada vez, e convida a conversar sobre o melhor para os usuários da aplicação.",
         "UX-29.3": "O desenho tem o seu espaço de conversa não enumerada antes de qualquer opção: a forma do que se vai construir conversa-se e não se escolhe de uma lista.",
         "UX-29.4": "Antes de completar com o seu próprio critério uma regra de desenho que o desenho não diz, o agente declara o que vai inferir e de onde o tira, para que quem pede possa corrigi-lo antes de que se construa com isso.",
-        "UX-29.5": "O levantamento do desenho é intenso e pergunta de frente se quem pede tem regras de desenho de baixo nível próprias; se as tem, escrevem-se como dadas e não se discutem contra o critério do agente, porque o agente não pode saber o que é que não sabe."
+        "UX-29.5": "O levantamento do desenho é intenso e pergunta de frente se quem pede tem regras de desenho de baixo nível próprias; se as tem, escrevem-se como dadas e não se discutem contra o critério do agente, porque o agente não pode saber o que é que não sabe.",
+        "UX-30.1": "Das telas que um bloco toca fica constância escrita de quem olhou, em que medidas de tela, em que data e o que disse. Um olhar que não ficou escrito não se distingue de um que não ocorreu, e o bloco seguinte não tem forma de saber se alguém o fez.",
+        "UX-30.2": "Se quem olhou foi um modelo e não uma pessoa, a constância di-lo no princípio e não no fim, porque muda como se lê tudo o que vem depois. Uma revisão que não declara quem a fez lê-se como se a tivesse feito uma pessoa.",
+        "UX-30.3": "O que o olhar deixa escrito é um veredicto — acompanha ou não acompanha — e nomeia a tela e a parte que não acompanha. Um parágrafo que diz que tudo se vê bem cumpre a forma e não informa nada, que é a mesma armadilha que CQ-22.4 descreve para os inventários.",
+        "UX-30.4": "O critério que o método sugere é a proporção áurea na distribuição dos elementos e a magnitude de cada elemento segundo a sua importância visual, e publica-se COMO sugestão: o projeto pode declarar outro critério ou nenhum, e afastar-se do sugerido não é um achado. Uma sugestão informada como exigência converte um critério de desenho numa comporta que ninguém pode defender."
       },
       "face_titles": {
         "CQ-19.1": "O denominador",
@@ -550,11 +596,19 @@
         "CQ-25.2": "O calendário que correu",
         "CQ-25.3": "As duas direções",
         "CQ-25.4": "Não ter podido olhar",
+        "CQ-26.1": "O corte",
+        "CQ-26.2": "A sobreposição",
+        "CQ-26.3": "O mínimo declara-o o projeto",
+        "CQ-26.4": "As medidas em que correu",
         "UX-29.1": "A lista fechada",
         "UX-29.2": "A pergunta aberta",
         "UX-29.3": "O desenho também se conversa",
         "UX-29.4": "A inferência declarada",
-        "UX-29.5": "Quem pede pode saber mais que o agente"
+        "UX-29.5": "Quem pede pode saber mais que o agente",
+        "UX-30.1": "O olhar fica escrito",
+        "UX-30.2": "Quem olhou diz-se em cima",
+        "UX-30.3": "O veredicto nomeia o que não acompanha",
+        "UX-30.4": "O critério é sugerido, e diz-se que o é"
       }
     },
     "fr": {
@@ -620,6 +674,7 @@
         "CQ-23": "Un verdict vaut par où il a couru, quand il a couru et où il est resté écrit : sur l'arbre qui reste, après le dernier changement qui affecte ce qu'il mesure, sur des artefacts de ce travail, et avec sa sortie dans un endroit qui survit à la course. Un vert qui ne peut pas dire ces quatre choses n'est pas un vert vieux : c'est le vert d'autre chose.",
         "CQ-24": "Un registre répond à la question pour laquelle il existe, sur tout son parcours : les champs avec lesquels on répond à cette question sont écrits par le chemin qui produit le fait, et la portion restée hors de sa portée est signalée comme hors de portée et jamais comme zéro.",
         "CQ-25": "Toute affirmation sur ce qu'un système publie se vérifie contre CE QUI EST SERVI, par le réseau, et non contre le dépôt. Une vérification qui ne lit que l'arbre ne peut l'établir dans aucune des deux directions : quelque chose de commité peut ne jamais arriver au lecteur, et quelque chose que personne n'a commité peut lui arriver.",
+        "CQ-26": "Ce qui a été dessiné se vérifie sur sa géométrie résolue — où chaque boîte a atterri et combien elle mesure — et non sur l'arbre des éléments : aucun élément interactif coupé, aucun superposé à un autre, et aucun texte ni zone de toucher en dessous du minimum que le projet a déclaré, dans chacune des mesures d'écran qu'il a déclarées. Un écran dont tous les éléments sont présents et bien étiquetés peut être inutilisable à cause de l'endroit où chaque boîte a atterri.",
         "UX-01": "Chaque groupe du menu se nomme par un travail de l'utilisateur (dans son vocabulaire, avec le glossaire du projet), jamais par un module technique ni par une entité de données.",
         "UX-02": "Chaque fonctionnalité a exactement une maison canonique. Si elle sert deux groupes, on choisit une maison et l'autre pointe vers elle ; l'entrée n'est pas dupliquée.",
         "UX-03": "Il n'y a pas d'orphelines : chaque fonctionnalité déclarée est accessible depuis l'écran d'entrée en trois étapes au plus.",
@@ -648,7 +703,8 @@
         "UX-26": "Les états ne se communiquent pas seulement par la couleur ; chaque image informative a un texte alternatif ; les textes se lisent en taille normale sans zoom.",
         "UX-27": "Chaque élément en attente qui touche un écran livre la capture réelle de l'environnement de test, et le propriétaire la regarde avant de fermer. La capture n'est pas optionnelle et ce n'est pas une maquette.",
         "UX-28": "Quand l'agent a besoin d'une décision du propriétaire, la question arrive avec ses quatre parties et dans cet ordre : les données qui la rendent nécessaire, énumérées ; un paragraphe de cinq lignes au plus qui les relie et laisse voir la question ; la question avec ses réponses possibles numérotées ; et la recommandation de l'agent. Et à la profondeur technique que le projet a déclarée. Une question en vrac laisse au propriétaire le travail de reconstruire pourquoi on la lui pose.",
-        "UX-29": "Quand ce dont l'agent a besoin n'est pas de choisir entre des chemins qui existent déjà mais de **découvrir** — ce qui sert à l'utilisateur, ou quelle forme la conception doit prendre —, la question arrive ouverte : sans liste fermée de réponses, en nommant ce qu'on ne sait pas encore et en invitant à parler de ce qui est le mieux pour les utilisateurs de l'application. La liste serait écrite par celui qui ne sait pas encore, et la réponse que personne n'a nommée n'arrive jamais. UX-28 régit la question qui décide ; celle-ci régit celle qui découvre, et dans le doute entre les deux la question est de celles qui découvrent."
+        "UX-29": "Quand ce dont l'agent a besoin n'est pas de choisir entre des chemins qui existent déjà mais de **découvrir** — ce qui sert à l'utilisateur, ou quelle forme la conception doit prendre —, la question arrive ouverte : sans liste fermée de réponses, en nommant ce qu'on ne sait pas encore et en invitant à parler de ce qui est le mieux pour les utilisateurs de l'application. La liste serait écrite par celui qui ne sait pas encore, et la réponse que personne n'a nommée n'arrive jamais. UX-28 régit la question qui décide ; celle-ci régit celle qui découvre, et dans le doute entre les deux la question est de celles qui découvrent.",
+        "UX-30": "De la capture qu'UX-27 exige il reste une **trace écrite** : qui a regardé, dans quelles mesures d'écran, à quelle date et ce qu'il a dit — et ce qu'il a dit est un verdict qui nomme ce qui n'accompagne pas, pas un paragraphe d'éloge. Le critère que la méthode **suggère** pour regarder la distribution est la proportion dorée, et que la magnitude de chaque élément accompagne son importance visuelle ; c'est une suggestion et non une exigence, donc s'en écarter n'est pas une trouvaille. Personne ne peut vérifier qu'un jugement soit juste : ce qu'on vérifie, c'est que le jugement **existe**, avec son auteur et sa date, parce qu'un regard qui n'est pas resté écrit ne se distingue pas d'un qui n'a pas eu lieu."
       },
       "faces": {
         "CQ-19.1": "Toute mesure qui parcourt un ensemble déclare combien d'éléments elle s'attendait à parcourir à côté de combien elle en a parcouru, et échoue fermé quand elle en a parcouru moins. Il ne suffit pas de distinguer le zéro qui veut dire \"il n'y en a pas\" du zéro qui veut dire \"je n'ai pas pu regarder\" : ce qu'il faut distinguer, c'est le \"moins parce que je n'ai pas tout regardé\", qui est celui qui se lit comme la santé.",
@@ -674,11 +730,19 @@
         "CQ-25.2": "Il tourne avec un calendrier et pas seulement avec un commit, parce que ce que le côté qui sert ajoute ou retire change sans commit. La dernière exécution porte sa date, et une exécution absente ou vieille est rouge.",
         "CQ-25.3": "Le contraste tourne dans les deux sens : quelque chose de commité qui n'arrive pas tombe, et une injection déclarée qui a cessé d'être là tombe aussi.",
         "CQ-25.4": "N'avoir pas pu regarder est rouge et jamais vert. C'est CQ-19.1 appliquée à ce contraste, nommée ici parce que \"l'adresse n'a pas répondu\" se lit comme \"rien n'a été ajouté\".",
+        "CQ-26.1": "Aucun élément interactif, et aucun texte qu'il faut lire pour l'utiliser, n'est coupé par le bord de l'écran ni par un conteneur qui cache ce qui dépasse. Ce qui est rapporté porte la mesure d'écran où ça est apparu, parce que le même dessin entre à une largeur et se coupe à une autre.",
+        "CQ-26.2": "Aucun élément interactif n'est couvert par un autre ni par une couche qu'on ne peut pas fermer. Deux boîtes qui se chevauchent ne sont pas un défaut esthétique : c'est une action qu'on ne peut pas exécuter, et elles se voient comme un écran sain pour toute vérification qui lit l'arbre des éléments.",
+        "CQ-26.3": "La taille minimale du texte visible et celle de la zone qu'il faut atteindre sont déclarées par le projet, sous les noms que la donnée déclare, et la méthode n'en invente aucune. Non déclarées, elles sont rapportées comme seuil non déclaré — personne ne les a regardées — et jamais comme satisfaites.",
+        "CQ-26.4": "La vérification tourne dans chacune des mesures d'écran que le projet a déclarées et dit combien elle en a parcourues à côté de combien elle s'attendait à en parcourir ; une mesure qu'on n'a pas pu dessiner est rouge et jamais verte. C'est CQ-19.1 appliquée à cette vérification, nommée ici parce que « je n'ai pas pu dessiner cet écran » se lit comme « cet écran va bien ».",
         "UX-29.1": "Une question qui découvre n'arrive pas avec ses réponses possibles numérotées, parce que la liste est écrite par celui qui ne sait pas encore et que la réponse que personne n'a nommée n'arrive jamais.",
         "UX-29.2": "Elle arrive en nommant ce qu'on ne sait pas et pourquoi il faut le savoir, une chose à la fois, et elle invite à parler de ce qui est le mieux pour les utilisateurs de l'application.",
         "UX-29.3": "La conception a son espace de parole non énumérée avant toute option : la forme de ce qui va être construit se discute et ne se choisit pas dans une liste.",
         "UX-29.4": "Avant de compléter avec son propre jugement une règle de conception que la conception ne dit pas, l'agent déclare ce qu'il va inférer et d'où il le tire, pour que celui qui demande puisse le corriger avant qu'on construise avec cela.",
-        "UX-29.5": "Le relevé de la conception est intense et demande franchement si celui qui demande a ses propres règles de conception de bas niveau ; s'il en a, elles s'écrivent comme données et ne se discutent pas contre le jugement de l'agent, parce que l'agent ne peut pas savoir ce qu'il ne sait pas."
+        "UX-29.5": "Le relevé de la conception est intense et demande franchement si celui qui demande a ses propres règles de conception de bas niveau ; s'il en a, elles s'écrivent comme données et ne se discutent pas contre le jugement de l'agent, parce que l'agent ne peut pas savoir ce qu'il ne sait pas.",
+        "UX-30.1": "Des écrans qu'un bloc touche il reste une trace écrite de qui a regardé, dans quelles mesures d'écran, à quelle date et ce qu'il a dit. Un regard qui n'est pas resté écrit ne se distingue pas d'un qui n'a pas eu lieu, et le bloc suivant n'a aucun moyen de savoir si quelqu'un l'a fait.",
+        "UX-30.2": "Si celui qui a regardé était un modèle et non une personne, la trace le dit au début et non à la fin, parce que ça change comment se lit tout ce qui suit. Une revue qui ne déclare pas qui l'a faite se lit comme si une personne l'avait faite.",
+        "UX-30.3": "Ce que le regard laisse écrit est un verdict — ça accompagne ou ça n'accompagne pas — et il nomme l'écran et la partie qui n'accompagne pas. Un paragraphe qui dit que tout a l'air bien satisfait la forme et ne rapporte rien, ce qui est le même piège que CQ-22.4 décrit pour les inventaires.",
+        "UX-30.4": "Le critère que la méthode suggère est la proportion dorée dans la distribution des éléments et la magnitude de chaque élément selon son importance visuelle, et il est publié EN TANT QUE suggestion : le projet peut déclarer un autre critère ou aucun, et s'écarter du suggéré n'est pas une trouvaille. Une suggestion rapportée comme une exigence transforme un critère de dessin en une barrière que personne ne peut défendre."
       },
       "face_titles": {
         "CQ-19.1": "Le dénominateur",
@@ -704,11 +768,19 @@
         "CQ-25.2": "Le calendrier qui a tourné",
         "CQ-25.3": "Les deux directions",
         "CQ-25.4": "N'avoir pas pu regarder",
+        "CQ-26.1": "La coupe",
+        "CQ-26.2": "La superposition",
+        "CQ-26.3": "Le minimum, c'est le projet qui le déclare",
+        "CQ-26.4": "Les mesures où elle a tourné",
         "UX-29.1": "La liste fermée",
         "UX-29.2": "La question ouverte",
         "UX-29.3": "La conception se discute aussi",
         "UX-29.4": "L'inférence déclarée",
-        "UX-29.5": "Celui qui demande peut en savoir plus que l'agent"
+        "UX-29.5": "Celui qui demande peut en savoir plus que l'agent",
+        "UX-30.1": "Le regard reste écrit",
+        "UX-30.2": "Qui a regardé se dit en haut",
+        "UX-30.3": "Le verdict nomme ce qui n'accompagne pas",
+        "UX-30.4": "Le critère est suggéré, et on dit qu'il l'est"
       }
     },
     "de": {
@@ -774,6 +846,7 @@
         "CQ-23": "Ein Urteil gilt durch das Wo, das Wann und das Wohin-geschrieben: über dem Baum, der bleibt, nach der letzten Änderung, die das betrifft, was es misst, über Artefakten dieser Arbeit, und mit seiner Ausgabe an einem Ort, der den Lauf überlebt. Ein Grün, das diese vier Dinge nicht sagen kann, ist kein altes Grün: es ist das Grün von etwas anderem.",
         "CQ-24": "Ein Register beantwortet die Frage, für die es existiert, über seine ganze Strecke: die Felder, mit denen diese Frage beantwortet wird, schreibt der Weg, der die Tatsache erzeugt, und die Strecke, die außerhalb seiner Reichweite blieb, wird als außerhalb der Reichweite gemeldet und niemals als Null.",
         "CQ-25": "Jede Behauptung darüber, was ein System veröffentlicht, wird gegen DAS AUSGELIEFERTE geprüft, über das Netz, und nicht gegen das Repository. Eine Prüfung, die nur den Baum liest, kann sie in keiner der beiden Richtungen feststellen: etwas Committetes kann den Leser nie erreichen, und etwas, das niemand committet hat, kann ihn erreichen.",
+        "CQ-26": "Was gezeichnet wurde, wird an seiner aufgelösten Geometrie geprüft — wo jede Box gelandet ist und wie groß sie ist — und nicht am Elementbaum: kein interaktives Element abgeschnitten, keines über einem anderen, und kein Text und kein Berührungsziel unter dem Minimum, das das Projekt erklärt hat, in jedem der Bildschirmmaße, die es erklärt hat. Ein Bildschirm, dessen Elemente alle vorhanden und gut beschriftet sind, kann unbenutzbar sein, weil jede Box dort gelandet ist, wo sie gelandet ist.",
         "UX-01": "Jede Menügruppe wird mit einer Arbeit des Nutzers benannt (in seinem Wortschatz, mit dem Glossar des Projekts), niemals mit einem technischen Modul oder einer Datenentität.",
         "UX-02": "Jede Funktionalität hat genau ein kanonisches Zuhause. Dient sie zwei Gruppen, wird ein Zuhause gewählt und aus der anderen verlinkt; der Eintrag wird nicht dupliziert.",
         "UX-03": "Es gibt keine Waisen: jede erklärte Funktionalität ist vom Einstiegsbildschirm aus in nicht mehr als drei Schritten erreichbar.",
@@ -802,7 +875,8 @@
         "UX-26": "Zustände werden nicht nur durch Farbe mitgeteilt; jedes informative Bild hat Alternativtext; die Texte sind bei normaler Größe ohne Zoom lesbar.",
         "UX-27": "Jeder offene Punkt, der eine Bildschirmseite berührt, liefert den echten Screenshot der Testumgebung, und der Eigentümer sieht ihn an, bevor geschlossen wird. Der Screenshot ist weder optional noch ein Mockup.",
         "UX-28": "Wenn der Agent eine Entscheidung des Eigentümers braucht, kommt die Frage mit ihren vier Teilen und in dieser Reihenfolge: die Daten, die sie nötig machen, aufgelistet; ein Absatz von höchstens fünf Zeilen, der sie verbindet und die Frage sichtbar macht; die Frage mit ihren möglichen Antworten durchnummeriert; und die Empfehlung des Agenten. Und in der technischen Tiefe, die das Projekt erklärt hat. Eine lose Frage überlässt dem Eigentümer die Arbeit, zu rekonstruieren, warum sie ihm gestellt wird.",
-        "UX-29": "Wenn der Agent nicht zwischen Wegen wählen muss, die es schon gibt, sondern **herausfinden** muss — was dem Benutzer dient, oder welche Form der Entwurf annehmen muss —, kommt die Frage offen: ohne geschlossene Liste von Antworten, indem sie benennt, was man noch nicht weiß, und dazu einlädt, darüber zu sprechen, was für die Benutzer der Anwendung das Beste ist. Die Liste würde der schreiben, der es noch nicht weiß, und die Antwort, die niemand genannt hat, kommt nie an. UX-28 regelt die Frage, die entscheidet; diese regelt die, die herausfindet, und im Zweifel zwischen beiden ist die Frage eine, die herausfindet."
+        "UX-29": "Wenn der Agent nicht zwischen Wegen wählen muss, die es schon gibt, sondern **herausfinden** muss — was dem Benutzer dient, oder welche Form der Entwurf annehmen muss —, kommt die Frage offen: ohne geschlossene Liste von Antworten, indem sie benennt, was man noch nicht weiß, und dazu einlädt, darüber zu sprechen, was für die Benutzer der Anwendung das Beste ist. Die Liste würde der schreiben, der es noch nicht weiß, und die Antwort, die niemand genannt hat, kommt nie an. UX-28 regelt die Frage, die entscheidet; diese regelt die, die herausfindet, und im Zweifel zwischen beiden ist die Frage eine, die herausfindet.",
+        "UX-30": "Von der Aufnahme, die UX-27 verlangt, bleibt ein **schriftlicher Nachweis**: wer angesehen hat, in welchen Bildschirmmaßen, an welchem Datum und was er gesagt hat — und was er gesagt hat, ist ein Urteil, das benennt, was nicht mitträgt, und kein Lobabsatz. Das Kriterium, das die Methode für den Blick auf die Verteilung **vorschlägt**, ist der goldene Schnitt, und dass die Größe jedes Elements seiner visuellen Bedeutung folgt; es ist ein Vorschlag und keine Forderung, also ist ein Abweichen davon kein Befund. Niemand kann prüfen, ob ein Urteil richtig war: geprüft wird, dass das Urteil **existiert**, mit seinem Verfasser und seinem Datum, denn ein Blick, der nicht schriftlich blieb, ist von einem nicht zu unterscheiden, der nie geschah."
       },
       "faces": {
         "CQ-19.1": "Jede Messung, die eine Menge durchläuft, erklärt neben der Zahl der durchlaufenen Elemente auch, wie viele sie zu durchlaufen erwartete, und scheitert geschlossen, wenn sie weniger durchlief. Es genügt nicht, die Null, die „es gibt keine\" heißt, von der Null zu unterscheiden, die „ich konnte nicht hinsehen\" heißt: zu unterscheiden ist das „weniger, weil ich nicht alles angesehen habe\", und das ist dasjenige, das sich wie Gesundheit liest.",
@@ -828,11 +902,19 @@
         "CQ-25.2": "Er läuft nach Kalender und nicht nur bei einem Commit, denn was die ausliefernde Seite hinzufügt oder wegnimmt, ändert sich ohne Commit. Der letzte Lauf trägt sein Datum, und ein fehlender oder alter Lauf ist rot.",
         "CQ-25.3": "Der Abgleich läuft in beide Richtungen: etwas Committetes, das nie ankommt, fällt, und eine erklärte Injektion, die nicht mehr da ist, fällt ebenso.",
         "CQ-25.4": "Nicht haben nachsehen können ist rot und niemals grün. Es ist CQ-19.1, angewandt auf diesen Abgleich, hier benannt, weil \"die Adresse hat nicht geantwortet\" sich wie \"es wurde nichts hinzugefügt\" liest.",
+        "CQ-26.1": "Kein interaktives Element, und kein Text, den man lesen muss, um es zu benutzen, wird vom Bildschirmrand oder von einem Container abgeschnitten, der verbirgt, was übersteht. Was berichtet wird, trägt das Bildschirmmaß, in dem es auftrat, denn derselbe Entwurf passt in einer Breite und schneidet in einer anderen ab.",
+        "CQ-26.2": "Kein interaktives Element wird von einem anderen oder von einer Schicht verdeckt, die man nicht schließen kann. Zwei Boxen, die sich überlagern, sind kein ästhetischer Fehler: sie sind eine Handlung, die nicht ausgeführt werden kann, und sie sehen für jede Prüfung, die den Elementbaum liest, genauso aus wie ein gesunder Bildschirm.",
+        "CQ-26.3": "Die Mindestgröße des sichtbaren Textes und die der Fläche, die man treffen muss, erklärt das Projekt, unter den Namen, die die Daten erklären, und die Methode erfindet keine davon. Nicht erklärt werden sie als nicht erklärter Schwellenwert berichtet — niemand hat sie angesehen — und niemals als erfüllt.",
+        "CQ-26.4": "Die Prüfung läuft in jedem der Bildschirmmaße, die das Projekt erklärt hat, und sagt, wie viele sie durchlaufen hat, neben wie vielen sie zu durchlaufen erwartete; ein Maß, das nicht gezeichnet werden konnte, ist rot und niemals grün. Das ist CQ-19.1 auf diese Prüfung angewandt, hier benannt, weil „ich konnte diesen Bildschirm nicht zeichnen\" sich genauso liest wie „dieser Bildschirm ist in Ordnung\".",
         "UX-29.1": "Eine Frage, die herausfindet, kommt nicht mit ihren möglichen Antworten durchnummeriert, denn die Liste schreibt der, der es noch nicht weiß, und die Antwort, die niemand genannt hat, kommt nie an.",
         "UX-29.2": "Sie kommt, indem sie benennt, was man nicht weiß und warum man es wissen muss, eine Sache auf einmal, und sie lädt dazu ein, darüber zu sprechen, was für die Benutzer der Anwendung das Beste ist.",
         "UX-29.3": "Der Entwurf hat seinen Raum für nicht aufgezählte Rede vor jeder Option: die Form dessen, was gebaut werden soll, wird besprochen und nicht aus einer Liste gewählt.",
         "UX-29.4": "Bevor der Agent eine Entwurfsregel, die der Entwurf nicht ausspricht, mit seinem eigenen Urteil auffüllt, erklärt er, was er schließen will und woher er es nimmt, damit der, der bestellt, es korrigieren kann, bevor darauf gebaut wird.",
-        "UX-29.5": "Die Erhebung des Entwurfs ist intensiv und fragt direkt, ob der Bestellende eigene Entwurfsregeln auf niedriger Ebene hat; wenn er sie hat, werden sie als gegeben aufgeschrieben und nicht gegen das Urteil des Agenten diskutiert, denn der Agent kann nicht wissen, was er nicht weiß."
+        "UX-29.5": "Die Erhebung des Entwurfs ist intensiv und fragt direkt, ob der Bestellende eigene Entwurfsregeln auf niedriger Ebene hat; wenn er sie hat, werden sie als gegeben aufgeschrieben und nicht gegen das Urteil des Agenten diskutiert, denn der Agent kann nicht wissen, was er nicht weiß.",
+        "UX-30.1": "Von den Bildschirmen, die ein Block berührt, bleibt ein schriftlicher Nachweis, wer angesehen hat, in welchen Bildschirmmaßen, an welchem Datum und was er gesagt hat. Ein Blick, der nicht schriftlich blieb, ist von einem nicht zu unterscheiden, der nie geschah, und der nächste Block hat keine Möglichkeit zu wissen, ob ihn jemand getan hat.",
+        "UX-30.2": "War der, der angesehen hat, ein Modell und kein Mensch, sagt der Nachweis es am Anfang und nicht am Ende, denn es ändert, wie alles Folgende gelesen wird. Eine Durchsicht, die nicht erklärt, wer sie gemacht hat, liest sich, als hätte sie ein Mensch gemacht.",
+        "UX-30.3": "Was der Blick schriftlich hinterlässt, ist ein Urteil — es trägt mit oder es trägt nicht mit — und es benennt den Bildschirm und den Teil, der nicht mitträgt. Ein Absatz, der sagt, dass alles gut aussieht, erfüllt die Form und berichtet nichts, was dieselbe Falle ist, die CQ-22.4 für Inventare beschreibt.",
+        "UX-30.4": "Das Kriterium, das die Methode vorschlägt, ist der goldene Schnitt in der Verteilung der Elemente und die Größe jedes Elements entsprechend seiner visuellen Bedeutung, und es wird ALS Vorschlag veröffentlicht: das Projekt kann ein anderes Kriterium oder keines erklären, und vom vorgeschlagenen abzuweichen ist kein Befund. Ein Vorschlag, der als Forderung berichtet wird, macht aus einem Entwurfskriterium eine Compuerta, die niemand verteidigen kann."
       },
       "face_titles": {
         "CQ-19.1": "Der Nenner",
@@ -858,11 +940,19 @@
         "CQ-25.2": "Der Kalender, der gelaufen ist",
         "CQ-25.3": "Die beiden Richtungen",
         "CQ-25.4": "Nicht haben nachsehen können",
+        "CQ-26.1": "Der Schnitt",
+        "CQ-26.2": "Die Überlagerung",
+        "CQ-26.3": "Das Minimum erklärt das Projekt",
+        "CQ-26.4": "Die Maße, in denen sie lief",
         "UX-29.1": "Die geschlossene Liste",
         "UX-29.2": "Die offene Frage",
         "UX-29.3": "Auch der Entwurf wird besprochen",
         "UX-29.4": "Die erklärte Schlussfolgerung",
-        "UX-29.5": "Wer bestellt, kann mehr wissen als der Agent"
+        "UX-29.5": "Wer bestellt, kann mehr wissen als der Agent",
+        "UX-30.1": "Der Blick bleibt schriftlich",
+        "UX-30.2": "Wer angesehen hat, wird oben gesagt",
+        "UX-30.3": "Das Urteil benennt, was nicht mitträgt",
+        "UX-30.4": "Das Kriterium ist vorgeschlagen, und das wird gesagt"
       }
     },
     "it": {
@@ -928,6 +1018,7 @@
         "CQ-23": "Un verdetto vale per dove ha corso, quando ha corso e dove è rimasto scritto: sull'albero che resta, dopo l'ultimo cambio che tocca quello che misura, su artefatti di questo lavoro, e con la sua uscita in un posto che sopravvive alla corsa. Un verde che non può dire quelle quattro cose non è un verde vecchio: è il verde di un'altra cosa.",
         "CQ-24": "Un registro risponde alla domanda per cui esiste, su tutto il suo percorso: i campi con cui si risponde a quella domanda li scrive il cammino che produce il fatto, e il tratto che è rimasto fuori dalla sua portata si riporta come fuori portata e mai come zero.",
         "CQ-25": "Ogni affermazione su quello che un sistema pubblica si verifica contro QUELLO CHE VIENE SERVITO, per rete, e non contro il repository. Una verifica che legge soltanto l'albero non la può stabilire in nessuna delle due direzioni: qualcosa di committato può non arrivare mai al lettore, e qualcosa che nessuno ha committato può arrivargli.",
+        "CQ-26": "Quello che è stato disegnato si verifica sulla sua geometria risolta — dove è finita ogni scatola e quanto misura — e non sull'albero degli elementi: nessun elemento interattivo tagliato, nessuno sovrapposto a un altro, e nessun testo né area di tocco sotto il minimo che il progetto ha dichiarato, in ognuna delle misure di schermo che ha dichiarato. Uno schermo con tutti i suoi elementi presenti e ben etichettati può essere inusabile per dove è finita ogni scatola.",
         "UX-01": "Ogni gruppo del menu si nomina con un lavoro dell'utente (nel suo vocabolario, con il glossario del progetto), mai con un modulo tecnico né con un'entità di dati.",
         "UX-02": "Ogni funzionalità ha esattamente una casa canonica. Se serve a due gruppi, si sceglie una casa e dall'altra si collega; la voce non si duplica.",
         "UX-03": "Non ci sono orfane: ogni funzionalità dichiarata è raggiungibile dalla schermata d'ingresso in non più di tre passi.",
@@ -956,7 +1047,8 @@
         "UX-26": "Gli stati non si comunicano solo con il colore; ogni immagine informativa ha testo alternativo; i testi si leggono a dimensione normale senza zoom.",
         "UX-27": "Ogni pendenza che tocca una schermata consegna la cattura reale dell'ambiente di prova, e il proprietario la guarda prima di chiudere. La cattura non è opzionale né è una bozza.",
         "UX-28": "Quando l'agente ha bisogno di una decisione del proprietario, la domanda arriva con le sue quattro parti e in questo ordine: i dati che la rendono necessaria, elencati; un paragrafo di non più di cinque righe che li colleghi e lasci vedere l'interrogativo; la domanda con le sue possibili risposte numerate; e la raccomandazione dell'agente. E alla profondità tecnica che il progetto ha dichiarato. Una domanda sciolta lascia al proprietario il lavoro di ricostruire perché gliela fanno.",
-        "UX-29": "Quando quello di cui l'agente ha bisogno non è scegliere fra strade che esistono già ma **scoprire** — cosa serve all'utente, o che forma deve prendere la progettazione —, la domanda arriva aperta: senza lista chiusa di risposte, nominando quello che ancora non si sa e invitando a conversare su quello che è meglio per gli utenti dell'applicazione. La lista la scriverebbe chi ancora non sa, e la risposta che nessuno ha nominato non entra mai. UX-28 regge la domanda che decide; questa regge quella che scopre, e nel dubbio fra le due la domanda è di quelle che scoprono."
+        "UX-29": "Quando quello di cui l'agente ha bisogno non è scegliere fra strade che esistono già ma **scoprire** — cosa serve all'utente, o che forma deve prendere la progettazione —, la domanda arriva aperta: senza lista chiusa di risposte, nominando quello che ancora non si sa e invitando a conversare su quello che è meglio per gli utenti dell'applicazione. La lista la scriverebbe chi ancora non sa, e la risposta che nessuno ha nominato non entra mai. UX-28 regge la domanda che decide; questa regge quella che scopre, e nel dubbio fra le due la domanda è di quelle che scoprono.",
+        "UX-30": "Della cattura che UX-27 esige resta una **constatazione scritta**: chi ha guardato, in che misure di schermo, in che data e che cosa ha detto — e quello che ha detto è un verdetto che nomina quello che non accompagna, non un paragrafo di elogio. Il criterio che il metodo **suggerisce** per guardare la distribuzione è la proporzione aurea, e che la magnitudine di ogni elemento accompagni la sua importanza visiva; è un suggerimento e non un'esigenza, quindi allontanarsene non è un rilievo. Nessuno può verificare che un giudizio sia azzeccato: quello che si verifica è che il giudizio **esista**, con il suo autore e la sua data, perché uno sguardo che non è restato scritto non si distingue da uno che non è avvenuto."
       },
       "faces": {
         "CQ-19.1": "Ogni misurazione che percorre un insieme dichiara quanti elementi si aspettava di percorrere accanto a quanti ne ha percorsi, e falla chiuso quando ne ha percorsi meno. Non basta distinguere lo zero che è \"non ce n'è\" dallo zero che è \"non ho potuto guardare\": va distinto il \"meno perché non ho guardato tutto\", che è quello che si legge come la salute.",
@@ -982,11 +1074,19 @@
         "CQ-25.2": "Gira con calendario e non soltanto con un commit, perché quello che il lato che serve aggiunge o toglie cambia senza un commit. L'ultima corsa porta la sua data, e una corsa assente o vecchia è rossa.",
         "CQ-25.3": "Il contrasto gira nei due sensi: cade qualcosa di committato che non arriva, e cade anche un'iniezione dichiarata che ha smesso di esserci.",
         "CQ-25.4": "Non aver potuto guardare è rosso e mai verde. È CQ-19.1 applicata a questo contrasto, nominata qui perché \"l'indirizzo non ha risposto\" si legge come \"non è stato aggiunto nulla\".",
+        "CQ-26.1": "Nessun elemento interattivo, e nessun testo che si debba leggere per usarlo, resta tagliato dal bordo dello schermo né da un contenitore che nasconde quello che sborda. Quello che si riporta porta la misura di schermo in cui è apparso, perché lo stesso disegno entra a una larghezza e si taglia a un'altra.",
+        "CQ-26.2": "Nessun elemento interattivo resta coperto da un altro né da uno strato che non si può chiudere. Due scatole che si pestano non sono un difetto estetico: sono un'azione che non si può eseguire, e si vedono come uno schermo sano per qualsiasi verifica che legga l'albero degli elementi.",
+        "CQ-26.3": "La dimensione minima del testo visibile e quella dell'area da centrare le dichiara il progetto, con i nomi che il dato dichiara, e il metodo non ne inventa nessuna. Senza dichiarare si riportano come soglia non dichiarata — nessuno le ha guardate — e mai come adempiute.",
+        "CQ-26.4": "La verifica gira in ognuna delle misure di schermo che il progetto ha dichiarato e dice quante ne ha percorse accanto a quante si aspettava di percorrerne; una misura che non si è potuta disegnare è rossa e mai verde. È CQ-19.1 applicata a questa verifica, nominata qui perché «non ho potuto disegnare quello schermo» si legge come «quello schermo va bene».",
         "UX-29.1": "Una domanda che scopre non arriva con le sue possibili risposte numerate, perché la lista la scrive chi ancora non sa e la risposta che nessuno ha nominato non entra mai.",
         "UX-29.2": "Arriva nominando quello che non si sa e perché serve saperlo, una cosa alla volta, e invita a conversare su quello che è meglio per gli utenti dell'applicazione.",
         "UX-29.3": "La progettazione ha il suo spazio di chiacchiera non enumerata prima di qualsiasi opzione: la forma di quello che si va a costruire si conversa e non si sceglie da una lista.",
         "UX-29.4": "Prima di completare con il suo criterio una regola di progettazione che la progettazione non dice, l'agente dichiara cosa va a inferire e da dove lo prende, perché chi chiede possa correggerlo prima che si costruisca con quello.",
-        "UX-29.5": "Il rilevamento della progettazione è intenso e chiede in faccia se chi chiede ha regole di progettazione di basso livello proprie; se le ha, si scrivono come date e non si discutono contro il criterio dell'agente, perché l'agente non può sapere qual è quello che non sa."
+        "UX-29.5": "Il rilevamento della progettazione è intenso e chiede in faccia se chi chiede ha regole di progettazione di basso livello proprie; se le ha, si scrivono come date e non si discutono contro il criterio dell'agente, perché l'agente non può sapere qual è quello che non sa.",
+        "UX-30.1": "Degli schermi che un blocco tocca resta una constatazione scritta di chi ha guardato, in che misure di schermo, in che data e che cosa ha detto. Uno sguardo che non è restato scritto non si distingue da uno che non è avvenuto, e il blocco seguente non ha modo di sapere se qualcuno l'ha fatto.",
+        "UX-30.2": "Se chi ha guardato è stato un modello e non una persona, la constatazione lo dice all'inizio e non alla fine, perché cambia come si legge tutto quello che viene dopo. Una revisione che non dichiara chi l'ha fatta si legge come se l'avesse fatta una persona.",
+        "UX-30.3": "Quello che lo sguardo lascia scritto è un verdetto — accompagna o non accompagna — e nomina lo schermo e la parte che non accompagna. Un paragrafo che dice che tutto si vede bene adempie la forma e non riporta niente, che è la stessa trappola che CQ-22.4 descrive per gli inventari.",
+        "UX-30.4": "Il criterio che il metodo suggerisce è la proporzione aurea nella distribuzione degli elementi e la magnitudine di ogni elemento secondo la sua importanza visiva, e si pubblica COME suggerimento: il progetto può dichiarare un altro criterio o nessuno, e allontanarsi da quello suggerito non è un rilievo. Un suggerimento riportato come esigenza trasforma un criterio di disegno in una compuerta che nessuno può difendere."
       },
       "face_titles": {
         "CQ-19.1": "Il denominatore",
@@ -1012,11 +1112,19 @@
         "CQ-25.2": "Il calendario che ha girato",
         "CQ-25.3": "Le due direzioni",
         "CQ-25.4": "Non aver potuto guardare",
+        "CQ-26.1": "Il taglio",
+        "CQ-26.2": "La sovrapposizione",
+        "CQ-26.3": "Il minimo lo dichiara il progetto",
+        "CQ-26.4": "Le misure in cui ha girato",
         "UX-29.1": "La lista chiusa",
         "UX-29.2": "La domanda aperta",
         "UX-29.3": "Anche la progettazione si conversa",
         "UX-29.4": "L'inferenza dichiarata",
-        "UX-29.5": "Chi chiede può sapere più dell'agente"
+        "UX-29.5": "Chi chiede può sapere più dell'agente",
+        "UX-30.1": "Lo sguardo resta scritto",
+        "UX-30.2": "Chi ha guardato si dice in cima",
+        "UX-30.3": "Il verdetto nomina quello che non accompagna",
+        "UX-30.4": "Il criterio è suggerito, e si dice che lo è"
       }
     },
     "ja": {
@@ -1082,6 +1190,7 @@
         "CQ-23": "一つの判定は、どこで走ったか、いつ走ったか、どこに書き残されたかで価値を持つ。残る木の上で、それが測るものに影響する最後の変更のあとで、この仕事の成果物の上で、そして走行を生き延びる場所に出力を置いて。この四つを言えない緑は古い緑ではない。別のものの緑である。",
         "CQ-24": "一つの記録簿は、それが存在する理由である問いに、その行程のすべてについて答える。その問いに答えるための欄は、事実を生み出す経路が書く。そして届かなかった区間は、届かなかったと報告され、決してゼロとしては報告されない。",
         "CQ-25": "システムが公開しているものについての主張は、リポジトリに対してではなく、配信されているものに対して、ネットワーク越しに検証する。木だけを読む検査では、どちらの向きについても成立させられない。commit されたものが読者に一度も届かないこともあり、誰も commit していないものが読者に届くこともある。",
+        "CQ-26": "描かれたものは、要素の木ではなく、**解決済みの幾何**——各ボックスがどこに着地し、どれだけの大きさか——によって検証する。切り落とされた対話要素がないこと、他に重なった要素がないこと、そしてプロジェクトが宣言した最小値を下回るテキストもタップ領域もないこと、宣言した画面寸法のそれぞれにおいて。要素がすべて存在し、きちんとラベル付けされた画面でも、各ボックスの着地先のせいで使えないことがある。",
         "UX-01": "メニューの各グループはユーザーの仕事で名付けられる（その人の語彙で、プロジェクトの用語集を用いて）。技術的なモジュールでもデータのエンティティでも決してない。",
         "UX-02": "各機能はちょうど一つの正規の家を持つ。二つのグループに役立つなら、一つの家を選び、もう一方からはリンクする。入口は複製しない。",
         "UX-03": "孤児はない。宣言されたすべての機能は入口画面から三ステップ以内で到達可能である。",
@@ -1110,7 +1219,8 @@
         "UX-26": "状態は色だけで伝わらない。情報を持つ画像はすべて代替テキストを持ち、テキストはズームなしで通常のサイズで読める。",
         "UX-27": "画面に触れる各ペンディングはテスト環境の実際のスクリーンショットを提出し、所有者は閉じる前にそれを見る。スクリーンショットは任意でもなく、モックアップでもない。",
         "UX-28": "エージェントが所有者の決定を必要とするとき、問いは四つの部分を伴い、この順で届く。それを必要にしているデータを列挙して。それらをつないで問いが見えるようにする五行以内の段落。取りうる答えに番号を振った問いそのもの。そしてエージェントの推奨。そしてプロジェクトが宣言した技術的な深さで。裸の問いは、なぜそれを尋ねられているのかを再構成する仕事を所有者に残す。",
-        "UX-29": "エージェントが必要としているのが、すでにある道の中から選ぶことではなく**見つけ出す**こと——利用者に何が役立つのか、設計がどんな形を取るべきか——であるとき、問いは開いて届く。閉じた答えの一覧を伴わず、まだ分かっていないことを名指し、アプリケーションの利用者にとって何が最善かを一緒に話すよう誘う。一覧を書くのはまだ分かっていない者であり、誰も名指さなかった答えは決して届かない。UX-28 は決める問いを司り、これは見つけ出す問いを司る。二つのうちどちらか迷うときは、その問いは見つけ出す側のものである。"
+        "UX-29": "エージェントが必要としているのが、すでにある道の中から選ぶことではなく**見つけ出す**こと——利用者に何が役立つのか、設計がどんな形を取るべきか——であるとき、問いは開いて届く。閉じた答えの一覧を伴わず、まだ分かっていないことを名指し、アプリケーションの利用者にとって何が最善かを一緒に話すよう誘う。一覧を書くのはまだ分かっていない者であり、誰も名指さなかった答えは決して届かない。UX-28 は決める問いを司り、これは見つけ出す問いを司る。二つのうちどちらか迷うときは、その問いは見つけ出す側のものである。",
+        "UX-30": "UX-27 が要求する取得については**書かれた記録**が残る。誰が見たか、どの画面寸法で、どの日付で、何と言ったか——そして言ったことは、伴っていないものを名指す評決であり、称賛の段落ではない。配置を見るために方法が**提案する**基準は黄金比であり、各要素の大きさがその視覚的重要度に伴うことである。これは提案であって要求ではないので、そこから離れることは指摘ではない。判断が当たっていたことは誰も検証できない。検証されるのは、判断が**存在する**こと、その著者と日付とともに存在することである。書かれずに終わった眼差しは、起こらなかった眼差しと見分けがつかない。"
       },
       "faces": {
         "CQ-19.1": "集合を走査するすべての測定は、走査した数の横に、走査する予定だった要素の数を宣言し、より少なく走査したときは閉じて失敗する。「無い」という意味のゼロと「見ることができなかった」という意味のゼロを区別するだけでは足りない。区別すべきは「全部を見なかったから少ない」であり、それが健全と同じに読める値である。",
@@ -1136,11 +1246,19 @@
         "CQ-25.2": "commit のときだけでなく暦で走る。配信する側が加えるものも取り去るものも、commit なしで変わるからである。最後の走行は日付を携え、欠けている走行や古い走行は赤である。",
         "CQ-25.3": "対照は両方の向きに走る。commit されたのに届かないものは落ち、宣言された注入がもう無くなっていてもやはり落ちる。",
         "CQ-25.4": "見られなかったことは赤であり、決して緑ではない。これはこの対照に適用した CQ-19.1 であり、「宛先が答えなかった」が「何も加わっていない」と読まれるので、ここで名を挙げておく。",
+        "CQ-26.1": "いかなる対話要素も、またそれを使うために読まねばならないいかなるテキストも、画面の縁によって、あるいははみ出したものを隠す容器によって切られない。報告されるものは、それが現れた画面寸法を伴う。同じ設計がある幅には収まり、別の幅では切れるからである。",
+        "CQ-26.2": "いかなる対話要素も、他の要素によって、あるいは閉じられない層によって覆われない。踏み合う二つのボックスは美的な欠陥ではない。実行できない操作であり、要素の木を読むどんな検証にとっても健全な画面とまったく同じに見える。",
+        "CQ-26.3": "見えるテキストの最小寸法と、当てなければならない領域の最小寸法は、データが宣言する名前で、プロジェクトが宣言する。方法はどちらも発明しない。宣言がなければ未宣言のしきい値として——誰も見ていない——報告され、けっして充足としては報告されない。",
+        "CQ-26.4": "検証はプロジェクトが宣言した画面寸法のそれぞれで走り、いくつを巡回する見込みだったかの隣にいくつを巡回したかを言う。描けなかった寸法は赤であり、けっして緑ではない。これはこの検証に適用した CQ-19.1 であり、ここで名指すのは「その画面を描けなかった」が「その画面は問題ない」と同じに読まれるからである。",
         "UX-29.1": "見つけ出す問いは、取りうる答えに番号を振って届かない。一覧を書くのはまだ分かっていない者であり、誰も名指さなかった答えは決して届かないからである。",
         "UX-29.2": "何が分かっていないのか、なぜそれを知る必要があるのかを名指し、一度に一つだけ、アプリケーションの利用者にとって何が最善かを一緒に話すよう誘って届く。",
         "UX-29.3": "設計には、どんな選択肢よりも先に、番号を振らない会話の場がある。これから造るものの形は会話されるのであって、一覧から選ばれるのではない。",
         "UX-29.4": "設計が言っていない低水準の設計規則を自分の判断で埋める前に、エージェントは何を推論しようとしているのか、それをどこから取っているのかを宣言する。頼んだ人が、それで造られる前に直せるようにするためである。",
-        "UX-29.5": "設計の聴き取りは濃密であり、頼む人が自分の低水準の設計規則を持っているかを正面から訊く。持っているなら、それは与えられたものとして書き取られ、エージェントの判断と争わせない。エージェントは、自分が知らないことを知ることができないからである。"
+        "UX-29.5": "設計の聴き取りは濃密であり、頼む人が自分の低水準の設計規則を持っているかを正面から訊く。持っているなら、それは与えられたものとして書き取られ、エージェントの判断と争わせない。エージェントは、自分が知らないことを知ることができないからである。",
+        "UX-30.1": "あるブロックが触れる画面については、誰が見たか、どの画面寸法で、どの日付で、何と言ったかの書かれた記録が残る。書かれずに終わった眼差しは、起こらなかった眼差しと見分けがつかず、次のブロックには誰かがそれを行ったかを知る手立てがない。",
+        "UX-30.2": "見たのが人ではなくモデルであったなら、記録はそれを終わりではなく初めに言う。後に続くすべての読まれ方が変わるからである。誰が行ったかを宣言しないレビューは、人が行ったかのように読まれる。",
+        "UX-30.3": "眼差しが書き残すのは評決——伴っている、あるいは伴っていない——であり、画面と、伴っていない部分を名指す。すべてよく見えると言う段落は形を充たし、何も報告しない。CQ-22.4 が目録について述べている罠と同じである。",
+        "UX-30.4": "方法が提案する基準は、要素の配置における黄金比と、各要素の視覚的重要度に応じた大きさであり、それは**提案として**公開される。プロジェクトは別の基準を宣言してもよく、何も宣言しなくてもよい。提案されたものから離れることは指摘ではない。要求として報告された提案は、設計の基準を、誰も擁護できない compuerta に変えてしまう。"
       },
       "face_titles": {
         "CQ-19.1": "分母",
@@ -1166,11 +1284,19 @@
         "CQ-25.2": "走った暦",
         "CQ-25.3": "両方の向き",
         "CQ-25.4": "見られなかったこと",
+        "CQ-26.1": "切り落とし",
+        "CQ-26.2": "重なり",
+        "CQ-26.3": "最小値はプロジェクトが宣言する",
+        "CQ-26.4": "走った寸法",
         "UX-29.1": "閉じた一覧",
         "UX-29.2": "開いた問い",
         "UX-29.3": "設計も会話する",
         "UX-29.4": "宣言された推論",
-        "UX-29.5": "頼む人はエージェントより知っていることがある"
+        "UX-29.5": "頼む人はエージェントより知っていることがある",
+        "UX-30.1": "眼差しが書かれて残る",
+        "UX-30.2": "誰が見たかは上で言う",
+        "UX-30.3": "評決は伴っていないものを名指す",
+        "UX-30.4": "基準は提案であり、提案だと言う"
       }
     },
     "zh": {
@@ -1236,6 +1362,7 @@
         "CQ-23": "一个判定的分量，来自它在哪里跑、什么时候跑、写在了哪里：在留下来的那棵树上，在影响它所度量之物的最后一次改动之后，在这份工作自己的产出物上，并且它的输出落在一个能活过那趟运行的地方。说不出这四件事的绿，不是一个旧的绿：它是别的东西的绿。",
         "CQ-24": "一本记录册要回答它之所以存在的那个问题，并且要对它的整段行程都回答：用来回答那个问题的字段，由产生事实的那条路径来写；而落在它覆盖范围之外的那一段，要报告为范围之外，绝不报告为零。",
         "CQ-25": "凡是关于一个系统所公开之物的断言，都要对着所送达的东西、经由网络去核验，而不是对着仓库去核验。只读树的检查，在两个方向上都立不起这件事：已经 commit 的东西可能一次也到不了读者手里，而谁也没有 commit 的东西却可能到他手里。",
+        "CQ-26": "画出来的东西，要对着它**已解出的几何**去核验——每个盒子落在哪里、有多大——而不是对着元素树去核验：没有被切掉的交互元素，没有压在另一个上面的元素，也没有低于项目所声明的最小值的文字或点触区域，在它所声明的每一个屏幕尺寸上都如此。一个元素齐全、标注妥当的页面，也可能因为每个盒子落在了哪里而无法使用。",
         "UX-01": "菜单的每个分组都用一个用户的工作来命名（用他的词汇，用项目的术语表），绝不用技术模块或数据实体命名。",
         "UX-02": "每个功能恰好有一个归口。如果它服务两个分组，就选一个归口，从另一个链接过去；入口不复制。",
         "UX-03": "没有孤儿：每个声明的功能都能从入口页面在三步之内到达。",
@@ -1264,7 +1391,8 @@
         "UX-26": "状态不只靠颜色传达；每一张有信息量的图片都有替代文本；文本在正常字号下无需缩放即可阅读。",
         "UX-27": "每个触及页面的待办项都交付来自测试环境的真实截图，所有者在关闭之前看它。截图不是可选项，也不是一张效果图。",
         "UX-28": "当代理需要所有者做决定时，问题带着它的四个部分、按这个顺序到来：让它成为必要的数据，列举出来；不超过五行的一段话，把这些数据连起来并让问题显现；问题本身，可能的答案逐一编号；以及代理的推荐。并且用项目声明的技术深度来说。一个光秃秃的问题，把\"为什么要问我\"的重建工作留给了所有者。",
-        "UX-29": "当代理需要的不是在已经存在的几条路之间做选择，而是**弄清楚**——什么对用户有用，设计该取什么形状——时，问题以开放的方式到来：不带封闭的答案清单，点出还不知道的东西，并邀请一起谈什么对这个应用的用户最好。清单会由还不知道的那个人来写，而没有人点出过的那个答案永远不会到来。UX-28 管的是做决定的问题；这一条管的是弄清楚的问题，两者之间有疑问时，这个问题算是弄清楚的那一类。"
+        "UX-29": "当代理需要的不是在已经存在的几条路之间做选择，而是**弄清楚**——什么对用户有用，设计该取什么形状——时，问题以开放的方式到来：不带封闭的答案清单，点出还不知道的东西，并邀请一起谈什么对这个应用的用户最好。清单会由还不知道的那个人来写，而没有人点出过的那个答案永远不会到来。UX-28 管的是做决定的问题；这一条管的是弄清楚的问题，两者之间有疑问时，这个问题算是弄清楚的那一类。",
+        "UX-30": "对于 UX-27 所要求的截图，要留下**书面记录**：谁看了、在哪些屏幕尺寸上、在什么日期、说了什么——而所说的是一个点出哪里不相称的裁决，不是一段赞美。方法为看分布所**建议**的判据是黄金比例，以及每个元素的量级与它的视觉重要性相称；这是建议而不是要求，所以偏离它并不是一个发现。没有人能核验一个判断是否正确：被核验的是这个判断**存在**，带着它的作者和日期，因为一次没有写下来的注视，和一次没有发生过的注视无法区分。"
       },
       "faces": {
         "CQ-19.1": "每一次走遍集合的测量，都要在“走了多少”旁边声明“本来预期要走多少”，并且走得更少时以关闭的方式失败。只区分“没有”的那个零和“我看不到”的那个零还不够：要区分的是“因为我没看全所以少”，那一个读起来和健康一样。",
@@ -1290,11 +1418,19 @@
         "CQ-25.2": "它按日程跑，而不只是在一次 commit 上跑，因为送达那一侧加上去的和拿掉的东西，不需要一次 commit 就会变。最后一次运行要带着它的日期，而缺失的或过旧的运行是红的。",
         "CQ-25.3": "对照在两个方向上都跑：已经 commit 却到不了的东西要落下来，而一处已声明的注入如果不在了，同样要落下来。",
         "CQ-25.4": "没能看成是红的，而且永远不是绿的。这是把 CQ-19.1 应用到这次对照上，在这里点出它的名字，是因为「那个地址没有回答」会被读成「什么都没加上去」。",
+        "CQ-26.1": "没有任何交互元素，也没有任何为了使用它而必须读的文字，被屏幕边缘或者被一个隐藏溢出内容的容器切掉。所报告的东西带着它出现时的屏幕尺寸，因为同一个设计在一个宽度上装得下，在另一个宽度上就被切断。",
+        "CQ-26.2": "没有任何交互元素被另一个元素、或者被一个关不掉的图层盖住。两个互相压住的盒子不是审美缺陷：它是一个无法执行的操作，而对任何读元素树的核验来说，它看起来和一个健康的页面完全一样。",
+        "CQ-26.3": "可见文字的最小尺寸和必须点中的区域的最小尺寸，由项目用数据所声明的名字来声明，方法一个也不发明。没有声明时，它们被报告为未声明的阈值——没有人看过它们——而绝不报告为已满足。",
+        "CQ-26.4": "核验在项目所声明的每一个屏幕尺寸上运行，并在它预期要走多少个旁边说出它实际走了多少个；一个画不出来的尺寸是红的，绝不是绿的。这是把 CQ-19.1 应用到这项核验上，在这里点出来，是因为「我画不出那个页面」读起来和「那个页面没问题」一样。",
         "UX-29.1": "一个弄清楚的问题，不会带着可能的答案逐一编号到来，因为清单是由还不知道的那个人写的，而没有人点出过的答案永远不会到来。",
         "UX-29.2": "它到来时点出什么还不知道、为什么需要知道，一次只问一件事，并邀请一起谈什么对这个应用的用户最好。",
         "UX-29.3": "在任何选项之前，设计有它不编号的谈话空间：要造的东西是什么形状，是谈出来的，不是从清单里挑出来的。",
         "UX-29.4": "在用自己的判断补上设计没有说的低层设计规则之前，代理要声明它准备推断什么、从哪里得来，让提需求的人能在据此开工之前纪正它。",
-        "UX-29.5": "设计的调研要密集，并且正面去问：提需求的人是否有自己的低层设计规则。如果有，就把它们当作给定的写下来，不拿代理的判断去跟它们争，因为代理无法知道自己不知道什么。"
+        "UX-29.5": "设计的调研要密集，并且正面去问：提需求的人是否有自己的低层设计规则。如果有，就把它们当作给定的写下来，不拿代理的判断去跟它们争，因为代理无法知道自己不知道什么。",
+        "UX-30.1": "对于一个块所触及的页面，留下关于谁看了、在哪些屏幕尺寸上、在什么日期、说了什么的书面记录。一次没有写下来的注视，和一次没有发生过的注视无法区分，而下一个块没有办法知道是否有人做过它。",
+        "UX-30.2": "如果看的是一个模型而不是一个人，记录在开头就说，而不是在结尾说，因为这会改变后面所有内容被阅读的方式。一份不声明是谁做的审查，读起来就像是一个人做的。",
+        "UX-30.3": "注视留下的是一个裁决——相称或者不相称——并且点出是哪个页面、哪一部分不相称。一段说「一切看起来都好」的话满足了形式，却什么也没有报告，这和 CQ-22.4 为清单所描述的是同一个陷阱。",
+        "UX-30.4": "方法建议的判据是元素分布上的黄金比例，以及每个元素依其视觉重要性而定的量级，而它是**作为建议**发布的：项目可以声明另一个判据，也可以不声明任何判据，偏离被建议的那个并不是一个发现。一个被当作要求来报告的建议，会把一条设计判据变成谁也无法为之辩护的闸门。"
       },
       "face_titles": {
         "CQ-19.1": "分母",
@@ -1320,11 +1456,19 @@
         "CQ-25.2": "跑过的日程",
         "CQ-25.3": "两个方向",
         "CQ-25.4": "没能看成",
+        "CQ-26.1": "切掉",
+        "CQ-26.2": "重叠",
+        "CQ-26.3": "最小值由项目声明",
+        "CQ-26.4": "它跑过的尺寸",
         "UX-29.1": "封闭的清单",
         "UX-29.2": "开放的问题",
         "UX-29.3": "设计也要谈",
         "UX-29.4": "声明出来的推断",
-        "UX-29.5": "提需求的人可能比代理知道得多"
+        "UX-29.5": "提需求的人可能比代理知道得多",
+        "UX-30.1": "注视被写下来",
+        "UX-30.2": "谁看的，写在上面",
+        "UX-30.3": "裁决点出哪里不相称",
+        "UX-30.4": "判据是建议，而且要说它是建议"
       }
     }
   }

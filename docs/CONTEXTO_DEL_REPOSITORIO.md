@@ -1157,6 +1157,60 @@ método publicó la exigencia del inventario del código de terceros un lunes y 
 incumplió **dos veces** antes del viernes, una por un tercero que elegimos (D-093) y otra por uno
 que no elegimos (D-094), y las dos las encontró el método aplicándose a sí mismo.
 
+## La geometría de lo dibujado y la mirada declarada: `CQ-26` y `UX-30`
+
+D-097 (`PND-127`, `PND-128`), del mismo contraste que D-096 y del mismo día. El hueco estaba
+escrito desde el principio y nadie lo había visto porque hay que leer dos piezas juntas para verlo:
+`UX-27` exige la captura de cada pantalla, el dueño la mira antes de cerrar, y **ninguna regla del
+catálogo decía nada sobre lo que la captura muestra**. Medido el 2026-11-28 sobre el corpus
+publicado: de los once términos de la geometría buscados en el anexo —recortado, superpuesto,
+desborda, área táctil, tamaño mínimo, medida de pantalla y los demás— **cero apariciones de cada
+uno**, y de sus ocho equivalentes en el nivel de datos, cero también. `CQ-18` cubre la
+accesibilidad y el contraste de color, y lo hace **sobre el árbol de elementos**: hay un botón,
+tiene etiqueta, se alcanza con el teclado. Dónde cayó cada caja y cuánto mide no lo miraba nadie, y
+los defectos que un usuario ve primero son casi todos de ahí: un botón cortado por el borde, un
+modal que tapa el campo que hay que llenar, dos elementos que se pisan, un texto de cuatro píxeles
+—las cuatro cosas pasaban la escalera **completa** en verde—.
+
+**Entran de a par, y eso es la decisión y no un detalle de empaque.** Con una sola regla, o bloqueaba
+algo que nadie puede verificar, o avisaba sobre algo que sí se puede medir. `CQ-26` (Geometría,
+BLOQUEA, cuatro caras, peldaño 9) verifica lo dibujado por su **geometría resuelta** —dónde quedó
+cada caja y cuánto mide— en cada una de las medidas de pantalla que el proyecto declaró, y bloquea
+porque nada de eso necesita opinión. `UX-30` (AVISA, cuatro caras, peldaño 10, familia B5, al lado
+de `UX-27`) es la otra mitad: de la captura queda **constancia escrita** —quién miró, en qué
+medidas, en qué fecha y qué dijo— y lo que dijo es un veredicto que nombra lo que no acompaña, no un
+párrafo de elogio. El precedente de esa forma es propio y estaba en un solo lugar y por casualidad:
+`docs/REVISION_SEMANTICA_INTERFAZ.md` arranca diciendo que la revisión la hizo un modelo, y lo dice
+arriba porque cambia cómo se lee.
+
+**El criterio de la mirada es del dueño y entró sugerido**, que es lo que lo vuelve interesante como
+precedente. Sus palabras: *proporción áurea en la distribución de elementos*, *magnitud de acuerdo a
+la importancia visual del mismo*, y —la frase que define la regla— *sugerida, no obligatoria*. Vive
+en el adaptador como `layout_proportion`, con la misma forma que el límite de líneas por archivo de
+`CQ-03`: un valor que el anexo **propone** y que el proyecto puede cambiar o dejar sin declarar.
+Apartarse de él **no es un hallazgo**, y eso está escrito en el dato y en los ocho idiomas en vez de
+quedar en la prosa. Es el primer valor del nivel de datos publicado declarado como sugerencia.
+
+**Los otros tres umbrales los declara el dueño y el método no inventa ninguno**
+—`minimum_text_size`, `minimum_tap_target` y `screen_sizes`—, cada uno con su id propio por la
+razón que D-076 ya registró: una regla que dice «se declara como cualquier umbral» y no tiene id de
+umbral deja la ausencia de una clave significando dos cosas a la vez. Y **no se nombra ninguna
+herramienta**, que acá costaba más que en otras reglas: el conjunto de afuera propone por nombre
+propio un navegador de pruebas que mira las pantallas con visión, y habría sido la primera regla del
+método que nombra un producto (D-055).
+
+Dos cosas que este lote dejó medidas y que no eran parte del pedido. La primera: la cuenta de
+usabilidad cayó por primera vez en una **decena redonda** y la guarda de D-090 devolvió cuarenta y
+tres hallazgos sobre el árbol commiteado, ninguno real, porque el deletreo de una decena es el
+prefijo de todas sus compuestas y de los centenares que la contienen. Se arregló en la guarda
+**antes** de escribir el anexo, con sus rojos deliberados en las dos direcciones, y quedó en
+`PND-133`; y la exención que existía porque la cuenta de caras valía veintiocho dejó de saltear algo
+y se sacó, que es lo que la propia comprobación C exige. La segunda: al escribir la oración del
+tablero en los ocho idiomas apareció que en japonés y en chino **nunca** había recibido `UX-28` ni
+`UX-29`. Seis versiones decían más que dos; se completó en el mismo acto y quedó en `PND-134`. Es la
+tercera vez que una edición de los ocho idiomas se hizo en siete o en seis, y las tres las encontró
+una persona leyendo.
+
 ## Los prompts del curso son una versión didáctica declarada
 
 D-085 (`PND-094`), y fue el **primer** hallazgo con destino método que produjo el mecanismo que

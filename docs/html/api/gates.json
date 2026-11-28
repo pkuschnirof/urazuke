@@ -1,6 +1,6 @@
 {
   "what": "The mechanical definition of the gates of the Urazuke method, published as data. The method owns it; a tool consumes it. Whatever an installation cannot measure is reported as declared and not measured, never as green. And about the content hash, said plainly: a content hash is self-consistent, so whoever can edit a file can recompute it. It detects truncation, a bad merge and hand editing, which is exactly what its own note promises; it does not protect against an adversary who controls the host that served the file. The anchors that do not live on that host are the version ledger of each resource, which lives in the method repository and records the pair (version -> hash) append-only, and the transport security of the connection. There is no cryptographic signature: that is a written decision with its cost on the table, not an oversight.",
-  "catalog_version": "2026.10.19",
+  "catalog_version": "2026.10.20",
   "schema_version": 2,
   "content_hash": {
     "algo": "sha256",
@@ -32,19 +32,19 @@
       "license",
       "content_hash"
     ],
-    "value": "fee1b5793ccb7af3eaa682f44e220956da22a487d7c33af9cb3dbec3c75e8afc",
+    "value": "7fe36295cc3a0864c37e59a051cabd523007b7072b2c705c4f04b11000f731b1",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "2303bb3",
+  "git_commit": "3d465dd",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-28T23:15:16.240Z",
+  "generated_at": "2026-11-28T23:38:58.395Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "Apache-2.0",
   "counts": {
     "steps": 24,
     "stations": 8,
-    "rules": 54,
-    "faces": 28,
+    "rules": 56,
+    "faces": 36,
     "evaluators": 12
   },
   "languages": {
@@ -2095,11 +2095,11 @@
     "note": "A legacy system enters the Construction Loop at step 5, so from there the five anchors of Annex H rule exactly as they do in a new project (D-023 + D-043). The two prior inputs are recovered by self-discovery with a source mark, like every input of an earlier stage on this path."
   },
   "heuristics": {
-    "what": "The fifty-four rules of Annex H as data: 25 of code quality (CQ-01 to CQ-25) and 29 of usability (UX-01 to UX-29). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+    "what": "The fifty-six rules of Annex H as data: 26 of code quality (CQ-01 to CQ-26) and 30 of usability (UX-01 to UX-30). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
     "counts": {
-      "code_quality": 25,
-      "usability": 29,
-      "total": 54
+      "code_quality": 26,
+      "usability": 30,
+      "total": 56
     },
     "decisions": [
       "D-043",
@@ -2118,7 +2118,7 @@
     "groups": [
       {
         "id": "code_quality",
-        "range": "CQ-01..CQ-25",
+        "range": "CQ-01..CQ-26",
         "switch": {
           "lives_in": "the project configuration",
           "read_by": "the gate",
@@ -2128,7 +2128,7 @@
       },
       {
         "id": "usability",
-        "range": "UX-01..UX-29",
+        "range": "UX-01..UX-30",
         "switch": {
           "lives_in": "the project configuration",
           "read_by": "the gate",
@@ -2286,6 +2286,7 @@
         "UX-06",
         "UX-07",
         "UX-27",
+        "UX-30",
         "every manual case"
       ],
       "closes_blocks": false,
@@ -3442,6 +3443,94 @@
         ]
       },
       {
+        "id": "CQ-26",
+        "since_schema": 2,
+        "since_version": "2026.10.20",
+        "group": "code_quality",
+        "family": "geometry",
+        "instrument": [
+          "auto_gate",
+          "manual_case"
+        ],
+        "initial_severity": "blocks",
+        "timing": null,
+        "human_red": false,
+        "checker_declared_by": "adapter",
+        "applies_to": {
+          "declared_by": "project",
+          "value": null
+        },
+        "anchor": {
+          "steps": [
+            9
+          ],
+          "source": "annex"
+        },
+        "statement": {
+          "section": "4",
+          "row": "CQ-26",
+          "language": "en",
+          "text": "What was drawn is verified on its resolved geometry -- where every box ended up and how big it is -- and not on the element tree: no interactive element clipped, none overlapping another, and no text and no tap target below the minimum the project declared, in every one of the screen measures it declared. A screen with all its elements present and properly labelled can be unusable because of where each box ended up.",
+          "extracted": true,
+          "family_label": "Geometry",
+          "verification_label": "Gate + manual case"
+        },
+        "faces": [
+          {
+            "id": "CQ-26.1",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "4",
+              "row": "CQ-26.1",
+              "language": "en",
+              "text": "No interactive element, and no text you have to read in order to use it, is cut off by the edge of the screen or by a container that hides what does not fit. What is reported carries the screen measure it showed up in, because the same design fits at one width and clips at another.",
+              "extracted": true,
+              "face_label": "The clip"
+            }
+          },
+          {
+            "id": "CQ-26.2",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "4",
+              "row": "CQ-26.2",
+              "language": "en",
+              "text": "No interactive element is covered by another or by a layer that cannot be closed. Two boxes sitting on top of each other are not a cosmetic defect: they are an action that cannot be performed, and they look exactly like a healthy screen to any verification that reads the element tree.",
+              "extracted": true,
+              "face_label": "The overlap"
+            }
+          },
+          {
+            "id": "CQ-26.3",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "4",
+              "row": "CQ-26.3",
+              "language": "en",
+              "text": "The minimum size of visible text and of the area you have to hit are declared by the project, under the names the data declares, and the method invents neither. Undeclared they are reported as an undeclared threshold -- nobody looked at them -- and never as fulfilled.",
+              "extracted": true,
+              "face_label": "The minimum is declared by the project"
+            }
+          },
+          {
+            "id": "CQ-26.4",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "4",
+              "row": "CQ-26.4",
+              "language": "en",
+              "text": "The verification runs on every one of the screen measures the project declared and states how many it covered next to how many it expected to cover; a measure it could not draw is red and never green. It is CQ-19.1 applied to this verification, named here because \"I could not draw that screen\" reads the same as \"that screen is fine\".",
+              "extracted": true,
+              "face_label": "The measures it ran on"
+            }
+          }
+        ]
+      },
+      {
         "id": "UX-01",
         "group": "usability",
         "family": "B1",
@@ -4432,6 +4521,96 @@
             }
           }
         ]
+      },
+      {
+        "id": "UX-30",
+        "since_schema": 2,
+        "since_version": "2026.10.20",
+        "group": "usability",
+        "family": "B5",
+        "instrument": [
+          "manual_case"
+        ],
+        "initial_severity": "warns",
+        "timing": {
+          "value": "pending_close",
+          "source": "rule"
+        },
+        "human_red": true,
+        "checker_declared_by": "owner",
+        "applies_to": {
+          "declared_by": "project",
+          "value": null
+        },
+        "anchor": {
+          "steps": [
+            10
+          ],
+          "source": "derived_from_instrument"
+        },
+        "statement": {
+          "section": "5",
+          "row": "UX-30",
+          "language": "en",
+          "text": "Of the capture UX-27 demands there is a **written record**: who looked, in which screen measures, on what date and what they said -- and what they said is a verdict that names what does not work, not a paragraph of praise. The criterion the method **suggests** for looking at the distribution is the golden ratio, and that the magnitude of each element follow its visual importance; it is a suggestion and not a requirement, so departing from it is not a finding. Nobody can verify that a judgement was right: what is verified is that the judgement **exists**, with its author and its date, because a look that was never written down cannot be told apart from one that never happened.",
+          "extracted": true,
+          "family_label": "B5",
+          "verification_label": "Owner review at the close of the pending item"
+        },
+        "faces": [
+          {
+            "id": "UX-30.1",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "5",
+              "row": "UX-30.1",
+              "language": "en",
+              "text": "Of the screens a block touches there is a written record of who looked, in which screen measures, on what date and what they said. A look that was never written down cannot be told apart from one that never happened, and the next block has no way of knowing whether anybody did it.",
+              "extracted": true,
+              "face_label": "The look is written down"
+            }
+          },
+          {
+            "id": "UX-30.2",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "5",
+              "row": "UX-30.2",
+              "language": "en",
+              "text": "If the one who looked was a model and not a person, the record says so at the beginning and not at the end, because it changes how everything that follows reads. A review that does not declare who did it reads as if a person had.",
+              "extracted": true,
+              "face_label": "Who looked is said at the top"
+            }
+          },
+          {
+            "id": "UX-30.3",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "5",
+              "row": "UX-30.3",
+              "language": "en",
+              "text": "What the look leaves written is a verdict -- it works or it does not -- and it names the screen and the part that does not work. A paragraph saying that everything looks fine satisfies the shape and reports nothing, which is the same trap CQ-22.4 describes for inventories.",
+              "extracted": true,
+              "face_label": "The verdict names what does not work"
+            }
+          },
+          {
+            "id": "UX-30.4",
+            "since_schema": 2,
+            "since_version": "2026.10.20",
+            "statement": {
+              "section": "5",
+              "row": "UX-30.4",
+              "language": "en",
+              "text": "The criterion the method suggests is the golden ratio in the distribution of the elements and the magnitude of each element according to its visual importance, and it is published AS a suggestion: the project may declare another criterion or none, and departing from the suggested one is not a finding. A suggestion reported as a requirement turns a design criterion into a gate nobody can defend.",
+              "extracted": true,
+              "face_label": "The criterion is suggested, and it is said to be"
+            }
+          }
+        ]
       }
     ],
     "faces": {
@@ -4575,6 +4754,46 @@
         "note": "The period of data loss the owner declares acceptable, which is the input the destroy-and-restore drill of step 20 is verified against (D-089). It is the owner who answers it, never the method and never the agent: without it the cadence of the backup cannot be contrasted against anything -- one copy an hour, one a day and none at all are equally defensible -- and the gate reports it as an undeclared threshold, which is the state that says nobody looked. It is a duration and not a boolean: what a threshold declares is a value, and the value here is how much loss is acceptable. Its spelling follows the words the rule already uses.",
         "since_schema": 2,
         "since_version": "2026.10.17"
+      },
+      {
+        "id": "minimum_text_size",
+        "rule": "CQ-26",
+        "value": null,
+        "declared": false,
+        "declared_by": "the owner",
+        "note": "The smallest size at which the project accepts a visible text, which is one half of what CQ-26.3 contrasts. The method does NOT fix the number: it depends on the medium, on the distance at which the screen is read and on who reads it, and those are the project. Undeclared is reported as an undeclared threshold, which is not the same state as a text that passes. It carries an id of its own for the reason D-076 recorded: a rule that says the value is declared like any other threshold and has no threshold id leaves the absence of a key meaning two things at once.",
+        "since_schema": 2,
+        "since_version": "2026.10.20"
+      },
+      {
+        "id": "minimum_tap_target",
+        "rule": "CQ-26",
+        "value": null,
+        "declared": false,
+        "declared_by": "the owner",
+        "note": "The smallest area the project accepts for something a person has to hit, which is the other half of what CQ-26.3 contrasts. Separate from minimum_text_size and not derived from it: a text can be perfectly legible inside a target nobody can hit, and the same target is defensible with a pointer and indefensible with a thumb. Undeclared is reported as an undeclared threshold.",
+        "since_schema": 2,
+        "since_version": "2026.10.20"
+      },
+      {
+        "id": "screen_sizes",
+        "rule": "CQ-26",
+        "value": null,
+        "declared": false,
+        "declared_by": "the owner",
+        "note": "The screen measures the geometry verification runs on, which is the denominator of CQ-26.4. A geometry verdict with no declared set of measures says nothing: the same layout holds at one width and clips at another, so the rule reports how many measures it covered out of how many it expected and a measure it could not draw is red, never green (CQ-19.1). Undeclared is reported as an undeclared threshold, and the method invents no default list because the list is a property of the audience and not of the method.",
+        "since_schema": 2,
+        "since_version": "2026.10.20"
+      },
+      {
+        "id": "layout_proportion",
+        "rule": "UX-30",
+        "value": "golden_ratio",
+        "declared": true,
+        "source": "annex",
+        "note": "The criterion the look of a screen is judged against: the golden ratio in the distribution of the elements, with the magnitude of each element following its visual importance. It is the one value in this list the annex SUGGESTS instead of asking the owner for, and the suggestion is published AS a suggestion, which is what the owner decided the day UX-30 entered: a screen that departs from it is not a finding, and the project may declare another proportion or none. What UX-30 asks for is that the look be written down with its author, its measures and its date -- not that a screen match a number, because no verification can tell whether a judgement was right.",
+        "since_schema": 2,
+        "since_version": "2026.10.20"
       }
     ],
     "undeclared_threshold": "it is reported as an undeclared threshold. No approximating, no silent inheriting and no inventing: the same rule as the sizing of the architecture step.",
@@ -4643,7 +4862,7 @@
       "immutable_url_pattern": "<canonical base>/<resource folder>/<version>.json -- one folder per resource, because each resource declares its own version line and a folder named after one version would be naming the other resource's content with it.",
       "immutable_url_what": "The address that returns THIS version and only this version, for as long as the method publishes. The canonical URL keeps serving whatever is current, so a tool that points at it is updated in silence and the hash moves under its feet. A project that pinned a version re-reads that exact version here, by address, instead of having to keep a copy of its own and instead of searching a repository history.",
       "immutable_url_where": "Declared, never derived, and NOT in this file: the index of this data interface declares per resource the base, the address of the current version and the full list of versions that have one, under resources[].immutable. This file declares only its own path relative to that base, in immutable_path. The reason it stops there is measured and not stylistic: the data layer of this method names no tool, no protocol and no host (see the neutrality claim the method publishes with the command that counts the occurrences), and an absolute address carries the host name. A derived address is an invented address (D-069), so the absolute one is declared -- in the one file whose job is to be a directory.",
-      "immutable_path": "gates/2026.10.19.json",
+      "immutable_path": "gates/2026.10.20.json",
       "first_version_with_an_address": "2026.10.1",
       "no_purge": "Versions are never removed. An immutable address that disappears one day is worse than never having published it, because it breaks exactly whoever trusted the promise. The growth is about 165 KB per version, which is not a problem worth solving.",
       "what_is_promised": "The covered payload of THAT version, not the bytes, and not more than that version's own hash covered. The keys a hash excludes are publication metadata and a regeneration can move them, so promising the bytes would be promising something the first regeneration breaks; recompute the hash and compare, which is what a consumer does anyway. And the scope is per version, measured, because the coverage grew: for this catalogue the versions from 2026.10.1 to 2026.10.5 do not cover `what` and `counts`, which 2026.10.6 closed, so for one of those versions an address can only promise what that version could prove. That is a property of a hash already published, which is never edited, and not something a later version can repair backwards.",

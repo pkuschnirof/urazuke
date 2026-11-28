@@ -124,6 +124,46 @@
       "note": "The period of data loss the owner declares acceptable, which is the input the destroy-and-restore drill of step 20 is verified against (D-089). It is the owner who answers it, never the method and never the agent: without it the cadence of the backup cannot be contrasted against anything -- one copy an hour, one a day and none at all are equally defensible -- and the gate reports it as an undeclared threshold, which is the state that says nobody looked. It is a duration and not a boolean: what a threshold declares is a value, and the value here is how much loss is acceptable. Its spelling follows the words the rule already uses.",
       "since_schema": 2,
       "since_version": "2026.10.17"
+    },
+    {
+      "id": "minimum_text_size",
+      "rule": "CQ-26",
+      "value": null,
+      "declared": false,
+      "declared_by": "the owner",
+      "note": "The smallest size at which the project accepts a visible text, which is one half of what CQ-26.3 contrasts. The method does NOT fix the number: it depends on the medium, on the distance at which the screen is read and on who reads it, and those are the project. Undeclared is reported as an undeclared threshold, which is not the same state as a text that passes. It carries an id of its own for the reason D-076 recorded: a rule that says the value is declared like any other threshold and has no threshold id leaves the absence of a key meaning two things at once.",
+      "since_schema": 2,
+      "since_version": "2026.10.20"
+    },
+    {
+      "id": "minimum_tap_target",
+      "rule": "CQ-26",
+      "value": null,
+      "declared": false,
+      "declared_by": "the owner",
+      "note": "The smallest area the project accepts for something a person has to hit, which is the other half of what CQ-26.3 contrasts. Separate from minimum_text_size and not derived from it: a text can be perfectly legible inside a target nobody can hit, and the same target is defensible with a pointer and indefensible with a thumb. Undeclared is reported as an undeclared threshold.",
+      "since_schema": 2,
+      "since_version": "2026.10.20"
+    },
+    {
+      "id": "screen_sizes",
+      "rule": "CQ-26",
+      "value": null,
+      "declared": false,
+      "declared_by": "the owner",
+      "note": "The screen measures the geometry verification runs on, which is the denominator of CQ-26.4. A geometry verdict with no declared set of measures says nothing: the same layout holds at one width and clips at another, so the rule reports how many measures it covered out of how many it expected and a measure it could not draw is red, never green (CQ-19.1). Undeclared is reported as an undeclared threshold, and the method invents no default list because the list is a property of the audience and not of the method.",
+      "since_schema": 2,
+      "since_version": "2026.10.20"
+    },
+    {
+      "id": "layout_proportion",
+      "rule": "UX-30",
+      "value": "golden_ratio",
+      "declared": true,
+      "source": "annex",
+      "note": "The criterion the look of a screen is judged against: the golden ratio in the distribution of the elements, with the magnitude of each element following its visual importance. It is the one value in this list the annex SUGGESTS instead of asking the owner for, and the suggestion is published AS a suggestion, which is what the owner decided the day UX-30 entered: a screen that departs from it is not a finding, and the project may declare another proportion or none. What UX-30 asks for is that the look be written down with its author, its measures and its date -- not that a screen match a number, because no verification can tell whether a judgement was right.",
+      "since_schema": 2,
+      "since_version": "2026.10.20"
     }
   ],
   "undeclared_threshold": "it is reported as an undeclared threshold. No approximating, no silent inheriting and no inventing: the same rule as the sizing of the architecture step.",

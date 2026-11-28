@@ -221,6 +221,27 @@ test('C: el diferencial desde la primera version publicada es la historia medida
     '2026.10.19 UX-29.3',
     '2026.10.19 UX-29.4',
     '2026.10.19 UX-29.5',
+    // Las catorce de 2026.10.20 son D-097, y son el primer lote que entra DE A PAR: dos reglas con
+    // cuatro caras cada una --la geometria de lo dibujado, que se mide y bloquea, y la mirada sobre
+    // la pantalla, que se declara y avisa-- y cuatro umbrales, que es el lote que mas umbrales trae
+    // hasta hoy. Tres los declara el dueno (el tamano minimo del texto, el del area que hay que
+    // acertar y las medidas de pantalla) y el cuarto es el unico del adaptador que el anexo SUGIERE
+    // en vez de preguntar: la proporcion de la distribucion. Ninguna ruta nueva y ninguna pregunta
+    // de verificacion de peldano: las dos exigencias caen sobre la captura que UX-27 ya pedia.
+    '2026.10.20 CQ-26',
+    '2026.10.20 CQ-26.1',
+    '2026.10.20 CQ-26.2',
+    '2026.10.20 CQ-26.3',
+    '2026.10.20 CQ-26.4',
+    '2026.10.20 UX-30',
+    '2026.10.20 UX-30.1',
+    '2026.10.20 UX-30.2',
+    '2026.10.20 UX-30.3',
+    '2026.10.20 UX-30.4',
+    '2026.10.20 layout_proportion',
+    '2026.10.20 minimum_tap_target',
+    '2026.10.20 minimum_text_size',
+    '2026.10.20 screen_sizes',
     '2026.10.4 Does the recovery-manual run leave its record -- the measured end-to-end time, the exact point where the person got stuck and every word they did not understand, with a date and the name of whoever ran it -- and did every one of those words open a pending item?',
     '2026.10.5 docs/GLOSSARY.md',
     '2026.10.5 docs/PROFILES.md',
@@ -305,18 +326,21 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
   // Las seis ultimas son de D-095: una regla, sus cuatro caras y una pregunta de verificacion.
   // Y las seis que siguen son de D-096: una regla con sus cinco caras, y ninguna pregunta de
   // peldano, porque lo que exige es sobre la conversacion y no sobre un artefacto.
-  assert.equal(arbol.entradas.length, 135, 'las entradas agregadas despues del congelado, medidas el 2026-11-28');
-  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'UX-28', 'UX-29'],
+  // Las catorce ultimas son de D-097, el primer lote que entra de a par: dos reglas con cuatro
+  // caras cada una y CUATRO umbrales --tres que declara el dueno y uno que el anexo sugiere--, que
+  // es el lote que mas umbrales trajo hasta hoy, y tampoco agrega ninguna ruta ni ninguna pregunta.
+  assert.equal(arbol.entradas.length, 149, 'las entradas agregadas despues del congelado, medidas el 2026-11-28');
+  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30'],
     'una regla agregada despues del congelado entra en el diferencial: sin esto un upgrade la omitia en silencio');
   // Y una cara, por el mismo argumento una capa adentro: se puede apagar sola, asi que un
   // diferencial que cuenta la regla y no sus caras dice que entra una cosa cuando entran cinco.
   assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.faces')).map((e) => e.que),
     ['CQ-19.1', 'CQ-19.2', 'CQ-19.3', 'CQ-19.4', 'CQ-20.1', 'CQ-20.2', 'CQ-21.1', 'CQ-21.2', 'CQ-21.3', 'CQ-21.4',
       'CQ-22.1', 'CQ-22.2', 'CQ-22.3', 'CQ-22.4', 'CQ-23.1', 'CQ-23.2', 'CQ-23.3', 'CQ-24.1', 'CQ-24.2',
-      'CQ-25.1', 'CQ-25.2', 'CQ-25.3', 'CQ-25.4',
-      'UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5'],
-    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096)');
-  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window'],
+      'CQ-25.1', 'CQ-25.2', 'CQ-25.3', 'CQ-25.4', 'CQ-26.1', 'CQ-26.2', 'CQ-26.3', 'CQ-26.4',
+      'UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5', 'UX-30.1', 'UX-30.2', 'UX-30.3', 'UX-30.4'],
+    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097)');
+  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window', 'minimum_text_size', 'minimum_tap_target', 'screen_sizes', 'layout_proportion'],
     'un umbral agregado despues del congelado entra en el diferencial: declararlo o no cambia la severidad de su regla');
   assert.ok(arbol.versiones.length >= 7, 'el registro de versiones tiene al menos las siete publicadas');
 });

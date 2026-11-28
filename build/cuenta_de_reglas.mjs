@@ -23,9 +23,6 @@
 //      aparece en la prosa, con sustantivo o sin el. El conjunto de valores se DERIVA de
 //      gates/heuristics.json: se mueve cuando el dato se mueve, asi que no hay una lista a mano
 //      que se pueda quedar atras (D-077).
-//   C. SIMETRIA DEL REGISTRO. Toda exencion tiene que seguir salteando algo real. Una exencion que
-//      ya no selecciona nada es una guarda apagada sobre un texto que cambio de forma, y no se
-//      nota nunca porque sigue dando verde (la leccion de D-086).
 //   B bis. LA FRONTERA DE LA CIFRA MAS GRANDE (PND-092, medido el 2026-11-28). El deletreo que B
 //      busca no cuenta cuando es el PREFIJO de una cifra mas grande: ni seguido de la cola de su
 //      compuesta ("treinta y dos contratos"), ni adentro de un centenar o un millar ("ciento
@@ -34,6 +31,9 @@
 //      de D-097-- dejaba cuarenta y tres hallazgos en los ocho idiomas y ninguno era real. No
 //      debilita la comprobacion: cuando la cuenta ES la compuesta, el deletreo que se busca ya es
 //      el de la compuesta, y las pruebas lo fijan en las dos direcciones.
+//   C. SIMETRIA DEL REGISTRO. Toda exencion tiene que seguir salteando algo real. Una exencion que
+//      ya no selecciona nada es una guarda apagada sobre un texto que cambio de forma, y no se
+//      nota nunca porque sigue dando verde (la leccion de D-086).
 //
 // Lo que NO promete, dicho aca y no cuando falle:
 //   - No lee la prosa. Atrapa la cifra el dia que se ESCRIBE (B la ve en el acto, porque el autor
@@ -204,7 +204,13 @@ export const EXENTOS = [
   { id: 'unidad-y-no-cuenta', donde: '*', cuando: (h) => UNIDAD.test(h.fragmento + ' ' + h.despues), razon: 'un numero seguido de su unidad -- segundos, lineas, por ciento -- no es la cuenta de una coleccion. Entra porque la ventana de treinta caracteres lo alcanza cuando el sustantivo esta cerca ("esta cara va a recibir: una corrida, quince segundos"). El 2026-11-28 se le agregaron los anos y los usuarios en los ocho idiomas (PND-092): con la cuenta de usabilidad en treinta, "durante treinta anos" y "son treinta usuarios" eran los dos unicos aciertos que quedaban del arbol real, y una cuenta de reglas no lleva nunca ninguna de esas dos unidades al lado.' },
   { id: 'cuenta-del-contrato-de-convivencia', donde: /peldano-01-contrato-de-convivencia\.md$|MANUAL_CURSO(_EVOLUTIVO)?\.md$/, razon: 'la cuenta de reglas del contrato de convivencia (ocho minimas, trece en el camino heredado) y el umbral de su senal de alarma ("mas de veinte reglas") NO los declara el dato: viven en una sola copia, en la prosa del peldano 1, asi que no hay dos copias que se desincronicen. Cuando paso de seis a ocho con D-078, cambio en su unica fuente.' },
   { id: 'hecho-historico-de-pnd-039', donde: /ESCALERA_METODOLOGICA\.md$/, cuando: (h) => /veintisiete|twenty-seven|vinte e sete|vingt-sept|siebenundzwanzig|ventisette|二十七/i.test(h.fragmento), razon: 'el lector que adapto el metodo omitio veintisiete de las cuarenta y cinco reglas que existian ESE DIA (PND-039, D-061). Es un hecho fechado: derivarlo seria reescribir lo que paso.' },
-  { id: 'medicion-de-pnd-111', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /二十八|veintiocho|twenty-eight|vinte e oito|vingt-huit|achtundzwanzig|ventotto/i.test(h.fragmento) && /CQ-24|forzad|forçad|forzat|forced|forc[eé]|erzwung|强制|強制/i.test(h.oracion), razon: 'la medicion que trajo CQ-24.1: veintiocho elementos del registro del brazo nombran el cierre forzado en su prosa. Es una cifra medida de otro sistema y coincide por casualidad con la cuenta de usabilidad.' },
+  // La exencion "medicion-de-pnd-111" vivio aca desde el 2026-11-07 y salio el 2026-11-28 con D-097: existia
+  // porque la medicion que trajo CQ-24.1 --veintiocho elementos del registro del brazo que nombran el cierre
+  // forzado en su prosa-- coincidia por casualidad con la cuenta de caras del anexo, que ese dia valia
+  // veintiocho. Con las dos reglas de D-097 la cuenta de caras paso a treinta y seis, la coincidencia
+  // desaparecio y la exencion dejo de saltear algo: eso es justo lo que la comprobacion C denuncia, asi que
+  // se saca en vez de dejarla apagando una guarda sobre un texto que nadie cambio. Queda escrita aca porque
+  // la cifra medida sigue en el anexo y el dia que otra cuenta caiga en veintiocho va a volver a hacer falta.
   { id: 'tabla-de-la-propuesta-original', donde: '*', cuando: (h) => /^\s*\|/.test(h.parrafo) && /\|\s*D-0\d\d/.test(h.parrafo), razon: 'una fila de la tabla cuya ultima celda es la decision que la fijo es un registro fechado: dice lo que esa decision decidio el dia que se tomo, con la cifra de ese dia (D-053). Son la tabla de la propuesta original del anexo y sus correcciones.' },
   { id: 'correccion-del-conteo-de-d-061', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /CQ-18/.test(h.parrafo) && /UX-27/.test(h.parrafo), razon: 'el parrafo que registra el defecto de conteo que D-061 corrigio, con los rangos de ids que existian ese dia (CQ-01 a CQ-18, UX-01 a UX-27). Es la correccion fechada de una cifra, no una cifra vigente.' },
   { id: 'referencia-a-una-regla-por-su-numero', donde: '*', cuando: (h) => /(?:regl|rule|r[eè]gl|Regel|regol|regra|规则|規則|ルール)[a-zäöüéèà]*\s*\d/i.test(h.fragmento), razon: 'una regla nombrada por su numero -- "la regla 10 del contrato", "las reglas 7, 9 y 10" -- es un identificador y no una cuenta. El contrato de convivencia numera sus reglas y la prosa las cita por ese numero.' },
