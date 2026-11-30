@@ -35,6 +35,8 @@ prompt" block that precedes each one.
   rules.
 - An agreed place where decisions are written: the commit message, the pending item's
   specification, and a register `docs/DECISIONS.md`.
+- And a second register, `docs/ACCEPTED_RISKS.md`, for the kind of decision that accepts a risk:
+  what is accepted, your words, and what is going to tell us the day it happens.
 
 ## 2. Prompts
 
@@ -107,7 +109,12 @@ option marked "by omission", which is what allows moving on without the decision
 - Minimum acceptable state: the sentence is written before pasting the prompt; it is not
   improvised in the chat. A rule paraphrased afterwards is a different rule.
 
-> Rule: [exact wording]. Decided by me, [date]. Write it down and continue.
+> Rule: [exact wording]. Decided by me, [date]. Write it down and continue. If what I am
+> accepting is a risk -- that something can go wrong and we are going to live with it -- write it
+> in `docs/ACCEPTED_RISKS.md` with my exact words and, beside it, what is going to tell somebody
+> the day the case happens and where that is looked at. A line in a log somebody reads is enough;
+> "we will see it" is not. If the project has accepted no risk yet, say so in that file instead of
+> leaving it absent.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -143,6 +150,10 @@ without any one of the three it is not a recorded decision.
 
 ## 3. Expected result
 
+- `docs/ACCEPTED_RISKS.md`: one row per accepted risk, with what is accepted, your words, who and
+  when, and -- this is the new part -- the mechanism that gives warning the day the case happens
+  and the place where that mechanism is looked at. If you have not accepted any yet, the file says
+  so: an empty register and a register nobody wrote read the same and are opposite things.
 - `docs/DECISIONS.md`: one line or one paragraph per decision, with date, who decided, the exact
   wording, the pending item or commit where it was applied, and whether it was "by omission".
 - In the specification of each affected pending item: the rule with its decision and date.

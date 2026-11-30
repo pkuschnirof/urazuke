@@ -8,8 +8,8 @@ of the translated corpus of the method, and whatever is not translated is publis
 canonical language of the profession. Translating for the comprehension of an end user is the job
 of the consumer tool, not of this document.
 
-Catalog version: **2026.10.21** - schema **2**
-- content fingerprint `3def826224358b07...` - published at `docs/html/api/gates.json`.
+Catalog version: **2026.10.22** - schema **2**
+- content fingerprint `90384415adced71b...` - published at `docs/html/api/gates.json`.
 
 ## What this is, and why it lives here
 
@@ -25,7 +25,7 @@ What a project pins, and what it costs to change it. A project pins ONE catalog_
 
 For that to be possible, what is published has to be identifiable and stable:
 
-- **`catalog_version`** (`2026.10.21`): declared by hand by the method. It is what a project freezes, and
+- **`catalog_version`** (`2026.10.22`): declared by hand by the method. It is what a project freezes, and
   what has to read back the same two years from now.
 - **`content_hash`** (`sha256`): computed by the build over the enforceable content, with the keys sorted
   and without the publication metadata. The consumer **recomputes it and compares**: if it only read
@@ -63,6 +63,7 @@ The ledger: gates/catalog.json#changelog records, for each catalog_version, the 
 - **2026.10.19** (2026-11-28, D-096) -- `fee1b5793ccb7af3...`
 - **2026.10.20** (2026-11-28, D-097) -- `7fe36295cc3a0864...`
 - **2026.10.21** (2026-11-30, D-098, D-099, D-100, D-101, D-102, D-103, D-105, D-078) -- `3def826224358b07...`
+- **2026.10.22** (2026-11-30, D-109) -- `90384415adced71b...`
 
 ## Pinning: what a tool that freezes the method owes
 
@@ -86,7 +87,7 @@ and every published version also has an address of its own: `<canonical base>/<r
 
 - The address that returns THIS version and only this version, for as long as the method publishes. The canonical URL keeps serving whatever is current, so a tool that points at it is updated in silence and the hash moves under its feet. A project that pinned a version re-reads that exact version here, by address, instead of having to keep a copy of its own and instead of searching a repository history.
 - Where it is declared: Declared, never derived, and NOT in this file: the index of this data interface declares per resource the base, the address of the current version and the full list of versions that have one, under resources[].immutable. This file declares only its own path relative to that base, in immutable_path. The reason it stops there is measured and not stylistic: the data layer of this method names no tool, no protocol and no host (see the neutrality claim the method publishes with the command that counts the occurrences), and an absolute address carries the host name. A derived address is an invented address (D-069), so the absolute one is declared -- in the one file whose job is to be a directory.
-- This version lives at `gates/2026.10.21.json` under the canonical base, and the first version with an address is **2026.10.1**.
+- This version lives at `gates/2026.10.22.json` under the canonical base, and the first version with an address is **2026.10.1**.
 - No purge: Versions are never removed. An immutable address that disappears one day is worse than never having published it, because it breaks exactly whoever trusted the promise. The growth is about 165 KB per version, which is not a problem worth solving.
 - Which versions have an address: Every version that was SERVED, and the ledger is what makes that a complete promise: it records one entry per published version, so every entry has its address and no address is owed for something that never existed outside a working tree. A version declared and never served has no address and no entry of its own -- it folds into the publication that follows it, which keeps its narrative under the decision that wrote it -- and the address of the version being prepared is written from the very file that is about to be published, so it exists from the moment the version does. Written this way on 2026-11-29 (D-103): the first wording owed an address to every DECLARED version, and a version that an edit overwrote on a working tree before anybody was ever served it cannot have one, so the norm demanded what nobody could deliver and the verifier of the addresses was red for something that was not a defect of what is published. Eleven versions across three resources were in that state the day this was written, and they fold into one published version each (PND-142).
 - What the address promises: The covered payload of THAT version, not the bytes, and not more than that version's own hash covered. The keys a hash excludes are publication metadata and a regeneration can move them, so promising the bytes would be promising something the first regeneration breaks; recompute the hash and compare, which is what a consumer does anyway. And the scope is per version, measured, because the coverage grew: for this catalogue the versions from 2026.10.1 to 2026.10.5 do not cover `what` and `counts`, which 2026.10.6 closed, so for one of those versions an address can only promise what that version could prove. That is a property of a hash already published, which is never edited, and not something a later version can repair backwards.
@@ -153,7 +154,7 @@ method declares from now on is in English, and it is marked as new.
 | # | step | form | demand | evaluators | inputs | artifacts | checks |
 |---|---|---|---|---|---|---|---|
 | 5 | El plan son los pendientes | routine | always | `pendings_spec`, `pendings_profiles` (new) | 2 | 3 | 8 |
-| 6 | Las decisiones se escriben junto al codigo | conversation | always | `artifacts` | 1 | 1 | 2 |
+| 6 | Las decisiones se escriben junto al codigo | conversation | always | `artifacts` | 1 | 2 | 3 |
 | 7 | Medir antes de construir, con un instrumento que tambien se verifica | one_shot | proportional | `meters` | 0 | 0 | 3 |
 | 8 | Tests como candados, probados en rojo | routine | always | `receipts`, `profile_matrix` (new) | 2 | 1 | 8 |
 | 9 | Calidad del codigo verificada por maquina, con compuerta | routine | minimum | `ci`, `heuristics` (new) | 1 | 9 | 11 |
@@ -313,10 +314,12 @@ Inputs the owner has ready before the first prompt:
 
 Artifacts the agent leaves behind, and that the gate looks for on disk:
 - `docs/DECISIONS.md` -- registro de decisiones
+- `docs/ACCEPTED_RISKS.md` -- the register of accepted risks, each one with the mechanism that tells somebody the day the case happens; at least 60 bytes, so that a sketch does not count; **new in schema 2**
 
 Completeness check, without reading code:
 - Cada decision tiene quien, cuando y la frase textual?
 - El agente pregunta antes de decidir lo que es tuyo?
+- Does every accepted risk declare what will tell somebody the day the case happens, and where that is looked at? An acceptance with no mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. **(new in schema 2, D-109)**
 
 **7 - Medir antes de construir, con un instrumento que tambien se verifica** (`u07-medir`, prompt `peldano-07`)
 
@@ -757,13 +760,13 @@ called steps) and only then enters the Construction Loop at step 5.
 
 - Cada pendiente de deuda esta emparejado con el modulo que el pedido toca?
 
-## Annex H: 61 rules
+## Annex H: 62 rules
 
 The statement of every rule lives **only** in Annex H: it is extracted from there on every build,
 never transcribed. The published statement comes from [the English version](en/ANEXO_HEURISTICAS.md); the
 [Spanish one](ANEXO_HEURISTICAS.md) is the source of truth of the method, and the build demands that both carry
 the same rules with the same severities. What this data adds is the mechanical part: the group, the
-instrument, the initial severity, when it is looked at and the step where it hooks. There are 30 of
+instrument, the initial severity, when it is looked at and the step where it hooks. There are 31 of
 code quality and 31 of usability.
 
 The two switches (`code_quality` and `usability`) are turned on and off separately,
@@ -771,7 +774,7 @@ they live in the project configuration and the gate reads them: never inside the
 Switching a rule off is valid only as a recorded decision with reason, authorized_by, review_date.
 Switched off without a record: red: switching a rule off without a written reason is a failure of the gate, not the absence of a rule. A switched-off group is never read as fulfilled.
 
-### Code quality (CQ-01..CQ-30)
+### Code quality (CQ-01..CQ-31)
 
 Result per rule in `docs/CODE_QUALITY.md`.
 
@@ -807,6 +810,7 @@ Result per rule in `docs/CODE_QUALITY.md`.
 | CQ-28 | specification | Every affirmation about what the system has to MEET is a row of the specification table, and not only the functionalities: the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases, the ones of the edge cases and the pieces to be built. Every row declares its category, the test that covers it, how it was seen failing and which step fills each cell; and the specification document is written FROM that table and not beside it. An affirmation that lives in prose can be neither counted nor contrasted. | automatic gate + matrix query | on every push and at block close | BLOCKS | 3, 5, 8, 9, 19 |
 | CQ-29 | specification | Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist. | manual case | at the close of the pending item | WARNS (human red) | 5 |
 | CQ-30 | correspondence | What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read. | manual case | at the close of the pending item | WARNS (human red) | 4, 8, 9, 15, 17, 19 |
+| CQ-31 | accepted_risk | For every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. The register of accepted risks is data -- each risk with its mechanism and with where that is looked at -- and not a paragraph in the decision record; and the notice may be as cheap as a line in a log somebody reads. It does not ask for the risk to be mitigated: it asks for it to be instrumented. | automatic gate + manual case | on every push and at block close | BLOCKS | 3, 6, 16, 21, 22 |
 
 ### Usability (UX-01..UX-31)
 
@@ -850,12 +854,12 @@ The rules marked with `*` in the step column are not anchored by the annex expli
 derived from their instrument (the manual case runs at step 10, the automatic gate runs at step 9)
 and is declared as derived, not as a decision of the method.
 
-A **human red** is carried by ten of the sixty-one rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30 -- and those are tested by no tool
+A **human red** is carried by ten of the sixty-two rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30 -- and those are tested by no tool
 at all: they are verified at the close of the pending item, with the manual case in front, and
 never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and six warn (UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30):
 a human red says who verifies a rule, not how hard it hits.
 
-### The sixty-eight faces, and how a single one is switched off
+### The seventy-three faces, and how a single one is switched off
 
 A face is a cut of the statement of one rule with an identifier of its own (CQ-19.1). Faces exist for a mechanical reason and not a drafting one: without an identifier a single one cannot be switched off, and a rule that can only be switched off whole pushes towards switching off too much. Their statement lives only in Annex H, like the statement of a rule, and the build extracts it (D-044).
 
@@ -929,12 +933,17 @@ A face is a cut of the statement of one rule with an identifier of its own (CQ-1
 | CQ-30.3 | The reason and the class | Every deviation declares why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met. The two are reviewed differently -- one against what it improves, the other against what turned out to be impossible -- and a deviation with no class forces the owner to reconstruct what it is about before being able to decide. | CQ-30 |
 | CQ-30.4 | The approval comes before it is built | The owner approves the deviation before it gets built, with his name and the date. An approval after the fact is not an approval but a notice, and the decision it reports was taken by the agent in place of the owner. A deviation already built is reported as built without approval and never as approved: it is CQ-19.1 applied here. | CQ-30 |
 | CQ-30.5 | Not having contrasted is not correspondence | The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification. | CQ-30 |
+| CQ-31.1 | The accepted risk is data | Every risk the owner accepts enters the register with what is being accepted, the owner's exact words, who and when, like any decision of step 6. A risk that lives only in the prose of a decision cannot be walked through: the acceptance exists and nobody can list what was accepted. | CQ-31 |
+| CQ-31.2 | What tells us, and where it is looked at | Every accepted risk declares the mechanism that gives warning the day the case happens and the place where that mechanism is looked at. It is the field that was missing: the switch-off record of a rule asks for four -- the rule, the reason, who authorises it and the review date -- and not one of the four answers how anybody finds out. | CQ-31 |
+| CQ-31.3 | An acceptance with no instrument does not close the decision | The decision of step 6 stays open until the risk has its notice declared. It does not ask for the risk to be mitigated -- that is another rule and it costs something else: it asks that the day it happens there be somebody who finds out. | CQ-31 |
+| CQ-31.4 | The notice may be cheap and has to be concrete | A line in a log somebody reads is enough; "we will see it" is not a notice. Demanding a monitor where the project does not need one pushes towards not writing the risk down, and then both things are lost: the notice and the register. | CQ-31 |
+| CQ-31.5 | An empty register declares itself empty, and declared is not in force | Zero accepted risks and a register nobody wrote read the same and are opposite things: it is CQ-19.1 and CQ-19.3 applied here. And a notice that was declared and never built is reported as declared and never as in force: steps 16, 21 and 22 build it, and step 3 when the accepted risk is one of sizing. | CQ-31 |
 
 Switching one off: The record of project_config.switch_off_record, with the id of a face written in its `rule` field. A record whose id resolves neither to a rule nor to a face is a dangling switch-off: red, by the same criterion as a rule switched off without a record.
 A rule with any face switched off is never reported as fulfilled. The report says "three of four faces, one switched off with its reason" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.
 On the scoreboard: For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.
 
-Sixteen of the sixty-one rules have faces (CQ-18: five, CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.
+Seventeen of the sixty-two rules have faces (CQ-18: five, CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five, CQ-31: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.
 
 ### The five anchors and the two prior inputs
 
@@ -949,12 +958,13 @@ Sixteen of the sixty-one rules have faces (CQ-18: five, CQ-19: four, CQ-20: two,
 - **the user glossary** (step 2): without it, UX-01 and UX-24 have nothing to compare against. Declared path: `docs/GLOSSARY.md`. The annex requires it when scope is defined. Since 2026-10-26 the step 2 contract asks for it in writing, and since 2026-10-27 the method also declares its canonical path, which the owner decided: the step 2 artifact list carries it like the other three, so a gate can look at the file instead of trusting a checklist. The path is the only thing a consumer may assume; what the file says is read by a person.
 - **the list of profiles** (step 2): without it, the B2 matrix gets invented at step 5. Declared path: `docs/PROFILES.md`. Same status as prior input 1: asked for by the step 2 contract since 2026-10-26, with its canonical path declared by the owner on 2026-10-27 and carried as a step 2 artifact.
 
-### The four artifacts
+### The five artifacts
 
 - `docs/CODE_QUALITY.md` (extended): the result per code-quality rule, not a single number
 - `docs/USABILITY.md` (new): the result per usability rule and the declared exceptions
 - `docs/PROFILE_MATRIX.md` (new): the matrix: a document and the source of the menu at the same time
 - `docs/SPEC.md` (new): the specification document, written FROM the specification table and updated in the same pending item that moves it
+- `docs/ACCEPTED_RISKS.md` (new): the register of the risks the owner accepted, each one with the mechanism that tells somebody the day the case happens
 
 ## The adapters and the thresholds
 
@@ -1030,5 +1040,5 @@ Order in the step 12 report: binary verdict -> the two figures -> what is switch
 ## The decisions that govern this
 
 D-050 (the method owns the definition of the gates), D-051 (the data layer and this document are
-published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105. They are in the
+published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105, D-109. They are in the
 [decision register](DECISIONES.md), written in Spanish, which is the language of the method.

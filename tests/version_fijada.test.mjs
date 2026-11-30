@@ -318,6 +318,18 @@ test('C: el diferencial desde la primera version publicada es la historia medida
     '2026.10.21 docs/ARCHITECTURE.md',
     '2026.10.21 docs/PROFILE_MATRIX.md',
     '2026.10.21 docs/SPEC.md',
+    // Las ocho de 2026.10.22 son D-109: CQ-31 con sus cinco caras, la ruta del registro de
+    // riesgos aceptados y la pregunta de verificacion del peldano 6. Una regla que BLOQUEA con
+    // una ruta nueva es el salto mas caro que un upgrade puede traer, y por eso el diferencial
+    // la tiene que nombrar entrada por entrada.
+    '2026.10.22 CQ-31',
+    '2026.10.22 CQ-31.1',
+    '2026.10.22 CQ-31.2',
+    '2026.10.22 CQ-31.3',
+    '2026.10.22 CQ-31.4',
+    '2026.10.22 CQ-31.5',
+    '2026.10.22 Does every accepted risk declare what will tell somebody the day the case happens, and where that is looked at? An acceptance with no mechanism does not close the decision: the owner chose to pay a price, not to be the last to know.',
+    '2026.10.22 docs/ACCEPTED_RISKS.md',
     '2026.10.4 Does the recovery-manual run leave its record -- the measured end-to-end time, the exact point where the person got stuck and every word they did not understand, with a date and the name of whoever ran it -- and did every one of those words open a pending item?',
     '2026.10.5 docs/GLOSSARY.md',
     '2026.10.5 docs/PROFILES.md',
@@ -418,8 +430,11 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
   // Y las cinco ultimas son PND-082, que no es una decision nueva sino la mitad que D-078 dejo
   // pendiente: las cinco caras de CQ-18, sin ruta, sin pregunta y sin umbral, porque el
   // enunciado de la regla no cambia y lo que entra es lo que se puede apagar de a uno.
-  assert.equal(arbol.entradas.length, 207, 'las entradas agregadas despues del congelado, medidas el 2026-11-30');
-  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29', 'CQ-30'],
+  // Y las ocho de D-109: CQ-31 con sus cinco caras, la ruta del registro de riesgos aceptados y la
+  // pregunta de verificacion del peldano 6. Es el primer lote desde D-089 que agrega una RUTA
+  // nueva con una regla que BLOQUEA, que es el salto mas caro que un upgrade puede traer.
+  assert.equal(arbol.entradas.length, 215, 'las entradas agregadas despues del congelado, medidas el 2026-11-30');
+  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29', 'CQ-30', 'CQ-31'],
     'una regla agregada despues del congelado entra en el diferencial: sin esto un upgrade la omitia en silencio');
   // Y una cara, por el mismo argumento una capa adentro: se puede apagar sola, asi que un
   // diferencial que cuenta la regla y no sus caras dice que entra una cosa cuando entran cinco.
@@ -432,8 +447,9 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
       'UX-31.1', 'UX-31.2', 'UX-31.3', 'UX-31.4', 'UX-31.5', 'UX-31.6', 'UX-31.7', 'UX-31.8',
       'CQ-27.1', 'CQ-27.2', 'CQ-27.3', 'CQ-27.4', 'CQ-27.5',
       'CQ-28.1', 'CQ-28.2', 'CQ-28.3', 'CQ-28.4', 'CQ-28.5', 'CQ-28.6', 'CQ-29.1', 'CQ-29.2', 'CQ-29.3',
-      'CQ-30.1', 'CQ-30.2', 'CQ-30.3', 'CQ-30.4', 'CQ-30.5'],
-    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105). Las de CQ-18 abren la lista y son las ultimas que entraron: el dato las declara en el orden de su regla, no en el de su fecha (PND-082)');
+      'CQ-30.1', 'CQ-30.2', 'CQ-30.3', 'CQ-30.4', 'CQ-30.5',
+      'CQ-31.1', 'CQ-31.2', 'CQ-31.3', 'CQ-31.4', 'CQ-31.5'],
+    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105, D-109). Las de CQ-18 abren la lista y son las ultimas que entraron: el dato las declara en el orden de su regla, no en el de su fecha (PND-082)');
   assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window', 'minimum_text_size', 'minimum_tap_target', 'screen_sizes', 'layout_proportion', 'accepted_licences'],
     'un umbral agregado despues del congelado entra en el diferencial: declararlo o no cambia la severidad de su regla');
   assert.ok(arbol.versiones.length >= 7, 'el registro de versiones tiene al menos las siete publicadas');

@@ -1,9 +1,9 @@
 {
-  "what": "The sixty-one rules of Annex H as data: 30 of code quality (CQ-01 to CQ-30) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+  "what": "The sixty-two rules of Annex H as data: 31 of code quality (CQ-01 to CQ-31) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
   "counts": {
-    "code_quality": 30,
+    "code_quality": 31,
     "usability": 31,
-    "total": 61
+    "total": 62
   },
   "decisions": [
     "D-043",
@@ -23,12 +23,13 @@
     "D-099",
     "D-101",
     "D-102",
-    "D-105"
+    "D-105",
+    "D-109"
   ],
   "groups": [
     {
       "id": "code_quality",
-      "range": "CQ-01..CQ-30",
+      "range": "CQ-01..CQ-31",
       "switch": {
         "lives_in": "the project configuration",
         "read_by": "the gate",
@@ -170,6 +171,13 @@
       "path": "docs/SPEC.md",
       "status": "new",
       "what": "the specification document, written FROM the specification table and updated in the same pending item that moves it"
+    },
+    {
+      "path": "docs/ACCEPTED_RISKS.md",
+      "status": "new",
+      "what": "the register of the risks the owner accepted, each one with the mechanism that tells somebody the day the case happens",
+      "since_schema": 2,
+      "since_version": "2026.10.22"
     }
   ],
   "scoreboard": {
@@ -2567,6 +2575,86 @@
           }
         }
       ]
+    },
+    {
+      "id": "CQ-31",
+      "since_schema": 2,
+      "since_version": "2026.10.22",
+      "group": "code_quality",
+      "family": "accepted_risk",
+      "instrument": [
+        "auto_gate",
+        "manual_case"
+      ],
+      "initial_severity": "blocks",
+      "timing": null,
+      "human_red": false,
+      "checker_declared_by": "owner",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          3,
+          6,
+          16,
+          21,
+          22
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "4",
+        "row": "CQ-31"
+      },
+      "faces": [
+        {
+          "id": "CQ-31.1",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-31.1"
+          }
+        },
+        {
+          "id": "CQ-31.2",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-31.2"
+          }
+        },
+        {
+          "id": "CQ-31.3",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-31.3"
+          }
+        },
+        {
+          "id": "CQ-31.4",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-31.4"
+          }
+        },
+        {
+          "id": "CQ-31.5",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-31.5"
+          }
+        }
+      ]
     }
   ],
   "faces": {
@@ -2627,5 +2715,32 @@
     "decision": "D-102",
     "since_schema": 2,
     "since_version": "2026.10.21"
+  },
+  "accepted_risks": {
+    "what": "The register of accepted risks as DATA, and not as a paragraph in the decision record (CQ-31, D-109). Step 6 already demands that every decision be written with its owner, its date and the exact words; what it never demanded is what comes after a particular kind of decision: the one that ACCEPTS a risk. The acceptance gets recorded, the project moves on, and the day the case happens nobody finds out, because the acceptance did not come with the warning. Said in the words of the measurement that produced the rule: you chose to lose a sale, you did not choose not to find out.",
+    "path": "docs/ACCEPTED_RISKS.md",
+    "path_note": "Its own file and not a section of the decision record, because a register that something can walk through has to be a register: with the risks in prose, the acceptance exists and nobody can list what was accepted.",
+    "fields": [
+      "id",
+      "what_is_accepted",
+      "accepted_by",
+      "date",
+      "exact_words",
+      "notice",
+      "notice_where",
+      "notice_status"
+    ],
+    "fields_note": "The first five are the shape step 6 already demands of a decision. The three that are new are the rule: WHAT tells somebody (notice), WHERE that is looked at (notice_where), and whether it is declared or already built (notice_status). The switch-off record of a rule asks for the rule, the reason, who authorised it and the review date, and not one of those answers how anybody finds out; these are the same class of field for the other kind of acceptance.",
+    "notice_status": [
+      "declared",
+      "built"
+    ],
+    "notice_status_note": "A declared notice that was never built is reported as declared and never as in force. Which step builds it is declared in the anchor of the rule: 16 for traceability, 21 for resources out of range, 22 for errors, and 3 when the accepted risk is one of sizing.",
+    "notice_may_be_cheap": "A line in a log somebody reads is enough. What is not enough is \"we will see it\". A rule that demanded a monitor where the project does not need one would push towards not writing the risk down, and then both things are lost: the notice and the register.",
+    "empty_register": "A project with no accepted risks declares the register empty. Zero accepted risks and a register nobody wrote read the same and are opposite things (CQ-19.1 and CQ-19.3).",
+    "does_not_demand": "It does not demand that an accepted risk be mitigated: it demands that it be instrumented. That difference is exactly what makes it affordable for a small project.",
+    "decision": "D-109",
+    "since_schema": 2,
+    "since_version": "2026.10.22"
   }
 }

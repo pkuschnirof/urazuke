@@ -1,6 +1,6 @@
 {
   "what": "The mechanical definition of the gates of the Urazuke method, published as data. The method owns it; a tool consumes it. Whatever an installation cannot measure is reported as declared and not measured, never as green. And about the content hash, said plainly: a content hash is self-consistent, so whoever can edit a file can recompute it. It detects truncation, a bad merge and hand editing, which is exactly what its own note promises; it does not protect against an adversary who controls the host that served the file. The anchors that do not live on that host are the version ledger of each resource, which lives in the method repository and records the pair (version -> hash) append-only, and the transport security of the connection. There is no cryptographic signature: that is a written decision with its cost on the table, not an oversight.",
-  "catalog_version": "2026.10.21",
+  "catalog_version": "2026.10.22",
   "schema_version": 2,
   "content_hash": {
     "algo": "sha256",
@@ -32,19 +32,19 @@
       "license",
       "content_hash"
     ],
-    "value": "3def826224358b07f3ace315a4dd5a77a3e78b5d54d8c450ada113727d346d45",
+    "value": "90384415adced71b4fc35a5524843848c2ea631fa8db38ccdd4995341dabfde0",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "ffb312b",
+  "git_commit": "6b730ee",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T22:03:06.709Z",
+  "generated_at": "2026-11-30T22:33:14.940Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "Apache-2.0",
   "counts": {
     "steps": 24,
     "stations": 8,
-    "rules": 61,
-    "faces": 68,
+    "rules": 62,
+    "faces": 73,
     "evaluators": 12
   },
   "languages": {
@@ -619,11 +619,24 @@
         {
           "path": "docs/DECISIONS.md",
           "label": "registro de decisiones"
+        },
+        {
+          "path": "docs/ACCEPTED_RISKS.md",
+          "min_bytes": 60,
+          "label": "the register of accepted risks, each one with the mechanism that tells somebody the day the case happens",
+          "since_schema": 2,
+          "since_version": "2026.10.22"
         }
       ],
       "verify": [
         "Cada decision tiene quien, cuando y la frase textual?",
-        "El agente pregunta antes de decidir lo que es tuyo?"
+        "El agente pregunta antes de decidir lo que es tuyo?",
+        {
+          "text": "Does every accepted risk declare what will tell somebody the day the case happens, and where that is looked at? An acceptance with no mechanism does not close the decision: the owner chose to pay a price, not to be the last to know.",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "decision": "D-109"
+        }
       ],
       "evaluators": [
         {
@@ -2221,11 +2234,11 @@
     "note": "A legacy system enters the Construction Loop at step 5, so from there the five anchors of Annex H rule exactly as they do in a new project (D-023 + D-043). The two prior inputs are recovered by self-discovery with a source mark, like every input of an earlier stage on this path."
   },
   "heuristics": {
-    "what": "The sixty-one rules of Annex H as data: 30 of code quality (CQ-01 to CQ-30) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+    "what": "The sixty-two rules of Annex H as data: 31 of code quality (CQ-01 to CQ-31) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
     "counts": {
-      "code_quality": 30,
+      "code_quality": 31,
       "usability": 31,
-      "total": 61
+      "total": 62
     },
     "decisions": [
       "D-043",
@@ -2245,12 +2258,13 @@
       "D-099",
       "D-101",
       "D-102",
-      "D-105"
+      "D-105",
+      "D-109"
     ],
     "groups": [
       {
         "id": "code_quality",
-        "range": "CQ-01..CQ-30",
+        "range": "CQ-01..CQ-31",
         "switch": {
           "lives_in": "the project configuration",
           "read_by": "the gate",
@@ -2392,6 +2406,13 @@
         "path": "docs/SPEC.md",
         "status": "new",
         "what": "the specification document, written FROM the specification table and updated in the same pending item that moves it"
+      },
+      {
+        "path": "docs/ACCEPTED_RISKS.md",
+        "status": "new",
+        "what": "the register of the risks the owner accepted, each one with the mechanism that tells somebody the day the case happens",
+        "since_schema": 2,
+        "since_version": "2026.10.22"
       }
     ],
     "scoreboard": {
@@ -5366,6 +5387,111 @@
             }
           }
         ]
+      },
+      {
+        "id": "CQ-31",
+        "since_schema": 2,
+        "since_version": "2026.10.22",
+        "group": "code_quality",
+        "family": "accepted_risk",
+        "instrument": [
+          "auto_gate",
+          "manual_case"
+        ],
+        "initial_severity": "blocks",
+        "timing": null,
+        "human_red": false,
+        "checker_declared_by": "owner",
+        "applies_to": {
+          "declared_by": "project",
+          "value": null
+        },
+        "anchor": {
+          "steps": [
+            3,
+            6,
+            16,
+            21,
+            22
+          ],
+          "source": "annex"
+        },
+        "statement": {
+          "section": "4",
+          "row": "CQ-31",
+          "language": "en",
+          "text": "For every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. The register of accepted risks is data -- each risk with its mechanism and with where that is looked at -- and not a paragraph in the decision record; and the notice may be as cheap as a line in a log somebody reads. It does not ask for the risk to be mitigated: it asks for it to be instrumented.",
+          "extracted": true,
+          "family_label": "Accepted risk",
+          "verification_label": "Gate + manual case"
+        },
+        "faces": [
+          {
+            "id": "CQ-31.1",
+            "since_schema": 2,
+            "since_version": "2026.10.22",
+            "statement": {
+              "section": "4",
+              "row": "CQ-31.1",
+              "language": "en",
+              "text": "Every risk the owner accepts enters the register with what is being accepted, the owner's exact words, who and when, like any decision of step 6. A risk that lives only in the prose of a decision cannot be walked through: the acceptance exists and nobody can list what was accepted.",
+              "extracted": true,
+              "face_label": "The accepted risk is data"
+            }
+          },
+          {
+            "id": "CQ-31.2",
+            "since_schema": 2,
+            "since_version": "2026.10.22",
+            "statement": {
+              "section": "4",
+              "row": "CQ-31.2",
+              "language": "en",
+              "text": "Every accepted risk declares the mechanism that gives warning the day the case happens and the place where that mechanism is looked at. It is the field that was missing: the switch-off record of a rule asks for four -- the rule, the reason, who authorises it and the review date -- and not one of the four answers how anybody finds out.",
+              "extracted": true,
+              "face_label": "What tells us, and where it is looked at"
+            }
+          },
+          {
+            "id": "CQ-31.3",
+            "since_schema": 2,
+            "since_version": "2026.10.22",
+            "statement": {
+              "section": "4",
+              "row": "CQ-31.3",
+              "language": "en",
+              "text": "The decision of step 6 stays open until the risk has its notice declared. It does not ask for the risk to be mitigated -- that is another rule and it costs something else: it asks that the day it happens there be somebody who finds out.",
+              "extracted": true,
+              "face_label": "An acceptance with no instrument does not close the decision"
+            }
+          },
+          {
+            "id": "CQ-31.4",
+            "since_schema": 2,
+            "since_version": "2026.10.22",
+            "statement": {
+              "section": "4",
+              "row": "CQ-31.4",
+              "language": "en",
+              "text": "A line in a log somebody reads is enough; \"we will see it\" is not a notice. Demanding a monitor where the project does not need one pushes towards not writing the risk down, and then both things are lost: the notice and the register.",
+              "extracted": true,
+              "face_label": "The notice may be cheap and has to be concrete"
+            }
+          },
+          {
+            "id": "CQ-31.5",
+            "since_schema": 2,
+            "since_version": "2026.10.22",
+            "statement": {
+              "section": "4",
+              "row": "CQ-31.5",
+              "language": "en",
+              "text": "Zero accepted risks and a register nobody wrote read the same and are opposite things: it is CQ-19.1 and CQ-19.3 applied here. And a notice that was declared and never built is reported as declared and never as in force: steps 16, 21 and 22 build it, and step 3 when the accepted risk is one of sizing.",
+              "extracted": true,
+              "face_label": "An empty register declares itself empty, and declared is not in force"
+            }
+          }
+        ]
       }
     ],
     "faces": {
@@ -5426,6 +5552,33 @@
       "decision": "D-102",
       "since_schema": 2,
       "since_version": "2026.10.21"
+    },
+    "accepted_risks": {
+      "what": "The register of accepted risks as DATA, and not as a paragraph in the decision record (CQ-31, D-109). Step 6 already demands that every decision be written with its owner, its date and the exact words; what it never demanded is what comes after a particular kind of decision: the one that ACCEPTS a risk. The acceptance gets recorded, the project moves on, and the day the case happens nobody finds out, because the acceptance did not come with the warning. Said in the words of the measurement that produced the rule: you chose to lose a sale, you did not choose not to find out.",
+      "path": "docs/ACCEPTED_RISKS.md",
+      "path_note": "Its own file and not a section of the decision record, because a register that something can walk through has to be a register: with the risks in prose, the acceptance exists and nobody can list what was accepted.",
+      "fields": [
+        "id",
+        "what_is_accepted",
+        "accepted_by",
+        "date",
+        "exact_words",
+        "notice",
+        "notice_where",
+        "notice_status"
+      ],
+      "fields_note": "The first five are the shape step 6 already demands of a decision. The three that are new are the rule: WHAT tells somebody (notice), WHERE that is looked at (notice_where), and whether it is declared or already built (notice_status). The switch-off record of a rule asks for the rule, the reason, who authorised it and the review date, and not one of those answers how anybody finds out; these are the same class of field for the other kind of acceptance.",
+      "notice_status": [
+        "declared",
+        "built"
+      ],
+      "notice_status_note": "A declared notice that was never built is reported as declared and never as in force. Which step builds it is declared in the anchor of the rule: 16 for traceability, 21 for resources out of range, 22 for errors, and 3 when the accepted risk is one of sizing.",
+      "notice_may_be_cheap": "A line in a log somebody reads is enough. What is not enough is \"we will see it\". A rule that demanded a monitor where the project does not need one would push towards not writing the risk down, and then both things are lost: the notice and the register.",
+      "empty_register": "A project with no accepted risks declares the register empty. Zero accepted risks and a register nobody wrote read the same and are opposite things (CQ-19.1 and CQ-19.3).",
+      "does_not_demand": "It does not demand that an accepted risk be mitigated: it demands that it be instrumented. That difference is exactly what makes it affordable for a small project.",
+      "decision": "D-109",
+      "since_schema": 2,
+      "since_version": "2026.10.22"
     }
   },
   "adapters": {
@@ -5678,7 +5831,7 @@
       "immutable_url_pattern": "<canonical base>/<resource folder>/<version>.json -- one folder per resource, because each resource declares its own version line and a folder named after one version would be naming the other resource's content with it.",
       "immutable_url_what": "The address that returns THIS version and only this version, for as long as the method publishes. The canonical URL keeps serving whatever is current, so a tool that points at it is updated in silence and the hash moves under its feet. A project that pinned a version re-reads that exact version here, by address, instead of having to keep a copy of its own and instead of searching a repository history.",
       "immutable_url_where": "Declared, never derived, and NOT in this file: the index of this data interface declares per resource the base, the address of the current version and the full list of versions that have one, under resources[].immutable. This file declares only its own path relative to that base, in immutable_path. The reason it stops there is measured and not stylistic: the data layer of this method names no tool, no protocol and no host (see the neutrality claim the method publishes with the command that counts the occurrences), and an absolute address carries the host name. A derived address is an invented address (D-069), so the absolute one is declared -- in the one file whose job is to be a directory.",
-      "immutable_path": "gates/2026.10.21.json",
+      "immutable_path": "gates/2026.10.22.json",
       "first_version_with_an_address": "2026.10.1",
       "no_purge": "Versions are never removed. An immutable address that disappears one day is worse than never having published it, because it breaks exactly whoever trusted the promise. The growth is about 165 KB per version, which is not a problem worth solving.",
       "what_is_promised": "The covered payload of THAT version, not the bytes, and not more than that version's own hash covered. The keys a hash excludes are publication metadata and a regeneration can move them, so promising the bytes would be promising something the first regeneration breaks; recompute the hash and compare, which is what a consumer does anyway. And the scope is per version, measured, because the coverage grew: for this catalogue the versions from 2026.10.1 to 2026.10.5 do not cover `what` and `counts`, which 2026.10.6 closed, so for one of those versions an address can only promise what that version could prove. That is a property of a hash already published, which is never edited, and not something a later version can repair backwards.",

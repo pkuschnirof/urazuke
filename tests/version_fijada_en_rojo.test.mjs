@@ -114,7 +114,7 @@ test('rojo 10: una REGLA agregada sin procedencia sale nombrada, y el diferencia
     ['CQ-19@2026.10.12', 'CQ-20@2026.10.12', 'CQ-21@2026.10.16', 'CQ-22@2026.10.17', 'CQ-23@2026.10.17',
       'CQ-24@2026.10.17', 'CQ-25@2026.10.18', 'CQ-26@2026.10.20', 'UX-28@2026.10.8', 'UX-29@2026.10.19',
       'UX-30@2026.10.20', 'UX-31@2026.10.21', 'CQ-27@2026.10.21', 'CQ-28@2026.10.21', 'CQ-29@2026.10.21',
-      'CQ-30@2026.10.21'],   // las cinco, en la version colapsada que todavia no se sirvio (D-103, D-105)
+      'CQ-30@2026.10.21', 'CQ-31@2026.10.22'],   // las cinco de la version colapsada (D-103, D-105) y la del riesgo aceptado (D-109)
     'la regla esta en las entradas agregadas: si no estuviera, un upgrade no la contaria');
   assert.ok(diferencial(arbol.entradas, '2026.10.7', '2026.10.8').some((e) => e.que === 'UX-28'),
     'y el diferencial del salto que la trae la nombra');

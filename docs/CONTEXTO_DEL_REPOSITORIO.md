@@ -1554,3 +1554,40 @@ puede mirar un archivo cuyo nombre nadie sabe. Y el **glosario** del documento p
 ocho idiomas, porque «protocolo» usado así —el nombre como contrato— es vocabulario que el método
 venía usando sin explicar. Lo que **no** entra, y es parte de la decisión: alias por idioma, que era
 la otra salida y el dueño decidió la contraria.
+
+## El riesgo aceptado llega con el aviso adentro: `CQ-31`
+
+`D-109` (`PND-073`), del experimento de medición del método. El peldaño 6 exige desde el primer día
+que cada decisión quede escrita con el nombre del dueño, la fecha y sus palabras exactas. Lo que no
+exigía es lo que viene **después** de una clase particular de decisión: la que **acepta un riesgo**.
+El dueño dice «me parece bien, acepto que en ese caso se pierda una venta», el registro guarda la
+aceptación, el proyecto sigue, y el día que el caso ocurre nadie se entera, porque la aceptación no
+vino con el aviso.
+
+La evidencia no es una idea. Cuando el conductor del experimento aceptó el precio de una decisión de
+arquitectura —que se pudieran morir cupos—, el brazo autónomo derivó **tres obligaciones no
+opcionales** en vez de anotar la aceptación y seguir: la restricción en la base y no en el servicio,
+la costura de verificación reconciliando sin leer el contador que verifica, y el barrido con
+vigilancia desde el día uno. Las tres salen de la misma pregunta —*¿cómo nos enteramos el día que
+esto pase?*— y ninguna estaba pedida por el método. Medido sobre las treinta y seis fuentes del
+corpus: **cero menciones** de «riesgo aceptado», «peor caso aceptado» o «el precio». Y la frase con
+la que el brazo lo planteó quedó adentro de la regla: *vos elegiste perder una venta, no elegiste no
+enterarte*.
+
+**La forma la decidió el dueño con dos cosas, y la segunda es la que la vuelve pagable.** La primera
+es que **bloquea**: una aceptación sin mecanismo de aviso no cierra la decisión. La segunda es la
+salvedad que recomendé y que aprobó en el mismo acto: que el aviso pueda ser tan barato como una
+línea en un registro que alguien lee. Sin esa salvedad la regla obligaría a construir un monitor
+donde el proyecto no lo necesita, y entonces empujaría a no escribir el riesgo, que es el peor de
+todos los resultados: se pierden el aviso **y** el registro. Lo mismo vale para lo que la regla no
+pide: no pide **mitigar** el riesgo, sólo instrumentarlo.
+
+**Y tiene una mitad que no es prosa, que es la que vuelve posible la otra.** El registro de riesgos
+aceptados entra como **dato**: la sección `accepted_risks` declara sus ocho campos —los cinco que el
+peldaño 6 ya pedía de cualquier decisión, y los tres que son la regla: el mecanismo, dónde se mira y
+si está declarado o construido—, y el peldaño 6 declara la ruta `docs/ACCEPTED_RISKS.md`. Con los
+riesgos en prosa, la aceptación existe y nadie puede recorrer qué se aceptó; con el registro, una
+máquina contesta por cada riesgo si tiene su aviso. Eso es lo que permite que la regla bloquee con
+una compuerta y no con un rojo humano, y la distinción no la elegí yo: la primera versión declaraba
+las dos cosas a la vez y el validador la rechazó con su razón escrita —*un rojo humano se verifica
+al cierre, no por commit*—. Quedó mejor de lo que estaba.

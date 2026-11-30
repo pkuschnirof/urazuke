@@ -1,6 +1,6 @@
 {
   "what": "The texts of the Urazuke method by stable identifier, in the languages its prose is published in. It exists because the gate catalogue tells a consumer not to print its texts and to take them from its own catalogue instead, and until this resource there was no catalogue to take them from: the instruction was right and impossible to obey, so every tool ended up writing its own translations of the titles of the method. Nothing here is translated by this file. Every string is EXTRACTED from the prose of the method, which already carries the translations; if a text is not in the prose, publication is refused instead of inventing it. Read the opaque id from the gate catalogue and look it up here under the language you are rendering for. And about the content hash, said plainly: a content hash is self-consistent, so whoever can edit a file can recompute it. It detects truncation, a bad merge and hand editing, which is exactly what its own note promises; it does not protect against an adversary who controls the host that served the file. The anchors that do not live on that host are the version ledger of each resource, which lives in the method repository and records the pair (version -> hash) append-only, and the transport security of the connection. There is no cryptographic signature: that is a written decision with its cost on the table, not an oversight.",
-  "labels_version": "2026.10.8",
+  "labels_version": "2026.10.9",
   "content_hash": {
     "algo": "sha256",
     "encoding": "hex_lower",
@@ -22,22 +22,22 @@
       "license",
       "content_hash"
     ],
-    "value": "1303f69612e957e18b750dd04487606041dd72d9c6da9569e1b89db3d4c3709c",
+    "value": "e175429fee8e544019d84136001166ae7caefc4e7e527ef99c5c68f10ccfc935",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "ffb312b",
+  "git_commit": "6b730ee",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T22:03:07.128Z",
+  "generated_at": "2026-11-30T22:33:15.270Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "counts": {
     "languages": 8,
-    "ids_per_language": 229,
+    "ids_per_language": 240,
     "steps": 24,
     "stations": 8,
-    "rules": 61,
-    "faces": 68,
-    "strings": 1832
+    "rules": 62,
+    "faces": 73,
+    "strings": 1920
   },
   "keyed_by": "labels.<language>.<kind>.<id>, where <language> is one of the entries of `languages.published`, <kind> is one of steps, stations, rules, faces or face_titles, and <id> is the opaque identifier the gate catalogue declares for that node. The ids are the key, not the order: they are append-only and never renamed.",
   "scope": {
@@ -193,7 +193,8 @@
         "CQ-27": "La licencia de todo lo que el proyecto arrastra se inventaría —cada dependencia, también las que trajo otra dependencia, con su nombre, su versión y su licencia— y lo que cae fuera de la lista que el proyecto declaró se informa con la obligación que impone el día que el producto se distribuya, y no sólo con su nombre. El método inventaría y avisa: aceptar esa consecuencia, o reemplazar la pieza, lo decide el dueño y queda escrito.",
         "CQ-28": "Toda afirmación sobre lo que el sistema tiene que cumplir es una fila de la tabla de la especificación, y no sólo las funcionalidades: la volumetría que soporta, el tiempo de respuesta pretendido, las condiciones de diseño generales, las de los casos particulares, las de los casos borde y las piezas que hay que construir. Cada fila declara su categoría, la prueba que la cubre, cómo se la vio fallar y qué peldaño completa cada celda; y el documento de la especificación se escribe desde esa tabla y no al lado de ella. Una afirmación que vive en la prosa no se puede contar ni contrastar.",
         "CQ-29": "Que la tabla tenga TODA afirmación de cumplimiento del sistema lo juzga una persona, y el agente le deja el trabajo hecho: antes de que el bloque cierre recorre lo que el proyecto declaró y dice, afirmación por afirmación, cuál llegó a la tabla y cuál quedó en prosa. Una afirmación que quedó en prosa se informa como afirmación sin fila y nunca como afirmación que no existe.",
-        "CQ-30": "Lo que el agente construye se corresponde con lo que declaró el documento que lo contrató, y el desvío se gobierna en vez de prohibirse: cada apartamiento se escribe donde vive ese documento —qué declaraba, qué se construyó en su lugar, por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir— y la aprobación del dueño va antes de construirlo. Un desvío que nadie escribió deja al documento declarando algo que ya no es cierto, y ese documento es el que leen los peldaños que vienen después."
+        "CQ-30": "Lo que el agente construye se corresponde con lo que declaró el documento que lo contrató, y el desvío se gobierna en vez de prohibirse: cada apartamiento se escribe donde vive ese documento —qué declaraba, qué se construyó en su lugar, por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir— y la aprobación del dueño va antes de construirlo. Un desvío que nadie escribió deja al documento declarando algo que ya no es cierto, y ese documento es el que leen los peldaños que vienen después.",
+        "CQ-31": "Por cada riesgo que el dueño acepta, el proyecto declara el mecanismo que avisa el día que el caso ocurre, y una aceptación sin ese mecanismo no cierra la decisión: el dueño eligió pagar un precio, no eligió ser el último en enterarse. El registro de riesgos aceptados es un dato —cada riesgo con su mecanismo y con dónde se mira—, y no un párrafo en el registro de decisiones; y el aviso puede ser tan barato como una línea en un registro que alguien lee. No pide mitigar el riesgo: pide instrumentarlo."
       },
       "faces": {
         "CQ-18.1": "El contraste entre un texto y su fondo se mide y se informa medido, pantalla por pantalla, y no se da por bueno a ojo. Es la comprobación que una máquina hace mejor que una persona —un color que al autor le parece legible deja afuera a quien no ve como él— y es la que un proyecto con una paleta heredada necesita poder apagar sola, porque una paleta se cambia en un lote propio y no apagando la accesibilidad entera.",
@@ -263,7 +264,12 @@
         "CQ-30.2": "El apartamiento se anota en el documento del que se apartó, y no sólo en el pendiente, en el commit o en la conversación: el que lee la arquitectura seis meses después lee el documento y no el historial. Un desvío anotado en otro lugar es un desvío que el peldaño siguiente no va a encontrar.",
         "CQ-30.3": "Cada desvío declara por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir. Las dos se revisan distinto —una contra lo que mejora, la otra contra lo que resultó imposible— y un desvío sin clase obliga al dueño a reconstruir de qué se trata antes de poder decidir.",
         "CQ-30.4": "El dueño aprueba el desvío antes de que se construya, con su nombre y su fecha. Una aprobación posterior no es una aprobación sino un aviso, y la decisión que informa la tomó el agente en lugar del dueño. Un desvío ya construido se informa como construido sin aprobación y nunca como aprobado: es CQ-19.1 aplicada acá.",
-        "CQ-30.5": "Que no haya desvíos escritos no se informa como correspondencia verificada: el informe dice qué piezas se contrastaron contra su documento y cuántas quedaron sin contrastar. Cero desvíos declarados y cero piezas contrastadas se leen igual en un informe y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas a esta verificación."
+        "CQ-30.5": "Que no haya desvíos escritos no se informa como correspondencia verificada: el informe dice qué piezas se contrastaron contra su documento y cuántas quedaron sin contrastar. Cero desvíos declarados y cero piezas contrastadas se leen igual en un informe y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas a esta verificación.",
+        "CQ-31.1": "Cada riesgo que el dueño acepta entra al registro con lo que se acepta, las palabras textuales del dueño, quién y cuándo, igual que cualquier decisión del peldaño 6. Un riesgo que vive sólo en la prosa de una decisión no se puede recorrer: la aceptación existe y nadie puede listar qué se aceptó.",
+        "CQ-31.2": "Cada riesgo aceptado declara el mecanismo que avisa el día que el caso ocurre y el lugar donde ese mecanismo se mira. Es el campo que faltaba: el registro de apagado de una regla pide cuatro —la regla, el motivo, quién autoriza y la fecha de revisión— y ninguno de los cuatro contesta cómo se entera alguien.",
+        "CQ-31.3": "La decisión del peldaño 6 queda abierta hasta que el riesgo tenga su aviso declarado. No se pide mitigar el riesgo —eso es otra regla y cuesta otra cosa—: se pide que el día que ocurra haya alguien que se entere.",
+        "CQ-31.4": "Una línea en un registro que alguien lee alcanza; «lo vamos a ver» no es un aviso. Exigir un monitor donde el proyecto no lo necesita empuja a no escribir el riesgo, y entonces se pierden las dos cosas: el aviso y el registro.",
+        "CQ-31.5": "Cero riesgos aceptados y un registro que nadie escribió se leen igual y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas acá. Y un aviso declarado y nunca construido se informa como declarado y nunca como vigente: lo construyen los peldaños 16, 21 y 22, y el 3 cuando el riesgo aceptado es de dimensionamiento."
       },
       "face_titles": {
         "CQ-18.1": "El contraste",
@@ -333,7 +339,12 @@
         "CQ-30.2": "El desvío se escribe donde vive el documento",
         "CQ-30.3": "La razón y la clase",
         "CQ-30.4": "La aprobación va antes de construirlo",
-        "CQ-30.5": "No haber contrastado no es correspondencia"
+        "CQ-30.5": "No haber contrastado no es correspondencia",
+        "CQ-31.1": "El riesgo aceptado es un dato",
+        "CQ-31.2": "Con qué nos enteramos, y dónde se mira",
+        "CQ-31.3": "Una aceptación sin instrumentar no cierra la decisión",
+        "CQ-31.4": "El aviso puede ser barato y tiene que ser concreto",
+        "CQ-31.5": "El registro vacío se declara vacío, y lo declarado no es lo vigente"
       }
     },
     "en": {
@@ -434,7 +445,8 @@
         "CQ-27": "The licence of everything the project drags in is inventoried -- every dependency, including the ones another dependency brought, with its name, its version and its licence -- and whatever falls outside the list the project declared is reported together with the obligation it imposes the day the product is distributed, and not merely with its name. The method inventories and warns: accepting that consequence, or replacing the piece, is the decision of the owner and gets written down.",
         "CQ-28": "Every affirmation about what the system has to MEET is a row of the specification table, and not only the functionalities: the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases, the ones of the edge cases and the pieces to be built. Every row declares its category, the test that covers it, how it was seen failing and which step fills each cell; and the specification document is written FROM that table and not beside it. An affirmation that lives in prose can be neither counted nor contrasted.",
         "CQ-29": "Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist.",
-        "CQ-30": "What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read."
+        "CQ-30": "What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read.",
+        "CQ-31": "For every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. The register of accepted risks is data -- each risk with its mechanism and with where that is looked at -- and not a paragraph in the decision record; and the notice may be as cheap as a line in a log somebody reads. It does not ask for the risk to be mitigated: it asks for it to be instrumented."
       },
       "faces": {
         "CQ-18.1": "The contrast between a text and its background is measured and reported as measured, screen by screen, and is not taken as good by eye. It is the check a machine does better than a person -- a colour the author finds legible leaves out whoever does not see as he does -- and it is the one a project with an inherited palette needs to be able to switch off on its own, because a palette is changed in a lot of its own and not by switching off accessibility whole.",
@@ -504,7 +516,12 @@
         "CQ-30.2": "The departure is recorded in the document it departed from, and not only in the pending item, the commit or the conversation: whoever reads the architecture six months later reads the document and not the history. A deviation recorded somewhere else is a deviation the next step will not find.",
         "CQ-30.3": "Every deviation declares why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met. The two are reviewed differently -- one against what it improves, the other against what turned out to be impossible -- and a deviation with no class forces the owner to reconstruct what it is about before being able to decide.",
         "CQ-30.4": "The owner approves the deviation before it gets built, with his name and the date. An approval after the fact is not an approval but a notice, and the decision it reports was taken by the agent in place of the owner. A deviation already built is reported as built without approval and never as approved: it is CQ-19.1 applied here.",
-        "CQ-30.5": "The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification."
+        "CQ-30.5": "The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification.",
+        "CQ-31.1": "Every risk the owner accepts enters the register with what is being accepted, the owner's exact words, who and when, like any decision of step 6. A risk that lives only in the prose of a decision cannot be walked through: the acceptance exists and nobody can list what was accepted.",
+        "CQ-31.2": "Every accepted risk declares the mechanism that gives warning the day the case happens and the place where that mechanism is looked at. It is the field that was missing: the switch-off record of a rule asks for four -- the rule, the reason, who authorises it and the review date -- and not one of the four answers how anybody finds out.",
+        "CQ-31.3": "The decision of step 6 stays open until the risk has its notice declared. It does not ask for the risk to be mitigated -- that is another rule and it costs something else: it asks that the day it happens there be somebody who finds out.",
+        "CQ-31.4": "A line in a log somebody reads is enough; \"we will see it\" is not a notice. Demanding a monitor where the project does not need one pushes towards not writing the risk down, and then both things are lost: the notice and the register.",
+        "CQ-31.5": "Zero accepted risks and a register nobody wrote read the same and are opposite things: it is CQ-19.1 and CQ-19.3 applied here. And a notice that was declared and never built is reported as declared and never as in force: steps 16, 21 and 22 build it, and step 3 when the accepted risk is one of sizing."
       },
       "face_titles": {
         "CQ-18.1": "The contrast",
@@ -574,7 +591,12 @@
         "CQ-30.2": "The deviation is written where the document lives",
         "CQ-30.3": "The reason and the class",
         "CQ-30.4": "The approval comes before it is built",
-        "CQ-30.5": "Not having contrasted is not correspondence"
+        "CQ-30.5": "Not having contrasted is not correspondence",
+        "CQ-31.1": "The accepted risk is data",
+        "CQ-31.2": "What tells us, and where it is looked at",
+        "CQ-31.3": "An acceptance with no instrument does not close the decision",
+        "CQ-31.4": "The notice may be cheap and has to be concrete",
+        "CQ-31.5": "An empty register declares itself empty, and declared is not in force"
       }
     },
     "pt": {
@@ -675,7 +697,8 @@
         "CQ-27": "A licença de tudo o que o projeto arrasta inventaria-se —cada dependência, também as que outra dependência trouxe, com o seu nome, a sua versão e a sua licença— e o que cai fora da lista que o projeto declarou informa-se com a obrigação que impõe no dia em que o produto se distribuir, e não só com o seu nome. O método inventaria e avisa: aceitar essa consequência, ou substituir a peça, decide-o o dono e fica escrito.",
         "CQ-28": "Toda afirmação sobre o que o sistema tem de cumprir é uma linha da tabela da especificação, e não só as funcionalidades: a volumetria que suporta, o tempo de resposta pretendido, as condições de desenho gerais, as dos casos particulares, as dos casos de borda e as peças que há que construir. Cada linha declara a sua categoria, a prova que a cobre, como se a viu falhar e que passo completa cada célula; e o documento da especificação escreve-se a partir dessa tabela e não ao lado dela. Uma afirmação que vive na prosa não se pode contar nem contrastar.",
         "CQ-29": "Que a tabela tenha TODA afirmação de cumprimento do sistema é julgado por uma pessoa, e o agente deixa-lhe o trabalho feito: antes de o bloco fechar percorre o que o projeto declarou e diz, afirmação por afirmação, qual chegou à tabela e qual ficou na prosa. Uma afirmação que ficou na prosa informa-se como afirmação sem linha, e nunca como afirmação que não existe.",
-        "CQ-30": "O que o agente constrói corresponde ao que declarou o documento que o contratou, e o desvio governa-se em vez de proibir-se: cada afastamento escreve-se onde vive esse documento — o que declarava, o que se construiu no seu lugar, por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir — e a aprovação do dono vai antes de o construir. Um desvio que ninguém escreveu deixa o documento a declarar algo que já não é verdade, e esse documento é o que leem os degraus que vêm depois."
+        "CQ-30": "O que o agente constrói corresponde ao que declarou o documento que o contratou, e o desvio governa-se em vez de proibir-se: cada afastamento escreve-se onde vive esse documento — o que declarava, o que se construiu no seu lugar, por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir — e a aprovação do dono vai antes de o construir. Um desvio que ninguém escreveu deixa o documento a declarar algo que já não é verdade, e esse documento é o que leem os degraus que vêm depois.",
+        "CQ-31": "Por cada risco que o dono aceita, o projeto declara o mecanismo que avisa no dia em que o caso ocorre, e uma aceitação sem esse mecanismo não fecha a decisão: o dono escolheu pagar um preço, não escolheu ser o último a saber. O registro de riscos aceitos é um dado —cada risco com o seu mecanismo e com onde se olha—, e não um parágrafo no registro de decisões; e o aviso pode ser tão barato como uma linha num registro que alguém lê. Não pede mitigar o risco: pede instrumentá-lo."
       },
       "faces": {
         "CQ-18.1": "O contraste entre um texto e o seu fundo mede-se e reporta-se medido, tela por tela, e não se dá por bom a olho. É a comprovação que uma máquina faz melhor do que uma pessoa —uma cor que ao autor parece legível deixa fora quem não vê como ele— e é a que um projeto com uma paleta herdada precisa de poder apagar sozinha, porque uma paleta troca-se num lote próprio e não apagando a acessibilidade inteira.",
@@ -745,7 +768,12 @@
         "CQ-30.2": "O afastamento anota-se no documento do qual se afastou, e não só no pendente, no commit ou na conversa: quem lê a arquitetura seis meses depois lê o documento e não o histórico. Um desvio anotado noutro lugar é um desvio que o degrau seguinte não vai encontrar.",
         "CQ-30.3": "Cada desvio declara por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir. As duas revêem-se de modo diferente — uma contra o que melhora, a outra contra o que resultou impossível — e um desvio sem classe obriga o dono a reconstruir de que se trata antes de poder decidir.",
         "CQ-30.4": "O dono aprova o desvio antes de que se construa, com o seu nome e a sua data. Uma aprovação posterior não é uma aprovação mas um aviso, e a decisão que informa tomou-a o agente em lugar do dono. Um desvio já construído informa-se como construído sem aprovação e nunca como aprovado: é CQ-19.1 aplicada aqui.",
-        "CQ-30.5": "Que não haja desvios escritos não se informa como correspondência verificada: o informe diz que peças se contrastaram contra o seu documento e quantas ficaram sem contrastar. Zero desvios declarados e zero peças contrastadas leem-se igual num informe e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas a esta verificação."
+        "CQ-30.5": "Que não haja desvios escritos não se informa como correspondência verificada: o informe diz que peças se contrastaram contra o seu documento e quantas ficaram sem contrastar. Zero desvios declarados e zero peças contrastadas leem-se igual num informe e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas a esta verificação.",
+        "CQ-31.1": "Cada risco que o dono aceita entra no registro com o que se aceita, as palavras textuais do dono, quem e quando, igual a qualquer decisão do degrau 6. Um risco que vive só na prosa de uma decisão não se pode percorrer: a aceitação existe e ninguém pode listar o que foi aceito.",
+        "CQ-31.2": "Cada risco aceito declara o mecanismo que avisa no dia em que o caso ocorre e o lugar onde esse mecanismo se olha. É o campo que faltava: o registro de desligamento de uma regra pede quatro —a regra, o motivo, quem autoriza e a data de revisão— e nenhum dos quatro responde como alguém fica sabendo.",
+        "CQ-31.3": "A decisão do degrau 6 fica aberta até que o risco tenha o seu aviso declarado. Não se pede mitigar o risco —isso é outra regra e custa outra coisa—: pede-se que no dia em que ocorra haja alguém que fique sabendo.",
+        "CQ-31.4": "Uma linha num registro que alguém lê basta; «a gente vai ver» não é um aviso. Exigir um monitor onde o projeto não precisa dele empurra a não escrever o risco, e então perdem-se as duas coisas: o aviso e o registro.",
+        "CQ-31.5": "Zero riscos aceitos e um registro que ninguém escreveu leem-se igual e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas aqui. E um aviso declarado e nunca construído informa-se como declarado e nunca como vigente: constroem-no os degraus 16, 21 e 22, e o 3 quando o risco aceito é de dimensionamento."
       },
       "face_titles": {
         "CQ-18.1": "O contraste",
@@ -815,7 +843,12 @@
         "CQ-30.2": "O desvio escreve-se onde vive o documento",
         "CQ-30.3": "A razão e a classe",
         "CQ-30.4": "A aprovação vai antes de o construir",
-        "CQ-30.5": "Não ter contrastado não é correspondência"
+        "CQ-30.5": "Não ter contrastado não é correspondência",
+        "CQ-31.1": "O risco aceito é um dado",
+        "CQ-31.2": "Com o que ficamos sabendo, e onde se olha",
+        "CQ-31.3": "Uma aceitação sem instrumentar não fecha a decisão",
+        "CQ-31.4": "O aviso pode ser barato e tem que ser concreto",
+        "CQ-31.5": "O registro vazio declara-se vazio, e o declarado não é o vigente"
       }
     },
     "fr": {
@@ -916,7 +949,8 @@
         "CQ-27": "La licence de tout ce que le projet traîne est inventoriée —chaque dépendance, y compris celles qu'une autre dépendance a amenées, avec son nom, sa version et sa licence— et ce qui tombe hors de la liste que le projet a déclarée est signalé avec l'obligation qu'elle impose le jour où le produit sera distribué, et non seulement avec son nom. La méthode inventorie et avertit : accepter cette conséquence, ou remplacer la pièce, c'est le propriétaire qui le décide et cela reste écrit.",
         "CQ-28": "Toute affirmation sur ce que le système doit respecter est une ligne du tableau de la spécification, et pas seulement les fonctionnalités : la volumétrie qu'il supporte, le temps de réponse visé, les conditions de conception générales, celles des cas particuliers, celles des cas limites et les pièces à construire. Chaque ligne déclare sa catégorie, le test qui la couvre, comment on l'a vue échouer et quelle étape remplit chaque cellule ; et le document de la spécification s'écrit À PARTIR de ce tableau et non à côté de lui. Une affirmation qui vit dans la prose ne peut être ni comptée ni contrastée.",
         "CQ-29": "Que le tableau porte TOUTE affirmation de conformité du système, c'est une personne qui en juge, et l'agent lui laisse le travail fait : avant la fermeture du bloc il parcourt ce que le projet a déclaré et dit, affirmation par affirmation, laquelle est arrivée au tableau et laquelle est restée dans la prose. Une affirmation restée dans la prose est signalée comme affirmation sans ligne, et jamais comme affirmation qui n'existe pas.",
-        "CQ-30": "Ce que l'agent construit correspond à ce qu'a déclaré le document qui l'a contracté, et l'écart se gouverne au lieu de s'interdire : chaque écart s'écrit là où vit ce document — ce qu'il déclarait, ce qui a été construit à sa place, pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli — et l'approbation du propriétaire vient avant de le construire. Un écart que personne n'a écrit laisse le document en train de déclarer quelque chose qui n'est plus vrai, et ce document est celui que lisent les échelons qui viennent après."
+        "CQ-30": "Ce que l'agent construit correspond à ce qu'a déclaré le document qui l'a contracté, et l'écart se gouverne au lieu de s'interdire : chaque écart s'écrit là où vit ce document — ce qu'il déclarait, ce qui a été construit à sa place, pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli — et l'approbation du propriétaire vient avant de le construire. Un écart que personne n'a écrit laisse le document en train de déclarer quelque chose qui n'est plus vrai, et ce document est celui que lisent les échelons qui viennent après.",
+        "CQ-31": "Pour chaque risque que le propriétaire accepte, le projet déclare le mécanisme qui avertit le jour où le cas se produit, et une acceptation sans ce mécanisme ne clôt pas la décision : le propriétaire a choisi de payer un prix, il n'a pas choisi d'être le dernier au courant. Le registre des risques acceptés est une donnée — chaque risque avec son mécanisme et avec l'endroit où on le regarde — et non un paragraphe dans le registre des décisions ; et l'avertissement peut être aussi bon marché qu'une ligne dans un journal que quelqu'un lit. Elle ne demande pas d'atténuer le risque : elle demande de l'instrumenter."
       },
       "faces": {
         "CQ-18.1": "Le contraste entre un texte et son fond se mesure et se rapporte mesuré, écran par écran, et ne se tient pas pour bon à l'oeil. C'est la vérification qu'une machine fait mieux qu'une personne —une couleur qui paraît lisible à l'auteur laisse dehors celui qui ne voit pas comme lui— et c'est celle qu'un projet avec une palette héritée doit pouvoir éteindre seule, parce qu'une palette se change dans un lot à elle et non en éteignant l'accessibilité entière.",
@@ -986,7 +1020,12 @@
         "CQ-30.2": "L'écart se note dans le document dont on s'est écarté, et pas seulement dans l'élément en attente, dans le commit ou dans la conversation : celui qui lit l'architecture six mois plus tard lit le document et non l'historique. Un écart noté ailleurs est un écart que l'échelon suivant ne va pas trouver.",
         "CQ-30.3": "Chaque écart déclare pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli. Les deux se révisent différemment — l'une contre ce qu'elle améliore, l'autre contre ce qui s'est avéré impossible — et un écart sans classe oblige le propriétaire à reconstruire de quoi il s'agit avant de pouvoir décider.",
         "CQ-30.4": "Le propriétaire approuve l'écart avant qu'il soit construit, avec son nom et sa date. Une approbation postérieure n'est pas une approbation mais un avis, et la décision qu'elle rapporte a été prise par l'agent à la place du propriétaire. Un écart déjà construit se rapporte comme construit sans approbation et jamais comme approuvé : c'est CQ-19.1 appliquée ici.",
-        "CQ-30.5": "Qu'il n'y ait pas d'écarts écrits ne se rapporte pas comme correspondance vérifiée : le rapport dit quelles pièces ont été contrastées contre leur document et combien sont restées sans contraste. Zéro écart déclaré et zéro pièce contrastée se lisent pareil dans un rapport et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées à cette vérification."
+        "CQ-30.5": "Qu'il n'y ait pas d'écarts écrits ne se rapporte pas comme correspondance vérifiée : le rapport dit quelles pièces ont été contrastées contre leur document et combien sont restées sans contraste. Zéro écart déclaré et zéro pièce contrastée se lisent pareil dans un rapport et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées à cette vérification.",
+        "CQ-31.1": "Chaque risque que le propriétaire accepte entre au registre avec ce qui est accepté, les mots exacts du propriétaire, qui et quand, comme n'importe quelle décision de l'échelon 6. Un risque qui vit seulement dans la prose d'une décision ne peut pas être parcouru : l'acceptation existe et personne ne peut lister ce qui a été accepté.",
+        "CQ-31.2": "Chaque risque accepté déclare le mécanisme qui avertit le jour où le cas se produit et l'endroit où ce mécanisme est regardé. C'est le champ qui manquait : le registre d'extinction d'une règle en demande quatre — la règle, le motif, qui l'autorise et la date de révision — et aucun des quatre ne répond comment quelqu'un l'apprend.",
+        "CQ-31.3": "La décision de l'échelon 6 reste ouverte jusqu'à ce que le risque ait son avertissement déclaré. On ne demande pas d'atténuer le risque — c'est une autre règle et ça coûte autre chose : on demande que le jour où il se produit, il y ait quelqu'un qui l'apprenne.",
+        "CQ-31.4": "Une ligne dans un journal que quelqu'un lit suffit ; « on va bien le voir » n'est pas un avertissement. Exiger un moniteur là où le projet n'en a pas besoin pousse à ne pas écrire le risque, et alors on perd les deux choses : l'avertissement et le registre.",
+        "CQ-31.5": "Zéro risque accepté et un registre que personne n'a écrit se lisent pareil et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées ici. Et un avertissement déclaré et jamais construit se rapporte comme déclaré et jamais comme en vigueur : ce sont les échelons 16, 21 et 22 qui le construisent, et le 3 quand le risque accepté est de dimensionnement."
       },
       "face_titles": {
         "CQ-18.1": "Le contraste",
@@ -1056,7 +1095,12 @@
         "CQ-30.2": "L'écart s'écrit là où vit le document",
         "CQ-30.3": "La raison et la classe",
         "CQ-30.4": "L'approbation vient avant de le construire",
-        "CQ-30.5": "Ne pas avoir contrasté n'est pas une correspondance"
+        "CQ-30.5": "Ne pas avoir contrasté n'est pas une correspondance",
+        "CQ-31.1": "Le risque accepté est une donnée",
+        "CQ-31.2": "Avec quoi on l'apprend, et où on le regarde",
+        "CQ-31.3": "Une acceptation sans instrument ne clôt pas la décision",
+        "CQ-31.4": "L'avertissement peut être bon marché et doit être concret",
+        "CQ-31.5": "Le registre vide se déclare vide, et le déclaré n'est pas l'en vigueur"
       }
     },
     "de": {
@@ -1157,7 +1201,8 @@
         "CQ-27": "Die Lizenz von allem, was das Projekt mitschleppt, wird inventarisiert —jede Abhängigkeit, auch die, die eine andere Abhängigkeit mitgebracht hat, mit ihrem Namen, ihrer Version und ihrer Lizenz— und was aus der Liste herausfällt, die das Projekt erklärt hat, wird mit der Pflicht gemeldet, die es an dem Tag auferlegt, an dem das Produkt verteilt wird, und nicht bloß mit seinem Namen. Die Methode inventarisiert und warnt: diese Folge anzunehmen oder das Stück zu ersetzen, entscheidet der Eigentümer, und es bleibt geschrieben.",
         "CQ-28": "Jede Aussage darüber, was das System erfüllen muss, ist eine Zeile der Tabelle der Spezifikation, und nicht nur die Funktionalitäten: die Volumetrie, die es trägt, die beabsichtigte Antwortzeit, die allgemeinen Entwurfsbedingungen, die der besonderen Fälle, die der Randfälle und die Teile, die gebaut werden müssen. Jede Zeile erklärt ihre Kategorie, die Prüfung, die sie abdeckt, wie man sie scheitern gesehen hat und welche Stufe jede Zelle füllt; und das Dokument der Spezifikation wird AUS dieser Tabelle geschrieben und nicht neben ihr. Eine Aussage, die in der Prosa lebt, lässt sich weder zählen noch kontrastieren.",
         "CQ-29": "Ob die Tabelle JEDE Aussage über die Erfüllung des Systems trägt, beurteilt ein Mensch, und der Agent legt ihm die Arbeit fertig vor: bevor der Block schließt, geht er durch, was das Projekt erklärt hat, und sagt, Aussage für Aussage, welche in der Tabelle angekommen ist und welche in der Prosa geblieben ist. Eine Aussage, die in der Prosa geblieben ist, wird als Aussage ohne Zeile gemeldet und niemals als Aussage, die es nicht gibt.",
-        "CQ-30": "Was der Agent baut, entspricht dem, was das Dokument erklärt hat, das es in Auftrag gab, und die Abweichung wird regiert statt verboten: jede Abweichung wird dort geschrieben, wo dieses Dokument lebt — was es erklärte, was stattdessen gebaut wurde, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann —, und die Zustimmung des Eigentümers kommt, bevor sie gebaut wird. Eine Abweichung, die niemand geschrieben hat, lässt das Dokument etwas erklären, was nicht mehr wahr ist, und dieses Dokument ist das, was die Stufen danach lesen."
+        "CQ-30": "Was der Agent baut, entspricht dem, was das Dokument erklärt hat, das es in Auftrag gab, und die Abweichung wird regiert statt verboten: jede Abweichung wird dort geschrieben, wo dieses Dokument lebt — was es erklärte, was stattdessen gebaut wurde, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann —, und die Zustimmung des Eigentümers kommt, bevor sie gebaut wird. Eine Abweichung, die niemand geschrieben hat, lässt das Dokument etwas erklären, was nicht mehr wahr ist, und dieses Dokument ist das, was die Stufen danach lesen.",
+        "CQ-31": "Für jedes Risiko, das der Eigentümer annimmt, erklärt das Projekt den Mechanismus, der an dem Tag warnt, an dem der Fall eintritt, und eine Annahme ohne diesen Mechanismus schließt die Entscheidung nicht ab: der Eigentümer hat gewählt, einen Preis zu zahlen, nicht, der Letzte zu sein, der davon erfährt. Das Register der angenommenen Risiken ist ein Datum — jedes Risiko mit seinem Mechanismus und mit dem Ort, an dem man hinsieht — und kein Absatz im Entscheidungsregister; und die Warnung darf so billig sein wie eine Zeile in einem Protokoll, das jemand liest. Sie verlangt nicht, das Risiko zu mindern: sie verlangt, es zu instrumentieren."
       },
       "faces": {
         "CQ-18.1": "Der Kontrast zwischen einem Text und seinem Hintergrund wird gemessen und als gemessen gemeldet, Bildschirmseite für Bildschirmseite, und nicht nach Augenmaß für gut befunden. Es ist die Prüfung, die eine Maschine besser macht als ein Mensch —eine Farbe, die dem Autor lesbar erscheint, lässt den draußen, der nicht sieht wie er— und die ein Projekt mit einer geerbten Farbpalette allein abschalten können muss, denn eine Palette wird in einem eigenen Los gewechselt und nicht durch das Abschalten der ganzen Barrierefreiheit.",
@@ -1227,7 +1272,12 @@
         "CQ-30.2": "Die Abweichung wird in dem Dokument vermerkt, von dem sie abweicht, und nicht nur im offenen Punkt, im Commit oder im Gespräch: wer die Architektur sechs Monate später liest, liest das Dokument und nicht die Historie. Eine an anderer Stelle vermerkte Abweichung ist eine Abweichung, die die nächste Stufe nicht finden wird.",
         "CQ-30.3": "Jede Abweichung erklärt, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann. Die zwei werden unterschiedlich geprüft — die eine gegen das, was sie verbessert, die andere gegen das, was unmöglich war —, und eine Abweichung ohne Klasse zwingt den Eigentümer, erst zu rekonstruieren, worum es geht, bevor er entscheiden kann.",
         "CQ-30.4": "Der Eigentümer stimmt der Abweichung zu, bevor sie gebaut wird, mit seinem Namen und seinem Datum. Eine nachträgliche Zustimmung ist keine Zustimmung, sondern eine Mitteilung, und die Entscheidung, die sie berichtet, hat der Agent anstelle des Eigentümers getroffen. Eine schon gebaute Abweichung wird als ohne Zustimmung gebaut berichtet und niemals als zugestimmt: es ist CQ-19.1, hier angewandt.",
-        "CQ-30.5": "Dass es keine geschriebenen Abweichungen gibt, wird nicht als geprüfte Entsprechung berichtet: der Bericht sagt, welche Teile gegen ihr Dokument gegengehalten wurden und wie viele ohne Gegenhalten blieben. Null erklärte Abweichungen und null gegengehaltene Teile lesen sich in einem Bericht gleich und sind entgegengesetzte Dinge: es ist CQ-19.1 und CQ-19.3, auf diese Prüfung angewandt."
+        "CQ-30.5": "Dass es keine geschriebenen Abweichungen gibt, wird nicht als geprüfte Entsprechung berichtet: der Bericht sagt, welche Teile gegen ihr Dokument gegengehalten wurden und wie viele ohne Gegenhalten blieben. Null erklärte Abweichungen und null gegengehaltene Teile lesen sich in einem Bericht gleich und sind entgegengesetzte Dinge: es ist CQ-19.1 und CQ-19.3, auf diese Prüfung angewandt.",
+        "CQ-31.1": "Jedes Risiko, das der Eigentümer annimmt, kommt mit dem, was angenommen wird, mit den wörtlichen Worten des Eigentümers, mit wer und wann ins Register, wie jede Entscheidung von Schritt 6. Ein Risiko, das nur in der Prosa einer Entscheidung lebt, kann man nicht durchgehen: die Annahme existiert, und niemand kann auflisten, was angenommen wurde.",
+        "CQ-31.2": "Jedes angenommene Risiko erklärt den Mechanismus, der an dem Tag warnt, an dem der Fall eintritt, und den Ort, an dem dieser Mechanismus angesehen wird. Es ist das Feld, das fehlte: das Abschaltregister einer Regel verlangt vier — die Regel, den Grund, wer es genehmigt und das Prüfdatum — und keines der vier antwortet, wie jemand davon erfährt.",
+        "CQ-31.3": "Die Entscheidung von Schritt 6 bleibt offen, bis das Risiko seine erklärte Warnung hat. Es wird nicht verlangt, das Risiko zu mindern — das ist eine andere Regel und kostet etwas anderes: es wird verlangt, dass an dem Tag, an dem es eintritt, jemand davon erfährt.",
+        "CQ-31.4": "Eine Zeile in einem Protokoll, das jemand liest, genügt; „wir werden es schon sehen“ ist keine Warnung. Einen Monitor zu verlangen, wo das Projekt keinen braucht, drängt dazu, das Risiko nicht aufzuschreiben, und dann sind beide Dinge verloren: die Warnung und das Register.",
+        "CQ-31.5": "Null angenommene Risiken und ein Register, das niemand geschrieben hat, lesen sich gleich und sind entgegengesetzte Dinge: das ist CQ-19.1 und CQ-19.3 hier angewandt. Und eine Warnung, die erklärt und nie gebaut wurde, wird als erklärt berichtet und nie als in Kraft: gebaut wird sie von den Schritten 16, 21 und 22, und von Schritt 3, wenn das angenommene Risiko eines der Dimensionierung ist."
       },
       "face_titles": {
         "CQ-18.1": "Der Kontrast",
@@ -1297,7 +1347,12 @@
         "CQ-30.2": "Die Abweichung wird dort geschrieben, wo das Dokument lebt",
         "CQ-30.3": "Der Grund und die Klasse",
         "CQ-30.4": "Die Zustimmung kommt, bevor sie gebaut wird",
-        "CQ-30.5": "Nicht gegengehalten zu haben ist keine Entsprechung"
+        "CQ-30.5": "Nicht gegengehalten zu haben ist keine Entsprechung",
+        "CQ-31.1": "Das angenommene Risiko ist ein Datum",
+        "CQ-31.2": "Womit wir es erfahren, und wo man hinsieht",
+        "CQ-31.3": "Eine Annahme ohne Instrument schließt die Entscheidung nicht ab",
+        "CQ-31.4": "Die Warnung darf billig sein und muss konkret sein",
+        "CQ-31.5": "Das leere Register erklärt sich leer, und erklärt ist nicht in Kraft"
       }
     },
     "it": {
@@ -1398,7 +1453,8 @@
         "CQ-27": "La licenza di tutto quello che il progetto si trascina si inventaria —ogni dipendenza, anche quelle che un'altra dipendenza ha portato, con il suo nome, la sua versione e la sua licenza— e quello che cade fuori dalla lista che il progetto ha dichiarato si riporta con l'obbligo che impone il giorno in cui il prodotto verrà distribuito, e non solo con il suo nome. Il metodo inventaria e avvisa: accettare quella conseguenza, o sostituire il pezzo, lo decide il proprietario e resta scritto.",
         "CQ-28": "Ogni affermazione su quello che il sistema deve rispettare è una riga della tabella della specifica, e non solo le funzionalità: la volumetria che sostiene, il tempo di risposta preteso, le condizioni di progetto generali, quelle dei casi particolari, quelle dei casi limite e i pezzi che vanno costruiti. Ogni riga dichiara la sua categoria, la prova che la copre, come la si è vista fallire e quale gradino completa ogni cella; e il documento della specifica si scrive A PARTIRE da quella tabella e non accanto a essa. Un'affermazione che vive nella prosa non si può contare né contrastare.",
         "CQ-29": "Che la tabella abbia OGNI affermazione di conformità del sistema lo giudica una persona, e l'agente le lascia il lavoro fatto: prima che il blocco chiuda percorre quello che il progetto ha dichiarato e dice, affermazione per affermazione, quale è arrivata alla tabella e quale è rimasta nella prosa. Un'affermazione rimasta nella prosa si informa come affermazione senza riga, e mai come affermazione che non esiste.",
-        "CQ-30": "Quello che l'agente costruisce corrisponde a quello che ha dichiarato il documento che lo ha incaricato, e la deviazione si governa invece di proibirsi: ogni scostamento si scrive dove vive quel documento — cosa dichiarava, cosa si è costruito al suo posto, perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare — e l'approvazione del proprietario viene prima di costruirla. Una deviazione che nessuno ha scritto lascia il documento a dichiarare qualcosa che non è più vero, e quel documento è quello che leggono i gradini che vengono dopo."
+        "CQ-30": "Quello che l'agente costruisce corrisponde a quello che ha dichiarato il documento che lo ha incaricato, e la deviazione si governa invece di proibirsi: ogni scostamento si scrive dove vive quel documento — cosa dichiarava, cosa si è costruito al suo posto, perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare — e l'approvazione del proprietario viene prima di costruirla. Una deviazione che nessuno ha scritto lascia il documento a dichiarare qualcosa che non è più vero, e quel documento è quello che leggono i gradini che vengono dopo.",
+        "CQ-31": "Per ogni rischio che il proprietario accetta, il progetto dichiara il meccanismo che avvisa il giorno in cui il caso accade, e un'accettazione senza quel meccanismo non chiude la decisione: il proprietario ha scelto di pagare un prezzo, non di essere l'ultimo a saperlo. Il registro dei rischi accettati è un dato —ogni rischio con il suo meccanismo e con dove si guarda— e non un paragrafo nel registro delle decisioni; e l'avviso può essere tanto economico quanto una riga in un registro che qualcuno legge. Non chiede di mitigare il rischio: chiede di strumentarlo."
       },
       "faces": {
         "CQ-18.1": "Il contrasto tra un testo e il suo fondo si misura e si riporta misurato, schermata per schermata, e non si dà per buono a occhio. È la verifica che una macchina fa meglio di una persona —un colore che all'autore sembra leggibile lascia fuori chi non vede come lui— ed è quella che un progetto con una tavolozza ereditata deve poter spegnere da sola, perché una tavolozza si cambia in un lotto suo e non spegnendo l'accessibilità intera.",
@@ -1468,7 +1524,12 @@
         "CQ-30.2": "Lo scostamento si annota nel documento da cui si è scostato, e non solo nel pendente, nel commit o nella conversazione: chi legge l'architettura sei mesi dopo legge il documento e non la cronologia. Una deviazione annotata altrove è una deviazione che il gradino seguente non troverà.",
         "CQ-30.3": "Ogni deviazione dichiara perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare. Le due si rivedono in modo diverso — una contro quello che migliora, l'altra contro quello che è risultato impossibile — e una deviazione senza classe obbliga il proprietario a ricostruire di cosa si tratta prima di poter decidere.",
         "CQ-30.4": "Il proprietario approva la deviazione prima che si costruisca, con il suo nome e la sua data. Un'approvazione posteriore non è un'approvazione ma un avviso, e la decisione che riporta l'ha presa l'agente al posto del proprietario. Una deviazione già costruita si riporta come costruita senza approvazione e mai come approvata: è CQ-19.1 applicata qui.",
-        "CQ-30.5": "Che non ci siano deviazioni scritte non si riporta come corrispondenza verificata: il rapporto dice quali pezzi si sono contrastati contro il loro documento e quanti sono rimasti senza contrasto. Zero deviazioni dichiarate e zero pezzi contrastati si leggono uguale in un rapporto e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate a questa verifica."
+        "CQ-30.5": "Che non ci siano deviazioni scritte non si riporta come corrispondenza verificata: il rapporto dice quali pezzi si sono contrastati contro il loro documento e quanti sono rimasti senza contrasto. Zero deviazioni dichiarate e zero pezzi contrastati si leggono uguale in un rapporto e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate a questa verifica.",
+        "CQ-31.1": "Ogni rischio che il proprietario accetta entra nel registro con quello che si accetta, le parole testuali del proprietario, chi e quando, come qualunque decisione del gradino 6. Un rischio che vive solo nella prosa di una decisione non si può percorrere: l'accettazione esiste e nessuno può elencare che cosa è stato accettato.",
+        "CQ-31.2": "Ogni rischio accettato dichiara il meccanismo che avvisa il giorno in cui il caso accade e il luogo dove quel meccanismo si guarda. È il campo che mancava: il registro di spegnimento di una regola ne chiede quattro —la regola, il motivo, chi autorizza e la data di revisione— e nessuno dei quattro risponde come qualcuno lo viene a sapere.",
+        "CQ-31.3": "La decisione del gradino 6 resta aperta finché il rischio non ha il suo avviso dichiarato. Non si chiede di mitigare il rischio —quella è un'altra regola e costa un'altra cosa—: si chiede che il giorno in cui accade ci sia qualcuno che lo venga a sapere.",
+        "CQ-31.4": "Una riga in un registro che qualcuno legge basta; «lo vedremo» non è un avviso. Esigere un monitor dove il progetto non ne ha bisogno spinge a non scrivere il rischio, e allora si perdono entrambe le cose: l'avviso e il registro.",
+        "CQ-31.5": "Zero rischi accettati e un registro che nessuno ha scritto si leggono uguale e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate qui. E un avviso dichiarato e mai costruito si riporta come dichiarato e mai come vigente: lo costruiscono i gradini 16, 21 e 22, e il 3 quando il rischio accettato è di dimensionamento."
       },
       "face_titles": {
         "CQ-18.1": "Il contrasto",
@@ -1538,7 +1599,12 @@
         "CQ-30.2": "La deviazione si scrive dove vive il documento",
         "CQ-30.3": "La ragione e la classe",
         "CQ-30.4": "L'approvazione viene prima di costruirla",
-        "CQ-30.5": "Non avere contrastato non è corrispondenza"
+        "CQ-30.5": "Non avere contrastato non è corrispondenza",
+        "CQ-31.1": "Il rischio accettato è un dato",
+        "CQ-31.2": "Con che cosa lo veniamo a sapere, e dove si guarda",
+        "CQ-31.3": "Un'accettazione senza strumento non chiude la decisione",
+        "CQ-31.4": "L'avviso può essere economico e deve essere concreto",
+        "CQ-31.5": "Il registro vuoto si dichiara vuoto, e il dichiarato non è il vigente"
       }
     },
     "ja": {
@@ -1639,7 +1705,8 @@
         "CQ-27": "プロジェクトが引きずっているすべてのもののライセンスを棚卸しする——各依存関係、他の依存関係が連れてきたものも含めて、その名前、そのバージョン、そのライセンスとともに——そして、プロジェクトが宣言した一覧から外れるものは、その名前だけでなく、製品を配布する日に課される義務とともに報告する。方法は棚卸しして警告する。その帰結を受け入れるのか、その部品を取り替えるのかを決めるのは所有者であり、それは書かれて残る。",
         "CQ-28": "システムが満たさなければならないことについてのあらゆる言明は、仕様の表の一行である。機能だけではない。支えるボリューム、意図された応答時間、一般的な設計条件、個別事例の設計条件、境界事例の設計条件、そして作らなければならない部品。各行は、その区分、それを覆うテスト、どのように失敗するのを見たか、そしてどのステップが各セルを埋めるかを宣言する。そして仕様の文書は、その表の**横に**ではなく、その表**から**書かれる。散文の中に生きる言明は、数えることも対照することもできない。",
         "CQ-29": "表がシステムの**すべての**遵守の言明を持っているかどうかを判断するのは人であり、エージェントはその人に仕事を終えた形で渡す。ブロックが閉じる前に、プロジェクトが宣言したものを辿り、言明ごとに、どれが表に届き、どれが散文に残ったかを言う。散文に残った言明は、行のない言明として報告され、存在しない言明としては決して報告されない。",
-        "CQ-30": "エージェントが構築するものは、それを委託した文書が宣言したものに対応する。そして逸脱は禁じるのではなく統治する。すべての逸脱は、その文書が生きている場所に書かれる——何を宣言していたか、代わりに何を構築したか、なぜか、そしてどの種類か——構築しながら見つけた改善か、満たすことができない前提条件か——そして所有者の承認は、それを構築する前に来る。誰も書かなかった逸脱は、もはや真でないことを宣言したままの文書を残し、その文書こそが、あとに続く段が読むものである。"
+        "CQ-30": "エージェントが構築するものは、それを委託した文書が宣言したものに対応する。そして逸脱は禁じるのではなく統治する。すべての逸脱は、その文書が生きている場所に書かれる——何を宣言していたか、代わりに何を構築したか、なぜか、そしてどの種類か——構築しながら見つけた改善か、満たすことができない前提条件か——そして所有者の承認は、それを構築する前に来る。誰も書かなかった逸脱は、もはや真でないことを宣言したままの文書を残し、その文書こそが、あとに続く段が読むものである。",
+        "CQ-31": "所有者が受け入れるリスクのそれぞれについて、プロジェクトは、その事態が起きた日に知らせる仕組みを宣言する。その仕組みのない受け入れは決定を閉じない。所有者は代価を払うことを選んだのであって、最後に知る者になることを選んだのではない。受け入れたリスクの登録はデータであり——リスクごとに、その仕組みと、それをどこで見るか——決定の登録のなかの一段落ではない。そして知らせは、誰かが読む記録の一行ほど安くてよい。リスクを緩和せよとは求めない。計器をつけよと求める。"
       },
       "faces": {
         "CQ-18.1": "テキストとその背景のコントラストは、画面ごとに測られ、測ったものとして報告される。目で見て良しとしない。人より機械の方がうまくやる検査であり——書き手に読めると見える色は、同じように見えない人を外に置く——、継承した色のパレットを持つプロジェクトが単独で消せなければならないものである。パレットはそれ専用のロットで替えるものであって、アクセシビリティを丸ごと消して済ませるものではない。",
@@ -1709,7 +1776,12 @@
         "CQ-30.2": "逸脱は、そこから逸れた当の文書に記す。保留項目やコミットや会話だけではない。六か月後にアーキテクチャを読む者は、履歴ではなく文書を読む。別の場所に記された逸脱は、次の段が見つけられない逸脱である。",
         "CQ-30.3": "すべての逸脱は、なぜかと、どの種類かを宣言する。構築しながら見つけた改善か、満たすことができない前提条件か。二つは別の見方で検討される——一方は何を改善するかに対して、他方は何が不可能だったかに対して——。種類のない逸脱は、所有者が判断する前に、それが何の話なのかを組み立て直すことを強いる。",
         "CQ-30.4": "所有者は、逸脱が構築される前に、自分の名前と日付をもって承認する。事後の承認は承認ではなく通知であり、それが報告する決定は、所有者の代わりにエージェントが下したものである。すでに構築された逸脱は、承認なしに構築されたものとして報告され、承認されたものとしては決して報告されない。ここに適用された CQ-19.1 である。",
-        "CQ-30.5": "書かれた逸脱がないことは、検証された対応として報告されない。報告は、どの部品がその文書に対して対照され、いくつが対照されずに残ったかを言う。宣言された逸脱ゼロと対照された部品ゼロは報告の上では同じに読めるが、正反対のことである。この検証に適用された CQ-19.1 と CQ-19.3 である。"
+        "CQ-30.5": "書かれた逸脱がないことは、検証された対応として報告されない。報告は、どの部品がその文書に対して対照され、いくつが対照されずに残ったかを言う。宣言された逸脱ゼロと対照された部品ゼロは報告の上では同じに読めるが、正反対のことである。この検証に適用された CQ-19.1 と CQ-19.3 である。",
+        "CQ-31.1": "所有者が受け入れるリスクは、何を受け入れるのか、所有者の言葉そのまま、誰が、いつ、とともに登録に入る。第6段のどの決定とも同じである。決定の散文のなかにだけ生きているリスクは巡回できない。受け入れは存在し、誰も何を受け入れたのかを列挙できない。",
+        "CQ-31.2": "受け入れたリスクのそれぞれが、その事態が起きた日に知らせる仕組みと、その仕組みをどこで見るのかを宣言する。これが欠けていた欄である。規則の消灯の登録は四つを求める——規則、理由、誰が許可したか、見直しの日付——が、その四つのどれも、誰がどうやって知るのかに答えない。",
+        "CQ-31.3": "第6段の決定は、そのリスクに宣言された知らせが付くまで開いたままである。リスクを緩和せよとは求めない——それは別の規則であり、別の費用がかかる——。求めるのは、それが起きた日に、知る誰かがいることである。",
+        "CQ-31.4": "誰かが読む記録の一行で足りる。「見ればわかる」は知らせではない。プロジェクトが必要としていない監視装置を要求することは、リスクを書かない方へ押すことであり、そうなると二つとも失われる。知らせと、登録である。",
+        "CQ-31.5": "受け入れたリスクがゼロであることと、誰も書かなかった登録とは同じに読め、反対のことである。ここに適用された CQ-19.1 と CQ-19.3 である。そして宣言されただけで構築されていない知らせは、宣言されたものとして報告し、有効なものとしては決して報告しない。構築するのは第16段、第21段、第22段であり、受け入れたリスクが規模のものであるときは第3段である。"
       },
       "face_titles": {
         "CQ-18.1": "コントラスト",
@@ -1779,7 +1851,12 @@
         "CQ-30.2": "逸脱は文書が生きている場所に書く",
         "CQ-30.3": "理由と種類",
         "CQ-30.4": "承認は構築する前に来る",
-        "CQ-30.5": "対照していないことは対応ではない"
+        "CQ-30.5": "対照していないことは対応ではない",
+        "CQ-31.1": "受け入れたリスクはデータである",
+        "CQ-31.2": "何によって知るのか、そしてどこで見るのか",
+        "CQ-31.3": "計器のない受け入れは決定を閉じない",
+        "CQ-31.4": "知らせは安くてよいが、具体でなければならない",
+        "CQ-31.5": "空の登録は空だと宣言する。そして宣言は有効ではない"
       }
     },
     "zh": {
@@ -1880,7 +1957,8 @@
         "CQ-27": "项目所拖进来的一切，其许可都要盘点——每一个依赖，也包括别的依赖带进来的，连同它的名字、它的版本和它的许可——而落在项目所声明的清单之外的，要连同它在产品分发那一天所施加的义务一起报出来，而不只是报出它的名字。方法做盘点并发出警告：接受那个后果，还是换掉那个部件，由所有者决定，并且写下来留着。",
         "CQ-28": "关于系统必须满足什么的每一条陈述，都是规格表里的一行，而不只是功能：它所承载的数据量、所意图的响应时间、一般的设计条件、特殊情形的设计条件、边界情形的设计条件，以及需要建造的部件。每一行都声明它的类别、覆盖它的测试、是怎么看见它失败的，以及哪一个台阶填哪一格；而规格文档是**从**那张表写出来的，不是摆在它旁边。活在散文里的陈述，既数不出来也比不出来。",
         "CQ-29": "表里是否装着系统**每一条**合规陈述，由人来判断，而代理把活干完了交给他：在这一块关闭之前，走一遍项目所声明的东西，一条一条地说，哪一条进了表，哪一条留在散文里。留在散文里的陈述，要报成没有行的陈述，绝不能报成不存在的陈述。",
-        "CQ-30": "代理所构建的东西，与委托它的那份文档所声明的东西相对应；而偏离要被治理，不是被禁止：每一处偏离都写在那份文档所在的地方——它声明了什么、取而代之构建了什么、为什么、属于哪一类：构建中发现的改进，还是无法满足的前置条件——而所有者的批准要在构建它之前到来。没有人写下的偏离，会让那份文档继续声明一件已经不真的事，而那份文档正是后面的台阶所读的东西。"
+        "CQ-30": "代理所构建的东西，与委托它的那份文档所声明的东西相对应；而偏离要被治理，不是被禁止：每一处偏离都写在那份文档所在的地方——它声明了什么、取而代之构建了什么、为什么、属于哪一类：构建中发现的改进，还是无法满足的前置条件——而所有者的批准要在构建它之前到来。没有人写下的偏离，会让那份文档继续声明一件已经不真的事，而那份文档正是后面的台阶所读的东西。",
+        "CQ-31": "对于主人接受的每一个风险，项目都声明那个会在事情发生的那天发出通知的机制；没有那个机制的接受，不关闭这个决定：主人选择的是付一个代价，不是做最后一个知道的人。已接受风险的登记是数据——每个风险带着它的机制，以及这个机制在哪里被看——而不是决策登记里的一段话；而通知可以便宜到只是某个人会读的日志里的一行。它不要求缓解风险：它要求给风险装上仪表。"
       },
       "faces": {
         "CQ-18.1": "文字与其背景的对比度要逐屏测量，并以测量值报告，不凭肉眼认定合格。这是机器比人做得更好的一项检查——作者觉得能读的颜色，会把视觉不同于他的人挤在外面——也是一个拖着遗留调色板的项目必须能够单独关掉的一项：调色板要在属于它自己的一批里换，而不是靠关掉整个无障碍。",
@@ -1950,7 +2028,12 @@
         "CQ-30.2": "偏离要记在它所偏离的那份文档里，而不只是记在待办项、提交或对话里：六个月后读架构的人读的是文档，不是历史。记在别处的偏离，是下一个台阶找不到的偏离。",
         "CQ-30.3": "每一处偏离都声明为什么，以及属于哪一类：构建中发现的改进，还是无法满足的前置条件。两者的审视方式不同——一个对照它改进了什么，另一个对照什么确实不可能——而没有类别的偏离，逼着所有者先重建这是在说什么，然后才能决定。",
         "CQ-30.4": "所有者在偏离被构建之前批准它，带着自己的名字和日期。事后的批准不是批准而是通知，而它所报告的决定是代理代替所有者作出的。已经构建的偏离，要报成未经批准就构建，绝不能报成已获批准：这是 CQ-19.1 用在这里。",
-        "CQ-30.5": "没有写下的偏离，不能报成已验证的对应：报告要说哪些部件对照过它们的文档，还有多少没有对照。零条声明的偏离和零个对照过的部件，在报告里读起来一样，却是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这项验证上。"
+        "CQ-30.5": "没有写下的偏离，不能报成已验证的对应：报告要说哪些部件对照过它们的文档，还有多少没有对照。零条声明的偏离和零个对照过的部件，在报告里读起来一样，却是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这项验证上。",
+        "CQ-31.1": "主人接受的每一个风险，都带着接受的是什么、主人的原话、谁、什么时候进入登记，和第6级台阶的任何一个决定一样。只活在某个决定的散文里的风险没法被走一遍：接受存在，而谁都没法把接受了什么列出来。",
+        "CQ-31.2": "已接受的每一个风险都声明那个会在事情发生的那天发出通知的机制，以及这个机制在哪里被看。这就是缺掉的那一栏：一条规则的关闭登记要四项——规则、理由、谁批准、复查日期——而这四项里没有一项回答谁怎么知道。",
+        "CQ-31.3": "第6级台阶的决定一直开着，直到这个风险有了它声明的通知。不要求缓解风险——那是另一条规则，花的是另一笔钱：要求的是在它发生的那天，有一个人会知道。",
+        "CQ-31.4": "某个人会读的日志里的一行就够了；「到时候会看到的」不是通知。在项目并不需要的地方要求一套监控，是在把人往不写下风险那边推，于是两样都丢了：通知和登记。",
+        "CQ-31.5": "零个已接受的风险，和一份谁都没写的登记，读起来一样，而它们是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这里。而一个声明了却从没建起来的通知，要报成已声明，绝不报成在用：建它的是第16、21、22级台阶，而当已接受的风险是规模方面的，是第3级。"
       },
       "face_titles": {
         "CQ-18.1": "对比度",
@@ -2020,7 +2103,12 @@
         "CQ-30.2": "偏离写在文档所在的地方",
         "CQ-30.3": "理由和类别",
         "CQ-30.4": "批准在构建它之前",
-        "CQ-30.5": "没有对照过不等于对应"
+        "CQ-30.5": "没有对照过不等于对应",
+        "CQ-31.1": "已接受的风险是数据",
+        "CQ-31.2": "靠什么知道，以及在哪里看",
+        "CQ-31.3": "没装仪表的接受不关闭这个决定",
+        "CQ-31.4": "通知可以便宜，但必须具体",
+        "CQ-31.5": "空的登记要声明自己是空的，而声明过不等于在用"
       }
     }
   }

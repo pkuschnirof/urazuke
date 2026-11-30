@@ -37,6 +37,9 @@ den Prompt schickst“, der jedem einzelnen vorangeht.
   Geschäftsregeln entscheiden.
 - Ein vereinbarter Ort, an dem die Entscheidungen geschrieben werden: die Commit-Nachricht, die
   Spezifikation des offenen Postens und ein Register `docs/DECISIONS.md`.
+- Und ein zweites Register, `docs/ACCEPTED_RISKS.md`, für die Art von Entscheidung, die ein
+  Risiko annimmt: was angenommen wird, deine Worte, und womit wir es an dem Tag erfahren, an dem
+  es eintritt.
 
 ## 2. Prompts
 
@@ -153,7 +156,12 @@ verschwindet.
 - Akzeptabler Mindestzustand: der Satz ist geschrieben, bevor du den Prompt einfügst; er wird
   nicht im Chat improvisiert. Eine später umformulierte Regel ist eine andere Regel.
 
-> Rule: [exact wording]. Decided by me, [date]. Write it down and continue.
+> Rule: [exact wording]. Decided by me, [date]. Write it down and continue. If what I am
+> accepting is a risk -- that something can go wrong and we are going to live with it -- write it
+> in `docs/ACCEPTED_RISKS.md` with my exact words and, beside it, what is going to tell somebody
+> the day the case happens and where that is looked at. A line in a log somebody reads is enough;
+> "we will see it" is not. If the project has accepted no risk yet, say so in that file instead of
+> leaving it absent.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -185,7 +193,12 @@ verschwindet.
 > stays out, and what stays out gets written down as left out.
 
 > [de]
-> Regel: [exakter Wortlaut]. Von mir entschieden, [Datum]. Schreib sie auf und mach weiter.
+> Regel: [exakter Wortlaut]. Von mir entschieden, [Datum]. Schreib sie auf und mach weiter. Wenn
+> das, was ich annehme, ein Risiko ist — dass etwas schiefgehen kann und wir damit leben werden —,
+> schreib es in `docs/ACCEPTED_RISKS.md` mit meinen genauen Worten und daneben, womit jemand es an
+> dem Tag erfährt, an dem der Fall eintritt, und wo man dafür hinsieht. Eine Zeile in einem
+> Protokoll, das jemand liest, genügt; „wir werden es schon sehen“ nicht. Wenn das Projekt noch
+> kein Risiko angenommen hat, sag das in dieser Datei, statt sie fehlen zu lassen.
 >
 > Wenn du eine Entscheidung von mir brauchst, stelle die Frage mit den vier Teilen von UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) und in dieser Reihenfolge: die Daten, die die Frage nötig machen,
@@ -224,6 +237,11 @@ Dinge; ohne eines der drei ist es keine registrierte Entscheidung.
 
 ## 3. Erwartetes Ergebnis
 
+- `docs/ACCEPTED_RISKS.md`: eine Zeile pro angenommenem Risiko, mit dem, was angenommen wird,
+  deinen Worten, wer und wann, und — das ist der neue Teil — dem Mechanismus, der an dem Tag warnt,
+  an dem der Fall eintritt, und dem Ort, an dem dieser Mechanismus angesehen wird. Wenn du noch
+  keines angenommen hast, sagt die Datei das: ein leeres Register und ein Register, das niemand
+  geschrieben hat, lesen sich gleich und sind entgegengesetzte Dinge.
 - `docs/DECISIONS.md`: eine Zeile oder ein Absatz pro Entscheidung, mit Datum, wer entschieden
   hat, dem wörtlichen Satz, dem offenen Posten oder Commit, in dem sie angewendet wurde, und ob sie
   „durch Unterlassung“ war.

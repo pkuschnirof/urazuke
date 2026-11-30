@@ -25,6 +25,8 @@
 
 - 与所有者的对话：这是唯一的上下文。代理不能决定业务规则。
 - 一个约定好写决策的地方：提交信息、待办项的规格，以及一份 `docs/DECISIONS.md` 记录。
+- 以及第二份记录，`docs/ACCEPTED_RISKS.md`，给那一类接受风险的决定用：接受的是什么、你的原话，
+  以及事情发生的那天我们靠什么知道。
 
 ## 2. 提示词
 
@@ -106,7 +108,12 @@
 - 最低可接受状态：那句话在贴提示词之前就写好了，不是在聊天里临场发挥的。事后换个说法的规则，
   就是另一条规则了。
 
-> Rule: [exact wording]. Decided by me, [date]. Write it down and continue.
+> Rule: [exact wording]. Decided by me, [date]. Write it down and continue. If what I am
+> accepting is a risk -- that something can go wrong and we are going to live with it -- write it
+> in `docs/ACCEPTED_RISKS.md` with my exact words and, beside it, what is going to tell somebody
+> the day the case happens and where that is looked at. A line in a log somebody reads is enough;
+> "we will see it" is not. If the project has accepted no risk yet, say so in that file instead of
+> leaving it absent.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -138,7 +145,11 @@
 > stays out, and what stays out gets written down as left out.
 
 > [zh]
-> 规则：[原话]。由我决定，[日期]。记下来，继续。
+> 规则：[原话]。由我决定，[日期]。记下来，继续。如果我接受的是一个风险
+> ——有些事可能出错，而我们要和它共存——就用我的原话写进 `docs/ACCEPTED_RISKS.md`，
+> 并在旁边写上：事情发生的那天，是什么会通知到人，以及那东西在哪里被看。某个人
+> 会读的日志里的一行就够了；「到时候会看到的」不够。如果项目还没接受过任何风险，
+> 就在那个文件里这么写，而不是让它缺席。
 >
 > 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个
 > 问题成为必要的数据，列举出来；不超过五行的一段话，把这些数据连起来并让问题显现；问题本身，可能的
@@ -154,6 +165,9 @@
 
 ## 3. 预期结果
 
+- `docs/ACCEPTED_RISKS.md`：已接受的每一个风险一行，写上接受的是什么、你的原话、谁、什么时候，
+  以及——这是新的那部分——那个会在事情发生的那天发出通知的机制，和这个机制在哪里被看。如果你
+  还没接受过任何一个，文件里就这么写：空的登记和谁都没写的登记读起来一样，而它们是相反的两件事。
 - `docs/DECISIONS.md`：每个决定一行或一段，附日期、谁决定的、原话、应用它的待办项或提交，
   以及是否"缺省"。
 - 在每个受影响待办项的规格里：规则及其决定和日期。

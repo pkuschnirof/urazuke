@@ -5879,7 +5879,14 @@ de alcance grande y es trabajo de la herramienta: propone la regla y el recaudo 
   arquitectura que acepté en conversación y que el brazo no dejó pasar como aceptación y listo.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** **el dueño**.
-- **Estado: abierto** — especificación escrita, borrador pendiente de aprobación.
+- **Decisión del dueño (2026-11-30):** la salida (1), contestada por número —*«1) 1»*—: **no cierra
+  la decisión**, es regla que bloquea, y cada riesgo aceptado declara cómo se va a enterar alguien.
+  Con la salvedad que recomendé y aceptó en el mismo acto: que el aviso pueda ser tan barato como
+  una línea en un registro, porque una regla que obliga a construir un monitor empuja a no escribir
+  el riesgo.
+- **Estado: CERRADO** el 2026-11-30 con **D-109**, con `CQ-31` y sus cinco caras en el Anexo H de
+  los ocho idiomas, el registro de riesgos aceptados como dato, la ruta declarada por el peldaño 6 y
+  cinco rojos deliberados vistos caer de a uno.
 
 **Qué falta, completo.** El peldaño 6 exige que cada decisión quede escrita con el nombre del dueño,
 la fecha y **sus palabras exactas**. Lo que no exige es lo que viene después de un tipo particular
@@ -5938,6 +5945,65 @@ cuando el riesgo aceptado es de dimensionamiento. La mitad de datos va a `gates/
 
 **Lo que esta entrada no incluye.** No pide que todo riesgo aceptado se mitigue: pide que se
 instrumente. La diferencia es exactamente lo que la vuelve aceptable para un proyecto chico.
+
+**Qué se hizo.** Entró `CQ-31` (familia Riesgo aceptado, **BLOQUEA**, compuerta más caso manual,
+anclada en los peldaños 3, 6, 16, 21 y 22) con cinco caras: el riesgo aceptado es un **dato** y no
+un párrafo; el campo que faltaba —**con qué nos enteramos y dónde se mira**—; una aceptación sin
+instrumentar **no cierra la decisión**; el aviso puede ser barato y tiene que ser concreto —una
+línea en un registro que alguien lee alcanza, «lo vamos a ver» no—; y el registro vacío se declara
+vacío, con el aviso declarado y nunca construido informado como declarado y nunca como vigente
+(`CQ-19.1` y `CQ-19.3` acá). El enunciado y las caras viven **sólo** en el Anexo H de los ocho
+idiomas y el build los extrae (D-044).
+
+**La mitad de datos, que es la que la entrada pedía y la que vuelve posible la otra.** La sección
+`accepted_risks` declara la forma del registro con sus ocho campos: los cinco que el peldaño 6 ya
+pedía de cualquier decisión, y los tres nuevos que **son** la regla —el mecanismo, dónde se mira, y
+si está declarado o ya construido—. Y el peldaño 6 declara la ruta `docs/ACCEPTED_RISKS.md` con su
+pregunta de verificación, así que la compuerta la busca; por D-065, los ocho contratos del peldaño 6
+la **nombran** —en el contexto requerido y en el resultado esperado— y su prompt de cierre la
+produce, porque un archivo que el dato exige y el contrato no nombra es un rojo que nadie le
+explicó a nadie.
+
+**Por qué bloquea con compuerta y no con rojo humano, que fue una corrección del validador y no
+mía.** La primera versión la declaró `blocks` con `human_red` y compuerta a la vez, y el validador
+la rechazó con su razón escrita: *un rojo humano se verifica al cierre, no por commit*. Tenía razón
+y la regla quedó mejor: lo que una máquina mira es el **registro** —si cada riesgo tiene su
+mecanismo y su lugar—, eso es mecánico y bloquea; lo que no es mecánico —si ese mecanismo le avisa a
+alguien de verdad— es el caso manual que la acompaña. Es la misma forma que `CQ-22` y `CQ-27`.
+
+**La versión sube, y es la primera vez en este lote.** Preguntado por red el 2026-11-30, producción
+servía compuertas `2026.10.21` y textos `2026.10.8` **con la huella que su registro anota**, así que
+las dos son un contrato con alguien y no se editan: entraron `2026.10.22` y `2026.10.9` como
+entradas nuevas del registro append-only, con su huella y su narrativa. El corpus de prompts, en
+cambio, está en `2026.10.15`, declarada en este mismo árbol y nunca servida, así que el cambio del
+prompt del peldaño 6 **actualizó su huella** en vez de declarar otra versión (D-103).
+
+**Los cinco rojos deliberados, vistos caer de a uno y con el árbol restituido después de cada uno.**
+La fila de `CQ-31` borrada del anexo **japonés** → `ja/rules/CQ-31: la regla no esta en el anexo de
+este idioma`; la cara `CQ-31.3` borrada del **chino** → `zh/faces/CQ-31.3: la cara no esta en el
+anexo de este idioma` —las dos las ve la extracción de textos, que es la guarda que cubre los seis
+idiomas que el validador no mira—; la severidad de `CQ-31` cambiada en el anexo **inglés**, que es el
+publicado → `[E_ANEXO_SEVERIDAD] la regla CQ-31 dice blocks y el anexo dice WARNS` más
+`[E_ANEXO_TRADUCCION]`; el enunciado borrado del **castellano**, que es la fuente de verdad →
+`[E_ANEXO_TRADUCCION] la regla CQ-31 esta en el anexo publicado y no en el castellano`; y el quinto,
+que es el de este lote porque es el que trae una **ruta** nueva: `docs/ACCEPTED_RISKS.md` renombrada
+al alemán en el contrato alemán del peldaño 6 → `de/peldano-6: docs/ACCEPTED_RISKS.md`, que es D-065
+funcionando y, de paso, `D-108` del lote anterior visto desde el otro lado.
+
+**Y un hallazgo propio mientras escribía el enunciado japonés, que es el mismo de `PND-145`.** Las
+primeras versiones de la fila y de las caras japonesas tenían la palabra **rusa** `риск` donde va
+`リスク`, noventa veces: la escribí yo, releyendo el lote que documentó esa misma clase de defecto
+hace dos horas. Las encontré barriendo el cirílico sobre mi propio texto antes de escribirlo en
+disco, y es la mejor evidencia que tiene esa entrada de que la guarda que falta hace falta. En el
+mismo barrido apareció que el anexo japonés ya tenía `compuerta`, `agente` y `enunciado` en medio
+del japonés, y un `阮止` por `阻止`, de antes de este lote; quedan anotados en `PND-145` y no se
+tocan acá, porque este commit lleva sólo lo que su mensaje nombra.
+
+**Lo que este cierre no promete.** Que alguien se entere. Ninguna compuerta puede leer un registro
+de riesgos aceptados y decir si el mecanismo declarado le va a avisar a una persona el día que el
+caso ocurra; lo que mira es la **declaración**, y el veredicto es del dueño con el caso manual
+delante. Y no promete que el riesgo esté mitigado: la regla no lo pide, y eso está escrito en su
+enunciado y no sólo acá.
 ---
 
 ## PND-074 — Una cifra que depende del repositorio nace envejecida *(del experimento; `M+04`, y la que el prompt de este lote se perdió por una cuenta a mano)*
@@ -12588,9 +12654,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 77 | 24 | 53 | 11 |
+| G-METODO | 77 | 23 | 54 | 10 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **148** | **50** | **98** | **16** |
+| **total** | **148** | **49** | **99** | **15** |
 
 Las entradas van de `PND-001` a `PND-148`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

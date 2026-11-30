@@ -440,11 +440,24 @@
         {
           "path": "docs/DECISIONS.md",
           "label": "registro de decisiones"
+        },
+        {
+          "path": "docs/ACCEPTED_RISKS.md",
+          "min_bytes": 60,
+          "label": "the register of accepted risks, each one with the mechanism that tells somebody the day the case happens",
+          "since_schema": 2,
+          "since_version": "2026.10.22"
         }
       ],
       "verify": [
         "Cada decision tiene quien, cuando y la frase textual?",
-        "El agente pregunta antes de decidir lo que es tuyo?"
+        "El agente pregunta antes de decidir lo que es tuyo?",
+        {
+          "text": "Does every accepted risk declare what will tell somebody the day the case happens, and where that is looked at? An acceptance with no mechanism does not close the decision: the owner chose to pay a price, not to be the last to know.",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "decision": "D-109"
+        }
       ],
       "evaluators": [
         {

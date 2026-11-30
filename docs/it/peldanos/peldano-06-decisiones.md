@@ -35,6 +35,9 @@ inviare il prompt" che precede ciascuno.
   business.
 - Un luogo concordato dove si scrivono le decisioni: il messaggio del commit, la specifica della
   voce in sospeso, e un registro `docs/DECISIONS.md`.
+- E un secondo registro, `docs/ACCEPTED_RISKS.md`, per la classe di decisione che accetta un
+  rischio: quello che si accetta, le tue parole, e con che cosa lo veniamo a sapere il giorno in
+  cui accade.
 
 ## 2. Prompt
 
@@ -147,7 +150,12 @@ che la decisione sparisca.
 - Stato minimo accettabile: la frase è scritta prima di incollare il prompt, non si improvvisa
   nella chat. Una regola parafrasata dopo è una regola diversa.
 
-> Rule: [exact wording]. Decided by me, [date]. Write it down and continue.
+> Rule: [exact wording]. Decided by me, [date]. Write it down and continue. If what I am
+> accepting is a risk -- that something can go wrong and we are going to live with it -- write it
+> in `docs/ACCEPTED_RISKS.md` with my exact words and, beside it, what is going to tell somebody
+> the day the case happens and where that is looked at. A line in a log somebody reads is enough;
+> "we will see it" is not. If the project has accepted no risk yet, say so in that file instead of
+> leaving it absent.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -179,7 +187,12 @@ che la decisione sparisca.
 > stays out, and what stays out gets written down as left out.
 
 > [it]
-> Regola: [testo esatto]. Decisa da me, [data]. Annotala e prosegui.
+> Regola: [testo esatto]. Decisa da me, [data]. Annotala e prosegui. Se quello che sto
+> accettando è un rischio —che qualcosa può andare male e ci conviveremo—, scrivilo in
+> `docs/ACCEPTED_RISKS.md` con le mie parole esatte e, accanto, con che cosa qualcuno lo verrà a
+> sapere il giorno in cui il caso accade e dove si guarda. Una riga in un registro che qualcuno
+> legge basta; «lo vedremo» no. Se il progetto non ha ancora accettato nessun rischio, dillo in
+> quel file invece di lasciarlo assente.
 >
 > Quando hai bisogno di una decisione da parte mia, chiedila con le quattro parti della UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) e in questo ordine: i dati che rendono necessaria la domanda,
@@ -216,6 +229,11 @@ cose; senza una delle tre non è una decisione registrata.
 
 ## 3. Risultato atteso
 
+- `docs/ACCEPTED_RISKS.md`: una riga per rischio accettato, con quello che si accetta, le tue
+  parole, chi e quando, e —questa è la parte nuova— il meccanismo che avvisa il giorno in cui il
+  caso accade e il luogo dove quel meccanismo si guarda. Se non ne hai ancora accettato nessuno, il
+  file lo dice: un registro vuoto e un registro che nessuno ha scritto si leggono uguale e sono
+  cose opposte.
 - `docs/DECISIONS.md`: una riga o un paragrafo per decisione, con data, chi ha deciso, la frase
   testuale, la voce in sospeso o il commit in cui è stata applicata, e se è stata "per omissione".
 - Nella specifica di ogni voce in sospeso interessata: la regola con la sua decisione e data.

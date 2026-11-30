@@ -31,6 +31,8 @@
 - オーナーとの対話：唯一の文脈だ。エージェントは事業ルールを決められない。
 - 決定を書く合意された場所：コミットメッセージ、保留項目の仕様、そして記録
   `docs/DECISIONS.md`。
+- そしてもう一つの登録、`docs/ACCEPTED_RISKS.md`。リスクを受け入れる種類の決定のためのもので、
+  何を受け入れるのか、あなたの言葉、そして、それが起きた日に何によって知るのかを書く。
 
 ## 2. プロンプト
 
@@ -120,7 +122,12 @@
 - 最低限受け入れられる状態：その一文がプロンプトを貼る前に書かれていること。チャットで即興し
   ないこと。あとで言い換えられたルールは、別のルールです。
 
-> Rule: [exact wording]. Decided by me, [date]. Write it down and continue.
+> Rule: [exact wording]. Decided by me, [date]. Write it down and continue. If what I am
+> accepting is a risk -- that something can go wrong and we are going to live with it -- write it
+> in `docs/ACCEPTED_RISKS.md` with my exact words and, beside it, what is going to tell somebody
+> the day the case happens and where that is looked at. A line in a log somebody reads is enough;
+> "we will see it" is not. If the project has accepted no risk yet, say so in that file instead of
+> leaving it absent.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -152,7 +159,12 @@
 > stays out, and what stays out gets written down as left out.
 
 > [ja]
-> ルール：[正確な文言]。私が決定、[日付]。書き留めて続けてください。
+> ルール：[正確な文言]。私が決定、[日付]。書き留めて続けてください。私が受け入れているのが
+> リスクであるなら——何かがうまくいかないことがありうるし、それと共に暮らすということなら——、
+> 私の言葉そのままで `docs/ACCEPTED_RISKS.md` に書き、その隣に、その事態が起きた日に詰かが
+> 何によって知るのかと、それをどこで見るのかを書いてください。詰かが読む記録の一行で足りる。
+> 「見ればわかる」は駄目です。プロジェクトがまだ何のリスクも受け入れていないなら、
+> そのファイルを欠いたままにせず、そう書いてください。
 >
 > 私の決定が必要になったら、UX-28（`docs/ANEXO_HEURISTICAS.md`）の四つの部分を、この順で示して聞い
 > てください。その問いを必要にしているデータを箇条書きで、それらをつないで問いが見えるようにする五
@@ -169,6 +181,10 @@
 
 ## 3. 期待される成果物
 
+- `docs/ACCEPTED_RISKS.md`：受け入れたリスクごとに一行。何を受け入れるのか、あなたの言葉、誰が、
+  いつ、そして——ここが新しい部分だ——その事態が起きた日に知らせる仕組みと、その仕組みをどこで
+  見るのか。まだ一つも受け入れていないなら、そう書く。空の登録と、誰も書かなかった登録は同じに
+  読め、反対のことである。
 - `docs/DECISIONS.md`：決定ごとに一行または一段落、日付、誰が決めたか、原文の文、適用された
   保留項目またはコミット、「省略による」かどうか。
 - 影響を受けた各保留項目の仕様に：決定と日付付きのルール。
