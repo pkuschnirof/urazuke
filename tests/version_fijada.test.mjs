@@ -258,6 +258,14 @@ test('C: el diferencial desde la primera version publicada es la historia medida
     // entradas, que el colapso no movio: lo unico que cambio es la etiqueta de version, y eso se
     // midio entrada por entrada antes de reescribirla.
     '2026.10.21 Before the block closes, did the agent walk what the project declared and say, affirmation by affirmation, which ones reached the table and which stayed in prose, and did the owner judge that list with his name and the date (CQ-29)?',
+    // Las cinco de CQ-18 son PND-082: las caras que la regla de la accesibilidad basica no
+    // tuvo el dia que el mecanismo existio, y entran con la forma de D-089 -- entradas nuevas
+    // con su since_version, que es justo lo que este diferencial cuenta.
+    '2026.10.21 CQ-18.1',
+    '2026.10.21 CQ-18.2',
+    '2026.10.21 CQ-18.3',
+    '2026.10.21 CQ-18.4',
+    '2026.10.21 CQ-18.5',
     '2026.10.21 CQ-27',
     '2026.10.21 CQ-27.1',
     '2026.10.21 CQ-27.2',
@@ -407,13 +415,17 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
   // dos artefactos del peldano 5 y seis preguntas repartidas en cinco peldanos. Y las seis de
   // D-105: CQ-30 con sus cinco caras, sin ruta y sin pregunta, porque lo que exige lo enuncia una
   // sola vez el anexo y el contrato que la necesita la ancla (D-044).
-  assert.equal(arbol.entradas.length, 202, 'las entradas agregadas despues del congelado, medidas el 2026-11-30');
+  // Y las cinco ultimas son PND-082, que no es una decision nueva sino la mitad que D-078 dejo
+  // pendiente: las cinco caras de CQ-18, sin ruta, sin pregunta y sin umbral, porque el
+  // enunciado de la regla no cambia y lo que entra es lo que se puede apagar de a uno.
+  assert.equal(arbol.entradas.length, 207, 'las entradas agregadas despues del congelado, medidas el 2026-11-30');
   assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29', 'CQ-30'],
     'una regla agregada despues del congelado entra en el diferencial: sin esto un upgrade la omitia en silencio');
   // Y una cara, por el mismo argumento una capa adentro: se puede apagar sola, asi que un
   // diferencial que cuenta la regla y no sus caras dice que entra una cosa cuando entran cinco.
   assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.faces')).map((e) => e.que),
-    ['CQ-19.1', 'CQ-19.2', 'CQ-19.3', 'CQ-19.4', 'CQ-20.1', 'CQ-20.2', 'CQ-21.1', 'CQ-21.2', 'CQ-21.3', 'CQ-21.4',
+    ['CQ-18.1', 'CQ-18.2', 'CQ-18.3', 'CQ-18.4', 'CQ-18.5',
+      'CQ-19.1', 'CQ-19.2', 'CQ-19.3', 'CQ-19.4', 'CQ-20.1', 'CQ-20.2', 'CQ-21.1', 'CQ-21.2', 'CQ-21.3', 'CQ-21.4',
       'CQ-22.1', 'CQ-22.2', 'CQ-22.3', 'CQ-22.4', 'CQ-23.1', 'CQ-23.2', 'CQ-23.3', 'CQ-24.1', 'CQ-24.2',
       'CQ-25.1', 'CQ-25.2', 'CQ-25.3', 'CQ-25.4', 'CQ-26.1', 'CQ-26.2', 'CQ-26.3', 'CQ-26.4',
       'UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5', 'UX-30.1', 'UX-30.2', 'UX-30.3', 'UX-30.4',
@@ -421,7 +433,7 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
       'CQ-27.1', 'CQ-27.2', 'CQ-27.3', 'CQ-27.4', 'CQ-27.5',
       'CQ-28.1', 'CQ-28.2', 'CQ-28.3', 'CQ-28.4', 'CQ-28.5', 'CQ-28.6', 'CQ-29.1', 'CQ-29.2', 'CQ-29.3',
       'CQ-30.1', 'CQ-30.2', 'CQ-30.3', 'CQ-30.4', 'CQ-30.5'],
-    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105)');
+    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105). Las de CQ-18 abren la lista y son las ultimas que entraron: el dato las declara en el orden de su regla, no en el de su fecha (PND-082)');
   assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window', 'minimum_text_size', 'minimum_tap_target', 'screen_sizes', 'layout_proportion', 'accepted_licences'],
     'un umbral agregado despues del congelado entra en el diferencial: declararlo o no cambia la severidad de su regla');
   assert.ok(arbol.versiones.length >= 7, 'el registro de versiones tiene al menos las siete publicadas');

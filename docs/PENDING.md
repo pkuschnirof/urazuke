@@ -33,6 +33,22 @@ La herramienta que asiste el trabajo lleva su propia cola con su propia numeraci
 entrada de acá tiene su espejo allá, se cita como `herramienta: PND-nnn`. Son dos registros
 distintos y los números **no se corresponden**.
 
+**Una sola lista, desde el 2026-11-30.** El dueño vio los dos tableros a la vez y pidió uno:
+*"unifica las listas de pendientes, las quiero ver todas en la pantalla canónica"*. Medido ese día,
+la cola de la herramienta tenía cinco entradas abiertas y **cuatro no eran trabajo nuevo**: dos son
+la misma entrada de acá con otro número —su `PND-090` es `PND-131` y su `PND-091` es `PND-132`— y
+las otras dos son envoltorios de lotes que acá están abiertos entrada por entrada: su `PND-056`
+entregó su primera fase y lo que le falta son las quince mejoras del experimento, que acá son
+`PND-065` a `PND-079`; y su `PND-053` es lo que queda del tema de las traducciones, que acá son
+`PND-026` a `PND-034` en curso y `PND-060` abierto. La quinta era trabajo de la herramienta que acá
+no tenía entrada. Dos listas con la misma numeración y distinto contenido es la forma más barata de
+creer que hay trabajo que no hay, y de no encontrar el que sí hay: el dueño buscó `PND-139` en el
+tablero de la herramienta y no estaba, porque estaba acá. Así que los cuatro se cerraron allá
+**citando los ids de acá** que llevan su trabajo, y el que no tenía entrada entró como `PND-146`.
+Desde ahora: la cola de la herramienta es una cola **de turno** —se abre y se cierra en la misma
+sesión, para que el trabajo de un turno deje rastro— y **el plan vive sólo en este archivo**. Es la
+misma razón que `PND-132` ya había escrito contra una tercera copia de la misma verdad.
+
 **Un aviso que no es de este proyecto y queda escrito para que no se pierda.** El 2026-10-24,
 buscando el árbol del portal, apareció en esta máquina una copia vieja de otro repositorio con un
 acceso personal de GitHub guardado en texto plano en la configuración del control de versiones. Se
@@ -7368,8 +7384,8 @@ en el mismo orden. Con su rojo deliberado: el bloque chino tal como estaba commi
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**, y el orden ya lo decidió: `CQ-19` sale con el mecanismo, y `CQ-18`
   recibe identificadores después.
-- **Estado: abierto** — declarado en `heuristics.faces.rules_with_faces_today` y en la sección 2 del
-  Anexo H de los ocho idiomas.
+- **Estado: CERRADO** el 2026-11-30, con las cinco caras escritas en el Anexo H de los ocho idiomas
+  y en el nivel de datos, y con cuatro rojos deliberados vistos caer de a uno.
 
 **Qué falta, completo.** `CQ-18` (accesibilidad básica) enuncia **cinco** comprobaciones en una sola
 oración: contraste, etiquetas en los campos, foco visible, navegación por teclado en los flujos
@@ -7387,6 +7403,75 @@ diciendo lo que dice, y `CQ-18.1` a `CQ-18.5` serían entradas nuevas con su `si
 **Criterio de aceptación.** Las cinco comprobaciones con su identificador y su fila en el Anexo H de
 los ocho idiomas, extraídas y no transcritas al dato, con su procedencia; el enunciado de `CQ-18`
 sin cambiar una palabra; y el validador exigiendo lo mismo que ya exige a las caras de `CQ-19`.
+
+**Decisión del dueño (2026-11-30).** Le pregunté si iban las cinco tal cual están enunciadas o si
+quería partir alguna más fino —la navegación por teclado, por ejemplo, en «se llega a todo» y «se ve
+dónde estás», que son dos defectos bien distintos en la práctica— y pidió mi recomendación:
+*«TU recomendación para el PND 082»*. Entraron las **cinco**, y la recomendación tenía dos razones.
+La primera es que el enunciado de `CQ-18` no se edita, así que una cara que parta una comprobación en
+dos estaría cortando algo que la regla no dice, y una cara es un corte del enunciado y no una
+comprobación nueva. La segunda es que «se ve dónde estás» **ya tiene identificador**: es `CQ-18.3`, el
+foco visible. Partir `CQ-18.4` habría dejado dos caras pidiendo lo mismo, y dos identificadores sobre
+una misma comprobación son peores que uno, porque un apagado con motivo se puede registrar en el que
+nadie mira.
+
+**Qué se hizo.** Entraron `CQ-18.1` a `CQ-18.5` —el contraste, las etiquetas de los campos, el foco
+visible, la navegación por teclado en los flujos principales y el texto alternativo de las imágenes—
+con su fila en la sección 4 del Anexo H de los ocho idiomas, con nombre y enunciado, **extraídas y no
+transcritas** al dato: el dato declara `statement: {section, row}` y el texto vive una sola vez en el
+anexo (D-044). Entraron con la forma que `D-089` ya había fijado para `CQ-21.4`, que es la primera cara
+que una regla ya publicada ganó después de entrar: **entradas nuevas con su `since_schema` y su
+`since_version`**, que es lo que cuenta el diferencial de un upgrade. El enunciado de `CQ-18` no
+cambió una palabra y la severidad no se movió: sigue avisando y sigue escalando a bloquea donde el
+umbral `end_users_outside_the_organisation` esté declarado. Y se corrigió, con su fecha, el texto que
+declaraba la excepción —`faces.rules_with_faces_today`, y su párrafo gemelo de la sección 2 del anexo
+en los ocho idiomas—, porque **ya no hay excepción que escribir**: qué reglas tienen caras se deriva
+del dato, por el mismo argumento que la cuenta (D-077). Con eso, la sección 4 del anexo lleva además
+el párrafo de procedencia que explica por qué estas cinco llegaron un mes después del mecanismo.
+
+**La versión no subió, y es la norma de `D-103` funcionando por segunda vez.** Preguntado por red el
+2026-11-30: producción sirve compuertas `2026.10.20` y textos `2026.10.7`, y el árbol declara
+`2026.10.21` y `2026.10.8`. Las dos declaradas y **sin servir**, así que las caras entraron
+**actualizando esas entradas** —su huella, su relato y su lista de decisiones— en vez de declarar una
+versión nueva. Una versión que nadie recibió no es un contrato con nadie.
+
+**Los cuatro rojos deliberados, vistos caer de a uno.** La fila de `CQ-18.3` borrada del anexo
+**japonés** → `node build/labels_api.mjs`: `ja/faces/CQ-18.3: la cara no esta en el anexo de este
+idioma`, *«1 identificador(es) sin texto en la prosa. No se publica nada»*. Y el dato de ese rojo es
+el que conviene no perder: con esa misma fila borrada, `node build/gates_validate.mjs` siguió
+diciendo `compuertas: validado (24 peldanos, 8 estaciones, 61 reglas)`, porque el validador mira el
+castellano y el inglés, y a los otros seis idiomas los cubre **la extracción de textos**. La quinta
+cara borrada del dato → `node --test tests/gates_base.test.mjs`: 2 de 14 en rojo, la del catálogo y
+la de las caras, con el mensaje *«cinco, cuatro, dos, cuatro…»* señalando la cuenta. La fila de
+`CQ-18.1` borrada del **castellano**, que es la fuente de verdad → `[E_CARA] la cara CQ-18.1 no esta
+en el anexo castellano, que es la fuente de verdad`. Y la de `CQ-18.4` borrada del **inglés**, que es
+el publicado → dos `[E_CARA]`, el que pide la fila y el que nombra la asimetría con el castellano. El
+árbol quedó restituido después de cada uno.
+
+**Lo medido de la cadena.** `node build/gates_validate.mjs`: 24 peldaños, 8 estaciones, **61 reglas**
+—la cuenta de reglas **no se movió**, que es lo que tiene que pasar cuando entra una cara—.
+`build/cuenta_de_reglas.mjs`: 278 documentos del universo, cuentas derivadas del dato
+(`total=61 calidad=30 usabilidad=31 caras=68`), 9 exenciones con su razón, 0 hallazgos. Las caras
+pasaron de sesenta y tres a **sesenta y ocho**, y ninguna prosa de los ocho idiomas afirmaba la vieja,
+que es justo lo que `D-090` dejó montado. `build/labels_api.mjs`: 8 idiomas × 229 ids = **1832 textos
+extraídos**, huella `1303f69612e9`. `versiones inmutables`: 43 copias, 0 hallazgos. Y `node --test`:
+**617 de 617**.
+
+**Tres defectos del japonés corregidos al pasar, y ninguna guarda los mira.** Escribiendo las filas
+apareció, en medio de una oración japonesa de la sección 2, la palabra **rusa** `редакция`; venía del
+día en que se escribió el mecanismo de caras y llevaba un mes publicada. Al lado, dos variantes
+equivocadas de kanji: `欠陷` por `欠陥` (dos veces) y `丸こと` por `丸ごと` (cinco). Las tres son del
+japonés y las tres pasaron por la cadena entera en verde: la extracción de textos exige que la fila
+**exista**, no que esté bien escrita. Queda registrado en `PND-145`, que es el hallazgo y no el
+arreglo.
+
+**Lo que este cierre no promete.** Que la accesibilidad se verifique mejor que ayer. Una cara **no
+agrega comprobación**: las cinco ya estaban en el enunciado y el instrumento que las mira es el
+mismo. Lo que una cara habilita es la **excepción** —apagar una comprobación con su motivo, su autor
+y su fecha de revisión, y que el informe diga «cuatro de cinco, una apagada» y nunca un porcentaje
+solo—. Si una pantalla es accesible lo sigue decidiendo el instrumento más una persona.
+
+**Depende de:** `D-078`, que creó el mecanismo y declaró esta deuda el mismo día.
 
 ## PND-083 — La regla de precedencia del castellano no tiene verificación cruzada, así que un error de la fuente se publica ocho veces *(propia, medida al corregir las cifras de D-078; el dueño pidió escribirla)*
 
@@ -12148,6 +12233,89 @@ está publicada.
 **Depende de:** nada. Cerró con la decisión del dueño sobre `docs/TRABAJO_COLABORATIVO.md`, que viajó en
 los ocho idiomas, y con la norma que el dueño dictó en la misma frase: **un commit por lote**.
 
+## PND-145 — Una palabra rusa vivió un mes en medio del japonés publicado: ninguna guarda mira si la prosa de un idioma está escrita en ese idioma *(propia, medida al escribir las cinco caras de `CQ-18`; destino: método)*
+
+- **Nodo:** `corpus/idiomas` [nodo propuesto]
+- **Origen:** propia, el 2026-11-30, escribiendo las filas de `CQ-18.1` a `CQ-18.5` en los ocho
+  idiomas (`PND-082`). Apareció leyendo, no midiendo, que es la tercera vez que un defecto de los
+  idiomas aparece así.
+- **Grupo:** G-IDIOMA · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Lo que falta es una guarda nueva de la cadena sobre la **prosa**, y eso
+  es trabajo del método y no un arreglo; además hay que elegir **qué** se mira, que es la parte
+  difícil y la que puede dejar una guarda que molesta sin atrapar nada.
+- **Estado: abierto.** Los tres defectos medidos están arreglados en el árbol, en el mismo lote que
+  los encontró; lo que falta es que algo los mire.
+
+**Qué está mal, medido el 2026-11-30.** En la sección 2 del Anexo H japonés, en medio de una oración
+en japonés, estaba la palabra **rusa** `редакция`. Entró el 2026-11-01 con el commit `c96e6dd`, que
+es el lote que creó el mecanismo de caras (`D-078`), y estuvo **un mes publicada**: producción la
+sirvió en `ja/ANEXO_HEURISTICAS.html` todo ese tiempo. Al lado aparecieron dos variantes equivocadas
+de kanji en el mismo documento: `欠陷` por `欠陥` —dos veces— y `丸こと` por `丸ごと` —cinco—. Las
+tres pasaron la cadena entera en verde, los ocho idiomas de la extracción de textos, el validador de
+compuertas y las 617 pruebas, todas las veces que corrieron en ese mes.
+
+**Por qué ninguna guarda lo vio, y son tres clases distintas.** La extracción de textos
+(`build/labels_api.mjs`) exige que la fila de cada regla y de cada cara **exista** en cada idioma;
+no mira cómo está escrita. El validador de compuertas mira el castellano, que es la fuente, y el
+inglés, que es el publicado. `tests/fuentes_sin_bytes_de_control.test.mjs` mira bytes de control, que
+es otra cosa. Y conviene no mezclar las tres clases, porque se atrapan distinto: una palabra de
+**otra escritura** la puede ver una máquina con un rango Unicode, y es barata; una **variante de
+kanji** es un carácter japonés perfectamente válido —`欠陷` existe, sólo que no es la palabra— y sólo
+se atrapa con un vocabulario de pares, la forma que el corpus usa contra la que no usa, que es
+exactamente la forma que ya tiene la guarda de las cifras; y un **error de redacción** en japonés no
+lo atrapa nadie que no lea japonés, y eso es `PND-053` y no esto.
+
+**Lo que el barrido midió, y es lo que hace esta entrada chica.** 92 documentos de los ocho idiomas
+mirados por rango de escritura el 2026-11-30: **un solo** hallazgo de cirílico en todo el corpus, el
+corregido; ninguno de griego, hangul ni hebreo. El árabe aparece en tres documentos castellanos y es
+legítimo —son ejemplos de escritura en la discusión del i18n— y los ideogramas de los documentos
+latinos son todos `裏付け`, que es el nombre del método. O sea: el defecto **no está extendido**. Lo
+que está sin guardar es la detección, no el corpus.
+
+**Criterio de aceptación.** Dado el perfil P3 o P6 —lector humano que entra por la portada o por el
+documento principal—, esta persona recibe prosa escrita en su idioma, y un carácter de una escritura
+que su idioma no usa aparece como hallazgo de la cadena con su archivo y su línea. Las excepciones
+—el nombre `裏付け` en los documentos latinos, los ejemplos de escritura del i18n— van en un registro
+con su razón y no como condición escondida (`D-066`). Si entra además el vocabulario de variantes,
+nombra los pares que el corpus ya eligió y falla sobre la forma que no usa.
+
+**Depende de:** nada. Se parece a `PND-053` —lo que falta de las traducciones— y a `PND-083` —la
+precedencia del castellano sin verificación cruzada— y no es ninguno de los dos: aquéllos son sobre
+el **contenido** y sobre la dirección en que se corrige; éste es sobre la **escritura**.
+
+## PND-146 — La herramienta publica la cuenta de reglas del Anexo H escrita a mano, y es el único trabajo abierto que vivía fuera de este registro *(espejo de `herramienta: PND-073`, traído acá al unificar las dos listas por pedido del dueño; destino: herramienta)*
+
+- **Nodo:** `interfaz-publica/api` [nodo propuesto]
+- **Origen:** el registro de la herramienta, que lo midió al comparar su compuerta contra el dato
+  publicado. Entra acá el 2026-11-30, cuando el dueño pidió **una sola lista**: *"unifica las listas
+  de pendientes, las quiero ver todas en la pantalla canónica"*.
+- **Grupo:** G-API · **Severidad:** avisa · **Repositorio:** **herramienta** (no es este árbol)
+- **Quién decide:** nadie: es trabajo y se hace. Lo único que hay que acordar es cuándo, porque
+  toca otro repositorio.
+- **Estado: abierto.**
+
+**Qué está mal.** La compuerta de la herramienta afirma la cuenta de reglas del Anexo H **a mano**:
+dice *«las 45 reglas»*. El dato publicado declaraba cuarenta y nueve el día en que se midió y hoy
+declara sesenta y una, así que la afirmación ya estuvo vencida dos veces por el mismo mecanismo que
+`D-090` le prohibió a la prosa de este repositorio: **una cifra pegada al nombre de una colección que
+el dato declara se deriva, nunca se escribe**. Es el mismo defecto que `PND-100` encontró en la
+portada publicada y que `PND-104` y `PND-115` encontraron, dos veces, en la prosa del método. La
+diferencia es el árbol: éste está en el repositorio de la herramienta, donde ninguna guarda de este
+método mira.
+
+**Lo que no tiene, y se dice.** **No tiene reproducción propia con fecha de hoy.** La medición es la
+del registro de la herramienta y el árbol de la herramienta no es accesible desde esta sesión, que
+está confinada a `C:\urazuke`. Así que esta entrada entra con la evidencia que tiene —ajena y
+fechada— y lo primero que hay que hacer al tomarla es **volver a medirla**, porque una cifra de hace
+un mes sobre un archivo que nadie vigila es exactamente lo que esta entrada denuncia.
+
+**Criterio de aceptación.** Dado el perfil P1 —herramienta consumidora que pide los archivos de la
+API por red—, esa herramienta no afirma ninguna cuenta que no haya leído del dato: la cifra sale de
+`gates.json` (`heuristics.counts`) o no se dice. Y queda una guarda en **ese** repositorio, porque
+arreglar la cifra sin la guarda es volver a empezar: el defecto no es el número, es que esté escrito.
+
+**Depende de:** nada.
+
 ---
 
 # Resumen del estado
@@ -12159,16 +12327,16 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 
 | grupo | entradas | abiertos | cerrados | bloqueantes abiertos |
 |---|---:|---:|---:|---:|
-| G-API | 25 | 6 | 19 | 1 |
+| G-API | 26 | 7 | 19 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
-| G-IDIOMA | 18 | 13 | 5 | 3 |
+| G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 76 | 27 | 49 | 12 |
+| G-METODO | 76 | 26 | 50 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **144** | **50** | **94** | **17** |
+| **total** | **146** | **51** | **95** | **17** |
 
-Las entradas van de `PND-001` a `PND-144`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
+Las entradas van de `PND-001` a `PND-146`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
 PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
 protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,

@@ -9,7 +9,7 @@ canonical language of the profession. Translating for the comprehension of an en
 of the consumer tool, not of this document.
 
 Catalog version: **2026.10.21** - schema **2**
-- content fingerprint `04442f7a199f296b...` - published at `docs/html/api/gates.json`.
+- content fingerprint `3def826224358b07...` - published at `docs/html/api/gates.json`.
 
 ## What this is, and why it lives here
 
@@ -62,7 +62,7 @@ The ledger: gates/catalog.json#changelog records, for each catalog_version, the 
 - **2026.10.18** (2026-11-08, D-095) -- `3efa805d932c73ca...`
 - **2026.10.19** (2026-11-28, D-096) -- `fee1b5793ccb7af3...`
 - **2026.10.20** (2026-11-28, D-097) -- `7fe36295cc3a0864...`
-- **2026.10.21** (2026-11-30, D-098, D-099, D-100, D-101, D-102, D-103, D-105) -- `04442f7a199f296b...`
+- **2026.10.21** (2026-11-30, D-098, D-099, D-100, D-101, D-102, D-103, D-105, D-078) -- `3def826224358b07...`
 
 ## Pinning: what a tool that freezes the method owes
 
@@ -855,12 +855,17 @@ at all: they are verified at the close of the pending item, with the manual case
 never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and six warn (UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30):
 a human red says who verifies a rule, not how hard it hits.
 
-### The sixty-three faces, and how a single one is switched off
+### The sixty-eight faces, and how a single one is switched off
 
 A face is a cut of the statement of one rule with an identifier of its own (CQ-19.1). Faces exist for a mechanical reason and not a drafting one: without an identifier a single one cannot be switched off, and a rule that can only be switched off whole pushes towards switching off too much. Their statement lives only in Annex H, like the statement of a rule, and the build extracts it (D-044).
 
 | id | face | statement | rule |
 |---|---|---|---|
+| CQ-18.1 | The contrast | The contrast between a text and its background is measured and reported as measured, screen by screen, and is not taken as good by eye. It is the check a machine does better than a person -- a colour the author finds legible leaves out whoever does not see as he does -- and it is the one a project with an inherited palette needs to be able to switch off on its own, because a palette is changed in a lot of its own and not by switching off accessibility whole. | CQ-18 |
+| CQ-18.2 | The labels on the fields | Each field says what is written in it with a label a screen reader can announce, and not with an example text inside the field that disappears as soon as you type. A field with no label is a field that, for whoever does not see the screen, has no name; and it is the face that is fixed one field at a time, without touching the design, so switching it off is almost never justified. | CQ-18 |
+| CQ-18.3 | The visible focus | Where the focus is can always be seen, on every element that can receive it, and is not switched off to leave the design cleaner. Whoever moves with the keyboard needs to see where they are: an invisible focus leaves the person guessing which element the next thing they type will land on, and it is the defect a tidy design introduces on purpose. | CQ-18 |
+| CQ-18.4 | Keyboard navigation in the main flows | The main flows are walked end to end with no mouse and the focus is not trapped. It is the face that will most often need switching off with its reason -- an inherited screen nobody can redo yet -- and that is why it is the one that most justifies the mechanism: switching it off does not switch off the contrast, nor the labels, nor the alternative text. It is the check UX-25 of Part B hangs from. | CQ-18 |
+| CQ-18.5 | The alternative text of the images | Every image that reports something carries its alternative text, which is the only thing whoever does not see the image receives. It is the check UX-26 of Part B hangs from, and here it has an identifier of its own for the usual reason: a project that drags old images with no text cannot cover them by switching off the rule whole, which also switches off the four checks it does meet. | CQ-18 |
 | CQ-19.1 | The denominator | Every measurement that walks a set declares how many elements it expected to walk next to how many it walked, and fails closed when it walked fewer. Telling the zero that means "there are none" from the zero that means "I could not look" is not enough: what has to be told apart is the "fewer because I did not look at all of it", which is the one that reads like health. | CQ-19 |
 | CQ-19.2 | Independence | No instrument depends on the resource it measures. When that cannot be avoided, its report declares what it depends on, and the failure of that dependency is reported as "I could not look" and never as health. | CQ-19 |
 | CQ-19.3 | The universe, in both directions | Every filter, search or selection declares the universe it ran over: "I found nothing" and "I did not run" are two different results and are not written the same way, and a filter that returned too much was not applied either. A figure that decides something is measured twice, in two different ways, before it is used. | CQ-19 |
@@ -929,7 +934,7 @@ Switching one off: The record of project_config.switch_off_record, with the id o
 A rule with any face switched off is never reported as fulfilled. The report says "three of four faces, one switched off with its reason" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.
 On the scoreboard: For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.
 
-Fifteen of the sixty-one rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
+Sixteen of the sixty-one rules have faces (CQ-18: five, CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.
 
 ### The five anchors and the two prior inputs
 

@@ -710,7 +710,54 @@
         "requires": "a declaration by the owner under the threshold id end_users_outside_the_organisation (see adapters.thresholds), like any other threshold. True escalates the rule to blocks; false records the escalation as declined; no declaration is reported as an undeclared threshold, which is an escalation PENDING and not one declined. Written this way on 2026-10-29: the clause said through the same mechanism as any threshold and that mechanism is by threshold id, and no id existed for this one, so the absence of a key meant the two states at once and no auditor could tell them apart (D-076).",
         "declared_by_threshold": "end_users_outside_the_organisation",
         "decision": "D-048"
-      }
+      },
+      "faces": [
+        {
+          "id": "CQ-18.1",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-18.1"
+          }
+        },
+        {
+          "id": "CQ-18.2",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-18.2"
+          }
+        },
+        {
+          "id": "CQ-18.3",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-18.3"
+          }
+        },
+        {
+          "id": "CQ-18.4",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-18.4"
+          }
+        },
+        {
+          "id": "CQ-18.5",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-18.5"
+          }
+        }
+      ]
     },
     {
       "id": "CQ-19",
@@ -2530,7 +2577,7 @@
     "never_reported_as_fulfilled": "A rule with any face switched off is never reported as fulfilled. The report says \"three of four faces, one switched off with its reason\" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.",
     "count_is_derived": "How many faces a rule has is derived from this data and is never written next to its name in prose or in a generated document (D-077).",
     "scoreboard": "For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.",
-    "rules_with_faces_today": "WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.",
+    "rules_with_faces_today": "WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.",
     "decision": "D-078",
     "since_schema": 2,
     "since_version": "2026.10.12",

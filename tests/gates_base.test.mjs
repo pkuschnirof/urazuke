@@ -139,11 +139,11 @@ test('todo enunciado se resuelve contra el anexo, y ninguno esta transcrito en l
 // Las caras (D-078). Se congelan aca por la misma razon que la cuenta de reglas: una cara que
 // entra o sale sin decision tiene que hacer caer algo, y lo que una cara habilita --apagar una
 // sola comprobacion de una regla-- es justo lo que no se puede dejar aparecer en silencio.
-test('las caras son sesenta y tres, cuelgan de su regla y su enunciado se extrae del anexo', () => {
+test('las caras son sesenta y ocho, cuelgan de su regla y su enunciado se extrae del anexo', () => {
   const conCaras = fuentes.heuristics.rules.filter((r) => r.faces);
-  assert.deepEqual(conCaras.map((r) => r.id), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29', 'CQ-30'], 'las quince reglas con caras, en el orden en que el dato las declara');
-  assert.deepEqual(conCaras.map((r) => r.faces.length), [4, 2, 4, 4, 3, 2, 4, 4, 5, 4, 8, 5, 6, 3, 5], 'cuatro, dos, cuatro, cuatro, tres, dos, cuatro, cuatro, cinco, cuatro, ocho, cinco, seis, tres y cinco caras');
-  assert.equal(anexo.caras.size, 63, 'el anexo declara ' + anexo.caras.size + ' caras');
+  assert.deepEqual(conCaras.map((r) => r.id), ['CQ-18', 'CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29', 'CQ-30'], 'las dieciseis reglas con caras, en el orden en que el dato las declara: CQ-18 abre la lista porque es la primera por id, y llego un mes despues que el mecanismo (PND-082)');
+  assert.deepEqual(conCaras.map((r) => r.faces.length), [5, 4, 2, 4, 4, 3, 2, 4, 4, 5, 4, 8, 5, 6, 3, 5], 'cinco, cuatro, dos, cuatro, cuatro, tres, dos, cuatro, cuatro, cinco, cuatro, ocho, cinco, seis, tres y cinco caras');
+  assert.equal(anexo.caras.size, 68, 'el anexo declara ' + anexo.caras.size + ' caras');
   for (const r of conCaras) {
     for (const c of r.faces) {
       assert.ok(c.id.startsWith(r.id + '.'), 'la cara ' + c.id + ' cuelga de ' + r.id);

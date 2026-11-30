@@ -32,19 +32,19 @@
       "license",
       "content_hash"
     ],
-    "value": "04442f7a199f296b49efcbb6c18414f0c870976c25dcdf4cc6cd326c25664eb4",
+    "value": "3def826224358b07f3ace315a4dd5a77a3e78b5d54d8c450ada113727d346d45",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "dd04f29",
+  "git_commit": "af34d80",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T12:30:51.599Z",
+  "generated_at": "2026-11-30T15:28:39.342Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "Apache-2.0",
   "counts": {
     "steps": 24,
     "stations": 8,
     "rules": 61,
-    "faces": 63,
+    "faces": 68,
     "evaluators": 12
   },
   "languages": {
@@ -3022,7 +3022,74 @@
           "requires": "a declaration by the owner under the threshold id end_users_outside_the_organisation (see adapters.thresholds), like any other threshold. True escalates the rule to blocks; false records the escalation as declined; no declaration is reported as an undeclared threshold, which is an escalation PENDING and not one declined. Written this way on 2026-10-29: the clause said through the same mechanism as any threshold and that mechanism is by threshold id, and no id existed for this one, so the absence of a key meant the two states at once and no auditor could tell them apart (D-076).",
           "declared_by_threshold": "end_users_outside_the_organisation",
           "decision": "D-048"
-        }
+        },
+        "faces": [
+          {
+            "id": "CQ-18.1",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-18.1",
+              "language": "en",
+              "text": "The contrast between a text and its background is measured and reported as measured, screen by screen, and is not taken as good by eye. It is the check a machine does better than a person -- a colour the author finds legible leaves out whoever does not see as he does -- and it is the one a project with an inherited palette needs to be able to switch off on its own, because a palette is changed in a lot of its own and not by switching off accessibility whole.",
+              "extracted": true,
+              "face_label": "The contrast"
+            }
+          },
+          {
+            "id": "CQ-18.2",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-18.2",
+              "language": "en",
+              "text": "Each field says what is written in it with a label a screen reader can announce, and not with an example text inside the field that disappears as soon as you type. A field with no label is a field that, for whoever does not see the screen, has no name; and it is the face that is fixed one field at a time, without touching the design, so switching it off is almost never justified.",
+              "extracted": true,
+              "face_label": "The labels on the fields"
+            }
+          },
+          {
+            "id": "CQ-18.3",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-18.3",
+              "language": "en",
+              "text": "Where the focus is can always be seen, on every element that can receive it, and is not switched off to leave the design cleaner. Whoever moves with the keyboard needs to see where they are: an invisible focus leaves the person guessing which element the next thing they type will land on, and it is the defect a tidy design introduces on purpose.",
+              "extracted": true,
+              "face_label": "The visible focus"
+            }
+          },
+          {
+            "id": "CQ-18.4",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-18.4",
+              "language": "en",
+              "text": "The main flows are walked end to end with no mouse and the focus is not trapped. It is the face that will most often need switching off with its reason -- an inherited screen nobody can redo yet -- and that is why it is the one that most justifies the mechanism: switching it off does not switch off the contrast, nor the labels, nor the alternative text. It is the check UX-25 of Part B hangs from.",
+              "extracted": true,
+              "face_label": "Keyboard navigation in the main flows"
+            }
+          },
+          {
+            "id": "CQ-18.5",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-18.5",
+              "language": "en",
+              "text": "Every image that reports something carries its alternative text, which is the only thing whoever does not see the image receives. It is the check UX-26 of Part B hangs from, and here it has an identifier of its own for the usual reason: a project that drags old images with no text cannot cover them by switching off the rule whole, which also switches off the four checks it does meet.",
+              "extracted": true,
+              "face_label": "The alternative text of the images"
+            }
+          }
+        ]
       },
       {
         "id": "CQ-19",
@@ -5309,7 +5376,7 @@
       "never_reported_as_fulfilled": "A rule with any face switched off is never reported as fulfilled. The report says \"three of four faces, one switched off with its reason\" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.",
       "count_is_derived": "How many faces a rule has is derived from this data and is never written next to its name in prose or in a generated document (D-077).",
       "scoreboard": "For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.",
-      "rules_with_faces_today": "WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.",
+      "rules_with_faces_today": "WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.",
       "decision": "D-078",
       "since_schema": 2,
       "since_version": "2026.10.12",

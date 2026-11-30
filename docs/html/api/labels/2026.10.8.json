@@ -22,22 +22,22 @@
       "license",
       "content_hash"
     ],
-    "value": "9ff59be0ff431b525aa4c39c8c19681848d7b0975ad1b97133b941f97ff49d65",
+    "value": "1303f69612e957e18b750dd04487606041dd72d9c6da9569e1b89db3d4c3709c",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "dd04f29",
+  "git_commit": "af34d80",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T12:30:51.739Z",
+  "generated_at": "2026-11-30T15:28:40.079Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "counts": {
     "languages": 8,
-    "ids_per_language": 219,
+    "ids_per_language": 229,
     "steps": 24,
     "stations": 8,
     "rules": 61,
-    "faces": 63,
-    "strings": 1752
+    "faces": 68,
+    "strings": 1832
   },
   "keyed_by": "labels.<language>.<kind>.<id>, where <language> is one of the entries of `languages.published`, <kind> is one of steps, stations, rules, faces or face_titles, and <id> is the opaque identifier the gate catalogue declares for that node. The ids are the key, not the order: they are append-only and never renamed.",
   "scope": {
@@ -196,6 +196,11 @@
         "CQ-30": "Lo que el agente construye se corresponde con lo que declaró el documento que lo contrató, y el desvío se gobierna en vez de prohibirse: cada apartamiento se escribe donde vive ese documento —qué declaraba, qué se construyó en su lugar, por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir— y la aprobación del dueño va antes de construirlo. Un desvío que nadie escribió deja al documento declarando algo que ya no es cierto, y ese documento es el que leen los peldaños que vienen después."
       },
       "faces": {
+        "CQ-18.1": "El contraste entre un texto y su fondo se mide y se informa medido, pantalla por pantalla, y no se da por bueno a ojo. Es la comprobación que una máquina hace mejor que una persona —un color que al autor le parece legible deja afuera a quien no ve como él— y es la que un proyecto con una paleta heredada necesita poder apagar sola, porque una paleta se cambia en un lote propio y no apagando la accesibilidad entera.",
+        "CQ-18.2": "Cada campo dice qué se escribe en él con una etiqueta que un lector de pantalla pueda anunciar, y no con un texto de ejemplo adentro del campo que desaparece al escribir. Un campo sin etiqueta es un campo que, para quien no ve la pantalla, no tiene nombre; y es la cara que se arregla de a un campo, sin tocar el diseño, así que apagarla casi nunca se justifica.",
+        "CQ-18.3": "Dónde está el foco se ve siempre, en cada elemento que puede recibirlo, y no se apaga para que el diseño quede más limpio. Quien se mueve con el teclado necesita ver dónde está: un foco invisible deja a la persona adivinando en qué elemento va a caer lo próximo que escriba, y es el defecto que un diseño prolijo introduce a propósito.",
+        "CQ-18.4": "Los flujos principales se recorren completos sin mouse y el foco no queda atrapado. Es la cara que más veces va a necesitar apagarse con su motivo —una pantalla heredada que todavía nadie puede rehacer— y por eso es la que más justifica el mecanismo: apagarla no apaga el contraste, ni las etiquetas, ni el texto alternativo. Es la comprobación con la que se engancha UX-25 de la Parte B.",
+        "CQ-18.5": "Toda imagen que informa algo lleva su texto alternativo, que es lo único que recibe quien no ve la imagen. Es la comprobación con la que se engancha UX-26 de la Parte B, y acá tiene identificador propio por la razón de siempre: un proyecto que arrastra imágenes viejas sin texto no puede taparlas apagando la regla entera, que es lo que apaga también las cuatro comprobaciones que sí cumple.",
         "CQ-19.1": "Toda medición que recorre un conjunto declara cuántos elementos esperaba recorrer al lado de cuántos recorrió, y falla cerrado cuando recorrió menos. No alcanza con distinguir el cero que es \"no hay\" del cero que es \"no pude mirar\": hay que distinguir el \"menos porque no miré todo\", que es el que se lee igual que la salud.",
         "CQ-19.2": "Ningún instrumento depende del recurso que mide. Cuando no se puede evitar, su informe declara de qué depende, y la caída de esa dependencia se informa como \"no pude mirar\" y nunca como salud.",
         "CQ-19.3": "Todo filtro, búsqueda o selección declara el universo sobre el que corrió: \"no encontré nada\" y \"no corrí\" son dos resultados distintos y no se escriben igual, y un filtro que devolvió de más tampoco se aplicó. Una cifra que decide se mide dos veces, de dos formas distintas, antes de usarse.",
@@ -261,6 +266,11 @@
         "CQ-30.5": "Que no haya desvíos escritos no se informa como correspondencia verificada: el informe dice qué piezas se contrastaron contra su documento y cuántas quedaron sin contrastar. Cero desvíos declarados y cero piezas contrastadas se leen igual en un informe y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas a esta verificación."
       },
       "face_titles": {
+        "CQ-18.1": "El contraste",
+        "CQ-18.2": "Las etiquetas de los campos",
+        "CQ-18.3": "El foco visible",
+        "CQ-18.4": "La navegación por teclado en los flujos principales",
+        "CQ-18.5": "El texto alternativo de las imágenes",
         "CQ-19.1": "El denominador",
         "CQ-19.2": "La independencia",
         "CQ-19.3": "El universo, en las dos direcciones",
@@ -427,6 +437,11 @@
         "CQ-30": "What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read."
       },
       "faces": {
+        "CQ-18.1": "The contrast between a text and its background is measured and reported as measured, screen by screen, and is not taken as good by eye. It is the check a machine does better than a person -- a colour the author finds legible leaves out whoever does not see as he does -- and it is the one a project with an inherited palette needs to be able to switch off on its own, because a palette is changed in a lot of its own and not by switching off accessibility whole.",
+        "CQ-18.2": "Each field says what is written in it with a label a screen reader can announce, and not with an example text inside the field that disappears as soon as you type. A field with no label is a field that, for whoever does not see the screen, has no name; and it is the face that is fixed one field at a time, without touching the design, so switching it off is almost never justified.",
+        "CQ-18.3": "Where the focus is can always be seen, on every element that can receive it, and is not switched off to leave the design cleaner. Whoever moves with the keyboard needs to see where they are: an invisible focus leaves the person guessing which element the next thing they type will land on, and it is the defect a tidy design introduces on purpose.",
+        "CQ-18.4": "The main flows are walked end to end with no mouse and the focus is not trapped. It is the face that will most often need switching off with its reason -- an inherited screen nobody can redo yet -- and that is why it is the one that most justifies the mechanism: switching it off does not switch off the contrast, nor the labels, nor the alternative text. It is the check UX-25 of Part B hangs from.",
+        "CQ-18.5": "Every image that reports something carries its alternative text, which is the only thing whoever does not see the image receives. It is the check UX-26 of Part B hangs from, and here it has an identifier of its own for the usual reason: a project that drags old images with no text cannot cover them by switching off the rule whole, which also switches off the four checks it does meet.",
         "CQ-19.1": "Every measurement that walks a set declares how many elements it expected to walk next to how many it walked, and fails closed when it walked fewer. Telling the zero that means \"there are none\" from the zero that means \"I could not look\" is not enough: what has to be told apart is the \"fewer because I did not look at all of it\", which is the one that reads like health.",
         "CQ-19.2": "No instrument depends on the resource it measures. When that cannot be avoided, its report declares what it depends on, and the failure of that dependency is reported as \"I could not look\" and never as health.",
         "CQ-19.3": "Every filter, search or selection declares the universe it ran over: \"I found nothing\" and \"I did not run\" are two different results and are not written the same way, and a filter that returned too much was not applied either. A figure that decides something is measured twice, in two different ways, before it is used.",
@@ -492,6 +507,11 @@
         "CQ-30.5": "The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification."
       },
       "face_titles": {
+        "CQ-18.1": "The contrast",
+        "CQ-18.2": "The labels on the fields",
+        "CQ-18.3": "The visible focus",
+        "CQ-18.4": "Keyboard navigation in the main flows",
+        "CQ-18.5": "The alternative text of the images",
         "CQ-19.1": "The denominator",
         "CQ-19.2": "Independence",
         "CQ-19.3": "The universe, in both directions",
@@ -658,6 +678,11 @@
         "CQ-30": "O que o agente constrói corresponde ao que declarou o documento que o contratou, e o desvio governa-se em vez de proibir-se: cada afastamento escreve-se onde vive esse documento — o que declarava, o que se construiu no seu lugar, por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir — e a aprovação do dono vai antes de o construir. Um desvio que ninguém escreveu deixa o documento a declarar algo que já não é verdade, e esse documento é o que leem os degraus que vêm depois."
       },
       "faces": {
+        "CQ-18.1": "O contraste entre um texto e o seu fundo mede-se e reporta-se medido, tela por tela, e não se dá por bom a olho. É a comprovação que uma máquina faz melhor do que uma pessoa —uma cor que ao autor parece legível deixa fora quem não vê como ele— e é a que um projeto com uma paleta herdada precisa de poder apagar sozinha, porque uma paleta troca-se num lote próprio e não apagando a acessibilidade inteira.",
+        "CQ-18.2": "Cada campo diz o que se escreve nele com um rótulo que um leitor de tela possa anunciar, e não com um texto de exemplo dentro do campo que desaparece ao escrever. Um campo sem rótulo é um campo que, para quem não vê a tela, não tem nome; e é a face que se repara de um campo por vez, sem tocar o desenho, de modo que apagá-la quase nunca se justifica.",
+        "CQ-18.3": "Onde está o foco vê-se sempre, em cada elemento que o pode receber, e não se apaga para que o desenho fique mais limpo. Quem se move com o teclado precisa de ver onde está: um foco invisível deixa a pessoa a adivinhar em que elemento vai cair o próximo que escreva, e é o defeito que um desenho caprichado introduz de propósito.",
+        "CQ-18.4": "Os fluxos principais percorrem-se inteiros sem mouse e o foco não fica preso. É a face que mais vezes vai precisar de ser apagada com o seu motivo —uma tela herdada que ainda ninguém pode refazer— e por isso é a que mais justifica o mecanismo: apagá-la não apaga o contraste, nem os rótulos, nem o texto alternativo. É a comprovação em que se engancha UX-25 da Parte B.",
+        "CQ-18.5": "Toda imagem que informa algo leva o seu texto alternativo, que é o único que recebe quem não vê a imagem. É a comprovação em que se engancha UX-26 da Parte B, e aqui tem identificador próprio pela razão de sempre: um projeto que arrasta imagens velhas sem texto não pode tapá-las apagando a regra inteira, que apaga também as quatro comprovações que cumpre.",
         "CQ-19.1": "Toda medição que percorre um conjunto declara quantos elementos esperava percorrer ao lado de quantos percorreu, e falha fechado quando percorreu menos. Não basta distinguir o zero que é \"não há\" do zero que é \"não pude olhar\": há que distinguir o \"menos porque não olhei tudo\", que é o que se lê igual à saúde.",
         "CQ-19.2": "Nenhum instrumento depende do recurso que mede. Quando não se pode evitar, o seu reporte declara de que depende, e a queda dessa dependência informa-se como \"não pude olhar\" e nunca como saúde.",
         "CQ-19.3": "Todo filtro, busca ou seleção declara o universo sobre o qual correu: \"não encontrei nada\" e \"não corri\" são dois resultados distintos e não se escrevem igual, e um filtro que devolveu demais também não se aplicou. Uma cifra que decide mede-se duas vezes, de duas formas distintas, antes de ser usada.",
@@ -723,6 +748,11 @@
         "CQ-30.5": "Que não haja desvios escritos não se informa como correspondência verificada: o informe diz que peças se contrastaram contra o seu documento e quantas ficaram sem contrastar. Zero desvios declarados e zero peças contrastadas leem-se igual num informe e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas a esta verificação."
       },
       "face_titles": {
+        "CQ-18.1": "O contraste",
+        "CQ-18.2": "Os rótulos dos campos",
+        "CQ-18.3": "O foco visível",
+        "CQ-18.4": "A navegação por teclado nos fluxos principais",
+        "CQ-18.5": "O texto alternativo das imagens",
         "CQ-19.1": "O denominador",
         "CQ-19.2": "A independência",
         "CQ-19.3": "O universo, nas duas direções",
@@ -889,6 +919,11 @@
         "CQ-30": "Ce que l'agent construit correspond à ce qu'a déclaré le document qui l'a contracté, et l'écart se gouverne au lieu de s'interdire : chaque écart s'écrit là où vit ce document — ce qu'il déclarait, ce qui a été construit à sa place, pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli — et l'approbation du propriétaire vient avant de le construire. Un écart que personne n'a écrit laisse le document en train de déclarer quelque chose qui n'est plus vrai, et ce document est celui que lisent les échelons qui viennent après."
       },
       "faces": {
+        "CQ-18.1": "Le contraste entre un texte et son fond se mesure et se rapporte mesuré, écran par écran, et ne se tient pas pour bon à l'oeil. C'est la vérification qu'une machine fait mieux qu'une personne —une couleur qui paraît lisible à l'auteur laisse dehors celui qui ne voit pas comme lui— et c'est celle qu'un projet avec une palette héritée doit pouvoir éteindre seule, parce qu'une palette se change dans un lot à elle et non en éteignant l'accessibilité entière.",
+        "CQ-18.2": "Chaque champ dit ce qu'on y écrit avec une étiquette qu'un lecteur d'écran puisse annoncer, et non avec un texte d'exemple dedans le champ qui disparaît dès qu'on écrit. Un champ sans étiquette est un champ qui, pour celui qui ne voit pas l'écran, n'a pas de nom ; et c'est la facette qui se répare un champ à la fois, sans toucher au design, de sorte que l'éteindre ne se justifie presque jamais.",
+        "CQ-18.3": "Où est le focus se voit toujours, sur chaque élément qui peut le recevoir, et ne s'éteint pas pour que le design soit plus propre. Celui qui se déplace au clavier a besoin de voir où il est : un focus invisible laisse la personne devinant sur quel élément va tomber la prochaine chose qu'elle écrit, et c'est le défaut qu'un design soigné introduit exprès.",
+        "CQ-18.4": "Les flux principaux se parcourent entiers sans souris et le focus ne reste pas piégé. C'est la facette qui aura le plus souvent besoin d'être éteinte avec son motif —un écran hérité que personne ne peut encore refaire— et c'est pour cela qu'elle est celle qui justifie le plus le mécanisme : l'éteindre n'éteint pas le contraste, ni les étiquettes, ni le texte alternatif. C'est la vérification à laquelle s'accroche UX-25 de la Partie B.",
+        "CQ-18.5": "Toute image qui informe de quelque chose porte son texte alternatif, qui est la seule chose que reçoit celui qui ne voit pas l'image. C'est la vérification à laquelle s'accroche UX-26 de la Partie B, et ici elle a un identifiant propre pour la raison habituelle : un projet qui traîne de vieilles images sans texte ne peut pas les couvrir en éteignant la règle entière, ce qui éteint aussi les quatre vérifications qu'il remplit.",
         "CQ-19.1": "Toute mesure qui parcourt un ensemble déclare combien d'éléments elle s'attendait à parcourir à côté de combien elle en a parcouru, et échoue fermé quand elle en a parcouru moins. Il ne suffit pas de distinguer le zéro qui veut dire \"il n'y en a pas\" du zéro qui veut dire \"je n'ai pas pu regarder\" : ce qu'il faut distinguer, c'est le \"moins parce que je n'ai pas tout regardé\", qui est celui qui se lit comme la santé.",
         "CQ-19.2": "Aucun instrument ne dépend de la ressource qu'il mesure. Quand on ne peut pas l'éviter, son rapport déclare de quoi il dépend, et la chute de cette dépendance se rapporte comme \"je n'ai pas pu regarder\" et jamais comme la santé.",
         "CQ-19.3": "Tout filtre, toute recherche et toute sélection déclare l'univers sur lequel il a tourné : \"je n'ai rien trouvé\" et \"je n'ai pas tourné\" sont deux résultats différents et ne s'écrivent pas pareil, et un filtre qui a rendu de trop ne s'est pas appliqué non plus. Un chiffre qui décide se mesure deux fois, de deux façons différentes, avant d'être utilisé.",
@@ -954,6 +989,11 @@
         "CQ-30.5": "Qu'il n'y ait pas d'écarts écrits ne se rapporte pas comme correspondance vérifiée : le rapport dit quelles pièces ont été contrastées contre leur document et combien sont restées sans contraste. Zéro écart déclaré et zéro pièce contrastée se lisent pareil dans un rapport et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées à cette vérification."
       },
       "face_titles": {
+        "CQ-18.1": "Le contraste",
+        "CQ-18.2": "Les étiquettes des champs",
+        "CQ-18.3": "Le focus visible",
+        "CQ-18.4": "La navigation au clavier dans les flux principaux",
+        "CQ-18.5": "Le texte alternatif des images",
         "CQ-19.1": "Le dénominateur",
         "CQ-19.2": "L'indépendance",
         "CQ-19.3": "L'univers, dans les deux sens",
@@ -1120,6 +1160,11 @@
         "CQ-30": "Was der Agent baut, entspricht dem, was das Dokument erklärt hat, das es in Auftrag gab, und die Abweichung wird regiert statt verboten: jede Abweichung wird dort geschrieben, wo dieses Dokument lebt — was es erklärte, was stattdessen gebaut wurde, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann —, und die Zustimmung des Eigentümers kommt, bevor sie gebaut wird. Eine Abweichung, die niemand geschrieben hat, lässt das Dokument etwas erklären, was nicht mehr wahr ist, und dieses Dokument ist das, was die Stufen danach lesen."
       },
       "faces": {
+        "CQ-18.1": "Der Kontrast zwischen einem Text und seinem Hintergrund wird gemessen und als gemessen gemeldet, Bildschirmseite für Bildschirmseite, und nicht nach Augenmaß für gut befunden. Es ist die Prüfung, die eine Maschine besser macht als ein Mensch —eine Farbe, die dem Autor lesbar erscheint, lässt den draußen, der nicht sieht wie er— und die ein Projekt mit einer geerbten Farbpalette allein abschalten können muss, denn eine Palette wird in einem eigenen Los gewechselt und nicht durch das Abschalten der ganzen Barrierefreiheit.",
+        "CQ-18.2": "Jedes Feld sagt mit einer Beschriftung, die ein Screenreader ansagen kann, was darin geschrieben wird, und nicht mit einem Beispieltext im Feld, der beim Schreiben verschwindet. Ein Feld ohne Beschriftung ist ein Feld, das für den, der die Bildschirmseite nicht sieht, keinen Namen hat; und es ist die Facette, die man Feld für Feld behebt, ohne das Design anzutasten, weshalb ihr Abschalten fast nie zu rechtfertigen ist.",
+        "CQ-18.3": "Wo der Fokus steht, ist immer zu sehen, auf jedem Element, das ihn empfangen kann, und wird nicht abgeschaltet, damit das Design aufgeräumter wirkt. Wer sich mit der Tastatur bewegt, muss sehen, wo er ist: ein unsichtbarer Fokus lässt die Person raten, auf welchem Element das Nächste landet, das sie schreibt, und es ist der Fehler, den ein aufgeräumtes Design absichtlich einbaut.",
+        "CQ-18.4": "Die Hauptabläufe werden ohne Maus vollständig durchlaufen, und der Fokus bleibt nicht gefangen. Es ist die Facette, die am häufigsten mit ihrem Grund abgeschaltet werden muss —eine geerbte Bildschirmseite, die noch niemand neu bauen kann— und gerade deshalb die, die den Mechanismus am meisten rechtfertigt: sie abzuschalten schaltet nicht den Kontrast ab, nicht die Beschriftungen und nicht den Alternativtext. Es ist die Prüfung, an der UX-25 aus Teil B hängt.",
+        "CQ-18.5": "Jedes Bild, das etwas mitteilt, trägt seinen Alternativtext, und der ist das Einzige, was der empfängt, der das Bild nicht sieht. Es ist die Prüfung, an der UX-26 aus Teil B hängt, und sie hat hier eine eigene Kennung aus dem üblichen Grund: ein Projekt, das alte Bilder ohne Text mitschleppt, kann sie nicht verdecken, indem es die Regel ganz abschaltet, denn das schaltet auch die vier Prüfungen ab, die es erfüllt.",
         "CQ-19.1": "Jede Messung, die eine Menge durchläuft, erklärt neben der Zahl der durchlaufenen Elemente auch, wie viele sie zu durchlaufen erwartete, und scheitert geschlossen, wenn sie weniger durchlief. Es genügt nicht, die Null, die „es gibt keine\" heißt, von der Null zu unterscheiden, die „ich konnte nicht hinsehen\" heißt: zu unterscheiden ist das „weniger, weil ich nicht alles angesehen habe\", und das ist dasjenige, das sich wie Gesundheit liest.",
         "CQ-19.2": "Kein Instrument hängt von der Ressource ab, die es misst. Wo das nicht zu vermeiden ist, erklärt sein Bericht, wovon es abhängt, und der Ausfall dieser Abhängigkeit wird als „ich konnte nicht hinsehen\" gemeldet und niemals als Gesundheit.",
         "CQ-19.3": "Jeder Filter, jede Suche und jede Auswahl erklärt das Universum, über das sie lief: „ich habe nichts gefunden\" und „ich bin nicht gelaufen\" sind zwei verschiedene Ergebnisse und werden nicht gleich geschrieben, und ein Filter, der zu viel zurückgab, wurde ebenfalls nicht angewandt. Eine Zahl, die entscheidet, wird zweimal und auf zwei verschiedene Weisen gemessen, bevor sie benutzt wird.",
@@ -1185,6 +1230,11 @@
         "CQ-30.5": "Dass es keine geschriebenen Abweichungen gibt, wird nicht als geprüfte Entsprechung berichtet: der Bericht sagt, welche Teile gegen ihr Dokument gegengehalten wurden und wie viele ohne Gegenhalten blieben. Null erklärte Abweichungen und null gegengehaltene Teile lesen sich in einem Bericht gleich und sind entgegengesetzte Dinge: es ist CQ-19.1 und CQ-19.3, auf diese Prüfung angewandt."
       },
       "face_titles": {
+        "CQ-18.1": "Der Kontrast",
+        "CQ-18.2": "Die Feldbeschriftungen",
+        "CQ-18.3": "Der sichtbare Fokus",
+        "CQ-18.4": "Die Tastaturnavigation in den Hauptabläufen",
+        "CQ-18.5": "Der Alternativtext der Bilder",
         "CQ-19.1": "Der Nenner",
         "CQ-19.2": "Die Unabhängigkeit",
         "CQ-19.3": "Das Universum, in beiden Richtungen",
@@ -1351,6 +1401,11 @@
         "CQ-30": "Quello che l'agente costruisce corrisponde a quello che ha dichiarato il documento che lo ha incaricato, e la deviazione si governa invece di proibirsi: ogni scostamento si scrive dove vive quel documento — cosa dichiarava, cosa si è costruito al suo posto, perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare — e l'approvazione del proprietario viene prima di costruirla. Una deviazione che nessuno ha scritto lascia il documento a dichiarare qualcosa che non è più vero, e quel documento è quello che leggono i gradini che vengono dopo."
       },
       "faces": {
+        "CQ-18.1": "Il contrasto tra un testo e il suo fondo si misura e si riporta misurato, schermata per schermata, e non si dà per buono a occhio. È la verifica che una macchina fa meglio di una persona —un colore che all'autore sembra leggibile lascia fuori chi non vede come lui— ed è quella che un progetto con una tavolozza ereditata deve poter spegnere da sola, perché una tavolozza si cambia in un lotto suo e non spegnendo l'accessibilità intera.",
+        "CQ-18.2": "Ogni campo dice che cosa ci si scrive con un'etichetta che un lettore di schermo possa annunciare, e non con un testo di esempio dentro il campo che sparisce appena si scrive. Un campo senza etichetta è un campo che, per chi non vede la schermata, non ha nome; ed è la faccia che si ripara un campo alla volta, senza toccare il design, così che spegnerla non si giustifica quasi mai.",
+        "CQ-18.3": "Dove sta il fuoco si vede sempre, su ogni elemento che può riceverlo, e non si spegne perché il design resti più pulito. Chi si muove da tastiera ha bisogno di vedere dov'è: un fuoco invisibile lascia la persona a indovinare su quale elemento cadrà la prossima cosa che scrive, ed è il difetto che un design ordinato introduce di proposito.",
+        "CQ-18.4": "I flussi principali si percorrono interi senza mouse e il fuoco non resta intrappolato. È la faccia che più spesso avrà bisogno di essere spenta con il suo motivo —una schermata ereditata che ancora nessuno può rifare— e proprio per questo è quella che più giustifica il meccanismo: spegnerla non spegne il contrasto, né le etichette, né il testo alternativo. È la verifica a cui si aggancia UX-25 della Parte B.",
+        "CQ-18.5": "Ogni immagine che informa qualcosa porta il suo testo alternativo, che è l'unica cosa che riceve chi non vede l'immagine. È la verifica a cui si aggancia UX-26 della Parte B, e qui ha identificatore proprio per la ragione di sempre: un progetto che trascina vecchie immagini senza testo non può coprirle spegnendo la regola intera, che spegne anche le quattro verifiche che soddisfa.",
         "CQ-19.1": "Ogni misurazione che percorre un insieme dichiara quanti elementi si aspettava di percorrere accanto a quanti ne ha percorsi, e falla chiuso quando ne ha percorsi meno. Non basta distinguere lo zero che è \"non ce n'è\" dallo zero che è \"non ho potuto guardare\": va distinto il \"meno perché non ho guardato tutto\", che è quello che si legge come la salute.",
         "CQ-19.2": "Nessuno strumento dipende dalla risorsa che misura. Quando non si può evitare, il suo rapporto dichiara da che cosa dipende, e la caduta di quella dipendenza si informa come \"non ho potuto guardare\" e mai come salute.",
         "CQ-19.3": "Ogni filtro, ricerca o selezione dichiara l'universo su cui ha corso: \"non ho trovato niente\" e \"non ho corso\" sono due risultati diversi e non si scrivono uguale, e un filtro che ha restituito di più non si è applicato nemmeno lui. Una cifra che decide si misura due volte, in due modi diversi, prima di essere usata.",
@@ -1416,6 +1471,11 @@
         "CQ-30.5": "Che non ci siano deviazioni scritte non si riporta come corrispondenza verificata: il rapporto dice quali pezzi si sono contrastati contro il loro documento e quanti sono rimasti senza contrasto. Zero deviazioni dichiarate e zero pezzi contrastati si leggono uguale in un rapporto e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate a questa verifica."
       },
       "face_titles": {
+        "CQ-18.1": "Il contrasto",
+        "CQ-18.2": "Le etichette dei campi",
+        "CQ-18.3": "Il fuoco visibile",
+        "CQ-18.4": "La navigazione da tastiera nei flussi principali",
+        "CQ-18.5": "Il testo alternativo delle immagini",
         "CQ-19.1": "Il denominatore",
         "CQ-19.2": "L'indipendenza",
         "CQ-19.3": "L'universo, nelle due direzioni",
@@ -1582,6 +1642,11 @@
         "CQ-30": "エージェントが構築するものは、それを委託した文書が宣言したものに対応する。そして逸脱は禁じるのではなく統治する。すべての逸脱は、その文書が生きている場所に書かれる——何を宣言していたか、代わりに何を構築したか、なぜか、そしてどの種類か——構築しながら見つけた改善か、満たすことができない前提条件か——そして所有者の承認は、それを構築する前に来る。誰も書かなかった逸脱は、もはや真でないことを宣言したままの文書を残し、その文書こそが、あとに続く段が読むものである。"
       },
       "faces": {
+        "CQ-18.1": "テキストとその背景のコントラストは、画面ごとに測られ、測ったものとして報告される。目で見て良しとしない。人より機械の方がうまくやる検査であり——書き手に読めると見える色は、同じように見えない人を外に置く——、継承した色のパレットを持つプロジェクトが単独で消せなければならないものである。パレットはそれ専用のロットで替えるものであって、アクセシビリティを丸ごと消して済ませるものではない。",
+        "CQ-18.2": "どの欄も、そこに何を書くのかを、スクリーンリーダーが読み上げられるラベルで言う。書き始めた瞬間に消える欄の中の例文ではない。ラベルのない欄は、画面が見えない人にとって名前のない欄である。そしてこれはデザインに触らず一欄ずつ直せる面だから、消すことが正当化されることはほとんどない。",
+        "CQ-18.3": "フォーカスがどこにあるかは、それを受け取れるすべての要素で常に見える。デザインがすっきり見えるように消すことはしない。キーボードで動く人は自分がどこにいるかを見る必要がある。見えないフォーカスは、次に書くものがどの要素に落ちるのかを人に推測させるし、それはきれいなデザインが意図して持ち込む欠陥である。",
+        "CQ-18.4": "主要なフローはマウスなしで端から端まで走り切れ、フォーカスは囲い込まれない。理由を書いて消す必要が最もよく生じる面であり——まだ誰も作り直せない継承画面——、だからこそこの仕組みを最も正当化する。これを消しても、コントラストもラベルも代替テキストも消えない。第二部の UX-25 がこの検査に掛かっている。",
+        "CQ-18.5": "何かを伝える画像はすべて代替テキストを持つ。それは、画像が見えない人が受け取る唯一のものである。第二部の UX-26 がこの検査に掛かっていて、ここで固有の識別子を持つ理由はいつもと同じである。テキストのない古い画像を引きずっているプロジェクトは、規則を丸ごと消してそれを覆い隠すことはできない。それは、満たしている四つの検査も消すことになるからである。",
         "CQ-19.1": "集合を走査するすべての測定は、走査した数の横に、走査する予定だった要素の数を宣言し、より少なく走査したときは閉じて失敗する。「無い」という意味のゼロと「見ることができなかった」という意味のゼロを区別するだけでは足りない。区別すべきは「全部を見なかったから少ない」であり、それが健全と同じに読める値である。",
         "CQ-19.2": "どの道具も、自分が測る資源に依存しない。避けられない場合は、何に依存しているかを報告のなかで宣言し、その依存先の障害は「見ることができなかった」として報告され、決して健全として報告されない。",
         "CQ-19.3": "すべてのフィルタ、検索、選択は、自分が走った母集団を宣言する。「何も見つからなかった」と「走らなかった」は二つの異なる結果であり、同じようには書かれない。そして多く返したフィルタもまた適用されていない。判断を左右する数字は、使う前に二度、異なる二つの方法で測る。",
@@ -1647,6 +1712,11 @@
         "CQ-30.5": "書かれた逸脱がないことは、検証された対応として報告されない。報告は、どの部品がその文書に対して対照され、いくつが対照されずに残ったかを言う。宣言された逸脱ゼロと対照された部品ゼロは報告の上では同じに読めるが、正反対のことである。この検証に適用された CQ-19.1 と CQ-19.3 である。"
       },
       "face_titles": {
+        "CQ-18.1": "コントラスト",
+        "CQ-18.2": "欄のラベル",
+        "CQ-18.3": "可視のフォーカス",
+        "CQ-18.4": "主要なフローでのキーボード操作",
+        "CQ-18.5": "画像の代替テキスト",
         "CQ-19.1": "分母",
         "CQ-19.2": "独立性",
         "CQ-19.3": "母集団、両方向で",
@@ -1813,6 +1883,11 @@
         "CQ-30": "代理所构建的东西，与委托它的那份文档所声明的东西相对应；而偏离要被治理，不是被禁止：每一处偏离都写在那份文档所在的地方——它声明了什么、取而代之构建了什么、为什么、属于哪一类：构建中发现的改进，还是无法满足的前置条件——而所有者的批准要在构建它之前到来。没有人写下的偏离，会让那份文档继续声明一件已经不真的事，而那份文档正是后面的台阶所读的东西。"
       },
       "faces": {
+        "CQ-18.1": "文字与其背景的对比度要逐屏测量，并以测量值报告，不凭肉眼认定合格。这是机器比人做得更好的一项检查——作者觉得能读的颜色，会把视觉不同于他的人挤在外面——也是一个拖着遗留调色板的项目必须能够单独关掉的一项：调色板要在属于它自己的一批里换，而不是靠关掉整个无障碍。",
+        "CQ-18.2": "每个字段用屏幕阅读器能宣读的标签说出里面要写什么，而不是用字段内那句一打字就消失的示例文字。没有标签的字段，对看不见屏幕的人来说就是没有名字的字段；而这一面是不动设计、一个字段一个字段修好的，所以关掉它几乎永远站不住脚。",
+        "CQ-18.3": "焦点在哪里要始终看得见，在每一个能接收焦点的元素上都如此，不能为了设计看起来更干净而把它关掉。用键盘走的人需要看见自己在哪里：一个看不见的焦点，让人只能猜下一个敲下的字会落在哪个元素上，而这正是一个漂亮的设计故意引进的缺陷。",
+        "CQ-18.4": "主要流程要能不用鼠标从头走到尾，而且焦点不被困住。这是最经常需要带理由关掉的一面——一块还没人能重做的遗留屏幕——也正因为如此，它最能说明这个机制的必要：关掉它，关不掉对比度，也关不掉字段标签和替代文本。第二部的 UX-25 就挂在这一项检查上。",
+        "CQ-18.5": "每一张传达了信息的图片都带着它的替代文本，而那是看不见图片的人能收到的全部。第二部的 UX-26 就挂在这一项检查上，而它在这里有自己的标识，理由和一直以来一样：一个拖着没有文本的老图片的项目，不能靠关掉整条规则来盖住它们，因为那也一并关掉了它确实满足的四项检查。",
         "CQ-19.1": "每一次走遍集合的测量，都要在“走了多少”旁边声明“本来预期要走多少”，并且走得更少时以关闭的方式失败。只区分“没有”的那个零和“我看不到”的那个零还不够：要区分的是“因为我没看全所以少”，那一个读起来和健康一样。",
         "CQ-19.2": "没有一件器具依赖它所测量的那个资源。实在避不开时，它的报告要声明自己依赖什么；而那个依赖倒下，要报告为“我看不到”，绝不能报告为健康。",
         "CQ-19.3": "每一个过滤、检索或选择，都要声明自己是在哪个全集上跑的：“我什么也没找到”和“我没有跑”是两个不同的结果，不能写成一样；而返回得过多的过滤器，同样是没有被应用上。一个用来做决定的数字，要在被使用之前用两种不同的方式测两次。",
@@ -1878,6 +1953,11 @@
         "CQ-30.5": "没有写下的偏离，不能报成已验证的对应：报告要说哪些部件对照过它们的文档，还有多少没有对照。零条声明的偏离和零个对照过的部件，在报告里读起来一样，却是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这项验证上。"
       },
       "face_titles": {
+        "CQ-18.1": "对比度",
+        "CQ-18.2": "字段标签",
+        "CQ-18.3": "可见的焦点",
+        "CQ-18.4": "主要流程中的键盘导航",
+        "CQ-18.5": "图片的替代文本",
         "CQ-19.1": "分母",
         "CQ-19.2": "独立性",
         "CQ-19.3": "全集，在两个方向上",
