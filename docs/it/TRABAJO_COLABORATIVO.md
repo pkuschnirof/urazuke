@@ -426,6 +426,11 @@ dell'agente; e lo stato vivo aggiornato.
 - `docs/STATUS.md` dice cosa sta facendo ciascuno oggi?
 - Ci sono due agenti che lavorano sulla stessa cartella? Se la risposta è sì, chiedi quando è
   stato l'ultimo commit di ciascuno.
+- Prendi l'ultima tappa che qualcuno ha chiuso: in quale commit è finita? La regola chiede un
+  commit nel momento in cui la tappa chiude, non alla fine, quindi la risposta è un commit
+  oppure è che non si è rispettata, e non ce n'è una terza. Vale anche con un solo agente su una
+  sola cartella: ciò che non è ancora in un commit non esiste in nessun posto da cui si possa
+  tirarlo fuori di nuovo, e chi lo perde non lo scopre da un avviso ma dal lavoro che manca.
 
 ## Segnali d'allarme
 

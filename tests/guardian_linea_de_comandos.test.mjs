@@ -81,6 +81,7 @@ const CON_LINEA_DE_COMANDOS = [
   'forma_de_la_pregunta.mjs', 'version_inmutable.mjs', 'claves_configuracion.mjs',
   'cifras_derivadas.mjs', 'prompts_didacticos.mjs', 'cuenta_de_reglas.mjs',
   'terceros.mjs', 'terceros_doc.mjs', 'sonda_publicado.mjs',
+  'arbol_sin_commitear.mjs',
 ];
 
 test('los programas con modo de linea de comandos usan el guardian compartido', () => {

@@ -446,6 +446,13 @@ auf der Maschine des Agenten; und den lebenden Zustand auf dem neuesten Stand.
 - Sagt `docs/STATUS.md`, was jeder heute tut?
 - Arbeiten zwei Agenten auf demselben Ordner? Wenn die Antwort ja ist, frage nach, wann der letzte
   Commit von jedem war.
+- Nimm die letzte Etappe, die jemand geschlossen hat: in welchem Commit ist sie gelandet? Die
+  Regel verlangt einen Commit in dem Moment, in dem die Etappe schließt, und nicht am Ende, also
+  ist die Antwort entweder ein Commit oder dass die Regel nicht eingehalten wurde, und eine
+  dritte gibt es nicht. Das gilt auch bei einem einzigen Agenten in einem einzigen Ordner: was
+  noch nicht in einem Commit ist, existiert an keinem Ort, aus dem man es wieder herausholen
+  kann, und wer es verliert, erfährt es nicht durch eine Warnung, sondern durch die Arbeit, die
+  fehlt.
 
 ## Warnsignale
 

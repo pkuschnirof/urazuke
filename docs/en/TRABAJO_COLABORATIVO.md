@@ -295,6 +295,11 @@ machine; and the living state up to date.
 - Does `docs/STATUS.md` say what each person is doing today?
 - Are two agents working on the same folder? If the answer is yes, ask when each one's last
   commit was.
+- Take the last stage somebody closed: which commit did it end up in? The rule asks for a commit
+  at the moment the stage closes, not at the end, so the answer is either a commit or that the
+  rule was not kept, and there is no third one. It holds even with a single agent on a single
+  folder: whatever is not in a commit yet does not exist anywhere it can be taken back from, and
+  whoever loses it does not find out from a warning but from the work that is missing.
 
 ## Warning signs
 

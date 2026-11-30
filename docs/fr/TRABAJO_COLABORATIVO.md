@@ -441,6 +441,12 @@ machine de l'agent ; et l'état vivant à jour.
 - `docs/STATUS.md` dit-il ce que chacun est en train de faire aujourd'hui ?
 - Y a-t-il deux agents qui travaillent sur le même dossier ? Si la réponse est oui, demandez quand a
   eu lieu le dernier commit de chacun.
+- Prenez la dernière étape que quelqu'un a close : dans quel commit est-elle restée ? La règle
+  demande un commit au moment où l'étape se clôt, et non à la fin, donc la réponse est soit un
+  commit, soit que la règle n'a pas été respectée, et il n'y en a pas de troisième. Cela vaut
+  même avec un seul agent dans un seul dossier : ce qui n'est pas encore dans un commit n'existe
+  nulle part d'où l'on puisse le ressortir, et celui qui le perd ne l'apprend pas par un
+  avertissement mais par le travail qui manque.
 
 ## Signaux d'alarme
 

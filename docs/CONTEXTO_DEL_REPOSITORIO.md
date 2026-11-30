@@ -917,6 +917,21 @@ por idioma, `ESCALERA_METODOLOGICA.html`,
 y `CONTRATOS_DE_PELDANO.html`. `build/split.mjs` parte un
 archivo con marcas `<!-- file: … -->` en contratos individuales.
 
+Y lo último que la cadena imprime no es sobre el método sino sobre el árbol que acaba de
+verificar: `node build/arbol_sin_commitear.mjs` dice cuántos archivos siguen sin commitear,
+repartidos por área —derivada de la ruta y no de una lista escrita a mano—, y de cuándo es el
+último commit (D-104, `PND-144`). **Avisa y no bloquea**, y no es un descuido: lo que se protege
+es justamente lo que todavía no existe en ningún commit, así que no hay artefacto que mirar ni
+veredicto que emitir, y una compuerta tampoco podría distinguir un lote a medias —donde el árbol
+sucio es lo correcto— de un lote terminado que nadie commiteó; eso lo juzga una persona, con la
+pregunta de verificación de `docs/TRABAJO_COLABORATIVO.md`. Dos cosas más, dichas acá y no cuando
+alguien se decepcione: el día que **no puede mirar** —sin git, o fuera de un repositorio— la
+línea dice que no pudo mirar y nombra el motivo, porque informar «ninguno» sin haber mirado es el
+defecto que D-057 dejó escrito y acá sería peor que no imprimir nada; y **los generados cuentan**,
+porque la cadena reescribe las páginas antes de llegar ahí y una página generada que no quedó en
+un commit tampoco está publicada —el reparto por área lo dice de frente en vez de esconderlo en
+un total—.
+
 `node --test` (a secas, que descubre los archivos de prueba solo): las pruebas de las compuertas
 (sin dependencias, node pelado). **No se usa el patrón entre comillas**: medido que en un intérprete
 que no lo expande corre CERO pruebas y devuelve éxito, y un verde con cero pruebas no es un verde.
@@ -944,11 +959,11 @@ deliberados, uno de los cuales reproduce el verde falso que la originó (D-075),
 derivadas, que son treinta y cuatro: veinte verdes —entre ellas la que exige que una colección
 **nueva** del dato quede vigilada sin tocar ninguna lista, que es la que impide que esta guarda sea
 el defecto que persigue— y catorce rojos, doce de ellos mutaciones del árbol, y la primera es la
-frase original con su cuatro y sus cinco identificadores (D-077), y las del contraste y la procedencia, que son once: cuatro verdes sobre el dato —las tres reglas ancladas donde producen efecto, sus caras con su procedencia, el umbral que declara el dueño y las catorce claves nuevas en su peldaño—, una que exige que los documentos que los prompts piden PASEN las exigencias, y seis rojos, cada uno con el caso medido que lo originó pegado: el recibo de rendimiento sin el veredicto de sus umbrales, el manual que declara honestamente que no hay respaldos, el inventario sin decisión por entrada, el monitoreo que cuenta sin poder mirar y el registro que no dice en qué peldaño nació (D-089), y las de la cuenta de reglas en la prosa, que son veintiuna: doce verdes —entre ellas la que **afirma el límite** de la guarda, que reintroduce la cifra vencida sin sustantivo y exige cero hallazgos, para que nadie lea «0 hallazgos» como «no hay cifras vencidas»— y nueve rojos, uno por forma, el primero la frase original tal como estaba commiteada (D-090). Los **catorce**
-programas que tienen modo de línea de comandos (`gates_validate`, `gates_doc`, `prompts_api`,
-`index_api`, `portal_orphans`, `version_fijada`, `punteros_publicados`, `labels_api`,
-`forma_de_la_pregunta`, `version_inmutable`, `claves_configuracion`, `cifras_derivadas`,
-`prompts_didacticos`, `cuenta_de_reglas`)
+frase original con su cuatro y sus cinco identificadores (D-077), y las del contraste y la procedencia, que son once: cuatro verdes sobre el dato —las tres reglas ancladas donde producen efecto, sus caras con su procedencia, el umbral que declara el dueño y las catorce claves nuevas en su peldaño—, una que exige que los documentos que los prompts piden PASEN las exigencias, y seis rojos, cada uno con el caso medido que lo originó pegado: el recibo de rendimiento sin el veredicto de sus umbrales, el manual que declara honestamente que no hay respaldos, el inventario sin decisión por entrada, el monitoreo que cuenta sin poder mirar y el registro que no dice en qué peldaño nació (D-089), y las de la cuenta de reglas en la prosa, que son veintiuna: doce verdes —entre ellas la que **afirma el límite** de la guarda, que reintroduce la cifra vencida sin sustantivo y exige cero hallazgos, para que nadie lea «0 hallazgos» como «no hay cifras vencidas»— y nueve rojos, uno por forma, el primero la frase original tal como estaba commiteada (D-090). Los programas
+que tienen modo de línea de comandos —la lista vive en `CON_LINEA_DE_COMANDOS`, dentro de
+`tests/guardian_linea_de_comandos.test.mjs`, y no se copia acá: la prueba la exige en las dos
+direcciones, así que la copia de la prosa sólo podía quedarse atrás, y se quedó (D-090 aplicado a
+esta colección)—
 detectan esa invocación con `esLineaDeComandos()` de `build/gates_lib.mjs`, que es portable:
 el idiom de pegar `file:///` adelante de `argv[1]` sólo acierta en Windows y dejaba dos pasos
 de la cadena corriendo en vacío sobre Linux, en verde. Hay una prueba que lo exige en las dos

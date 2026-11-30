@@ -126,3 +126,11 @@ if (existsSync(dirPr)) {
 // lo unico que puede contestar sobre las paginas que esta misma corrida acaba de generar.
 execFileSync(process.execPath, [join(raiz, 'build', 'terceros.mjs')], { stdio: 'inherit' });
 
+// Y el ultimo dato de la corrida, que no es sobre el metodo sino sobre el arbol que acaba de
+// verificarse: cuantos archivos siguen sin commitear y de cuando es el ultimo commit (D-104,
+// PND-144). Avisa y no bloquea --no hay artefacto que juzgar, y un arbol sucio es lo correcto en
+// la mitad de un lote--, pero el numero se imprime: las dos perdidas del 2026-11-29 ocurrieron
+// con cinco lotes de trabajo fuera de todo commit y nadie lo vio escrito en ninguna parte.
+execFileSync(process.execPath, [join(raiz, 'build', 'arbol_sin_commitear.mjs')], { stdio: 'inherit' });
+
+

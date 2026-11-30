@@ -12004,7 +12004,8 @@ el push.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño. La regla ya existe a medias y lo que hay que decidir es si la mitad que
   nadie mira entra como exigencia escrita, dónde vive y con qué forma, o si se queda como está.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-30, con la salida que el dueño eligió: la pregunta de verificación en
+  los ocho idiomas y el número en el informe de la cadena, sin compuerta. `D-104`.
 
 **Qué está mal, y no es el comando.** La regla de `D-091` entró en `docs/TRABAJO_COLABORATIVO.md` en los
 ocho idiomas y tiene **dos mitades**. La primera —una copia de trabajo, un agente, y si dos tienen que
@@ -12044,15 +12045,61 @@ acaba de verificar, que es un dato que hoy no se imprime en ninguna parte.
   momento del commit, entonces la exigencia está escrita con una forma que una persona puede verificar, y
   no sólo como la segunda mitad de una oración sobre otro caso.
 - *P8 (dueño de proyecto que aplica el método):* dado el final de un lote, cuando el agente informa lo que
-  hizo, entonces el informe dice si lo que hizo está en un commit o solamente en el árbol.
+  hizo, entonces el informe dice si lo que hizo está en un commit o solamente en el árbol. Verificado el 2026-11-30:
+  `node build/build.mjs` cerró con **0** y su última línea dijo, con este lote todavía sin commitear,
+  **30 archivos — 28 modificados, 2 nuevos — repartidos en once áreas, último commit `d3273ce` de
+  hoy**, que es exactamente el aviso que este pendiente pidió; `node --test`, **617 de 617** (las doce
+  pruebas nuevas incluidas).
 
-**Lo que este pendiente no promete.** Ninguna compuerta puede evitar esto: lo que se protege es
-precisamente lo que todavía no existe en ningún commit, así que no hay artefacto que mirar. Es la misma
-limitación que `PND-118` dejó escrita, y la razón por la que la salida es una pregunta y un dato en el
-informe, no una guarda que bloquee.
+**Qué se decidió y qué se hizo.** El dueño eligió **(b) más la parte honesta de (c)**, y lo dijo así: *«dale
+gas»*. Dos piezas de distinta naturaleza, a propósito.
 
-**Depende de:** nada. Cierra con una decisión del dueño sobre `docs/TRABAJO_COLABORATIVO.md`, que viajaría
-en los ocho idiomas.
+La primera es prosa, y es la que cierra el criterio de P1: una **pregunta de verificación** en
+`docs/TRABAJO_COLABORATIVO.md`, en los ocho idiomas, con la forma que ya tiene la primera mitad de la
+regla —tomá la última etapa que alguien cerró, ¿en qué commit quedó?, y la respuesta es un commit o es
+que no se cumplió, no hay una tercera—. Dice además lo que el incidente le agregó a `D-091`: **vale
+aunque haya un solo agente en una sola carpeta**, porque acá había uno solo, sobre su propia copia, y el
+comando se llevó trabajo propio. Las siete reglas numeradas no se tocaron y el encabezado sigue diciendo
+siete, que es lo que evita volver a pagar `D-090`.
+
+La segunda es el dato que no se imprimía en ninguna parte: el **último paso** de `node build/build.mjs`
+—`build/arbol_sin_commitear.mjs`— dice cuántos archivos sin commitear tiene el árbol que acaba de
+verificarse, repartidos por **área derivada de la ruta** y no por una lista escrita a mano, y de cuándo es
+el último commit, con su antigüedad en días. Avisa con código cero y agrega una segunda línea —la regla
+del trabajo colaborativo— sólo cuando hay algo sin commitear.
+
+**El rojo que importa, y se vio caer.** La única forma de que esta línea haga daño es que diga «ninguno»
+sin haber mirado, porque un cero falso se lee igual que un árbol limpio e invita a confiar. Así que sin
+git, o fuera de un repositorio, la línea dice **no se pudo mirar** y nombra el motivo, que es `D-057`
+aplicado a un dato propio. Las doce pruebas lo exigen, y cinco **mutaciones del programa** se vieron caer
+de a una antes de confiar en el verde: decir «ninguno» cuando no se pudo mirar (una prueba en rojo), la
+movida contando su origen en vez de su destino (una), todo clasificado como modificado (tres), el área
+colapsada al primer tramo de la ruta —que confunde `docs/en` con `docs/peldanos`— (dos) y el aviso
+apareciendo también con el árbol limpio (dos). La prueba de la movida hubo que **rehacerla**: con el
+origen y el destino en la misma área el reparto salía igual y la mutación pasaba en verde, así que ahora
+la movida cruza de área.
+
+**Y un hallazgo del camino, de la familia de `D-090`.** El registro de los programas con modo de línea de
+comandos estaba **copiado** en la prosa de `docs/CONTEXTO_DEL_REPOSITORIO.md` con su cifra al lado: decía
+catorce y la lista que la prueba exige tenía diecisiete. Es la copia que sólo podía quedarse atrás, y se
+quedó. Se sacó la cifra y la lista, y quedó el puntero a `CON_LINEA_DE_COMANDOS`, que
+`tests/guardian_linea_de_comandos.test.mjs` exige en las dos direcciones.
+
+**Lo que este cierre no promete.** Tres cosas. La primera, la de siempre y la que no tiene salida:
+ninguna compuerta puede evitar esto, porque lo que se protege es precisamente lo que todavía **no existe**
+en ningún commit, así que no hay artefacto que mirar ni veredicto que emitir; es la limitación que
+`PND-118` dejó escrita, y la razón por la que la salida es una pregunta y un número, no una guarda que
+bloquee. La segunda: el número **avisa después**, y no puede distinguir un lote a medias —donde el árbol
+sucio es lo correcto— de un lote terminado que nadie commiteó; eso lo juzga una persona leyendo la línea,
+y por eso la pregunta de verificación es la otra mitad y no un adorno. La tercera: la línea vive en
+`node build/build.mjs` y **nadie la corre por mí**; el flujo de integración continua no la ejecuta —su
+árbol es un clon limpio y la respuesta sería siempre «ninguno»—, así que lo que esto cuida es el final de
+un lote en la máquina de quien lo hizo. Y una cosa que **sí** promete y conviene no leer de más: los
+archivos generados cuentan en el total, porque una página generada que no quedó en un commit tampoco
+está publicada.
+
+**Depende de:** nada. Cerró con la decisión del dueño sobre `docs/TRABAJO_COLABORATIVO.md`, que viajó en
+los ocho idiomas, y con la norma que el dueño dictó en la misma frase: **un commit por lote**.
 
 ---
 
@@ -12070,9 +12117,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 18 | 13 | 5 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 76 | 29 | 47 | 12 |
+| G-METODO | 76 | 28 | 48 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **144** | **52** | **92** | **17** |
+| **total** | **144** | **51** | **93** | **17** |
 
 Las entradas van de `PND-001` a `PND-144`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,

@@ -421,6 +421,11 @@ agente; e o estado vivo em dia.
 - `docs/STATUS.md` diz o que cada um está fazendo hoje?
 - Há dois agentes trabalhando sobre a mesma pasta? Se a resposta é sim, pergunte quando foi o
   último commit de cada um.
+- Pegue a última etapa que alguém fechou: em que commit ela ficou? A regra pede um commit no
+  momento em que a etapa fecha, não no final, então a resposta é um commit ou é que não se
+  cumpriu, e não há uma terceira. Vale mesmo havendo um só agente numa só pasta: o que ainda
+  não está num commit não existe em nenhum lugar de onde se possa tirá-lo de volta, e quem o
+  perde não se dá conta por um aviso, mas pelo trabalho que falta.
 
 ## Sinais de alerta
 
