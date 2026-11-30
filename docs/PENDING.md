@@ -7831,8 +7831,10 @@ toque.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño, y es la misma pregunta binaria de `PND-080`: la cifra entra al universo
   de la guarda, o la exclusión se declara con su razón.
-- **Estado: abierto** —la cifra que estaba mal se corrigió en el commit anterior; lo que falta es la
-  guarda o la exclusión escrita.
+- **Decisión del dueño (2026-11-30):** la tercera salida, contestada por número —*«4) 2»*—: el
+  párrafo **pierde las cifras**, como `D-090` hizo con la cuenta de reglas del Anexo H.
+- **Estado: CERRADO** el 2026-11-30 con **D-106**, con las cifras fuera del resumen y la exclusión
+  declarada en la cabecera de la guarda, con su medición y con qué protege en su lugar.
 
 **El defecto.** `tests/pending_resumen.test.mjs` existe justamente contra esto: cuenta las entradas
 del archivo y exige que la tabla del resumen sea exactamente eso, sin huecos ni repetidos. Nació de
@@ -7871,6 +7873,36 @@ detenido. Marcarla bloqueante sería inflar la fila de G-METODO por una cifra en
 
 Y en las dos salidas: la decisión **cita esta medición**, porque una exclusión declarada sin el daño
 que ya ocurrió se lee como una comodidad.
+
+**Qué se hizo, y es una tercera salida que las dos escritas no tenían.** El dueño no eligió ninguna
+de las dos: eligió **sacar la cifra**, que es lo que `D-090` ya había medido cinco días antes para la
+cuenta de reglas del Anexo H. El resumen dice ahora **de dónde vienen** las entradas y no cuántas
+son: los ids y los rangos quedan —`U-01` a `U-22` de la auditoría externa, `PND-039` a `PND-048` de
+la retrospectiva, `PND-065` a `PND-079` del experimento, `PND-125` a `PND-132` del conjunto de
+reglas de afuera—, y la cuenta sale de la **tabla**, que es la única que una máquina cuenta. Salieron
+once cifras a mano de dos clases: las de **origen** —veintidós de la auditoría, cuatro propias,
+dieciséis derivadas, diez de la retrospectiva, quince del experimento, once del tercer lote, tres de
+la estación N0, ocho del conjunto de afuera— y las de **estado**, que eran las peores porque ya
+estaban vencidas: *«las quince están abiertas y en borrador»* cuando ocho están cerrando, *«las
+nueve que siguen abiertas»* y *«queda un bloqueante abierto»* cuando la tabla dice diecisiete. Esas
+tres eran falsas en el árbol el día que se tocó este archivo, y ninguna comprobación las vio.
+
+**Y la exclusión se declaró igual, que es la mitad de la salida (2) que no se pierde.** La cabecera
+de `tests/pending_resumen.test.mjs` dice ahora lo que la guarda **no** promete —no mira la prosa del
+resumen, ni el párrafo de composición ni el relato—, la medición que lo probó (5 de 5 en verde con
+*«Doscientas cuarenta entradas»* en el disco, y la frase vencida en el mismo commit que la escribió),
+y **qué protege en su lugar**: que la cifra ya no esté escrita. Vigilarla habría pedido un
+deletreador castellano —`cardinal()` de `build/gates_lib.mjs` deletrea en inglés— o numerales en
+prosa castellana, y la cifra **vigilada** de `D-090` se venció cuatro veces igual (`PND-147` es la
+cuarta). Sacarla es la salida que este proyecto tiene medida.
+
+**Lo que este cierre no promete, y queda escrito acá y no cuando falle.** Que el resumen no tenga
+ninguna cifra a mano. Siguen escritas, por decisión, dos clases: los **registros fechados** —una
+cifra con su fecha al lado es la forma que no se vence, que es la exención más importante del
+registro de formas de `D-090`— y las cuentas de **colecciones ajenas y cerradas** (las quince
+exigencias que el dueño trajo el 2026-11-28, los 312 archivos de un barrido, los 42.308 tokens de un
+archivo medido). Lo que salió es lo que cuenta **las entradas de este registro**, que es lo que se
+mueve cada vez que se cierra una.
 
 ## PND-090 — La compuerta de `main` pide una aprobación que, para el único que puede escribir, no se puede dar: el único camino es el bypass *(la trajo el dueño al fusionar `#31`)*
 
@@ -12422,19 +12454,21 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 76 | 26 | 50 | 12 |
+| G-METODO | 76 | 25 | 51 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **147** | **52** | **95** | **17** |
+| **total** | **147** | **51** | **96** | **17** |
 
-Las entradas van de `PND-001` a `PND-147`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
-(`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
-PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
-protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,
-las nueve revisiones semánticas, los dos defectos del castellano que esas revisiones encontraron al
-pasar (`PND-057` y `PND-058`) y el vocabulario partido entre la portada y el documento que apareció
-al medir su desempate (`PND-060`)— y **diez son de una fuente nueva**: la retrospectiva
-del peldaño 23 sobre «El Arte de Forjar Sistemas», la novela de Oscar Schmitz que adapta el método,
-validada aseveración por aseveración contra la letra (`PND-039` a `PND-048`, grupo G-METODO). No las
+Las entradas van de `PND-001` a `PND-147`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
+que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
+**propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.
+Son **trabajo derivado** la propuesta de firma, el chequeo de huérfanas, la portada del protocolo
+que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada, las
+revisiones semánticas, los dos defectos del castellano que esas revisiones encontraron al pasar
+(`PND-057` y `PND-058`) y el vocabulario partido entre la portada y el documento que apareció al
+medir su desempate (`PND-060`). Y de una **fuente nueva** vienen las de `PND-039` a `PND-048`
+(grupo G-METODO): la retrospectiva del peldaño 23 sobre «El Arte de Forjar Sistemas», la novela de
+Oscar Schmitz que adapta el método, validada aseveración por aseveración contra la letra. No las
 trajo una auditoría encargada ni una medición propia: las trajo **un lector que aplicó el método a
 fondo y lo que le pasó al aplicarlo**, que es exactamente la entrada que el peldaño 23 espera. Y las
 dos últimas no las trajo nadie de afuera: `PND-050` salió de leer el árbol después de fusionar, y
@@ -12446,13 +12480,14 @@ publicada tendría que tener más seguido: **lo trajo el consumidor**. No una au
 releyéndose, sino la herramienta que intentó cumplir la obligación recién publicada y se encontró
 con que, para cumplirla, tenía que adivinar una dirección.
 
-Y las **once** de `PND-105` a `PND-115` son el tercer lote del experimento A/B del método,
+Y las de `PND-105` a `PND-115` son el tercer lote del experimento A/B del método,
 del 2026-11-07: nueve hallazgos que el brazo C1 dejó al cerrar los veinticuatro peldaños
 —veintidós de veinticuatro sin override, que es la cifra correcta—, uno que no salió del brazo sino
 de un análisis de plataformas de herramientas que hizo el dueño, y el undécimo, que es propio y
-salió de tocar la cifra del anexo por segunda vez en cinco días. Diez cerradas con D-089 —tres
-reglas nuevas, nueve caras, la cuarta cara de `CQ-21` y dos rutas nuevas— y la undécima cerrada el
-mismo día con **D-090**, que saco la cuenta de reglas de la prosa y dejo la guarda que lo vigila.
+salió de tocar la cifra del anexo por segunda vez en cinco días. Las de `PND-105` a `PND-114`
+cerraron con D-089 —tres reglas nuevas, nueve caras, la cuarta cara de `CQ-21` y dos rutas nuevas— y
+`PND-115` cerró el mismo día con **D-090**, que saco la cuenta de reglas de la prosa y dejo la
+guarda que lo vigila.
 Las **dos últimas** salieron de ese cierre: `PND-116`, el ingles que se habia quedado en cuarenta y
 siete porque la correccion anterior se hizo en siete de los ocho idiomas —y que ninguna de las tres
 guardas puede ver, por la razon que cada una declara—, y `PND-117`, el único que no es del metodo
@@ -12482,7 +12517,7 @@ de aquélla —sacarla de la prosa— acá no existe. Medido: cuarenta y una ora
 idénticas en los dos archivos y **treinta** que dicen lo mismo con otras palabras, que son las que
 ninguna comparación puede emparejar.
 
-Y las **tres** de `PND-120` a `PND-122` las trajo la estación N0 corriendo sobre este mismo
+Y las de `PND-120` a `PND-122` las trajo la estación N0 corriendo sobre este mismo
 repositorio, que es la fuente que más conviene tener: el método haciéndose a sí mismo las preguntas
 que les hace a los demás. `PND-120` es la mejor de las tres y la más incómoda: ocho páginas
 publicadas ejecutaban código de terceros desde un host ajeno, con la mayor flotante, sin integridad y
@@ -12678,8 +12713,8 @@ PND-016, PND-024 y PND-046), los arreglos de las nueve revisiones semánticas �
 2026-10-27, cuarenta y seis hallazgos, y en curso porque su criterio de aceptación es sobre lo que
 el lector lee y publicar la portada es del dueño (PND-026 a PND-034, con PND-057 y PND-058, que son
 del castellano)— y la prevención de los desvíos de medición (**PND-052**, que es el segundo del
-mismo grupo en dos días). Queda **un** bloqueante abierto, y es el más caro del backlog: el de
-idiomas (PND-016), que está esperando al dueño. El de las claves de configuración (PND-063) cerró
+mismo grupo en dos días). El bloqueante más caro del backlog sigue siendo el de idiomas
+(`PND-016`), que está esperando al dueño; cuántos hay abiertos lo dice la tabla. El de las claves de configuración (PND-063) cerró
 el 2026-10-30, y cerró como corresponde: estuvo **arreglado y medido** un día entero —las ocho
 versiones corregidas, la guarda en la cadena— y **siguió abierto**, porque un arreglo en la máquina
 no es un efecto en producción (D-057); cerró cuando el anexo servido llevó las claves que el dato
@@ -12708,20 +12743,21 @@ huella se movió y ninguna versión sube. La guarda que lo cierra deriva su mapa
 una lista escrita —si no, sería otra enumeración a mano, que es el defecto que persigue— y trae
 doce rojos deliberados, el primero de ellos la frase original tal como estaba commiteada.
 
-**Y el 2026-11-01 entraron quince de una fuente que el registro no tenía: el método medido
-usándolo.** `PND-065` a `PND-079` salen de un experimento de dos días —tres brazos construyendo el
+**Y el 2026-11-01 entró una fuente que el registro no tenía: el método medido usándolo.**
+`PND-065` a `PND-079` salen de un experimento de dos días —tres brazos construyendo el
 mismo sistema, uno de ellos recorriendo la escalera completa en conversación dirigida, veinte idas
 y vueltas— y no se parecen a ninguna de las cuatro fuentes anteriores. No las trajo una auditoría
-encargada (como las veintidós de `U-01` a `U-22`), ni un lector que adaptó el corpus (como las diez
-de `PND-039` a `PND-048`), ni una medición de la publicación, ni un desvío propio: las trajo
+encargada (como las de `U-01` a `U-22`), ni un lector que adaptó el corpus (como las de `PND-039` a
+`PND-048`), ni una medición de la publicación, ni un desvío propio: las trajo
 **correr el método contra un sistema real y mirar qué deja pasar**. Seis son una sola familia con
 seis caras —un instrumento que informa salud cuando lo que pasó es que no pudo mirar— y aparecieron
 por seis caminos distintos, cada uno ciego al anterior; cuatro más son de la misma raíz y otra forma
 —no confiarle a la intención ni a la memoria lo que un programa o el disco pueden comprobar—; dos
 son declaración y no prosa, y van al nivel de datos con su evaluador; y tres son **defectos del
-método**, no agregados, uno de ellos con la decisión del dueño ya tomada. Las quince están
-**abiertas y en borrador**: ninguna tocó el corpus, porque una regla nueva del método es una
-obligación para todos los proyectos que vengan y la aprueba el dueño una por una.
+método**, no agregados, uno de ellos con la decisión del dueño ya tomada. Todas nacieron **abiertas
+y en borrador**: ninguna tocó el corpus, porque una regla nueva del método es una obligación para
+todos los proyectos que vengan y la aprueba el dueño una por una; cuáles siguen abiertas lo dice su
+entrada y cuántas, la tabla.
 
 **Y el 2026-11-01, a la tarde, seis de las quince dejaron de ser borrador.** El dueño decidió las
 cinco preguntas que la familia tenía abiertas y entró `D-078`: **dos** reglas con caras —`CQ-19`
@@ -12730,7 +12766,7 @@ verificación», con dos, en el peldaño 14—, publicadas en `2026.10.12`, con 
 catálogo (`2026.10.2`) y con las dos reglas de conducta que arrastran al contrato de convivencia,
 que pasó de seis reglas mínimas a ocho (`2026.10.7` del corpus de prompts). `PND-065` a `PND-070`
 quedan **escritas y verdes en la cadena**, y cierran con la fusión, porque un arreglo en la máquina
-no es un efecto (`D-057`). Las nueve que siguen abiertas en borrador son las otras del experimento.
+no es un efecto (`D-057`). Las que siguen abiertas en borrador son las otras del experimento.
 
 **Y el mismo trabajo dejó cuatro entradas nuevas, tres de ellas medidas mientras se escribía la
 decisión.** `PND-080`: la guarda de cifras derivadas **no mira la prosa** y esa exclusión no está
@@ -12830,9 +12866,9 @@ lugar donde ninguna de las tres guardas mira: la prosa del método. Queda cerrad
 corregidas y con lo que no tiene arreglo automático dicho de frente: lo que la encontró fue tener
 que tocar la cifra, y la próxima regla va a volver a pasar por acá.
 
-Un aviso para leer la tabla de arriba, porque la cuenta de bloqueantes pasó de uno a ocho en un día
-y eso no significa lo que parece. En las sesenta y cuatro entradas anteriores *bloquea* quería decir
-"una compuerta de **este** repositorio está en rojo y no cierra". En estas quince quiere decir **lo
+Un aviso para leer la tabla de arriba, porque la cuenta de bloqueantes se multiplicó en un día y
+eso no significa lo que parece. En las entradas anteriores al experimento *bloquea* quería decir
+"una compuerta de **este** repositorio está en rojo y no cierra". En las del experimento quiere decir **lo
 que su ausencia le cuesta a un proyecto que aplica el método**: nada de lo que este repositorio
 publica hoy está detenido por ellas. Quedó escrito así, y no bajado a *avisa*, porque bajarlo
 escondería el costo; y queda dicho acá para que nadie lea la fila de G-METODO como un incendio.
@@ -12842,11 +12878,12 @@ de normalización abierto y **en rojo** —la estación N0 no cerró—, y la no
 el sistema. Es un evolutivo-correctivo deliberado por encima de la normalización, por decisión del
 dueño. N0 no avanza mientras tanto, y eso está bien: lo que no se puede es no haberlo dicho.
 
-**Y las ocho de `PND-125` a `PND-132` son la fuente más nueva de este registro: un conjunto de
-reglas de desarrollo escrito por fuera del método.** El 2026-11-28 el dueño trajo quince exigencias
-ajenas y pidió contrastarlas contra la escalera. Nueve ya estaban y no dejaron entrada. De las ocho
-que quedaron, cinco son huecos —`PND-125` a `PND-129`— y tres son choques con decisiones que este
-proyecto ya tomó —`PND-130` a `PND-132`—, que es trabajo de decisión y no de redacción. Lo que esta
+**Y las de `PND-125` a `PND-132` son la fuente más nueva de este registro: un conjunto de reglas de
+desarrollo escrito por fuera del método.** El 2026-11-28 el dueño trajo quince exigencias ajenas y
+pidió contrastarlas contra la escalera; nueve ya estaban y no dejaron entrada, que es una medición
+de ese día y no una cuenta de este registro. De las que quedaron, son huecos las de `PND-125` a
+`PND-129` y choques con decisiones que este proyecto ya tomó las de `PND-130` a `PND-132`, que es
+trabajo de decisión y no de redacción. Lo que esta
 fuente tiene de distinto conviene decirlo, porque cambia dónde conviene buscar la próxima vez:
 ninguna de las ocho salió de un sistema que falló. Las dos que más rinden, `PND-126` —el peldaño 3
 anuncia en su título un diseño que ningún peldaño contrata— y `PND-127` —el método exige la captura

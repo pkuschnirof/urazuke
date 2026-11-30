@@ -16,6 +16,23 @@
 // Y trae sus propios rojos deliberados, por el mismo motivo que los del validador: una
 // comprobacion de coherencia que nadie vio caer no demuestra que guarde nada.
 //
+// LO QUE ESTA GUARDA NO PROMETE, y es una exclusion declarada y no un olvido (D-106,
+// PND-089). No mira la PROSA del resumen: ni el parrafo pegado debajo de la tabla, ni los
+// parrafos del relato que siguen. Lo medido el 2026-11-01: se cambio "Ochenta y seis
+// entradas" por "Doscientas cuarenta entradas" en el disco y esta prueba corrio sola en 5
+// de 5, verde, 0 fallos; y el mismo parrafo ya habia dicho "tres entradas nuevas" cuando
+// eran cuatro, vencido EN EL MISMO COMMIT que lo escribio.
+//
+// Que protege en su lugar, que es la razon de la exclusion. La salida que el dueno eligio
+// el 2026-11-30 no fue vigilar la cifra sino SACARLA, que es la misma que D-090 ya habia
+// medido para la cuenta de reglas del Anexo H: el resumen dice de donde vienen las entradas
+// y no cuantas son, y la unica cuenta que queda escrita es la TABLA, que esta prueba cuenta
+// por maquina. Vigilarla habria pedido un deletreador castellano --`cardinal()` de
+// build/gates_lib.mjs deletrea en INGLES-- o que el parrafo dijera numerales, y la cifra
+// vigilada de D-090 se vencio cuatro veces igual. Lo que queda afuera por decision y sigue
+// escrito en el relato son los REGISTROS FECHADOS --una cifra con su fecha al lado, que es
+// la forma que no se vence-- y las cuentas de colecciones ajenas y cerradas.
+//
 // Uso: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
