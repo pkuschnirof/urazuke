@@ -63,6 +63,10 @@ o agente:
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -108,7 +112,11 @@ o agente:
 > contar, de que dependeu e o que informa quando você não pôde olhar; se é lido igual quando você
 > não pôde olhar, não é um número. (8) Um comando que você apresenta como de somente leitura corre
 > sem permissão de escrever, e uma comprovação que exerce uma operação destrutiva corre onde a sua
-> sentença não pode aterrissar: que nada mudou mede-se, não se promete. Acrescente as regras que
+> sentença não pode aterrissar: que nada mudou mede-se, não se promete. (9) Depois de escrever um
+> arquivo, leia-o de volta do disco e relate o que leu e não o que escreveu: que exista, que tenha
+> o tamanho que você esperava, que comece e termine onde deve, e que não tenha bytes que ninguém
+> colocou. É o mecanismo da regra (5) e não uma regra ao lado: a camada que escreve não é o disco,
+> e a resposta dela não é uma leitura. Acrescente as regras que
 > achar que este projeto precisa, marcadas como propostas. Se precisar saber algo sobre como eu
 > trabalho para escrever isto, pergunte-me.
 >
@@ -142,7 +150,7 @@ o agente:
 > que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
 > fora.
 
-O que estou pedindo: as oito regras mínimas, cada uma com a falha que evita (isso é o que as
+O que estou pedindo: as nove regras mínimas, cada uma com a falha que evita (isso é o que as
 torna regras e não conselhos); que proponha regras próprias do projeto mas as marque como
 propostas, para que você as aceite ou rejeite; e que pergunte o que precisar saber sobre você.
 Um contrato redigido sem uma única pergunta é suspeito: o agente não conhece a pessoa com quem
@@ -159,7 +167,7 @@ vai trabalhar.
 - Estado mínimo aceitável: não fica nenhuma regra proposta sem veredicto. Uma regra que você não
   aceitou nem rejeitou fica no contrato como se você a tivesse aceitado.
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -193,7 +201,7 @@ vai trabalhar.
 > stays out, and what stays out gets written down as left out.
 
 > [pt]
-> Aceito as regras 1 a 8 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
+> Aceito as regras 1 a 9 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
 > com a data de hoje e um número de versão. Depois acrescente ao arquivo de projeto a instrução
 > de ler este contrato ao começar cada sessão.
 >
@@ -244,10 +252,11 @@ sessão.
 
 ## 4. Verificação de completude
 
-- Estão as oito regras mínimas, cada uma com a falha que evita? As duas últimas são a versão de
+- Estão as nove regras mínimas, cada uma com a falha que evita? As regras (7) e (8) são a versão de
   conduta das duas regras do recibo do Anexo H (CQ-19 e CQ-20) e não uma cópia do seu enunciado: o
   anexo exige o recibo dos instrumentos do sistema, e o contrato exige-o dos números que o agente
-  lhe entrega na conversa e dos quais depende uma decisão.
+  lhe entrega na conversa e dos quais depende uma decisão. E a (9) não é uma regra a mais: é o
+  **mecanismo** da (5), porque entre «escrevi» e «está escrito» há um disco que ninguém leu.
 - Há alguma regra escrita como aspiração ("tentar…", "na medida do possível…")? Se há, não serve:
   as regras se cumprem ou não.
 - O arquivo de projeto ordena lê-lo em cada sessão?

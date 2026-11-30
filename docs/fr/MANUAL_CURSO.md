@@ -304,7 +304,7 @@ tolérez pas, quel niveau d'autonomie vous lui donnez. Sans contrat, vous lui r�
 choses à chaque session, et chaque fois un peu différemment. Moi, je l'ai écrit pour la première
 fois après deux semaines à me répéter [Ref. 1](REFERENCIAS.md#ref-1).
 
-Les huit règles minimales ont chacune un échec derrière elles : « mon temps est sacré » évite qu'il
+Les règles minimales ont chacune un échec derrière elles : « mon temps est sacré » évite qu'il
 vous consulte pour chaque détail ; « zéro dette » évite le « je l'arrangerai plus tard » ;
 « périmètre exact » évite que « tant qu'il y est » il vous ajoute des choses ; « documentation
 dans le même commit » évite les manuels périmés ; « ne jamais rapporter comme fait ce qui n'est pas

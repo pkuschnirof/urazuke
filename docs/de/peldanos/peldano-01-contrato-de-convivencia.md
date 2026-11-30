@@ -67,6 +67,10 @@ machst es, nicht der Agent:
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -114,7 +118,12 @@ machst es, nicht der Agent:
 > konntest; liest sie sich gleich, wenn du nicht hinsehen konntest, ist sie keine Zahl. (8) Ein
 > Befehl, den du als nur lesend ausgibst, läuft ohne Schreibrecht, und eine Prüfung, die einen
 > zerstörenden Vorgang ausführt, läuft dort, wo ihre Anweisung nicht landen kann: dass sich nichts
-> geändert hat, wird gemessen und nicht versprochen. Füge die Regeln hinzu, die dieses Projekt
+> geändert hat, wird gemessen und nicht versprochen. (9) Nachdem du eine Datei geschrieben hast,
+> lies sie von der Platte zurück und berichte, was du gelesen hast, und nicht, was du geschrieben
+> hast: dass sie existiert, dass sie die erwartete Größe hat, dass sie dort beginnt und endet, wo
+> sie soll, und dass keine Bytes darin stehen, die niemand hineingeschrieben hat. Das ist der
+> Mechanismus von Regel (5) und keine Regel daneben: die Schicht, die schreibt, ist nicht die
+> Platte, und ihre Antwort ist keine Lesung. Füge die Regeln hinzu, die dieses Projekt
 > deiner Meinung nach braucht, als Vorschläge markiert. Wenn du etwas darüber wissen musst, wie
 > ich arbeite, um das zu schreiben, frag mich.
 >
@@ -150,7 +159,7 @@ machst es, nicht der Agent:
 > bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
 > aufgeschrieben.
 
-Was ich hier verlange: die acht Mindestregeln, jede mit dem Fehler, den sie verhindert (das ist
+Was ich hier verlange: die neun Mindestregeln, jede mit dem Fehler, den sie verhindert (das ist
 es, was sie zu Regeln macht und nicht zu Ratschlägen); dass er projekteigene Regeln vorschlägt,
 sie aber als Vorschläge markiert, damit du sie annimmst oder ablehnst; und dass er fragt, was er
 über dich wissen muss. Eine Vereinbarung, die ohne eine einzige Frage verfasst wurde, ist
@@ -169,7 +178,7 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 - Akzeptabler Mindestzustand: keine vorgeschlagene Regel bleibt ohne Urteil. Eine Regel, die du
   weder angenommen noch abgelehnt hast, bleibt in der Vereinbarung, als hättest du sie angenommen.
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -203,7 +212,7 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 > stays out, and what stays out gets written down as left out.
 
 > [de]
-> Ich akzeptiere die Regeln 1 bis 8 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
+> Ich akzeptiere die Regeln 1 bis 9 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
 > Schließe die Vereinbarung mit dem heutigen Datum und einer Versionsnummer ab. Füge dann der
 > Projektdatei die Anweisung hinzu, diese Vereinbarung zu Beginn jeder Sitzung zu lesen.
 >
@@ -258,11 +267,13 @@ jeder Sitzung zu lesen.
 
 ## 4. Vollständigkeitsprüfung
 
-- Sind die acht Mindestregeln da, jede mit dem Fehler, den sie verhindert? Die letzten zwei sind
-  die Verhaltensfassung der zwei Belegregeln von Anhang H (CQ-19 und CQ-20) und keine Kopie ihres
-  Wortlauts: der Anhang verlangt den Beleg von den Instrumenten des Systems, und die Vereinbarung
-  verlangt ihn von den Zahlen, die der Agent dir im Gespräch gibt und von denen eine Entscheidung
-  abhängt.
+- Sind die neun Mindestregeln da, jede mit dem Fehler, den sie verhindert? Die Regeln (7) und (8)
+  sind die Verhaltensfassung der zwei Belegregeln von Anhang H (CQ-19 und CQ-20) und keine Kopie
+  ihres Wortlauts: der Anhang verlangt den Beleg von den Instrumenten des Systems, und die
+  Vereinbarung verlangt ihn von den Zahlen, die der Agent dir im Gespräch gibt und von denen eine
+  Entscheidung abhängt. Und die (9) ist keine weitere Regel: sie ist der **Mechanismus** der (5),
+  denn zwischen «ich habe es geschrieben» und «es steht da» liegt eine Platte, die niemand gelesen
+  hat.
 - Ist irgendeine Regel als Absichtserklärung geschrieben („versuchen, …“, „nach Möglichkeit …“)?
   Wenn ja, taugt sie nichts: Regeln werden eingehalten oder nicht.
 - Ordnet die Projektdatei an, sie in jeder Sitzung zu lesen?

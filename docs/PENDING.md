@@ -5713,7 +5713,10 @@ cambia la cuenta de la familia: serían cinco caras y una regla hermana, no seis
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**. Es una regla nueva del contrato de convivencia, que es la pieza
   más sensible al número de reglas.
-- **Estado: abierto** — especificación escrita, borrador pendiente de aprobación.
+- **Decisión del dueño (2026-11-30):** la salida (1), contestada por número —*«5) 1»*—: la regla va
+  al **contrato de convivencia** y no al Anexo H ni sólo a la herramienta.
+- **Estado: CERRADO** el 2026-11-30 con **D-107**, con la regla (9) escrita en los ocho idiomas, el
+  enlace desde el peldaño 12 y el corpus de prompts publicado en `2026.10.15`.
 
 **Qué falta, completo.** El contrato de convivencia ya trae, como quinta regla mínima, *"nunca
 reportes como hecho algo que no verificaste; separá siempre lo que verificaste de lo que creés"*. Lo
@@ -5769,6 +5772,34 @@ de ese mismo peldaño.
 **Lo que esta entrada no incluye.** Las siete comprobaciones concretas del brazo son de su proyecto
 y de su lenguaje; lo que el método puede exigir es la relectura y el reporte de lo leído, no una
 lista de siete comprobaciones que envejecería.
+
+**Qué se hizo, y la forma exacta que tomó.** La regla entró como la **novena regla mínima** del
+contrato de convivencia, en la pieza inglesa —que es una sola y viaja idéntica en las ocho
+versiones— y en los ocho bloques traducidos: *después de escribir un archivo se lo vuelve a leer del
+disco y se reporta lo que se leyó y no lo que se escribió; que exista, que tenga el tamaño esperado,
+que empiece y termine donde debe, y que no tenga bytes que nadie puso*. El dueño eligió el contrato
+como lugar y esta entrada pedía que **no** fuera una regla más, así que la (9) **nombra a la (5) en
+su propio texto** y dice que es su mecanismo: *la capa que escribe no es el disco, y su respuesta no
+es una lectura*. Las dos cosas se cumplen —es una regla numerada, que es lo que el dueño eligió, y
+es el mecanismo de una que ya existía, que es lo que esta entrada pedía—. El prompt de cierre pasó a
+aceptar *«las reglas 1 a 9»*, la verificación de completitud del contrato explica por qué la (9) no
+es una obligación nueva, y el peldaño 12 la nombra en el único lugar donde ya apuntaba al contrato.
+
+**Y la cuenta de reglas salió de la prosa del manual, que es `D-090` otra vez.** Los ocho manuales
+del curso decían *«las ocho reglas mínimas tienen cada una un fallo atrás»*; ahora dicen *«las reglas
+mínimas»*. No es prolijidad: el japonés y el chino todavía decían **seis** —la cuenta que el método
+tenía antes de `D-078`, del 2026-11-01—, así que la cifra escrita estaba vencida en dos de los ocho
+idiomas desde hacía un mes. Sacarla cuesta lo mismo que corregirla y no se vence.
+
+**Dos arreglos que aparecieron al escribir esto, y los dos son el mismo hueco.** Los prompts de
+cierre **japonés y chino** aceptaban *«las reglas 1 a 6»*, también desde `D-078`: la pieza inglesa
+está candada byte a byte y **nadie mira los bloques traducidos**. Es exactamente `PND-081` —la
+numeración china del camino heredado— en otro documento, y queda anotado como cuarta clase en
+`PND-145`, que es la entrada de la guarda que no existe.
+
+**Lo que este cierre no promete.** Que un agente relea. Ninguna compuerta puede ver si una lectura
+ocurrió —no deja rastro—, y por eso la regla vive en el contrato, que es el único lugar donde la
+obligación se lee **antes** de desobedecerla, y no en el Anexo H, que sólo puede mirar declaraciones.
 
 ---
 
@@ -12300,6 +12331,17 @@ de kanji en el mismo documento: `欠陷` por `欠陥` —dos veces— y `丸こ�
 tres pasaron la cadena entera en verde, los ocho idiomas de la extracción de textos, el validador de
 compuertas y las 617 pruebas, todas las veces que corrieron en ese mes.
 
+**Y una cuarta clase, medida el 2026-11-30 al escribir la regla (9) del contrato de convivencia
+(`PND-071`, D-107).** Los prompts de cierre del peldaño 1 **japonés y chino** aceptaban *«las reglas
+1 a 6»* cuando el contrato tiene ocho desde el 2026-11-01 (`D-078`), y los manuales del curso de
+esos dos idiomas decían *«las seis reglas mínimas»* por lo mismo: **un mes** con una cuenta vencida
+en dos de los ocho idiomas. No es un carácter mal escrito como los tres de arriba, es un **número**
+que la pieza inglesa movió y la traducción no, y el hueco es el mismo —`build/prompts.mjs` candea la
+pieza inglesa byte a byte y **ningún programa mira lo que dice un bloque `> [xx]`**—. Es la misma
+forma que `PND-081`. Los cuatro casos están arreglados en el árbol; lo que falta sigue siendo la
+guarda, y esta clase es la más fácil de las cuatro: un número que aparece en la pieza inglesa tiene
+que aparecer en cada traducción.
+
 **Por qué ninguna guarda lo vio, y son tres clases distintas.** La extracción de textos
 (`build/labels_api.mjs`) exige que la fila de cada regla y de cada cara **exista** en cada idioma;
 no mira cómo está escrita. El validador de compuertas mira el castellano, que es la fuente, y el
@@ -12454,9 +12496,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 76 | 25 | 51 | 12 |
+| G-METODO | 76 | 24 | 52 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **147** | **51** | **96** | **17** |
+| **total** | **147** | **50** | **97** | **17** |
 
 Las entradas van de `PND-001` a `PND-147`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

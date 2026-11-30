@@ -287,7 +287,7 @@ che rileggerà tutti i giorni: come lavori, cosa non tolleri, che livello di aut
 Senza patto, gli ripeterai le stesse cose a ogni sessione, e ogni volta un po' diverse. Io l'ho
 scritto per la prima volta dopo due settimane passate a ripetermi [Ref. 1](REFERENCIAS.md#ref-1).
 
-Le otto regole minime hanno ciascuna un fallimento alle spalle: "il mio tempo è sacro" evita che ti
+Le regole minime hanno ciascuna un fallimento alle spalle: "il mio tempo è sacro" evita che ti
 consulti per ogni dettaglio; "zero debito" evita il "dopo lo sistemo"; "perimetro esatto" evita
 che "già che c'è" ti aggiunga cose; "documentazione nello stesso commit" evita i manuali vecchi;
 "mai riportare come fatto ciò che non è verificato" evita il "fatto" che non lo era; "parla la mia

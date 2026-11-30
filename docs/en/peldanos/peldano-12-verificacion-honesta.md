@@ -30,7 +30,8 @@ with their content and their minimum state, are in section 2, in the "Before sen
 prompt" block that precedes each one.
 
 - The work done and the pending item that asked for it.
-- The working agreement (step 1), which already forbids announcing what was not done.
+- The working agreement (step 1), which already forbids announcing what was not done and whose
+  rule (9) says **how** a write is verified: by reading it back from disk and reporting the read.
 
 ## 2. Prompts
 

@@ -32,7 +32,9 @@ musst, mit ihrem Inhalt und ihrem Mindestzustand, stehen in Abschnitt 2, in dem 
 den Prompt schickst“, der jedem einzelnen vorangeht.
 
 - Die erledigte Arbeit und der offene Posten, der sie verlangt hat.
-- Die Arbeitsvereinbarung (Schritt 1), die schon verbietet, Nicht-Erledigtes anzukündigen.
+- Die Arbeitsvereinbarung (Schritt 1), die schon verbietet, Nicht-Erledigtes anzukündigen, und
+  deren Regel (9) sagt, **wie** ein Schreibvorgang geprüft wird: indem man die Datei von der
+  Platte zurückliest und die Lesung berichtet.
 
 ## 2. Prompts
 

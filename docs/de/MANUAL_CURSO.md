@@ -309,7 +309,7 @@ welches Maß an Autonomie du ihm gibst. Ohne Vereinbarung wirst du ihm in jeder 
 Dinge wiederholen, und jedes Mal ein bisschen anders. Ich habe sie zum ersten Mal geschrieben, nach
 zwei Wochen des Mich-Wiederholens [Ref. 1](REFERENCIAS.md#ref-1).
 
-Die acht Mindestregeln haben jede einen Fehler hinter sich: „meine Zeit ist heilig“ verhindert,
+Die Mindestregeln haben jede einen Fehler hinter sich: „meine Zeit ist heilig“ verhindert,
 dass er dich zu jedem Detail befragt; „null Schulden“ verhindert das „das repariere ich später“;
 „exakter Umfang“ verhindert, dass er dir „wo er schon dabei ist“ Dinge hinzufügt; „Dokumentation
 im selben Commit“ verhindert die alten Handbücher; „nie als erledigt melden, was nicht verifiziert

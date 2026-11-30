@@ -284,7 +284,7 @@ que va a releer todos los días: cómo trabajás, qué no tolerás, qué nivel d
 contrato, le vas a repetir las mismas cosas cada sesión, y cada vez un poco distinto. Yo lo
 escribí por primera vez después de dos semanas de repetirme [Ref. 1](REFERENCIAS.md#ref-1).
 
-Las ocho reglas mínimas tienen cada una un fallo atrás: "mi tiempo es sagrado" evita que te
+Las reglas mínimas tienen cada una un fallo atrás: "mi tiempo es sagrado" evita que te
 consulte cada detalle; "cero deuda" evita el "después lo arreglo"; "alcance exacto" evita que "ya
 que está" te agregue cosas; "documentación en el mismo commit" evita los manuales viejos; "nunca
 reportar como hecho lo no verificado" evita el "listo" que no era; "hablá mi idioma" evita que te

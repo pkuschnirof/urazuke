@@ -279,7 +279,7 @@ tolerate, what level of autonomy you give it. Without an agreement, you are goin
 same things to it every session, and each time a little differently. I wrote it for the first time
 after two weeks of repeating myself [Ref. 1](REFERENCIAS.md#ref-1).
 
-Each of the eight minimum rules has a failure behind it: "my time is sacred" prevents it from
+Each of the minimum rules has a failure behind it: "my time is sacred" prevents it from
 consulting you on every detail; "zero debt" prevents the "I'll fix it later"; "exact scope"
 prevents it from adding things "while it is at it"; "documentation in the same commit" prevents
 old manuals; "never report as done what was not verified" prevents the "done" that was not; "speak

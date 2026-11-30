@@ -30,7 +30,8 @@ prompt, con su contenido y su estado mínimo, están en la sección 2, en el blo
 el prompt" que precede a cada uno.
 
 - El trabajo hecho y el pendiente que lo pedía.
-- El contrato de convivencia (peldaño 1), que ya prohíbe anunciar lo no hecho.
+- El contrato de convivencia (peldaño 1), que ya prohíbe anunciar lo no hecho y cuya regla (9)
+  dice **cómo** se verifica una escritura: releyendo del disco y reportando la lectura.
 
 ## 2. Prompts
 

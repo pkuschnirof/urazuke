@@ -62,6 +62,10 @@
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -108,7 +112,11 @@
 > 同じに読めるなら、それは数字ではありません。(8) 読み取り
 > 専用として提示するコマンドは書き込みの許可なしで走らせ、破壊的な操作を行使する確認は、その命令
 > が着地できない場所で走らせてください。何も変わらなかったことは測るのであり、約束するのでは
-> ありません。このプロジェクトに必要だと思うルールを、提案と
+> ありません。(9) ファイルを書いたあとは、ディスクから読み直し、書いた内容ではなく読んだ内容を
+> 報告してください。存在すること、予期した大きさであること、始まりと終わりがあるべきところに
+> あること、誰も置いていないバイトがないこと。これはルール(5)の仕組みであって、その隣に並ぶ別の
+> ルールではありません。書き込む層はディスクではなく、その返事は読み取りではありません。
+> このプロジェクトに必要だと思うルールを、提案と
 > して印して追加してください。これを書くために私の働き方について知る必要があれば、私に聞い
 > てください。
 >
@@ -122,7 +130,7 @@
 >
 > 何かをどう扱うかを提案する前に、カバー範囲がどこまで必要かを私に訊き、それを `coverage_depth` ——`demo`、`production`、`enterprise` ——に書いてほしい。宣言するのはプロジェクトであり、既定値はなく、宣言がなければ勝手に仮定しないでほしい。その同じ問いの中で、作るものには専門的な知識が要ることと、デモと専門的な製品の違いはまさに外に置く事例だということを言ってほしい。そのうえで、その事柄を深く調べ、UX-31（`docs/ANEXO_HEURISTICAS.md`）の八つの要求を伴って持ってきてほしい。一般的な事例、最も複雑な事例、解を豊かにする小さな事例群、そして機能の枠組みが予測可能にする最も複雑な使い方から出てくる境界事例を、すべての変種を列挙して。それらすべてを解く一つの枠組みを、事例ごとの継ぎ当てではなく。各事例について、どこで調べたのか、あなたの代替案と、それにかかる費用を。そして、私なら加えるのにあなたが見ていない事例があるかという問いを。労力を評価するのはあなたであり、何を中に残し何を外に出すかを選ぶのは私である。外に出したものは、外に置いたものとして書き残される。
 
-何を求めているか：八つの最低限のルール、それぞれが防ぐ失敗とともに（それがルールを助言
+何を求めているか：九つの最低限のルール、それぞれが防ぐ失敗とともに（それがルールを助言
 ではなくルールにする）。プロジェクト固有のルールを提案するが、あなたが受け入れるか拒否
 できるよう提案として印すこと。そしてあなたについて知る必要があることを質問すること。
 一つも質問せずに起草された約束は疑わしい。エージェントは一緒に働く相手を知らないのだ。
@@ -138,7 +146,7 @@
 - 最低限受け入れられる状態：判定のない提案ルールが一つも残っていないこと。受け入れも拒みもし
   なかったルールは、受け入れたかのように約束に残ります。
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -172,7 +180,7 @@
 > stays out, and what stays out gets written down as left out.
 
 > [ja]
-> ルール1から6とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。今日の日付
+> ルール1から9とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。今日の日付
 > とバージョン番号で約束を確定してください。その後、プロジェクトファイルに、毎セッションの
 > 最初にこの約束を読むという指示を追加してください。
 >
@@ -203,10 +211,11 @@
 
 ## 4. 完全性の検証
 
-- 八つの最低限のルールが、それぞれ防ぐ失敗とともにあるか？ 最後の二つは附属書H のレシート
+- 九つの最低限のルールが、それぞれ防ぐ失敗とともにあるか？ ルール(7)と(8)は附属書H のレシート
   の二つの規則（CQ-19 と CQ-20）の**行動版**であり、その文面の写しではない。附属書はシステム
   の道具にレシートを要求し、この約束は会話のなかでエージェントが渡す数字のうち、判断がそれに
-  依るものにそれを要求する。
+  依るものにそれを要求する。そして(9)はもう一つのルールではなく、(5)の**仕組み**である。
+  「書いた」と「書かれている」のあいだには、誰も読んでいないディスクがある。
 - 願望として書かれたルールがあるか（「…するよう努める」「可能な限り…」）？ あるなら役に
   立たない。ルールは守られるか守られないかだ。
 - プロジェクトファイルは毎セッションこれを読むよう命じているか？

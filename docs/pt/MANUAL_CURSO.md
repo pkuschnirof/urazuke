@@ -283,7 +283,7 @@ dá a ele. Sem contrato, você vai repetir as mesmas coisas a cada sessão, e a 
 diferente. Eu o escrevi pela primeira vez depois de duas semanas me repetindo
 [Ref. 1](REFERENCIAS.md#ref-1).
 
-As oito regras mínimas têm cada uma uma falha por trás: "meu tempo é sagrado" evita que ele lhe
+As regras mínimas têm cada uma uma falha por trás: "meu tempo é sagrado" evita que ele lhe
 consulte cada detalhe; "zero dívida" evita o "depois eu arrumo"; "escopo exato" evita que "já que
 está aí" ele lhe acrescente coisas; "documentação no mesmo commit" evita os manuais velhos;
 "nunca relatar como feito o não verificado" evita o "pronto" que não era; "fale o meu idioma"

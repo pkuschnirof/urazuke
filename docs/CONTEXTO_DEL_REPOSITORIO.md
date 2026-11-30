@@ -1492,3 +1492,35 @@ midió son los cuatro rojos deliberados de la regla, vistos caer de a uno: la fi
 japonés y una cara borrada del chino, que las ve la extracción de textos —la guarda que cubre los seis
 idiomas que el validador no mira—, y la severidad cambiada y el enunciado borrado del castellano, que
 los ve el validador.
+
+## La relectura de lo escrito: la novena regla del contrato de convivencia
+
+`D-107` (`PND-071`), del experimento de medición del método. La regla (5) del contrato prohíbe desde
+el primer día reportar como hecho lo que no se verificó, y nunca dijo **cómo** se verifica una
+escritura. Eso no es un detalle de implementación: es la diferencia entre una regla que se cumple y
+una que se cree cumplida. El agente escribe un archivo, la capa que escribe le contesta que salió
+bien, y el agente reporta que está hecho. Entre esas dos cosas hay un disco que nadie leyó.
+
+La evidencia es de los dos lados y ninguna es razonada. El brazo autónomo del experimento convirtió
+esta regla en un verificador con siete comprobaciones por archivo y **falló sobre sí mismo en su
+primera corrida**: encontró un archivo con las secuencias de escape expandidas a bytes reales,
+**byte nulo incluido**, de modo que la búsqueda de texto contestaba «archivo binario» en vez de
+texto. Sin ese verificador el archivo quedaba roto en disco y el agente reportaba que estaba listo.
+El mismo defecto rompió cuatro archivos en un día del lado del conductor, cazados de casualidad al
+mirar un error de sintaxis. Y la reproducción sobre el corpus, el 2026-11-01: cuatro menciones de
+«releer» en los 36 archivos y **ninguna** sobre releer lo que se escribió.
+
+**Por qué es una regla numerada que nombra a otra, que es la parte interesante de la forma.** La
+entrada pedía que entrara como **mecanismo** de la (5) y no como regla nueva, con un argumento que
+es la señal de alarma del propio peldaño 1: un contrato con veinte reglas no lo respeta nadie. El
+dueño eligió que fuera una regla del contrato. Las dos cosas se resolvieron sin negociar ninguna: la
+(9) es una regla numerada —el prompt de cierre acepta *«las reglas 1 a 9»*— y **dice en su propio
+texto** que es el mecanismo de la (5). Quien la lea no cuenta una obligación más; cuenta una
+obligación que por fin tiene procedimiento.
+
+Y dejó dos arreglos del mismo hueco, que es el que `PND-145` persigue: los prompts de cierre
+japonés y chino aceptaban *«las reglas 1 a 6»* desde el 2026-11-01, y los manuales de esos dos
+idiomas decían *«las seis reglas mínimas»*, **un mes** después de que el contrato pasara a ocho. La
+pieza inglesa está candada byte a byte y ningún programa mira lo que dice un bloque traducido. La
+cuenta, además, salió de la prosa de los ocho manuales: ahora dicen «las reglas mínimas», que es
+`D-090` aplicado donde ya se había cobrado dos veces.

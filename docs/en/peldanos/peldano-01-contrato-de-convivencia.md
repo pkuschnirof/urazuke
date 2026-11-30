@@ -64,6 +64,10 @@ the agent:
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -96,7 +100,7 @@ the agent:
 > is a case I would add that you did not see. You rate the effort; I choose what stays in and what
 > stays out, and what stays out gets written down as left out.
 
-What I am asking for: the eight minimum rules, each with the failure it prevents (that is what makes
+What I am asking for: the nine minimum rules, each with the failure it prevents (that is what makes
 them rules and not advice); that it propose rules of its own for the project but mark them as
 proposals, so that you accept or reject them; and that it ask whatever it needs to know about you.
 An agreement drafted without a single question is suspicious: the agent does not know the person
@@ -114,7 +118,7 @@ it is going to work with.
 - Minimum acceptable state: no proposed rule is left without a verdict. A rule you neither
   accepted nor rejected stays in the agreement as if you had accepted it.
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -166,10 +170,12 @@ of every session.
 
 ## 4. Completeness check
 
-- Are the eight minimum rules there, each with the failure it prevents? The last two are the
+- Are the nine minimum rules there, each with the failure it prevents? Rules (7) and (8) are the
   conduct version of the two receipt rules of Annex H (CQ-19 and CQ-20) and not a copy of their
   statement: the annex demands the receipt of the instruments of the system, and the agreement
-  demands it of the figures the agent hands you in the conversation that a decision rests on.
+  demands it of the figures the agent hands you in the conversation that a decision rests on. And
+  (9) is not one more rule: it is the **mechanism** of (5), because between "I wrote it" and "it is
+  written" there is a disk nobody read.
 - Is any rule written as an aspiration ("try to…", "whenever possible…")? If there is one, it is
   useless: rules are either followed or not.
 - Does the project file order it to be read in every session?

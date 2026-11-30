@@ -29,7 +29,8 @@ prompt, com seu conteúdo e seu estado mínimo, estão na seção 2, no bloco "A
 prompt" que precede cada um.
 
 - O trabalho feito e a pendência que o pedia.
-- O contrato de convivência (degrau 1), que já proíbe anunciar o não feito.
+- O contrato de convivência (degrau 1), que já proíbe anunciar o não feito e cuja regra (9) diz
+  **como** se verifica uma escrita: relendo do disco e relatando a leitura.
 
 ## 2. Prompts
 

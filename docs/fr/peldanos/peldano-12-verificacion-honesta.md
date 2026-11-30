@@ -30,7 +30,9 @@ Ce qui suit est la liste générique. Les fichiers concrets que vous devez avoir
 prompt, avec leur contenu et leur état minimum, sont dans la section 2, dans le bloc « Avant
 d'envoyer le prompt » qui précède chacun d'eux.
 - Le travail fait et l'élément en attente qui le demandait.
-- Le contrat de collaboration (échelon 1), qui interdit déjà d'annoncer ce qui n'est pas fait.
+- Le contrat de collaboration (échelon 1), qui interdit déjà d'annoncer ce qui n'est pas fait et
+  dont la règle (9) dit **comment** une écriture se vérifie : en la relisant depuis le disque et en
+  rapportant la lecture.
 
 ## 2. Prompts
 

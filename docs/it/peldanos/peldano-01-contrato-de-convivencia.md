@@ -63,6 +63,10 @@ l'agente:
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -110,7 +114,11 @@ l'agente:
 > quando non hai potuto guardare, non è una cifra. (8) Un comando che presenti come di sola
 > lettura corre senza permesso di scrivere, e una verifica che esercita un'operazione distruttiva
 > corre dove la sua istruzione non può atterrare: che non è cambiato niente si misura, non si
-> promette. Aggiungi le regole che ritieni che questo progetto richieda, marcate come proposte. Se
+> promette. (9) Dopo aver scritto un file, rileggilo dal disco e riporta ciò che hai letto e non
+> ciò che hai scritto: che esista, che abbia la dimensione che ti aspettavi, che inizi e finisca
+> dove deve, e che non abbia byte che nessuno ha messo. È il meccanismo della regola (5) e non una
+> regola accanto: lo strato che scrive non è il disco, e la sua risposta non è una lettura.
+> Aggiungi le regole che ritieni che questo progetto richieda, marcate come proposte. Se
 > hai bisogno di sapere qualcosa su come lavoro per scrivere questo, chiedimelo.
 >
 > Quando hai bisogno di una decisione da parte mia, chiedila con le quattro parti della UX-28
@@ -143,7 +151,7 @@ l'agente:
 > che io aggiungerei e che tu non hai visto. Lo sforzo lo valuti tu; cosa resta dentro e cosa
 > resta fuori lo scelgo io, e quello che resta fuori resta scritto come lasciato fuori.
 
-Cosa gli sto chiedendo: le otto regole minime, ciascuna con il fallimento che evita (è questo che
+Cosa gli sto chiedendo: le nove regole minime, ciascuna con il fallimento che evita (è questo che
 le rende regole e non consigli); che proponga regole proprie del progetto ma le marchi come
 proposte, perché tu le accetti o le rifiuti; e che chieda ciò che ha bisogno di sapere su di te. Un
 patto redatto senza una sola domanda è sospetto: l'agente non conosce la persona con cui lavorerà.
@@ -159,7 +167,7 @@ patto redatto senza una sola domanda è sospetto: l'agente non conosce la person
 - Stato minimo accettabile: non resta nessuna regola proposta senza verdetto. Una regola che non
   hai né accettato né rifiutato resta nel patto come se l'avessi accettata.
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -193,7 +201,7 @@ patto redatto senza una sola domanda è sospetto: l'agente non conosce la person
 > stays out, and what stays out gets written down as left out.
 
 > [it]
-> Accetto le regole da 1 a 8 e le tue proposte [X, Y]; rifiuto [Z] perché [ragione]. Chiudi il
+> Accetto le regole da 1 a 9 e le tue proposte [X, Y]; rifiuto [Z] perché [ragione]. Chiudi il
 > patto con la data di oggi e un numero di versione. Poi aggiungi al file di progetto l'istruzione
 > di leggere questo patto all'inizio di ogni sessione.
 >
@@ -244,10 +252,12 @@ ogni sessione.
 
 ## 4. Verifica di completezza
 
-- Ci sono le otto regole minime, ciascuna con il fallimento che evita? Le ultime due sono la
+- Ci sono le nove regole minime, ciascuna con il fallimento che evita? Le regole (7) e (8) sono la
   versione di condotta delle due regole della ricevuta dell'Allegato H (CQ-19 e CQ-20) e non una
   copia del loro enunciato: l'allegato esige la ricevuta dagli strumenti del sistema, e il patto la
-  esige dalle cifre che l'agente ti consegna nella conversazione e da cui dipende una decisione.
+  esige dalle cifre che l'agente ti consegna nella conversazione e da cui dipende una decisione. E
+  la (9) non è una regola in più: è il **meccanismo** della (5), perché tra «l'ho scritto» e «è
+  scritto» c'è un disco che nessuno ha letto.
 - C'è qualche regola scritta come aspirazione ("cercare di…", "per quanto possibile…")? Se c'è,
   non serve: le regole si rispettano o no.
 - Il file di progetto ordina di leggerlo in ogni sessione?
