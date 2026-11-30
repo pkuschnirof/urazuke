@@ -49,6 +49,20 @@ Desde ahora: la cola de la herramienta es una cola **de turno** —se abre y se 
 sesión, para que el trabajo de un turno deje rastro— y **el plan vive sólo en este archivo**. Es la
 misma razón que `PND-132` ya había escrito contra una tercera copia de la misma verdad.
 
+**Y el mismo día, un rato después, el dueño corrigió la mitad equivocada de eso:** *"quiero ver TODOS
+los pendings en la pestaña canónica de Pendings, que para eso está"*. Tenía razón: la salida no era
+vaciar el tablero de la herramienta, era **llenarlo con esta lista**. Así que la pestaña pasó a ser un
+**espejo generado** de este archivo —cada cabecera de acá, con su grupo, su severidad,
+quién decide, su estado, el arranque de su prosa y su criterio de aceptación por perfil cuando la
+entrada lo escribió— y no una lista que alguien mantiene al lado. Dos cosas se siguen de eso y quedan
+escritas. La primera: **se genera, no se escribe**, por la razón de siempre —una copia a mano se vence
+sola, y este registro lo tiene medido desde `PND-100` hasta `PND-147`—, así que el programa que la
+produce vive en el árbol de la herramienta, fuera de este repositorio, porque el nivel de datos del
+método no nombra herramientas (D-051, D-055) y porque es la herramienta la que consume. La segunda:
+**la numeración es una sola**. El tablero arranca en `PND-148` para el próximo, que es el próximo de
+acá, y los noventa y tres items que la cola tenía el 2026-11-30 quedaron respaldados en su propio
+árbol, con su fecha en el nombre. El plan sigue viviendo acá: lo que cambió es que ahora también se ve allá.
+
 **Un aviso que no es de este proyecto y queda escrito para que no se pierda.** El 2026-10-24,
 buscando el árbol del portal, apareció en esta máquina una copia vieja de otro repositorio con un
 acceso personal de GitHub guardado en texto plano en la configuración del control de versiones. Se
@@ -12318,6 +12332,82 @@ arreglar la cifra sin la guarda es volver a empezar: el defecto no es el número
 
 ---
 
+## PND-147 — La cifra de la portada del portal se sigue escribiendo a mano: lo que `PND-100` cerró como «cifra derivada del dato» es una guarda que la **verifica**, y desde entonces se venció tres veces *(propia, medida al arreglar el despliegue que la fusión de `edacad1` puso en rojo; destino: los dos)*
+
+- **Nodo:** `interfaz-publica/portada` [nodo propuesto]
+- **Origen:** propia, el 2026-11-30, arreglando el despliegue del portal después de fusionar. No la
+  trajo una auditoría ni una relectura: la trajo **hacer el arreglo por cuarta vez**.
+- **Grupo:** G-PUBLICACION · **Severidad:** avisa · **Repositorio:** los dos
+- **Quién decide:** nadie: es trabajo y se hace. Lo único que hay que acordar es **cuándo**, porque
+  el arreglo vive en el repositorio del portal y éste es el árbol donde ninguna guarda del método
+  mira.
+- **Estado: abierto.**
+
+**Qué está mal.** La celda de la tabla de material que enlaza el Anexo H dice la cuenta de reglas
+**escrita a mano**, en los ocho vocabularios de la portada castellana, y las nueve portadas
+traducidas se hornean de ella: ochenta celdas. `PND-100` cerró el 2026-11-02 con D-086 y su estado
+dice *«con la cifra derivada del dato en las diez portadas y la guarda corriendo en el despliegue del
+portal»*. Lo primero no es lo que quedó en el árbol. Lo que quedó es lo segundo: el chequeo 10 de
+`build/verify-urazuke-homes.mjs` lee `api/gates.json` y **compara** la cifra de la celda contra
+`counts`, y el generador —`build/prerender-urazuke.mjs`— sigue copiando el texto tal cual lo
+encuentra en `index.html`. Verificada no es derivada, y la diferencia se paga cada vez que la cuenta
+se mueve: la cifra se vence, el despliegue del portal entero se cae y alguien edita ocho celdas a
+mano.
+
+**Mi reproducción, del 2026-11-30.** La fusión de `edacad1` espejó el árbol en el portal como
+`91af280` y el despliegue cayó, con el verificador diciéndolo ochenta veces, una por celda:
+
+```
+- [/urazuke/zh/] the link to ANEXO_HEURISTICAS.html reads "Las 56 reglas" and the published
+  data declares counts.rules = 61: the figure on the landing is stale -- fix it in index.html
+  and run node build/prerender-urazuke.mjs
+Fix the generator, never this verifier.
+node build/verify-urazuke-homes.mjs salio en rojo
+```
+
+El arreglo fue exactamente el que el mensaje dicta: ocho reemplazos en `index.html` y el generador
+para las diez portadas. Verificado después: `PASS -- every page is baked, linked, canonical and
+reciprocal`, más los cuatro recibos en rojo que el despliegue exige (16 mutaciones de las portadas,
+árbol propio, eol del mapa del sitio y 10 mutaciones de nac-spec indexable), y el despliegue en
+verde: `a8b0e4f`. Y después la sonda contra producción: **84 páginas, 0 hallazgos**.
+
+**Las cuatro veces, con su fecha.** 2026-11-02: decía 45 y el dato declaraba 48 (`PND-100`).
+2026-11-29: decía 53 y el dato declaraba 56. 2026-11-30: decía 56 y el dato declaraba 61. Y en el
+medio, el 2026-11-07, la misma familia dentro de este repositorio, que fue la que trajo `D-090` y la
+guarda de las cifras derivadas. La conclusión de D-090 fue **sacar la cifra de la prosa, no sólo
+vigilarla**; acá la cifra no puede salir —es el texto de un enlace y una persona lo lee— así que la
+salida es la otra mitad de la misma frase: **derivarla**.
+
+**Lo que hay que hacer, en una línea.** Que `build/prerender-urazuke.mjs` escriba esa celda desde
+`counts` del catálogo espejado —el dato que el portal ya tiene, porque el chequeo 10 lo lee de ahí—
+en vez de copiarla, y que el verificador se quede donde está: cuando la cifra se derive, su rojo deja
+de ser el aviso de un olvido y pasa a ser el aviso de que el espejo del dato se rompió, que es para
+lo que sirve.
+
+**Lo que esta entrada no promete.** No promete que el defecto sea del portal y no del método. El
+método **publica** el dato con su cuenta y **anuncia por escrito** que una cifra que se mueve pone en
+rojo el despliegue del portal; lo que no tiene es ninguna forma de verificar que el consumidor la
+derive, y éste es el tercer consumidor medido que no la deriva, después de la portada (`PND-100`) y
+de la herramienta (`PND-146`). Si al tomarla aparece que la salida es del lado del método —publicar
+la cifra de manera que copiarla sea más caro que derivarla—, esta entrada se cierra apuntando a la
+que lo haga.
+
+**Criterio de aceptación por perfil.**
+
+- *P3 (lector humano que llega por la portada):* dado un lector que entra por `yujin.app/urazuke/`,
+  esa persona lee en el enlace al Anexo H la cuenta que el dato publicado declara **el día que
+  entra**, sin que nadie se haya acordado de actualizarla.
+- *P5 (auditor que quiere probar que su copia es la buena):* dado el auditor, esa persona puede
+  tomar la cifra de la portada, pedir `api/gates.json` por red y encontrar que coinciden, y además
+  puede leer en el generador **de dónde sale**, en vez de confiar en que alguien la escribió bien.
+- *P8 (dueño de proyecto que aplica el método):* dado el dueño, esa persona no vuelve a perder un
+  despliegue del portal entero por una celda de texto.
+
+**Depende de:** nada. Toca `pkuschnirof/rpaforce`, no este árbol, así que se puede hacer en cualquier
+momento; conviene hacerlo junto con `PND-146`, que es el mismo defecto en el tercer consumidor.
+
+---
+
 # Resumen del estado
 
 *Contado por máquina y no a mano: `tests/pending_resumen.test.mjs` cuenta las entradas del propio
@@ -12330,13 +12420,13 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-API | 26 | 7 | 19 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
 | G-IDIOMA | 19 | 14 | 5 | 3 |
-| G-PUBLICACION | 8 | 1 | 7 | 1 |
+| G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
 | G-METODO | 76 | 26 | 50 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **146** | **51** | **95** | **17** |
+| **total** | **147** | **52** | **95** | **17** |
 
-Las entradas van de `PND-001` a `PND-146`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
+Las entradas van de `PND-001` a `PND-147`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
 PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
 protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,
@@ -12765,3 +12855,15 @@ llevaban meses escritas** y que ninguna compuerta podía ver, porque una compuer
 la prosa y éstas aparecen al leer dos piezas del corpus una al lado de la otra. Las encontró una
 exigencia de afuera obligando a preguntar *¿dónde pide el método esto?*, que es una pregunta que el
 propio método no se hace.
+
+**Y `PND-147` la trajo el oficio, que es la fuente que más conviene registrar cuando aparece.** No
+la encontró una auditoría ni una relectura: la encontró **arreglar lo mismo por cuarta vez**. La
+celda de la portada del portal que enlaza el Anexo H dice la cuenta de reglas a mano, y se venció el
+2026-11-02, el 2026-11-29 y el 2026-11-30, cada vez tirando abajo el despliegue del portal entero.
+Lo incómodo no es la celda: es que `PND-100` cerró eso mismo declarando *«la cifra derivada del dato
+en las diez portadas»* y lo que quedó en el árbol es una guarda que la **verifica**, con el generador
+copiando el texto igual que antes. Un cierre que dice más de lo que el árbol hace es, en este
+registro, un defecto peor que el que cerró —porque los cerrados son la documentación de lo que se
+construyó— y por eso esta entrada nombra la diferencia en su título. Es la misma lección de `D-090`
+con la mitad que faltaba: ahí la salida fue **sacar** la cifra de la prosa; acá no se puede sacar,
+porque es el texto de un enlace que una persona lee, así que la salida es **derivarla**.
