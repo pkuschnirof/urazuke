@@ -1,9 +1,9 @@
 {
-  "what": "The sixty-two rules of Annex H as data: 31 of code quality (CQ-01 to CQ-31) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+  "what": "The sixty-three rules of Annex H as data: 32 of code quality (CQ-01 to CQ-32) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
   "counts": {
-    "code_quality": 31,
+    "code_quality": 32,
     "usability": 31,
-    "total": 62
+    "total": 63
   },
   "decisions": [
     "D-043",
@@ -24,12 +24,13 @@
     "D-101",
     "D-102",
     "D-105",
-    "D-109"
+    "D-109",
+    "D-110"
   ],
   "groups": [
     {
       "id": "code_quality",
-      "range": "CQ-01..CQ-31",
+      "range": "CQ-01..CQ-32",
       "switch": {
         "lives_in": "the project configuration",
         "read_by": "the gate",
@@ -2655,6 +2656,78 @@
           }
         }
       ]
+    },
+    {
+      "id": "CQ-32",
+      "since_schema": 2,
+      "since_version": "2026.10.22",
+      "group": "code_quality",
+      "family": "measured_figure",
+      "instrument": [
+        "manual_case"
+      ],
+      "initial_severity": "blocks",
+      "timing": {
+        "value": "pending_close",
+        "source": "rule"
+      },
+      "human_red": true,
+      "checker_declared_by": "owner",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          1,
+          3,
+          7,
+          9
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "4",
+        "row": "CQ-32"
+      },
+      "faces": [
+        {
+          "id": "CQ-32.1",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-32.1"
+          }
+        },
+        {
+          "id": "CQ-32.2",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-32.2"
+          }
+        },
+        {
+          "id": "CQ-32.3",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-32.3"
+          }
+        },
+        {
+          "id": "CQ-32.4",
+          "since_schema": 2,
+          "since_version": "2026.10.22",
+          "statement": {
+            "section": "4",
+            "row": "CQ-32.4"
+          }
+        }
+      ]
     }
   ],
   "faces": {
@@ -2740,6 +2813,19 @@
     "empty_register": "A project with no accepted risks declares the register empty. Zero accepted risks and a register nobody wrote read the same and are opposite things (CQ-19.1 and CQ-19.3).",
     "does_not_demand": "It does not demand that an accepted risk be mitigated: it demands that it be instrumented. That difference is exactly what makes it affordable for a small project.",
     "decision": "D-109",
+    "since_schema": 2,
+    "since_version": "2026.10.22"
+  },
+  "measured_figure": {
+    "what": "The pair a measured figure travels with (CQ-32, D-110). Any figure that depends on the state of the repository and that lives inside the repository is changed by the very act of saving it: it is born aged. The method already demanded the command that produces the number and the date it was measured, and that is not enough, because when somebody runs that command six weeks later and gets another number, \"it does not reproduce\" means two different things -- a measurement error, or the passing of time -- and that distinction is exactly the one that decides whether there is anything to fix. The date says WHEN it was measured and not OVER WHICH TREE, and the tree is the only thing that makes the figure reproducible.",
+    "pair": [
+      "command",
+      "commit"
+    ],
+    "pair_note": "The command that reproduces the figure and the commit it was measured at, both beside the figure. The date stays where the method already asks for it: it is useful and it is not sufficient.",
+    "does_not_replace": "The derived figure. Where the data declares the collection, the count is DERIVED and never written (D-077, D-090): this pair is for the figure nobody can derive -- one day of measurement, written by hand in prose. A reader who reads both rules has to be able to tell which one applies.",
+    "a_control_that_ages": "A check that watches a measured figure WARNS, saying that the tree has moved past that photograph, and never goes red for having aged. A gate that is born red switches itself off, and then it watches nothing. This is the reason of the rule and not an exception to it.",
+    "decision": "D-110",
     "since_schema": 2,
     "since_version": "2026.10.22"
   }

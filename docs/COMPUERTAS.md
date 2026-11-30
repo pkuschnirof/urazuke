@@ -9,7 +9,7 @@ canonical language of the profession. Translating for the comprehension of an en
 of the consumer tool, not of this document.
 
 Catalog version: **2026.10.22** - schema **2**
-- content fingerprint `90384415adced71b...` - published at `docs/html/api/gates.json`.
+- content fingerprint `ab4d4564a6be7154...` - published at `docs/html/api/gates.json`.
 
 ## What this is, and why it lives here
 
@@ -63,7 +63,7 @@ The ledger: gates/catalog.json#changelog records, for each catalog_version, the 
 - **2026.10.19** (2026-11-28, D-096) -- `fee1b5793ccb7af3...`
 - **2026.10.20** (2026-11-28, D-097) -- `7fe36295cc3a0864...`
 - **2026.10.21** (2026-11-30, D-098, D-099, D-100, D-101, D-102, D-103, D-105, D-078) -- `3def826224358b07...`
-- **2026.10.22** (2026-11-30, D-109) -- `90384415adced71b...`
+- **2026.10.22** (2026-11-30, D-109, D-110) -- `ab4d4564a6be7154...`
 
 ## Pinning: what a tool that freezes the method owes
 
@@ -760,13 +760,13 @@ called steps) and only then enters the Construction Loop at step 5.
 
 - Cada pendiente de deuda esta emparejado con el modulo que el pedido toca?
 
-## Annex H: 62 rules
+## Annex H: 63 rules
 
 The statement of every rule lives **only** in Annex H: it is extracted from there on every build,
 never transcribed. The published statement comes from [the English version](en/ANEXO_HEURISTICAS.md); the
 [Spanish one](ANEXO_HEURISTICAS.md) is the source of truth of the method, and the build demands that both carry
 the same rules with the same severities. What this data adds is the mechanical part: the group, the
-instrument, the initial severity, when it is looked at and the step where it hooks. There are 31 of
+instrument, the initial severity, when it is looked at and the step where it hooks. There are 32 of
 code quality and 31 of usability.
 
 The two switches (`code_quality` and `usability`) are turned on and off separately,
@@ -774,7 +774,7 @@ they live in the project configuration and the gate reads them: never inside the
 Switching a rule off is valid only as a recorded decision with reason, authorized_by, review_date.
 Switched off without a record: red: switching a rule off without a written reason is a failure of the gate, not the absence of a rule. A switched-off group is never read as fulfilled.
 
-### Code quality (CQ-01..CQ-31)
+### Code quality (CQ-01..CQ-32)
 
 Result per rule in `docs/CODE_QUALITY.md`.
 
@@ -811,6 +811,7 @@ Result per rule in `docs/CODE_QUALITY.md`.
 | CQ-29 | specification | Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist. | manual case | at the close of the pending item | WARNS (human red) | 5 |
 | CQ-30 | correspondence | What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read. | manual case | at the close of the pending item | WARNS (human red) | 4, 8, 9, 15, 17, 19 |
 | CQ-31 | accepted_risk | For every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. The register of accepted risks is data -- each risk with its mechanism and with where that is looked at -- and not a paragraph in the decision record; and the notice may be as cheap as a line in a log somebody reads. It does not ask for the risk to be mitigated: it asks for it to be instrumented. | automatic gate + manual case | on every push and at block close | BLOCKS | 3, 6, 16, 21, 22 |
+| CQ-32 | measured_figure | Every figure that depends on the state of the repository is written with two things beside it: the command that reproduces it and **the commit it was measured at**. The date says when it was measured and not over which tree, and the tree is the only thing that makes the figure reproducible: without the commit, "it does not reproduce" means both a measurement error and the passing of time, which are exactly the two things that have to be told apart in order to know whether there is anything to fix. It does not replace the derived figure: where the data declares the collection, the count is derived and never written. | manual case | at the close of the pending item | BLOCKS (human red) | 1, 3, 7, 9 |
 
 ### Usability (UX-01..UX-31)
 
@@ -854,12 +855,12 @@ The rules marked with `*` in the step column are not anchored by the annex expli
 derived from their instrument (the manual case runs at step 10, the automatic gate runs at step 9)
 and is declared as derived, not as a decision of the method.
 
-A **human red** is carried by ten of the sixty-two rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30 -- and those are tested by no tool
+A **human red** is carried by eleven of the sixty-three rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30, CQ-32 -- and those are tested by no tool
 at all: they are verified at the close of the pending item, with the manual case in front, and
-never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and six warn (UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30):
+never on a commit. Five of them block (CQ-12, CQ-14, UX-22, UX-27, CQ-32) and six warn (UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30):
 a human red says who verifies a rule, not how hard it hits.
 
-### The seventy-three faces, and how a single one is switched off
+### The seventy-seven faces, and how a single one is switched off
 
 A face is a cut of the statement of one rule with an identifier of its own (CQ-19.1). Faces exist for a mechanical reason and not a drafting one: without an identifier a single one cannot be switched off, and a rule that can only be switched off whole pushes towards switching off too much. Their statement lives only in Annex H, like the statement of a rule, and the build extracts it (D-044).
 
@@ -938,12 +939,16 @@ A face is a cut of the statement of one rule with an identifier of its own (CQ-1
 | CQ-31.3 | An acceptance with no instrument does not close the decision | The decision of step 6 stays open until the risk has its notice declared. It does not ask for the risk to be mitigated -- that is another rule and it costs something else: it asks that the day it happens there be somebody who finds out. | CQ-31 |
 | CQ-31.4 | The notice may be cheap and has to be concrete | A line in a log somebody reads is enough; "we will see it" is not a notice. Demanding a monitor where the project does not need one pushes towards not writing the risk down, and then both things are lost: the notice and the register. | CQ-31 |
 | CQ-31.5 | An empty register declares itself empty, and declared is not in force | Zero accepted risks and a register nobody wrote read the same and are opposite things: it is CQ-19.1 and CQ-19.3 applied here. And a notice that was declared and never built is reported as declared and never as in force: steps 16, 21 and 22 build it, and step 3 when the accepted risk is one of sizing. | CQ-31 |
+| CQ-32.1 | The command + commit pair | Every figure that depends on the state of the repository carries beside it the command that reproduces it and the commit it was measured at. It is not carelessness on the part of whoever measured: it is a property -- the act of saving it changes it -- so it is born aged, and the only thing that saves it is saying over which tree it was measured. | CQ-32 |
+| CQ-32.2 | "It does not reproduce" has to mean one single thing | With the commit beside it, whoever reproduces knows, without asking anybody, whether the different number is a measurement error or the passing of time. Without it both readings are equally reasonable, and a reproduction that decides nothing is not a verification. | CQ-32 |
+| CQ-32.3 | Where it can be derived, it is not written | A figure next to a collection the data declares is **derived** and does not carry this pair: the rule of the derived figure already demands that. This pair is for the figure nobody can derive -- one day of measurement, written by hand in prose -- and a reader who reads both rules has to be able to tell which one applies. | CQ-32 |
+| CQ-32.4 | A control that goes red for the passing of time switches itself off | The check that watches a measured figure **warns** -- it says the tree has moved past that photograph -- and never goes red for having aged. A gate that is born red switches itself off, and then it watches nothing: that is the reason of the rule and not an exception to it. | CQ-32 |
 
 Switching one off: The record of project_config.switch_off_record, with the id of a face written in its `rule` field. A record whose id resolves neither to a rule nor to a face is a dangling switch-off: red, by the same criterion as a rule switched off without a record.
 A rule with any face switched off is never reported as fulfilled. The report says "three of four faces, one switched off with its reason" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.
 On the scoreboard: For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.
 
-Seventeen of the sixty-two rules have faces (CQ-18: five, CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five, CQ-31: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.
+Eighteen of the sixty-three rules have faces (CQ-18: five, CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five, CQ-31: five, CQ-32: four). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What used to be written here was the one exception no data carried: CQ-18 stated five checks with no identifier of their own, so a single one of them could not be switched off and a project that needed one off had to switch off basic accessibility whole. It got its five ids on 2026-11-30 (register PND-082), in the shape added_after_publication describes: new entries with their own since_version, the statement of the rule not edited and its severity not moved. There is no exception left to write here: ask the data.
 
 ### The five anchors and the two prior inputs
 
@@ -1040,5 +1045,5 @@ Order in the step 12 report: binary verdict -> the two figures -> what is switch
 ## The decisions that govern this
 
 D-050 (the method owns the definition of the gates), D-051 (the data layer and this document are
-published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105, D-109. They are in the
+published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105, D-109, D-110. They are in the
 [decision register](DECISIONES.md), written in Spanish, which is the language of the method.

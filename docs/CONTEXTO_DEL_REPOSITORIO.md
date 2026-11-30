@@ -1591,3 +1591,41 @@ máquina contesta por cada riesgo si tiene su aviso. Eso es lo que permite que l
 una compuerta y no con un rojo humano, y la distinción no la elegí yo: la primera versión declaraba
 las dos cosas a la vez y el validador la rechazó con su razón escrita —*un rojo humano se verifica
 al cierre, no por commit*—. Quedó mejor de lo que estaba.
+
+## La cifra que nace envejecida: `CQ-32`
+
+`D-110` (`PND-074`), del experimento, y con evidencia de los dos lados en la misma hora. No es un
+error de medición: es una **propiedad** de cualquier cifra que dependa del estado del repositorio y
+que viva dentro del repositorio. **El acto de guardarla la cambia.** El método ya exigía el comando
+que produce el número y la **fecha**, y eso no alcanza: la fecha dice cuándo se midió y no sobre qué
+árbol, y cuando alguien corre el comando seis semanas después y le da otro número, *«no reproduce»*
+significa a la vez un error de medición y el paso del tiempo, que son exactamente las dos cosas que
+hay que distinguir para saber si hay algo que arreglar.
+
+La medición vino de los dos lados sin que ninguno supiera del otro. De las veinte cifras escritas a
+mano en el documento de pronóstico del brazo autónomo, las **72 líneas de producto** reprodujeron
+exacto y los **36 commits no: eran 37**, y el motivo que trajo es mejor que el error —*«el 36 era
+cierto cuando se midió y envejeció al commitearse: el commit que trajo el documento es el 37»*—. Una
+hora antes, el conductor estaba construyendo la compuerta que verifica que ninguna cifra de su paper
+contradiga su archivo y la puso a contar en vivo las líneas del brazo: **habría dado rojo en el
+commit siguiente**. Lo arregló guardando la cifra con el commit en que se midió y haciendo que la
+compuerta **avise** en vez de ponerse en rojo cuando el árbol ya pasó de esa foto. Y la tercera
+evidencia es la que no necesita argumento: el prompt que trajo el lote decía «catorce hallazgos» y
+al recontarlos con un programa eran **quince**. Una regla cuya ausencia se cobra en el documento que
+la viene a proponer no hay que defenderla.
+
+**Entró el mínimo y no el mejor, por decisión del dueño y por una razón que ya estaba escrita.** El
+pendiente proponía dos niveles: el par comando + commit como obligatorio, y —mejor— la cifra
+viviendo en un archivo aparte que un verificador pudiera contrastar, para que dijera *«esta cifra es
+la foto del commit X y el árbol está en Y, rehacela»* en vez de ponerse en rojo por envejecer. Entró
+sólo el primero, porque el segundo necesita un verificador que no existe y **una compuerta que nace
+en rojo se apaga sola**. Eso no quedó como una nota al pie: quedó como la cuarta cara de la regla,
+que es el único lugar donde una exigencia se puede apagar de a una y por eso hay que enunciarla.
+
+**Y bloquea con rojo humano, que es lo contrario de la regla que entró un lote antes.** `CQ-31`
+bloquea con compuerta porque el registro de riesgos aceptados es un dato y una máquina puede
+recorrerlo. Acá no hay dato: hay prosa, y ninguna comprobación puede recorrer la prosa de un
+proyecto buscando cifras —para encontrarlas hay que entender qué es una cifra que depende del
+repositorio—. Así que se verifica al cierre del pendiente, con el caso manual delante, y es la
+tercera regla de la Parte A en esa condición: la oración del anexo que decía «las dos únicas» pasó a
+nombrar tres, en los ocho idiomas.

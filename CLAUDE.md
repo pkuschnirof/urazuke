@@ -142,7 +142,7 @@ Anexo H o la cadena**; acá queda sólo la obligación. Las decisiones completas
   peldaño que lo ancla, en los ocho idiomas; una ruta que el dato declara, el contrato de su peldaño
   la nombra; una regla con cualquier cara apagada **no se informa como cumplida**.
 - **Las reglas nuevas (D-070 UX-28, D-078, D-087, D-089, D-095, D-096 UX-29, D-097 CQ-26 y UX-30,
-  D-099 UX-31, D-101 CQ-27, D-102 CQ-28 y CQ-29, D-105 CQ-30, D-109 CQ-31).** Entran como reglas
+  D-099 UX-31, D-101 CQ-27, D-102 CQ-28 y CQ-29, D-105 CQ-30, D-109 CQ-31, D-110 CQ-32).** Entran como reglas
   **nuevas** con su procedencia y sus caras, y lo que una máquina mira es **la declaración**: la
   verdad de la declaración la decide una persona leyendo. Eso va escrito en el anexo y en el
   contrato, en los ocho idiomas, en vez de simulado. La excepción escrita a D-044 (una regla adentro

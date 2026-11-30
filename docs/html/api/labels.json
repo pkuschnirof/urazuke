@@ -22,22 +22,22 @@
       "license",
       "content_hash"
     ],
-    "value": "e175429fee8e544019d84136001166ae7caefc4e7e527ef99c5c68f10ccfc935",
+    "value": "364278b1cac88d031744b8fc3fbcbce2b4a69179fda77f3acb112a429b79b928",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "6b730ee",
+  "git_commit": "560eef5",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T22:33:15.270Z",
+  "generated_at": "2026-11-30T22:43:26.453Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "counts": {
     "languages": 8,
-    "ids_per_language": 240,
+    "ids_per_language": 249,
     "steps": 24,
     "stations": 8,
-    "rules": 62,
-    "faces": 73,
-    "strings": 1920
+    "rules": 63,
+    "faces": 77,
+    "strings": 1992
   },
   "keyed_by": "labels.<language>.<kind>.<id>, where <language> is one of the entries of `languages.published`, <kind> is one of steps, stations, rules, faces or face_titles, and <id> is the opaque identifier the gate catalogue declares for that node. The ids are the key, not the order: they are append-only and never renamed.",
   "scope": {
@@ -194,7 +194,8 @@
         "CQ-28": "Toda afirmación sobre lo que el sistema tiene que cumplir es una fila de la tabla de la especificación, y no sólo las funcionalidades: la volumetría que soporta, el tiempo de respuesta pretendido, las condiciones de diseño generales, las de los casos particulares, las de los casos borde y las piezas que hay que construir. Cada fila declara su categoría, la prueba que la cubre, cómo se la vio fallar y qué peldaño completa cada celda; y el documento de la especificación se escribe desde esa tabla y no al lado de ella. Una afirmación que vive en la prosa no se puede contar ni contrastar.",
         "CQ-29": "Que la tabla tenga TODA afirmación de cumplimiento del sistema lo juzga una persona, y el agente le deja el trabajo hecho: antes de que el bloque cierre recorre lo que el proyecto declaró y dice, afirmación por afirmación, cuál llegó a la tabla y cuál quedó en prosa. Una afirmación que quedó en prosa se informa como afirmación sin fila y nunca como afirmación que no existe.",
         "CQ-30": "Lo que el agente construye se corresponde con lo que declaró el documento que lo contrató, y el desvío se gobierna en vez de prohibirse: cada apartamiento se escribe donde vive ese documento —qué declaraba, qué se construyó en su lugar, por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir— y la aprobación del dueño va antes de construirlo. Un desvío que nadie escribió deja al documento declarando algo que ya no es cierto, y ese documento es el que leen los peldaños que vienen después.",
-        "CQ-31": "Por cada riesgo que el dueño acepta, el proyecto declara el mecanismo que avisa el día que el caso ocurre, y una aceptación sin ese mecanismo no cierra la decisión: el dueño eligió pagar un precio, no eligió ser el último en enterarse. El registro de riesgos aceptados es un dato —cada riesgo con su mecanismo y con dónde se mira—, y no un párrafo en el registro de decisiones; y el aviso puede ser tan barato como una línea en un registro que alguien lee. No pide mitigar el riesgo: pide instrumentarlo."
+        "CQ-31": "Por cada riesgo que el dueño acepta, el proyecto declara el mecanismo que avisa el día que el caso ocurre, y una aceptación sin ese mecanismo no cierra la decisión: el dueño eligió pagar un precio, no eligió ser el último en enterarse. El registro de riesgos aceptados es un dato —cada riesgo con su mecanismo y con dónde se mira—, y no un párrafo en el registro de decisiones; y el aviso puede ser tan barato como una línea en un registro que alguien lee. No pide mitigar el riesgo: pide instrumentarlo.",
+        "CQ-32": "Toda cifra que dependa del estado del repositorio se escribe con dos cosas al lado: el comando que la reproduce y **el commit en que se midió**. La fecha dice cuándo se midió y no sobre qué árbol, y el árbol es lo único que vuelve reproducible la cifra: sin el commit, «no reproduce» significa a la vez un error de medición y el paso del tiempo, que son justo las dos cosas que hay que distinguir para saber si hay algo que arreglar. No reemplaza a la cifra derivada: donde el dato declara la colección, la cuenta se deriva y no se escribe."
       },
       "faces": {
         "CQ-18.1": "El contraste entre un texto y su fondo se mide y se informa medido, pantalla por pantalla, y no se da por bueno a ojo. Es la comprobación que una máquina hace mejor que una persona —un color que al autor le parece legible deja afuera a quien no ve como él— y es la que un proyecto con una paleta heredada necesita poder apagar sola, porque una paleta se cambia en un lote propio y no apagando la accesibilidad entera.",
@@ -269,7 +270,11 @@
         "CQ-31.2": "Cada riesgo aceptado declara el mecanismo que avisa el día que el caso ocurre y el lugar donde ese mecanismo se mira. Es el campo que faltaba: el registro de apagado de una regla pide cuatro —la regla, el motivo, quién autoriza y la fecha de revisión— y ninguno de los cuatro contesta cómo se entera alguien.",
         "CQ-31.3": "La decisión del peldaño 6 queda abierta hasta que el riesgo tenga su aviso declarado. No se pide mitigar el riesgo —eso es otra regla y cuesta otra cosa—: se pide que el día que ocurra haya alguien que se entere.",
         "CQ-31.4": "Una línea en un registro que alguien lee alcanza; «lo vamos a ver» no es un aviso. Exigir un monitor donde el proyecto no lo necesita empuja a no escribir el riesgo, y entonces se pierden las dos cosas: el aviso y el registro.",
-        "CQ-31.5": "Cero riesgos aceptados y un registro que nadie escribió se leen igual y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas acá. Y un aviso declarado y nunca construido se informa como declarado y nunca como vigente: lo construyen los peldaños 16, 21 y 22, y el 3 cuando el riesgo aceptado es de dimensionamiento."
+        "CQ-31.5": "Cero riesgos aceptados y un registro que nadie escribió se leen igual y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas acá. Y un aviso declarado y nunca construido se informa como declarado y nunca como vigente: lo construyen los peldaños 16, 21 y 22, y el 3 cuando el riesgo aceptado es de dimensionamiento.",
+        "CQ-32.1": "Toda cifra que dependa del estado del repositorio lleva al lado el comando que la reproduce y el commit en que se midió. No es un descuido de quien mide: es una propiedad —el acto de guardarla la cambia—, así que nace envejecida, y lo único que la salva es decir sobre qué árbol se midió.",
+        "CQ-32.2": "Con el commit al lado, quien reproduce sabe, sin preguntarle a nadie, si el número distinto es un error de medición o el paso del tiempo. Sin él las dos lecturas son igual de razonables, y una reproducción que no decide nada no es una verificación.",
+        "CQ-32.3": "Una cifra pegada a una colección que el dato declara se **deriva** y no lleva este par: eso ya lo exige la regla de la cifra derivada. Este par es para la cifra que nadie puede derivar —una medición de un día, escrita a mano en prosa—, y un lector que lea las dos reglas tiene que poder saber cuál le toca.",
+        "CQ-32.4": "La comprobación que vigila una cifra medida **avisa** —dice que el árbol ya pasó de esa foto— y no se pone en rojo por envejecer. Una compuerta que nace en rojo se apaga sola, y entonces no vigila nada: es la razón de la regla y no una excepción a ella."
       },
       "face_titles": {
         "CQ-18.1": "El contraste",
@@ -344,7 +349,11 @@
         "CQ-31.2": "Con qué nos enteramos, y dónde se mira",
         "CQ-31.3": "Una aceptación sin instrumentar no cierra la decisión",
         "CQ-31.4": "El aviso puede ser barato y tiene que ser concreto",
-        "CQ-31.5": "El registro vacío se declara vacío, y lo declarado no es lo vigente"
+        "CQ-31.5": "El registro vacío se declara vacío, y lo declarado no es lo vigente",
+        "CQ-32.1": "El par comando + commit",
+        "CQ-32.2": "«No reproduce» tiene que significar una sola cosa",
+        "CQ-32.3": "Donde se puede derivar, no se escribe",
+        "CQ-32.4": "Un control que se pone en rojo por el paso del tiempo se apaga solo"
       }
     },
     "en": {
@@ -446,7 +455,8 @@
         "CQ-28": "Every affirmation about what the system has to MEET is a row of the specification table, and not only the functionalities: the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases, the ones of the edge cases and the pieces to be built. Every row declares its category, the test that covers it, how it was seen failing and which step fills each cell; and the specification document is written FROM that table and not beside it. An affirmation that lives in prose can be neither counted nor contrasted.",
         "CQ-29": "Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist.",
         "CQ-30": "What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read.",
-        "CQ-31": "For every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. The register of accepted risks is data -- each risk with its mechanism and with where that is looked at -- and not a paragraph in the decision record; and the notice may be as cheap as a line in a log somebody reads. It does not ask for the risk to be mitigated: it asks for it to be instrumented."
+        "CQ-31": "For every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision: the owner chose to pay a price, not to be the last to know. The register of accepted risks is data -- each risk with its mechanism and with where that is looked at -- and not a paragraph in the decision record; and the notice may be as cheap as a line in a log somebody reads. It does not ask for the risk to be mitigated: it asks for it to be instrumented.",
+        "CQ-32": "Every figure that depends on the state of the repository is written with two things beside it: the command that reproduces it and **the commit it was measured at**. The date says when it was measured and not over which tree, and the tree is the only thing that makes the figure reproducible: without the commit, \"it does not reproduce\" means both a measurement error and the passing of time, which are exactly the two things that have to be told apart in order to know whether there is anything to fix. It does not replace the derived figure: where the data declares the collection, the count is derived and never written."
       },
       "faces": {
         "CQ-18.1": "The contrast between a text and its background is measured and reported as measured, screen by screen, and is not taken as good by eye. It is the check a machine does better than a person -- a colour the author finds legible leaves out whoever does not see as he does -- and it is the one a project with an inherited palette needs to be able to switch off on its own, because a palette is changed in a lot of its own and not by switching off accessibility whole.",
@@ -521,7 +531,11 @@
         "CQ-31.2": "Every accepted risk declares the mechanism that gives warning the day the case happens and the place where that mechanism is looked at. It is the field that was missing: the switch-off record of a rule asks for four -- the rule, the reason, who authorises it and the review date -- and not one of the four answers how anybody finds out.",
         "CQ-31.3": "The decision of step 6 stays open until the risk has its notice declared. It does not ask for the risk to be mitigated -- that is another rule and it costs something else: it asks that the day it happens there be somebody who finds out.",
         "CQ-31.4": "A line in a log somebody reads is enough; \"we will see it\" is not a notice. Demanding a monitor where the project does not need one pushes towards not writing the risk down, and then both things are lost: the notice and the register.",
-        "CQ-31.5": "Zero accepted risks and a register nobody wrote read the same and are opposite things: it is CQ-19.1 and CQ-19.3 applied here. And a notice that was declared and never built is reported as declared and never as in force: steps 16, 21 and 22 build it, and step 3 when the accepted risk is one of sizing."
+        "CQ-31.5": "Zero accepted risks and a register nobody wrote read the same and are opposite things: it is CQ-19.1 and CQ-19.3 applied here. And a notice that was declared and never built is reported as declared and never as in force: steps 16, 21 and 22 build it, and step 3 when the accepted risk is one of sizing.",
+        "CQ-32.1": "Every figure that depends on the state of the repository carries beside it the command that reproduces it and the commit it was measured at. It is not carelessness on the part of whoever measured: it is a property -- the act of saving it changes it -- so it is born aged, and the only thing that saves it is saying over which tree it was measured.",
+        "CQ-32.2": "With the commit beside it, whoever reproduces knows, without asking anybody, whether the different number is a measurement error or the passing of time. Without it both readings are equally reasonable, and a reproduction that decides nothing is not a verification.",
+        "CQ-32.3": "A figure next to a collection the data declares is **derived** and does not carry this pair: the rule of the derived figure already demands that. This pair is for the figure nobody can derive -- one day of measurement, written by hand in prose -- and a reader who reads both rules has to be able to tell which one applies.",
+        "CQ-32.4": "The check that watches a measured figure **warns** -- it says the tree has moved past that photograph -- and never goes red for having aged. A gate that is born red switches itself off, and then it watches nothing: that is the reason of the rule and not an exception to it."
       },
       "face_titles": {
         "CQ-18.1": "The contrast",
@@ -596,7 +610,11 @@
         "CQ-31.2": "What tells us, and where it is looked at",
         "CQ-31.3": "An acceptance with no instrument does not close the decision",
         "CQ-31.4": "The notice may be cheap and has to be concrete",
-        "CQ-31.5": "An empty register declares itself empty, and declared is not in force"
+        "CQ-31.5": "An empty register declares itself empty, and declared is not in force",
+        "CQ-32.1": "The command + commit pair",
+        "CQ-32.2": "\"It does not reproduce\" has to mean one single thing",
+        "CQ-32.3": "Where it can be derived, it is not written",
+        "CQ-32.4": "A control that goes red for the passing of time switches itself off"
       }
     },
     "pt": {
@@ -698,7 +716,8 @@
         "CQ-28": "Toda afirmação sobre o que o sistema tem de cumprir é uma linha da tabela da especificação, e não só as funcionalidades: a volumetria que suporta, o tempo de resposta pretendido, as condições de desenho gerais, as dos casos particulares, as dos casos de borda e as peças que há que construir. Cada linha declara a sua categoria, a prova que a cobre, como se a viu falhar e que passo completa cada célula; e o documento da especificação escreve-se a partir dessa tabela e não ao lado dela. Uma afirmação que vive na prosa não se pode contar nem contrastar.",
         "CQ-29": "Que a tabela tenha TODA afirmação de cumprimento do sistema é julgado por uma pessoa, e o agente deixa-lhe o trabalho feito: antes de o bloco fechar percorre o que o projeto declarou e diz, afirmação por afirmação, qual chegou à tabela e qual ficou na prosa. Uma afirmação que ficou na prosa informa-se como afirmação sem linha, e nunca como afirmação que não existe.",
         "CQ-30": "O que o agente constrói corresponde ao que declarou o documento que o contratou, e o desvio governa-se em vez de proibir-se: cada afastamento escreve-se onde vive esse documento — o que declarava, o que se construiu no seu lugar, por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir — e a aprovação do dono vai antes de o construir. Um desvio que ninguém escreveu deixa o documento a declarar algo que já não é verdade, e esse documento é o que leem os degraus que vêm depois.",
-        "CQ-31": "Por cada risco que o dono aceita, o projeto declara o mecanismo que avisa no dia em que o caso ocorre, e uma aceitação sem esse mecanismo não fecha a decisão: o dono escolheu pagar um preço, não escolheu ser o último a saber. O registro de riscos aceitos é um dado —cada risco com o seu mecanismo e com onde se olha—, e não um parágrafo no registro de decisões; e o aviso pode ser tão barato como uma linha num registro que alguém lê. Não pede mitigar o risco: pede instrumentá-lo."
+        "CQ-31": "Por cada risco que o dono aceita, o projeto declara o mecanismo que avisa no dia em que o caso ocorre, e uma aceitação sem esse mecanismo não fecha a decisão: o dono escolheu pagar um preço, não escolheu ser o último a saber. O registro de riscos aceitos é um dado —cada risco com o seu mecanismo e com onde se olha—, e não um parágrafo no registro de decisões; e o aviso pode ser tão barato como uma linha num registro que alguém lê. Não pede mitigar o risco: pede instrumentá-lo.",
+        "CQ-32": "Toda cifra que depende do estado do repositório escreve-se com duas coisas ao lado: o comando que a reproduz e **o commit em que foi medida**. A data diz quando foi medida e não sobre que árvore, e a árvore é a única coisa que torna reproduzível a cifra: sem o commit, «não reproduz» significa ao mesmo tempo um erro de medição e a passagem do tempo, que são justamente as duas coisas que há que distinguir para saber se há algo a arranjar. Não substitui a cifra derivada: onde o dado declara a coleção, a conta deriva-se e não se escreve."
       },
       "faces": {
         "CQ-18.1": "O contraste entre um texto e o seu fundo mede-se e reporta-se medido, tela por tela, e não se dá por bom a olho. É a comprovação que uma máquina faz melhor do que uma pessoa —uma cor que ao autor parece legível deixa fora quem não vê como ele— e é a que um projeto com uma paleta herdada precisa de poder apagar sozinha, porque uma paleta troca-se num lote próprio e não apagando a acessibilidade inteira.",
@@ -773,7 +792,11 @@
         "CQ-31.2": "Cada risco aceito declara o mecanismo que avisa no dia em que o caso ocorre e o lugar onde esse mecanismo se olha. É o campo que faltava: o registro de desligamento de uma regra pede quatro —a regra, o motivo, quem autoriza e a data de revisão— e nenhum dos quatro responde como alguém fica sabendo.",
         "CQ-31.3": "A decisão do degrau 6 fica aberta até que o risco tenha o seu aviso declarado. Não se pede mitigar o risco —isso é outra regra e custa outra coisa—: pede-se que no dia em que ocorra haja alguém que fique sabendo.",
         "CQ-31.4": "Uma linha num registro que alguém lê basta; «a gente vai ver» não é um aviso. Exigir um monitor onde o projeto não precisa dele empurra a não escrever o risco, e então perdem-se as duas coisas: o aviso e o registro.",
-        "CQ-31.5": "Zero riscos aceitos e um registro que ninguém escreveu leem-se igual e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas aqui. E um aviso declarado e nunca construído informa-se como declarado e nunca como vigente: constroem-no os degraus 16, 21 e 22, e o 3 quando o risco aceito é de dimensionamento."
+        "CQ-31.5": "Zero riscos aceitos e um registro que ninguém escreveu leem-se igual e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas aqui. E um aviso declarado e nunca construído informa-se como declarado e nunca como vigente: constroem-no os degraus 16, 21 e 22, e o 3 quando o risco aceito é de dimensionamento.",
+        "CQ-32.1": "Toda cifra que depende do estado do repositório leva ao lado o comando que a reproduz e o commit em que foi medida. Não é um descuido de quem mede: é uma propriedade —o ato de guardá-la altera-a—, portanto nasce envelhecida, e a única coisa que a salva é dizer sobre que árvore foi medida.",
+        "CQ-32.2": "Com o commit ao lado, quem reproduz sabe, sem perguntar a ninguém, se o número diferente é um erro de medição ou a passagem do tempo. Sem ele as duas leituras são igualmente razoáveis, e uma reprodução que não decide nada não é uma verificação.",
+        "CQ-32.3": "Uma cifra junto a uma coleção que o dado declara **deriva-se** e não leva este par: isso já o exige a regra da cifra derivada. Este par é para a cifra que ninguém pode derivar —uma medição de um dia, escrita à mão em prosa— e um leitor que leia as duas regras tem que poder saber qual lhe toca.",
+        "CQ-32.4": "A comprovação que vigia uma cifra medida **avisa** —diz que a árvore já passou dessa foto— e não fica vermelha por envelhecer. Uma comporta que nasce vermelha desliga-se sozinha, e então não vigia nada: é a razão da regra e não uma exceção a ela."
       },
       "face_titles": {
         "CQ-18.1": "O contraste",
@@ -848,7 +871,11 @@
         "CQ-31.2": "Com o que ficamos sabendo, e onde se olha",
         "CQ-31.3": "Uma aceitação sem instrumentar não fecha a decisão",
         "CQ-31.4": "O aviso pode ser barato e tem que ser concreto",
-        "CQ-31.5": "O registro vazio declara-se vazio, e o declarado não é o vigente"
+        "CQ-31.5": "O registro vazio declara-se vazio, e o declarado não é o vigente",
+        "CQ-32.1": "O par comando + commit",
+        "CQ-32.2": "«Não reproduz» tem que significar uma só coisa",
+        "CQ-32.3": "Onde se pode derivar, não se escreve",
+        "CQ-32.4": "Um controle que fica vermelho pela passagem do tempo desliga-se sozinho"
       }
     },
     "fr": {
@@ -950,7 +977,8 @@
         "CQ-28": "Toute affirmation sur ce que le système doit respecter est une ligne du tableau de la spécification, et pas seulement les fonctionnalités : la volumétrie qu'il supporte, le temps de réponse visé, les conditions de conception générales, celles des cas particuliers, celles des cas limites et les pièces à construire. Chaque ligne déclare sa catégorie, le test qui la couvre, comment on l'a vue échouer et quelle étape remplit chaque cellule ; et le document de la spécification s'écrit À PARTIR de ce tableau et non à côté de lui. Une affirmation qui vit dans la prose ne peut être ni comptée ni contrastée.",
         "CQ-29": "Que le tableau porte TOUTE affirmation de conformité du système, c'est une personne qui en juge, et l'agent lui laisse le travail fait : avant la fermeture du bloc il parcourt ce que le projet a déclaré et dit, affirmation par affirmation, laquelle est arrivée au tableau et laquelle est restée dans la prose. Une affirmation restée dans la prose est signalée comme affirmation sans ligne, et jamais comme affirmation qui n'existe pas.",
         "CQ-30": "Ce que l'agent construit correspond à ce qu'a déclaré le document qui l'a contracté, et l'écart se gouverne au lieu de s'interdire : chaque écart s'écrit là où vit ce document — ce qu'il déclarait, ce qui a été construit à sa place, pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli — et l'approbation du propriétaire vient avant de le construire. Un écart que personne n'a écrit laisse le document en train de déclarer quelque chose qui n'est plus vrai, et ce document est celui que lisent les échelons qui viennent après.",
-        "CQ-31": "Pour chaque risque que le propriétaire accepte, le projet déclare le mécanisme qui avertit le jour où le cas se produit, et une acceptation sans ce mécanisme ne clôt pas la décision : le propriétaire a choisi de payer un prix, il n'a pas choisi d'être le dernier au courant. Le registre des risques acceptés est une donnée — chaque risque avec son mécanisme et avec l'endroit où on le regarde — et non un paragraphe dans le registre des décisions ; et l'avertissement peut être aussi bon marché qu'une ligne dans un journal que quelqu'un lit. Elle ne demande pas d'atténuer le risque : elle demande de l'instrumenter."
+        "CQ-31": "Pour chaque risque que le propriétaire accepte, le projet déclare le mécanisme qui avertit le jour où le cas se produit, et une acceptation sans ce mécanisme ne clôt pas la décision : le propriétaire a choisi de payer un prix, il n'a pas choisi d'être le dernier au courant. Le registre des risques acceptés est une donnée — chaque risque avec son mécanisme et avec l'endroit où on le regarde — et non un paragraphe dans le registre des décisions ; et l'avertissement peut être aussi bon marché qu'une ligne dans un journal que quelqu'un lit. Elle ne demande pas d'atténuer le risque : elle demande de l'instrumenter.",
+        "CQ-32": "Tout chiffre qui dépend de l'état du dépôt s'écrit avec deux choses à côté : la commande qui le reproduit et **le commit sur lequel il a été mesuré**. La date dit quand il a été mesuré et non sur quel arbre, et l'arbre est la seule chose qui rend le chiffre reproductible : sans le commit, « ça ne reproduit pas » signifie à la fois une erreur de mesure et le passage du temps, qui sont justement les deux choses qu'il faut distinguer pour savoir s'il y a quelque chose à corriger. Elle ne remplace pas le chiffre dérivé : là où la donnée déclare la collection, le compte se dérive et ne s'écrit pas."
       },
       "faces": {
         "CQ-18.1": "Le contraste entre un texte et son fond se mesure et se rapporte mesuré, écran par écran, et ne se tient pas pour bon à l'oeil. C'est la vérification qu'une machine fait mieux qu'une personne —une couleur qui paraît lisible à l'auteur laisse dehors celui qui ne voit pas comme lui— et c'est celle qu'un projet avec une palette héritée doit pouvoir éteindre seule, parce qu'une palette se change dans un lot à elle et non en éteignant l'accessibilité entière.",
@@ -1025,7 +1053,11 @@
         "CQ-31.2": "Chaque risque accepté déclare le mécanisme qui avertit le jour où le cas se produit et l'endroit où ce mécanisme est regardé. C'est le champ qui manquait : le registre d'extinction d'une règle en demande quatre — la règle, le motif, qui l'autorise et la date de révision — et aucun des quatre ne répond comment quelqu'un l'apprend.",
         "CQ-31.3": "La décision de l'échelon 6 reste ouverte jusqu'à ce que le risque ait son avertissement déclaré. On ne demande pas d'atténuer le risque — c'est une autre règle et ça coûte autre chose : on demande que le jour où il se produit, il y ait quelqu'un qui l'apprenne.",
         "CQ-31.4": "Une ligne dans un journal que quelqu'un lit suffit ; « on va bien le voir » n'est pas un avertissement. Exiger un moniteur là où le projet n'en a pas besoin pousse à ne pas écrire le risque, et alors on perd les deux choses : l'avertissement et le registre.",
-        "CQ-31.5": "Zéro risque accepté et un registre que personne n'a écrit se lisent pareil et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées ici. Et un avertissement déclaré et jamais construit se rapporte comme déclaré et jamais comme en vigueur : ce sont les échelons 16, 21 et 22 qui le construisent, et le 3 quand le risque accepté est de dimensionnement."
+        "CQ-31.5": "Zéro risque accepté et un registre que personne n'a écrit se lisent pareil et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées ici. Et un avertissement déclaré et jamais construit se rapporte comme déclaré et jamais comme en vigueur : ce sont les échelons 16, 21 et 22 qui le construisent, et le 3 quand le risque accepté est de dimensionnement.",
+        "CQ-32.1": "Tout chiffre qui dépend de l'état du dépôt porte à côté la commande qui le reproduit et le commit sur lequel il a été mesuré. Ce n'est pas une négligence de celui qui mesure : c'est une propriété — l'acte de l'enregistrer le change — donc il naît vieilli, et la seule chose qui le sauve, c'est de dire sur quel arbre il a été mesuré.",
+        "CQ-32.2": "Avec le commit à côté, celui qui reproduit sait, sans demander à personne, si le nombre différent est une erreur de mesure ou le passage du temps. Sans lui, les deux lectures sont aussi raisonnables l'une que l'autre, et une reproduction qui ne décide rien n'est pas une vérification.",
+        "CQ-32.3": "Un chiffre collé à une collection que la donnée déclare se **dérive** et ne porte pas cette paire : c'est déjà ce qu'exige la règle du chiffre dérivé. Cette paire est pour le chiffre que personne ne peut dériver — une mesure d'un jour, écrite à la main en prose — et un lecteur qui lit les deux règles doit pouvoir savoir laquelle le concerne.",
+        "CQ-32.4": "La vérification qui surveille un chiffre mesuré **avertit** — elle dit que l'arbre a déjà dépassé cette photo — et ne passe pas au rouge pour avoir vieilli. Une porte qui naît rouge s'éteint toute seule, et alors elle ne surveille rien : c'est la raison de la règle et non une exception à celle-ci."
       },
       "face_titles": {
         "CQ-18.1": "Le contraste",
@@ -1100,7 +1132,11 @@
         "CQ-31.2": "Avec quoi on l'apprend, et où on le regarde",
         "CQ-31.3": "Une acceptation sans instrument ne clôt pas la décision",
         "CQ-31.4": "L'avertissement peut être bon marché et doit être concret",
-        "CQ-31.5": "Le registre vide se déclare vide, et le déclaré n'est pas l'en vigueur"
+        "CQ-31.5": "Le registre vide se déclare vide, et le déclaré n'est pas l'en vigueur",
+        "CQ-32.1": "La paire commande + commit",
+        "CQ-32.2": "« Ça ne reproduit pas » doit signifier une seule chose",
+        "CQ-32.3": "Là où on peut dériver, on n'écrit pas",
+        "CQ-32.4": "Un contrôle qui passe au rouge avec le temps s'éteint tout seul"
       }
     },
     "de": {
@@ -1202,7 +1238,8 @@
         "CQ-28": "Jede Aussage darüber, was das System erfüllen muss, ist eine Zeile der Tabelle der Spezifikation, und nicht nur die Funktionalitäten: die Volumetrie, die es trägt, die beabsichtigte Antwortzeit, die allgemeinen Entwurfsbedingungen, die der besonderen Fälle, die der Randfälle und die Teile, die gebaut werden müssen. Jede Zeile erklärt ihre Kategorie, die Prüfung, die sie abdeckt, wie man sie scheitern gesehen hat und welche Stufe jede Zelle füllt; und das Dokument der Spezifikation wird AUS dieser Tabelle geschrieben und nicht neben ihr. Eine Aussage, die in der Prosa lebt, lässt sich weder zählen noch kontrastieren.",
         "CQ-29": "Ob die Tabelle JEDE Aussage über die Erfüllung des Systems trägt, beurteilt ein Mensch, und der Agent legt ihm die Arbeit fertig vor: bevor der Block schließt, geht er durch, was das Projekt erklärt hat, und sagt, Aussage für Aussage, welche in der Tabelle angekommen ist und welche in der Prosa geblieben ist. Eine Aussage, die in der Prosa geblieben ist, wird als Aussage ohne Zeile gemeldet und niemals als Aussage, die es nicht gibt.",
         "CQ-30": "Was der Agent baut, entspricht dem, was das Dokument erklärt hat, das es in Auftrag gab, und die Abweichung wird regiert statt verboten: jede Abweichung wird dort geschrieben, wo dieses Dokument lebt — was es erklärte, was stattdessen gebaut wurde, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann —, und die Zustimmung des Eigentümers kommt, bevor sie gebaut wird. Eine Abweichung, die niemand geschrieben hat, lässt das Dokument etwas erklären, was nicht mehr wahr ist, und dieses Dokument ist das, was die Stufen danach lesen.",
-        "CQ-31": "Für jedes Risiko, das der Eigentümer annimmt, erklärt das Projekt den Mechanismus, der an dem Tag warnt, an dem der Fall eintritt, und eine Annahme ohne diesen Mechanismus schließt die Entscheidung nicht ab: der Eigentümer hat gewählt, einen Preis zu zahlen, nicht, der Letzte zu sein, der davon erfährt. Das Register der angenommenen Risiken ist ein Datum — jedes Risiko mit seinem Mechanismus und mit dem Ort, an dem man hinsieht — und kein Absatz im Entscheidungsregister; und die Warnung darf so billig sein wie eine Zeile in einem Protokoll, das jemand liest. Sie verlangt nicht, das Risiko zu mindern: sie verlangt, es zu instrumentieren."
+        "CQ-31": "Für jedes Risiko, das der Eigentümer annimmt, erklärt das Projekt den Mechanismus, der an dem Tag warnt, an dem der Fall eintritt, und eine Annahme ohne diesen Mechanismus schließt die Entscheidung nicht ab: der Eigentümer hat gewählt, einen Preis zu zahlen, nicht, der Letzte zu sein, der davon erfährt. Das Register der angenommenen Risiken ist ein Datum — jedes Risiko mit seinem Mechanismus und mit dem Ort, an dem man hinsieht — und kein Absatz im Entscheidungsregister; und die Warnung darf so billig sein wie eine Zeile in einem Protokoll, das jemand liest. Sie verlangt nicht, das Risiko zu mindern: sie verlangt, es zu instrumentieren.",
+        "CQ-32": "Jede Zahl, die vom Zustand des Repositoriums abhängt, wird mit zwei Dingen daneben geschrieben: dem Befehl, der sie reproduziert, und **dem Commit, an dem sie gemessen wurde**. Das Datum sagt, wann sie gemessen wurde, und nicht, über welchem Baum, und der Baum ist das Einzige, was die Zahl reproduzierbar macht: ohne den Commit bedeutet „es reproduziert nicht“ gleichzeitig einen Messfehler und das Vergehen der Zeit, und genau diese zwei Dinge muss man auseinanderhalten, um zu wissen, ob es etwas zu reparieren gibt. Sie ersetzt nicht die abgeleitete Zahl: wo die Daten die Sammlung erklären, wird die Zahl abgeleitet und nicht geschrieben."
       },
       "faces": {
         "CQ-18.1": "Der Kontrast zwischen einem Text und seinem Hintergrund wird gemessen und als gemessen gemeldet, Bildschirmseite für Bildschirmseite, und nicht nach Augenmaß für gut befunden. Es ist die Prüfung, die eine Maschine besser macht als ein Mensch —eine Farbe, die dem Autor lesbar erscheint, lässt den draußen, der nicht sieht wie er— und die ein Projekt mit einer geerbten Farbpalette allein abschalten können muss, denn eine Palette wird in einem eigenen Los gewechselt und nicht durch das Abschalten der ganzen Barrierefreiheit.",
@@ -1277,7 +1314,11 @@
         "CQ-31.2": "Jedes angenommene Risiko erklärt den Mechanismus, der an dem Tag warnt, an dem der Fall eintritt, und den Ort, an dem dieser Mechanismus angesehen wird. Es ist das Feld, das fehlte: das Abschaltregister einer Regel verlangt vier — die Regel, den Grund, wer es genehmigt und das Prüfdatum — und keines der vier antwortet, wie jemand davon erfährt.",
         "CQ-31.3": "Die Entscheidung von Schritt 6 bleibt offen, bis das Risiko seine erklärte Warnung hat. Es wird nicht verlangt, das Risiko zu mindern — das ist eine andere Regel und kostet etwas anderes: es wird verlangt, dass an dem Tag, an dem es eintritt, jemand davon erfährt.",
         "CQ-31.4": "Eine Zeile in einem Protokoll, das jemand liest, genügt; „wir werden es schon sehen“ ist keine Warnung. Einen Monitor zu verlangen, wo das Projekt keinen braucht, drängt dazu, das Risiko nicht aufzuschreiben, und dann sind beide Dinge verloren: die Warnung und das Register.",
-        "CQ-31.5": "Null angenommene Risiken und ein Register, das niemand geschrieben hat, lesen sich gleich und sind entgegengesetzte Dinge: das ist CQ-19.1 und CQ-19.3 hier angewandt. Und eine Warnung, die erklärt und nie gebaut wurde, wird als erklärt berichtet und nie als in Kraft: gebaut wird sie von den Schritten 16, 21 und 22, und von Schritt 3, wenn das angenommene Risiko eines der Dimensionierung ist."
+        "CQ-31.5": "Null angenommene Risiken und ein Register, das niemand geschrieben hat, lesen sich gleich und sind entgegengesetzte Dinge: das ist CQ-19.1 und CQ-19.3 hier angewandt. Und eine Warnung, die erklärt und nie gebaut wurde, wird als erklärt berichtet und nie als in Kraft: gebaut wird sie von den Schritten 16, 21 und 22, und von Schritt 3, wenn das angenommene Risiko eines der Dimensionierung ist.",
+        "CQ-32.1": "Jede Zahl, die vom Zustand des Repositoriums abhängt, trägt daneben den Befehl, der sie reproduziert, und den Commit, an dem sie gemessen wurde. Es ist keine Unachtsamkeit dessen, der gemessen hat: es ist eine Eigenschaft — der Akt des Speicherns verändert sie —, also wird sie gealtert geboren, und das Einzige, was sie rettet, ist zu sagen, über welchem Baum sie gemessen wurde.",
+        "CQ-32.2": "Mit dem Commit daneben weiß der, der reproduziert, ohne jemanden zu fragen, ob die andere Zahl ein Messfehler oder das Vergehen der Zeit ist. Ohne ihn sind beide Lesarten gleich vernünftig, und eine Reproduktion, die nichts entscheidet, ist keine Prüfung.",
+        "CQ-32.3": "Eine Zahl neben einer Sammlung, die die Daten erklären, wird **abgeleitet** und trägt dieses Paar nicht: das verlangt schon die Regel der abgeleiteten Zahl. Dieses Paar ist für die Zahl, die niemand ableiten kann — eine Messung eines Tages, von Hand in Prosa geschrieben — und ein Leser, der beide Regeln liest, muss wissen können, welche ihn betrifft.",
+        "CQ-32.4": "Die Prüfung, die eine gemessene Zahl bewacht, **warnt** — sie sagt, dass der Baum über diese Aufnahme hinaus ist — und wird nicht rot, weil sie gealtert ist. Ein Tor, das rot geboren wird, schaltet sich selbst ab, und dann bewacht es nichts: das ist der Grund der Regel und keine Ausnahme von ihr."
       },
       "face_titles": {
         "CQ-18.1": "Der Kontrast",
@@ -1352,7 +1393,11 @@
         "CQ-31.2": "Womit wir es erfahren, und wo man hinsieht",
         "CQ-31.3": "Eine Annahme ohne Instrument schließt die Entscheidung nicht ab",
         "CQ-31.4": "Die Warnung darf billig sein und muss konkret sein",
-        "CQ-31.5": "Das leere Register erklärt sich leer, und erklärt ist nicht in Kraft"
+        "CQ-31.5": "Das leere Register erklärt sich leer, und erklärt ist nicht in Kraft",
+        "CQ-32.1": "Das Paar Befehl + Commit",
+        "CQ-32.2": "„Es reproduziert nicht“ muss eine einzige Sache bedeuten",
+        "CQ-32.3": "Wo man ableiten kann, wird nicht geschrieben",
+        "CQ-32.4": "Eine Kontrolle, die mit der Zeit rot wird, schaltet sich selbst ab"
       }
     },
     "it": {
@@ -1454,7 +1499,8 @@
         "CQ-28": "Ogni affermazione su quello che il sistema deve rispettare è una riga della tabella della specifica, e non solo le funzionalità: la volumetria che sostiene, il tempo di risposta preteso, le condizioni di progetto generali, quelle dei casi particolari, quelle dei casi limite e i pezzi che vanno costruiti. Ogni riga dichiara la sua categoria, la prova che la copre, come la si è vista fallire e quale gradino completa ogni cella; e il documento della specifica si scrive A PARTIRE da quella tabella e non accanto a essa. Un'affermazione che vive nella prosa non si può contare né contrastare.",
         "CQ-29": "Che la tabella abbia OGNI affermazione di conformità del sistema lo giudica una persona, e l'agente le lascia il lavoro fatto: prima che il blocco chiuda percorre quello che il progetto ha dichiarato e dice, affermazione per affermazione, quale è arrivata alla tabella e quale è rimasta nella prosa. Un'affermazione rimasta nella prosa si informa come affermazione senza riga, e mai come affermazione che non esiste.",
         "CQ-30": "Quello che l'agente costruisce corrisponde a quello che ha dichiarato il documento che lo ha incaricato, e la deviazione si governa invece di proibirsi: ogni scostamento si scrive dove vive quel documento — cosa dichiarava, cosa si è costruito al suo posto, perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare — e l'approvazione del proprietario viene prima di costruirla. Una deviazione che nessuno ha scritto lascia il documento a dichiarare qualcosa che non è più vero, e quel documento è quello che leggono i gradini che vengono dopo.",
-        "CQ-31": "Per ogni rischio che il proprietario accetta, il progetto dichiara il meccanismo che avvisa il giorno in cui il caso accade, e un'accettazione senza quel meccanismo non chiude la decisione: il proprietario ha scelto di pagare un prezzo, non di essere l'ultimo a saperlo. Il registro dei rischi accettati è un dato —ogni rischio con il suo meccanismo e con dove si guarda— e non un paragrafo nel registro delle decisioni; e l'avviso può essere tanto economico quanto una riga in un registro che qualcuno legge. Non chiede di mitigare il rischio: chiede di strumentarlo."
+        "CQ-31": "Per ogni rischio che il proprietario accetta, il progetto dichiara il meccanismo che avvisa il giorno in cui il caso accade, e un'accettazione senza quel meccanismo non chiude la decisione: il proprietario ha scelto di pagare un prezzo, non di essere l'ultimo a saperlo. Il registro dei rischi accettati è un dato —ogni rischio con il suo meccanismo e con dove si guarda— e non un paragrafo nel registro delle decisioni; e l'avviso può essere tanto economico quanto una riga in un registro che qualcuno legge. Non chiede di mitigare il rischio: chiede di strumentarlo.",
+        "CQ-32": "Ogni cifra che dipende dallo stato del repository si scrive con due cose accanto: il comando che la riproduce e **il commit su cui è stata misurata**. La data dice quando è stata misurata e non su quale albero, e l'albero è la sola cosa che rende riproducibile la cifra: senza il commit, «non riproduce» significa allo stesso tempo un errore di misura e il passare del tempo, che sono proprio le due cose da distinguere per sapere se c'è qualcosa da sistemare. Non sostituisce la cifra derivata: dove il dato dichiara la collezione, il conto si deriva e non si scrive."
       },
       "faces": {
         "CQ-18.1": "Il contrasto tra un testo e il suo fondo si misura e si riporta misurato, schermata per schermata, e non si dà per buono a occhio. È la verifica che una macchina fa meglio di una persona —un colore che all'autore sembra leggibile lascia fuori chi non vede come lui— ed è quella che un progetto con una tavolozza ereditata deve poter spegnere da sola, perché una tavolozza si cambia in un lotto suo e non spegnendo l'accessibilità intera.",
@@ -1529,7 +1575,11 @@
         "CQ-31.2": "Ogni rischio accettato dichiara il meccanismo che avvisa il giorno in cui il caso accade e il luogo dove quel meccanismo si guarda. È il campo che mancava: il registro di spegnimento di una regola ne chiede quattro —la regola, il motivo, chi autorizza e la data di revisione— e nessuno dei quattro risponde come qualcuno lo viene a sapere.",
         "CQ-31.3": "La decisione del gradino 6 resta aperta finché il rischio non ha il suo avviso dichiarato. Non si chiede di mitigare il rischio —quella è un'altra regola e costa un'altra cosa—: si chiede che il giorno in cui accade ci sia qualcuno che lo venga a sapere.",
         "CQ-31.4": "Una riga in un registro che qualcuno legge basta; «lo vedremo» non è un avviso. Esigere un monitor dove il progetto non ne ha bisogno spinge a non scrivere il rischio, e allora si perdono entrambe le cose: l'avviso e il registro.",
-        "CQ-31.5": "Zero rischi accettati e un registro che nessuno ha scritto si leggono uguale e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate qui. E un avviso dichiarato e mai costruito si riporta come dichiarato e mai come vigente: lo costruiscono i gradini 16, 21 e 22, e il 3 quando il rischio accettato è di dimensionamento."
+        "CQ-31.5": "Zero rischi accettati e un registro che nessuno ha scritto si leggono uguale e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate qui. E un avviso dichiarato e mai costruito si riporta come dichiarato e mai come vigente: lo costruiscono i gradini 16, 21 e 22, e il 3 quando il rischio accettato è di dimensionamento.",
+        "CQ-32.1": "Ogni cifra che dipende dallo stato del repository porta accanto il comando che la riproduce e il commit su cui è stata misurata. Non è una distrazione di chi misura: è una proprietà —l'atto di salvarla la cambia—, quindi nasce invecchiata, e la sola cosa che la salva è dire su quale albero è stata misurata.",
+        "CQ-32.2": "Con il commit accanto, chi riproduce sa, senza chiedere a nessuno, se il numero diverso è un errore di misura o il passare del tempo. Senza di esso le due letture sono ugualmente ragionevoli, e una riproduzione che non decide niente non è una verifica.",
+        "CQ-32.3": "Una cifra accanto a una collezione che il dato dichiara si **deriva** e non porta questa coppia: quello lo esige già la regola della cifra derivata. Questa coppia è per la cifra che nessuno può derivare —una misura di un giorno, scritta a mano in prosa— e un lettore che legge le due regole deve poter sapere quale gli tocca.",
+        "CQ-32.4": "La verifica che vigila una cifra misurata **avvisa** —dice che l'albero è già oltre quella fotografia— e non diventa rossa per essere invecchiata. Una porta che nasce rossa si spegne da sola, e allora non vigila niente: è la ragione della regola e non un'eccezione a essa."
       },
       "face_titles": {
         "CQ-18.1": "Il contrasto",
@@ -1604,7 +1654,11 @@
         "CQ-31.2": "Con che cosa lo veniamo a sapere, e dove si guarda",
         "CQ-31.3": "Un'accettazione senza strumento non chiude la decisione",
         "CQ-31.4": "L'avviso può essere economico e deve essere concreto",
-        "CQ-31.5": "Il registro vuoto si dichiara vuoto, e il dichiarato non è il vigente"
+        "CQ-31.5": "Il registro vuoto si dichiara vuoto, e il dichiarato non è il vigente",
+        "CQ-32.1": "La coppia comando + commit",
+        "CQ-32.2": "«Non riproduce» deve significare una sola cosa",
+        "CQ-32.3": "Dove si può derivare, non si scrive",
+        "CQ-32.4": "Un controllo che diventa rosso per il passare del tempo si spegne da solo"
       }
     },
     "ja": {
@@ -1706,7 +1760,8 @@
         "CQ-28": "システムが満たさなければならないことについてのあらゆる言明は、仕様の表の一行である。機能だけではない。支えるボリューム、意図された応答時間、一般的な設計条件、個別事例の設計条件、境界事例の設計条件、そして作らなければならない部品。各行は、その区分、それを覆うテスト、どのように失敗するのを見たか、そしてどのステップが各セルを埋めるかを宣言する。そして仕様の文書は、その表の**横に**ではなく、その表**から**書かれる。散文の中に生きる言明は、数えることも対照することもできない。",
         "CQ-29": "表がシステムの**すべての**遵守の言明を持っているかどうかを判断するのは人であり、エージェントはその人に仕事を終えた形で渡す。ブロックが閉じる前に、プロジェクトが宣言したものを辿り、言明ごとに、どれが表に届き、どれが散文に残ったかを言う。散文に残った言明は、行のない言明として報告され、存在しない言明としては決して報告されない。",
         "CQ-30": "エージェントが構築するものは、それを委託した文書が宣言したものに対応する。そして逸脱は禁じるのではなく統治する。すべての逸脱は、その文書が生きている場所に書かれる——何を宣言していたか、代わりに何を構築したか、なぜか、そしてどの種類か——構築しながら見つけた改善か、満たすことができない前提条件か——そして所有者の承認は、それを構築する前に来る。誰も書かなかった逸脱は、もはや真でないことを宣言したままの文書を残し、その文書こそが、あとに続く段が読むものである。",
-        "CQ-31": "所有者が受け入れるリスクのそれぞれについて、プロジェクトは、その事態が起きた日に知らせる仕組みを宣言する。その仕組みのない受け入れは決定を閉じない。所有者は代価を払うことを選んだのであって、最後に知る者になることを選んだのではない。受け入れたリスクの登録はデータであり——リスクごとに、その仕組みと、それをどこで見るか——決定の登録のなかの一段落ではない。そして知らせは、誰かが読む記録の一行ほど安くてよい。リスクを緩和せよとは求めない。計器をつけよと求める。"
+        "CQ-31": "所有者が受け入れるリスクのそれぞれについて、プロジェクトは、その事態が起きた日に知らせる仕組みを宣言する。その仕組みのない受け入れは決定を閉じない。所有者は代価を払うことを選んだのであって、最後に知る者になることを選んだのではない。受け入れたリスクの登録はデータであり——リスクごとに、その仕組みと、それをどこで見るか——決定の登録のなかの一段落ではない。そして知らせは、誰かが読む記録の一行ほど安くてよい。リスクを緩和せよとは求めない。計器をつけよと求める。",
+        "CQ-32": "リポジトリの状態に依存するすべての数値は、隣に二つのものを伴って書かれる。それを再現するコマンドと、**それが測られたコミット**である。日付は、いつ測ったかを言うが、どの木の上で測ったかは言わない。そして数値を再現可能にするのは木だけである。コミットがなければ、「再現しない」は、測定の誤りと時間の経過の両方を同時に意味する。それはまさに、直すべきものがあるかどうかを知るために区別しなければならない二つのことである。これは導出される数値を置き換えない。データが集合を宣言しているところでは、数は導出され、書かれない。"
       },
       "faces": {
         "CQ-18.1": "テキストとその背景のコントラストは、画面ごとに測られ、測ったものとして報告される。目で見て良しとしない。人より機械の方がうまくやる検査であり——書き手に読めると見える色は、同じように見えない人を外に置く——、継承した色のパレットを持つプロジェクトが単独で消せなければならないものである。パレットはそれ専用のロットで替えるものであって、アクセシビリティを丸ごと消して済ませるものではない。",
@@ -1781,7 +1836,11 @@
         "CQ-31.2": "受け入れたリスクのそれぞれが、その事態が起きた日に知らせる仕組みと、その仕組みをどこで見るのかを宣言する。これが欠けていた欄である。規則の消灯の登録は四つを求める——規則、理由、誰が許可したか、見直しの日付——が、その四つのどれも、誰がどうやって知るのかに答えない。",
         "CQ-31.3": "第6段の決定は、そのリスクに宣言された知らせが付くまで開いたままである。リスクを緩和せよとは求めない——それは別の規則であり、別の費用がかかる——。求めるのは、それが起きた日に、知る誰かがいることである。",
         "CQ-31.4": "誰かが読む記録の一行で足りる。「見ればわかる」は知らせではない。プロジェクトが必要としていない監視装置を要求することは、リスクを書かない方へ押すことであり、そうなると二つとも失われる。知らせと、登録である。",
-        "CQ-31.5": "受け入れたリスクがゼロであることと、誰も書かなかった登録とは同じに読め、反対のことである。ここに適用された CQ-19.1 と CQ-19.3 である。そして宣言されただけで構築されていない知らせは、宣言されたものとして報告し、有効なものとしては決して報告しない。構築するのは第16段、第21段、第22段であり、受け入れたリスクが規模のものであるときは第3段である。"
+        "CQ-31.5": "受け入れたリスクがゼロであることと、誰も書かなかった登録とは同じに読め、反対のことである。ここに適用された CQ-19.1 と CQ-19.3 である。そして宣言されただけで構築されていない知らせは、宣言されたものとして報告し、有効なものとしては決して報告しない。構築するのは第16段、第21段、第22段であり、受け入れたリスクが規模のものであるときは第3段である。",
+        "CQ-32.1": "リポジトリの状態に依存するすべての数値は、それを再現するコマンドと、それが測られたコミットを隣に伴う。測った者の不注意ではない。性質である——保存する行為そのものがそれを変える——。だから数値は老いて生まれ、それを救うのは、どの木の上で測ったかを言うことだけである。",
+        "CQ-32.2": "コミットが隣にあれば、再現する者は、誰にも尋ねずに、違う数が測定の誤りなのか時間の経過なのかを知る。コミットがなければ、二つの読みは同じだけもっともらしく、何も決めない再現は検証ではない。",
+        "CQ-32.3": "データが宣言する集合の隣にある数値は**導出され**、この対を伴わない。それはすでに導出される数値の規則が要求している。この対は、誰も導出できない数値のためのものである——ある一日の測定を、散文のなかに手で書いたもの——。そして二つの規則を読む者は、自分にどちらが当たるのかを知ることができなければならない。",
+        "CQ-32.4": "測られた数値を見張る検査は**警告する**——木がもうその写真を過ぎたと言う——のであって、老いたことで赤になるのではない。赤で生まれたゲートは自分で消され、そうなると何も見張らない。これは規則の理由であって、規則への例外ではない。"
       },
       "face_titles": {
         "CQ-18.1": "コントラスト",
@@ -1856,7 +1915,11 @@
         "CQ-31.2": "何によって知るのか、そしてどこで見るのか",
         "CQ-31.3": "計器のない受け入れは決定を閉じない",
         "CQ-31.4": "知らせは安くてよいが、具体でなければならない",
-        "CQ-31.5": "空の登録は空だと宣言する。そして宣言は有効ではない"
+        "CQ-31.5": "空の登録は空だと宣言する。そして宣言は有効ではない",
+        "CQ-32.1": "コマンドとコミットの対",
+        "CQ-32.2": "「再現しない」は一つのことだけを意味しなければならない",
+        "CQ-32.3": "導出できるところでは、書かない",
+        "CQ-32.4": "時間の経過で赤になる管理は、自分で消える"
       }
     },
     "zh": {
@@ -1958,7 +2021,8 @@
         "CQ-28": "关于系统必须满足什么的每一条陈述，都是规格表里的一行，而不只是功能：它所承载的数据量、所意图的响应时间、一般的设计条件、特殊情形的设计条件、边界情形的设计条件，以及需要建造的部件。每一行都声明它的类别、覆盖它的测试、是怎么看见它失败的，以及哪一个台阶填哪一格；而规格文档是**从**那张表写出来的，不是摆在它旁边。活在散文里的陈述，既数不出来也比不出来。",
         "CQ-29": "表里是否装着系统**每一条**合规陈述，由人来判断，而代理把活干完了交给他：在这一块关闭之前，走一遍项目所声明的东西，一条一条地说，哪一条进了表，哪一条留在散文里。留在散文里的陈述，要报成没有行的陈述，绝不能报成不存在的陈述。",
         "CQ-30": "代理所构建的东西，与委托它的那份文档所声明的东西相对应；而偏离要被治理，不是被禁止：每一处偏离都写在那份文档所在的地方——它声明了什么、取而代之构建了什么、为什么、属于哪一类：构建中发现的改进，还是无法满足的前置条件——而所有者的批准要在构建它之前到来。没有人写下的偏离，会让那份文档继续声明一件已经不真的事，而那份文档正是后面的台阶所读的东西。",
-        "CQ-31": "对于主人接受的每一个风险，项目都声明那个会在事情发生的那天发出通知的机制；没有那个机制的接受，不关闭这个决定：主人选择的是付一个代价，不是做最后一个知道的人。已接受风险的登记是数据——每个风险带着它的机制，以及这个机制在哪里被看——而不是决策登记里的一段话；而通知可以便宜到只是某个人会读的日志里的一行。它不要求缓解风险：它要求给风险装上仪表。"
+        "CQ-31": "对于主人接受的每一个风险，项目都声明那个会在事情发生的那天发出通知的机制；没有那个机制的接受，不关闭这个决定：主人选择的是付一个代价，不是做最后一个知道的人。已接受风险的登记是数据——每个风险带着它的机制，以及这个机制在哪里被看——而不是决策登记里的一段话；而通知可以便宜到只是某个人会读的日志里的一行。它不要求缓解风险：它要求给风险装上仪表。",
+        "CQ-32": "任何依赖仓库状态的数，旁边都要写上两样东西：复现它的命令，和**它是在哪个提交上测的**。日期说的是什么时候测的，而不是在哪棵树上测的，而让这个数可复现的只有那棵树：没有提交，「复现不出来」同时意味着测错了和时间过去了，而这恰好是为了知道有没有东西要修必须分清的两件事。它不取代派生出来的数：数据声明了集合的地方，数是派生的，不写。"
       },
       "faces": {
         "CQ-18.1": "文字与其背景的对比度要逐屏测量，并以测量值报告，不凭肉眼认定合格。这是机器比人做得更好的一项检查——作者觉得能读的颜色，会把视觉不同于他的人挤在外面——也是一个拖着遗留调色板的项目必须能够单独关掉的一项：调色板要在属于它自己的一批里换，而不是靠关掉整个无障碍。",
@@ -2033,7 +2097,11 @@
         "CQ-31.2": "已接受的每一个风险都声明那个会在事情发生的那天发出通知的机制，以及这个机制在哪里被看。这就是缺掉的那一栏：一条规则的关闭登记要四项——规则、理由、谁批准、复查日期——而这四项里没有一项回答谁怎么知道。",
         "CQ-31.3": "第6级台阶的决定一直开着，直到这个风险有了它声明的通知。不要求缓解风险——那是另一条规则，花的是另一笔钱：要求的是在它发生的那天，有一个人会知道。",
         "CQ-31.4": "某个人会读的日志里的一行就够了；「到时候会看到的」不是通知。在项目并不需要的地方要求一套监控，是在把人往不写下风险那边推，于是两样都丢了：通知和登记。",
-        "CQ-31.5": "零个已接受的风险，和一份谁都没写的登记，读起来一样，而它们是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这里。而一个声明了却从没建起来的通知，要报成已声明，绝不报成在用：建它的是第16、21、22级台阶，而当已接受的风险是规模方面的，是第3级。"
+        "CQ-31.5": "零个已接受的风险，和一份谁都没写的登记，读起来一样，而它们是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这里。而一个声明了却从没建起来的通知，要报成已声明，绝不报成在用：建它的是第16、21、22级台阶，而当已接受的风险是规模方面的，是第3级。",
+        "CQ-32.1": "任何依赖仓库状态的数，旁边都带着复现它的命令和它是在哪个提交上测的。这不是测的人疏忽：这是一个性质——保存它这个动作本身就改变了它——所以它生下来就是旧的，唯一能救它的，是说出它是在哪棵树上测的。",
+        "CQ-32.2": "提交写在旁边，复现的人就能不问任何人地知道，不一样的数是测错了还是时间过去了。没有它，两种读法一样合理，而什么都决定不了的复现不是验证。",
+        "CQ-32.3": "贴在数据所声明的集合旁边的数是**派生**出来的，不带这一对：那已经由派生之数那条规则要求了。这一对是给谁都没法派生的数用的——某一天的一次测量，手写在散文里——而读了这两条规则的人，必须能分清哪一条落在自己身上。",
+        "CQ-32.4": "看守一个测出来的数的检查要**警告**——说树已经走过那张照片了——而不是因为变旧了就变红。生下来就是红的闸门会自己被关掉，于是它什么也不看守：这是这条规则的理由，不是对它的例外。"
       },
       "face_titles": {
         "CQ-18.1": "对比度",
@@ -2108,7 +2176,11 @@
         "CQ-31.2": "靠什么知道，以及在哪里看",
         "CQ-31.3": "没装仪表的接受不关闭这个决定",
         "CQ-31.4": "通知可以便宜，但必须具体",
-        "CQ-31.5": "空的登记要声明自己是空的，而声明过不等于在用"
+        "CQ-31.5": "空的登记要声明自己是空的，而声明过不等于在用",
+        "CQ-32.1": "命令加提交这一对",
+        "CQ-32.2": "「复现不出来」必须只意味着一件事",
+        "CQ-32.3": "能派生的地方，就不写",
+        "CQ-32.4": "因为时间过去而变红的控制会自己关掉"
       }
     }
   }

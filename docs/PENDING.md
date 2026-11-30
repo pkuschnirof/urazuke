@@ -6014,7 +6014,11 @@ enunciado y no sólo acá.
   compuerta. Esa coincidencia es, en sí misma, el dato.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** **el dueño**.
-- **Estado: abierto** — especificación escrita, borrador pendiente de aprobación.
+- **Decisión del dueño (2026-11-30):** el **nivel mínimo y nada más**, contestado por número
+  —*«2) 1»*—: toda cifra así se escribe con el comando **y el commit en que se midió**, y el
+  segundo nivel —la cifra en un archivo aparte que un verificador contrasta— no entra.
+- **Estado: CERRADO** el 2026-11-30 con **D-110**, con `CQ-32` y sus cuatro caras en el Anexo H de
+  los ocho idiomas y cuatro rojos deliberados vistos caer de a uno.
 
 **Qué falta, completo.** No es un error de medición: es una **propiedad** de cualquier cifra que
 depende del estado del repositorio y que vive dentro del repositorio. **El acto de guardarla la
@@ -6092,6 +6096,43 @@ puede decir**.
 **Lo que esta entrada no incluye.** No propone derivar toda cifra de prosa, que es lo que D-077 ya
 resolvió donde se puede: propone el par comando + commit donde no se puede derivar. Y no propone
 que un control se ponga en rojo por envejecer, que es justamente el defecto que la regla nombra.
+
+**Qué se hizo.** Entró `CQ-32` (familia Cifra medida, **BLOQUEA** con rojo humano al cierre del
+pendiente, caso manual, anclada en los peldaños 1, 3, 7 y 9) con cuatro caras: el **par comando +
+commit**; que *«no reproduce»* tenga que significar una sola cosa; que donde el dato declara la
+colección la cuenta se **derive** y no lleve este par —eso ya es `D-077` y `D-090`, y el lector
+tiene que poder saber cuál regla le toca—; y que un control que se pone en rojo por el paso del
+tiempo **se apaga solo**, así que la comprobación que vigila una cifra medida **avisa** diciendo que
+el árbol pasó de esa foto. La sección `measured_figure` del dato declara el par y su frontera.
+
+**Entró el mínimo y no el mejor, y la razón la había escrito esta misma entrada.** El dueño eligió
+el nivel (1) y nada más. El nivel (2) —la cifra viviendo en un archivo aparte que un verificador
+pueda contrastar— es mejor en el papel y necesita un verificador que **no existe**; una compuerta que
+nace en rojo se apaga sola, y entonces no vigila nada. Eso no quedó como una concesión en una nota
+al pie: quedó como la **cuarta cara de la regla**, que es el lugar donde una exigencia se puede
+apagar sola y por eso hay que decirla.
+
+**Por qué bloquea con rojo humano y no con compuerta, que es lo contrario de `CQ-31`.** Ninguna
+comprobación puede recorrer la prosa de un proyecto buscando cifras: para encontrarlas hay que
+entender qué es una cifra que depende del repositorio, y eso lo hace una persona leyendo. Así que se
+verifica al cierre del pendiente, con el caso manual delante, igual que `CQ-12` y `CQ-14`. Es la
+tercera regla de la Parte A en esa condición, y la oración del anexo que decía «las dos únicas» pasó
+a nombrar tres, en los ocho idiomas.
+
+**Los cuatro rojos deliberados, vistos caer de a uno y con el árbol restituido.** La fila de `CQ-32`
+borrada del anexo **portugués** → `pt/rules/CQ-32: la regla no esta en el anexo de este idioma`; la
+cara `CQ-32.4` borrada del **francés** → `fr/faces/CQ-32.4: la cara no esta en el anexo de este
+idioma`; la severidad cambiada en el anexo **inglés**, que es el publicado →
+`[E_ANEXO_SEVERIDAD] la regla CQ-32 dice blocks y el anexo dice WARNS` más `[E_ANEXO_TRADUCCION]`; y
+el enunciado borrado del **castellano** → `[E_ANEXO_TRADUCCION] la regla CQ-32 esta en el anexo
+publicado y no en el castellano`.
+
+**Lo que este cierre no promete.** Que una cifra lleve su par. Ninguna comprobación lo mira —lo que
+hay es un caso manual al cierre del pendiente— y este repositorio tiene la medición de lo que eso
+cuesta: `PND-148`, abierta hace tres lotes, es un número escrito a mano que la guarda de cifras sólo
+ve de diez para arriba. Lo que la regla cambia no es que una máquina vigile: es que, por primera
+vez, el método **pide el commit**, y un lector que reproduce una cifra y le da otro número puede
+saber por qué sin preguntarle a nadie.
 ---
 
 ## PND-075 — Una invariante que se cumple y no se puede mirar desde afuera no es verificable *(del experimento; `M+02`, y es declaración, no prosa)*
@@ -12654,9 +12695,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 77 | 23 | 54 | 10 |
+| G-METODO | 77 | 22 | 55 | 9 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **148** | **49** | **99** | **15** |
+| **total** | **148** | **48** | **100** | **14** |
 
 Las entradas van de `PND-001` a `PND-148`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

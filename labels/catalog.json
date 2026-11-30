@@ -94,9 +94,9 @@
     {
       "labels_version": "2026.10.9",
       "date": "2026-11-30",
-      "decision": "D-109",
-      "content_hash": "e175429fee8e544019d84136001166ae7caefc4e7e527ef99c5c68f10ccfc935",
-      "changed": "D-109 (PND-073) -- The statements of CQ-31 and of its five faces, extracted from the prose of the eight languages. The rule enters with the register of accepted risks as data: for every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision. Six identifiers more per language, and none of them is written here: they are extracted from Annex H, which is where the single copy of each statement lives (D-044)."
+      "decision": "D-109, D-110",
+      "content_hash": "364278b1cac88d031744b8fc3fbcbce2b4a69179fda77f3acb112a429b79b928",
+      "changed": "D-109 (PND-073) -- The statements of CQ-31 and of its five faces, extracted from the prose of the eight languages. The rule enters with the register of accepted risks as data: for every risk the owner accepts, the project declares the mechanism that gives warning the day the case happens, and an acceptance without that mechanism does not close the decision. Six identifiers more per language, and none of them is written here: they are extracted from Annex H, which is where the single copy of each statement lives (D-044).\n\nD-110 (PND-074) -- The statements of CQ-32 and of its four faces, extracted from the prose of the eight languages. Five identifiers more per language for the rule of the measured figure: the command and the commit it was measured at, written beside any figure that depends on the state of the repository."
     }
   ]
 }
