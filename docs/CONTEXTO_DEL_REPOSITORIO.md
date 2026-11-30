@@ -1432,3 +1432,63 @@ proyecto adoptante. Lo que entró es la **exigencia** —en el dato, en el anexo
 los prompts y en las preguntas de verificación de cinco peldaños— y no un verificador. Y no entró
 evaluador nuevo, por la razón ya registrada ocho veces: el vocabulario es append-only y un nombre que
 una instalación no conoce le frena el peldaño a todos los consumidores.
+
+
+## La correspondencia con lo que ya se decidió: `CQ-30`
+
+D-105 (`PND-139`), y la decidió el dueño el 2026-11-30 con dos palabras —*«Vamos por la 2»*— sobre
+dos salidas que se le pusieron con su costo. El argumento, en cambio, es del día anterior y también
+es suyo: contestando por qué el esqueleto tiene que corresponderse con la arquitectura dijo *«porque
+el esqueleto lo arma el modelo, la cadena de CI/CD la arma el modelo, entonces es esperable que
+adhiera a las definiciones y que cualquier mejora vista al vuelo o incumplimiento de un prerrequisito
+imposible lo justifique y pida aprobación»*. Eso no habla del peldaño 4: habla de **quién
+construye**, y el agente construye en casi todos.
+
+**El hueco, medido.** D-100 bajó la obligación a **un** peldaño —el 4, contra la forma que el 3
+declara— y el 2026-11-29 se buscaron las palabras de esta obligación en el Anexo H de los ocho
+idiomas, como exigencia sobre lo que el agente construye: **ninguna regla la enunciaba**. Lo más
+cercano era `UX-29.4`, la inferencia declarada, que cubre el caso en que el diseño **no** dice y no el
+caso en que el documento sí dice y el agente construye otra cosa; y `CQ-11`, la simetría
+productor-consumidor, que mira dos piezas de código entre sí y no una pieza contra el documento que
+la contrató. Y el método tiene por lo menos **seis** peldaños donde el agente construye sobre un
+documento que otro declaró: el 4 sobre la arquitectura, el 8 y el 9 sobre la matriz, el 15 sobre el
+esqueleto y sus compuertas, el 17 y el 19 sobre el dimensionamiento. En todos ésos, un desvío
+silencioso no incumplía nada.
+
+**Por qué es una regla y no un párrafo por contrato.** Las dos salidas estaban escritas: dejarlo
+peldaño por peldaño es barato por vez y garantiza que en dos meses haya peldaños que lo pidan y
+peldaños que no, sin que nadie pueda decir por qué; una regla lo enuncia una sola vez y el contrato
+que la necesita la ancla. Es D-044 aplicado a una obligación transversal, y de ahí sale lo que **no**
+entró, que es parte de la decisión: ninguna entrada de verificación por peldaño —si la obligación
+dependiera de que cada contrato se acordara de nombrarla, sería la otra salida con otro nombre—,
+ningún evaluador nuevo, y ninguna cláusula en ningún prompt, porque lo que esta regla exige es sobre
+el **sistema** y la excepción escrita de D-096 es de la clase de las reglas sobre la **conversación**.
+
+**Las cinco caras, y por qué cada una.** El documento que contrató la pieza, nombrado con el lugar
+que la declara, porque una pieza sin documento nombrado no se contrasta contra nada y la
+correspondencia se vuelve una opinión sobre el parecido. El desvío escrito **donde vive ese
+documento** y no sólo en el pendiente, el commit o la conversación, porque el que lee la arquitectura
+seis meses después lee el documento y no el historial. Su razón y su **clase** —mejora encontrada
+construyendo, o prerrequisito que no se puede cumplir—, porque las dos se revisan distinto: una contra
+lo que mejora, la otra contra lo que resultó imposible. La aprobación **antes** de construirlo,
+porque una aprobación posterior no es una aprobación sino un aviso, y la decisión que informa la tomó
+el agente en lugar del dueño; un desvío ya construido se informa como construido sin aprobación y
+nunca como aprobado, que es `CQ-19.1` acá. Y el informe de qué se contrastó, porque cero desvíos
+declarados y cero piezas contrastadas se leen igual en un informe y son cosas opuestas.
+
+**La versión no subió, y es la norma nueva funcionando por primera vez.** Preguntado por red el
+2026-11-30, producción servía compuertas `2026.10.20` y textos `2026.10.7`: las versiones declaradas
+en el árbol —`2026.10.21` y `2026.10.8`— **no las había recibido nadie**, así que la regla entró
+actualizando esas entradas, con su huella, su narrativa y su fecha, en vez de declarar una versión
+nueva. Es lo que D-103 corrigió seis días antes después de perder once versiones intermedias
+(`PND-142`).
+
+**Lo que esto no promete, escrito acá y no cuando falle:** que lo construido se corresponda con lo
+declarado. Ninguna compuerta puede leer una arquitectura escrita en prosa y un repositorio y decir si
+son la misma cosa —si pudiera, el desvío que importa ya estaría escrito— ni enterarse de un desvío
+que nadie anotó. Lo que una máquina mira es la **declaración**, y por eso la regla avisa, se verifica
+al cierre del pendiente y queda fuera del porcentaje del tablero, al lado de `CQ-29`. Lo que sí se
+midió son los cuatro rojos deliberados de la regla, vistos caer de a uno: la fila borrada del anexo
+japonés y una cara borrada del chino, que las ve la extracción de textos —la guarda que cubre los seis
+idiomas que el validador no mira—, y la severidad cambiada y el enunciado borrado del castellano, que
+los ve el validador.

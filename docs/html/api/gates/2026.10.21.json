@@ -32,19 +32,19 @@
       "license",
       "content_hash"
     ],
-    "value": "9a187814b98287650c4d37d3bb28446aec745a32579138571d11f064b4f531d2",
+    "value": "04442f7a199f296b49efcbb6c18414f0c870976c25dcdf4cc6cd326c25664eb4",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "d3273ce",
+  "git_commit": "dd04f29",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T10:39:08.221Z",
+  "generated_at": "2026-11-30T12:30:51.599Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "Apache-2.0",
   "counts": {
     "steps": 24,
     "stations": 8,
-    "rules": 60,
-    "faces": 58,
+    "rules": 61,
+    "faces": 63,
     "evaluators": 12
   },
   "languages": {
@@ -2221,11 +2221,11 @@
     "note": "A legacy system enters the Construction Loop at step 5, so from there the five anchors of Annex H rule exactly as they do in a new project (D-023 + D-043). The two prior inputs are recovered by self-discovery with a source mark, like every input of an earlier stage on this path."
   },
   "heuristics": {
-    "what": "The sixty rules of Annex H as data: 29 of code quality (CQ-01 to CQ-29) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+    "what": "The sixty-one rules of Annex H as data: 30 of code quality (CQ-01 to CQ-30) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
     "counts": {
-      "code_quality": 29,
+      "code_quality": 30,
       "usability": 31,
-      "total": 60
+      "total": 61
     },
     "decisions": [
       "D-043",
@@ -2244,12 +2244,13 @@
       "D-097",
       "D-099",
       "D-101",
-      "D-102"
+      "D-102",
+      "D-105"
     ],
     "groups": [
       {
         "id": "code_quality",
-        "range": "CQ-01..CQ-29",
+        "range": "CQ-01..CQ-30",
         "switch": {
           "lives_in": "the project configuration",
           "read_by": "the gate",
@@ -2420,6 +2421,7 @@
       },
       "human_outside_the_percentage": [
         "CQ-29",
+        "CQ-30",
         "UX-06",
         "UX-07",
         "UX-27",
@@ -5186,6 +5188,114 @@
               "text": "Whether the enumeration is complete is said by the owner, with his name and his date, at the close of the block: no check can look at a list of affirmations and say whether the one that matters is missing -- if it could look at it, the missing one would already be written. That is why this rule warns and stays outside the percentage of the dashboard.",
               "extracted": true,
               "face_label": "The verdict belongs to the owner and gets written down"
+            }
+          }
+        ]
+      },
+      {
+        "id": "CQ-30",
+        "since_schema": 2,
+        "since_version": "2026.10.21",
+        "group": "code_quality",
+        "family": "correspondence",
+        "instrument": [
+          "manual_case"
+        ],
+        "initial_severity": "warns",
+        "timing": {
+          "value": "pending_close",
+          "source": "rule"
+        },
+        "human_red": true,
+        "checker_declared_by": "owner",
+        "applies_to": {
+          "declared_by": "project",
+          "value": null
+        },
+        "anchor": {
+          "steps": [
+            4,
+            8,
+            9,
+            15,
+            17,
+            19
+          ],
+          "source": "annex"
+        },
+        "statement": {
+          "section": "4",
+          "row": "CQ-30",
+          "language": "en",
+          "text": "What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read.",
+          "extracted": true,
+          "family_label": "Correspondence",
+          "verification_label": "Manual case"
+        },
+        "faces": [
+          {
+            "id": "CQ-30.1",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-30.1",
+              "language": "en",
+              "text": "Every piece the agent builds names the document that contracted it and the place in that document that declares it. A piece with no named document cannot be contrasted against anything, and the correspondence turns into an opinion about resemblance.",
+              "extracted": true,
+              "face_label": "The document that contracted the piece"
+            }
+          },
+          {
+            "id": "CQ-30.2",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-30.2",
+              "language": "en",
+              "text": "The departure is recorded in the document it departed from, and not only in the pending item, the commit or the conversation: whoever reads the architecture six months later reads the document and not the history. A deviation recorded somewhere else is a deviation the next step will not find.",
+              "extracted": true,
+              "face_label": "The deviation is written where the document lives"
+            }
+          },
+          {
+            "id": "CQ-30.3",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-30.3",
+              "language": "en",
+              "text": "Every deviation declares why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met. The two are reviewed differently -- one against what it improves, the other against what turned out to be impossible -- and a deviation with no class forces the owner to reconstruct what it is about before being able to decide.",
+              "extracted": true,
+              "face_label": "The reason and the class"
+            }
+          },
+          {
+            "id": "CQ-30.4",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-30.4",
+              "language": "en",
+              "text": "The owner approves the deviation before it gets built, with his name and the date. An approval after the fact is not an approval but a notice, and the decision it reports was taken by the agent in place of the owner. A deviation already built is reported as built without approval and never as approved: it is CQ-19.1 applied here.",
+              "extracted": true,
+              "face_label": "The approval comes before it is built"
+            }
+          },
+          {
+            "id": "CQ-30.5",
+            "since_schema": 2,
+            "since_version": "2026.10.21",
+            "statement": {
+              "section": "4",
+              "row": "CQ-30.5",
+              "language": "en",
+              "text": "The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification.",
+              "extracted": true,
+              "face_label": "Not having contrasted is not correspondence"
             }
           }
         ]

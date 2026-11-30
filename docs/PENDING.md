@@ -11647,7 +11647,9 @@ persona la lea. La única defensa es la que acaba de aplicarse: no escribirla.
   sus caras, así que sube la versión del catálogo, entra al changelog append-only y hay que elegir el
   texto **antes** de escribirlo, porque un identificador de regla no se recicla y una versión servida
   no se edita. Misma frontera que `PND-124`, `PND-127` y `PND-130`.
-- **Estado: abierto**
+- **Decisión del dueño (2026-11-30):** la salida (b), con dos palabras: *«Vamos por la 2»*.
+- **Estado: CERRADO** el 2026-11-30, con `CQ-30` escrita en el Anexo H de los ocho idiomas y en el
+  nivel de datos, y con cuatro rojos deliberados vistos caer de a uno.
 
 **Qué está mal.** `PND-135` bajó la obligación a **un** peldaño: el 4 exige ahora que el esqueleto y
 la cadena se correspondan con la forma que el 3 declaró, y que cada desvío se escriba y se apruebe
@@ -11687,6 +11689,51 @@ construirlo. Avisa y no bloquea, porque la correspondencia la juzga una persona 
   acordado de decirlo.
 - *P7 (lector que adapta el método):* dado el Anexo H, cuando busca qué exige el método sobre el
   apartarse de lo decidido, entonces lo encuentra enunciado una vez, con sus caras.
+
+**Qué se hizo.** Entró `CQ-30` (familia Correspondencia, AVISA, rojo humano, caso manual al cierre
+del pendiente, anclada en los peldaños 4, 8, 9, 15, 17 y 19, **fuera del porcentaje** del tablero)
+con cinco caras: el documento que contrató la pieza, nombrado con el lugar que la declara; el desvío
+escrito **donde vive ese documento** y no sólo en el pendiente, en el commit o en la conversación; su
+razón y su **clase** —mejora encontrada construyendo, o prerrequisito que no se puede cumplir—; la
+aprobación **antes** de construirlo, con el desvío ya construido informado como construido sin
+aprobación y nunca como aprobado (`CQ-19.1` aplicada acá); y el informe de qué se contrastó, porque
+cero desvíos declarados y cero piezas contrastadas se leen igual y son cosas opuestas (`CQ-19.1` y
+`CQ-19.3`). El enunciado y las cinco caras viven **sólo** en el Anexo H de los ocho idiomas y el
+build los extrae (D-044); no se copió nada a ningún prompt, porque lo que esta regla exige es sobre
+el sistema y la excepción escrita de D-096 es de la clase de las reglas sobre la **conversación**. Y
+**no entró ningún evaluador ni ninguna entrada de verificación por peldaño**, que es el criterio P8
+de esta entrada leído al pie: si la obligación dependiera de que el contrato de cada peldaño se
+acordara de nombrarla, sería la salida (a) con otro nombre.
+
+**La versión no subió, y eso es la norma nueva funcionando.** Preguntado por red el 2026-11-30,
+producción servía compuertas `2026.10.20` y textos `2026.10.7`: `2026.10.21` y `2026.10.8` estaban
+**declaradas y sin servir**, así que D-105 entró **actualizando esas entradas** —su huella, su
+narrativa y su fecha— en vez de declarar una versión nueva. Es exactamente lo que `PND-142` corrigió
+seis días antes, aplicado por primera vez en un lote real.
+
+**Los cuatro rojos deliberados, vistos caer de a uno.** La fila de `CQ-30` borrada del anexo
+**japonés** → `ja/rules/CQ-30: la regla no esta en el anexo de este idioma`; la cara `CQ-30.3`
+borrada del anexo **chino** → `zh/faces/CQ-30.3: la cara no esta en el anexo de este idioma` —las dos
+las ve la extracción de textos, que es la guarda que cubre los seis idiomas que el validador no
+mira—; la severidad cambiada en el anexo **inglés**, que es el publicado → `[E_ANEXO_SEVERIDAD] la
+regla CQ-30 dice warns y el anexo dice BLOCKS` más `[E_ANEXO_TRADUCCION]`; y el enunciado borrado del
+**castellano**, que es la fuente de verdad → `[E_ANEXO_TRADUCCION] la regla CQ-30 esta en el anexo
+publicado y no en el castellano`. El árbol quedó restituido byte a byte después de cada uno.
+
+**Lo medido de la cadena.** `node build/gates_validate.mjs`: 24 peldaños, 8 estaciones, **61
+reglas**. `node build/build.mjs` completo en verde con la línea medida de cada paso —8 idiomas × 219
+ids = **1752 textos extraídos**, cuenta de reglas con `total=61 total_menos_uno=60 calidad=30
+usabilidad=31 caras=63` y 0 hallazgos, cifras derivadas 0 hallazgos, `docs/COMPUERTAS.md`
+coincidente, 43 copias inmutables con la huella que su registro anota—. `node --test`: **617 de
+617**.
+
+**Lo que este cierre no promete.** Que lo construido se corresponda con lo declarado: eso no lo
+puede mirar ninguna comprobación, y es la razón por la que la regla avisa y queda fuera del
+porcentaje. Lo que una máquina mira es la declaración —el documento nombrado, el desvío con su razón,
+su clase y su aprobación fechada, y el informe diciendo cuántas piezas se contrastaron— y la verdad
+de esa declaración la decide el dueño leyendo. Y no promete que los seis peldaños anclados sean
+todos: son los seis que se midieron el 2026-11-29; el día que aparezca un séptimo, se agrega al ancla
+de la regla y no se escribe una regla nueva.
 
 **Depende de:** `PND-135`, cerrado, que es la primera bajada concreta de esta obligación.
 
@@ -12117,9 +12164,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 18 | 13 | 5 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 76 | 28 | 48 | 12 |
+| G-METODO | 76 | 27 | 49 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **144** | **51** | **93** | **17** |
+| **total** | **144** | **50** | **94** | **17** |
 
 Las entradas van de `PND-001` a `PND-144`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,

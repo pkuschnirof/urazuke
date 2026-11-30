@@ -22,22 +22,22 @@
       "license",
       "content_hash"
     ],
-    "value": "81ff8e2e3a082733074f61e9fa26eafd7b3dc7ffbc9943568bd6bf4cc9b5d3b5",
+    "value": "9ff59be0ff431b525aa4c39c8c19681848d7b0975ad1b97133b941f97ff49d65",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "d3273ce",
+  "git_commit": "dd04f29",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T10:39:08.348Z",
+  "generated_at": "2026-11-30T12:30:51.739Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "counts": {
     "languages": 8,
-    "ids_per_language": 208,
+    "ids_per_language": 219,
     "steps": 24,
     "stations": 8,
-    "rules": 60,
-    "faces": 58,
-    "strings": 1664
+    "rules": 61,
+    "faces": 63,
+    "strings": 1752
   },
   "keyed_by": "labels.<language>.<kind>.<id>, where <language> is one of the entries of `languages.published`, <kind> is one of steps, stations, rules, faces or face_titles, and <id> is the opaque identifier the gate catalogue declares for that node. The ids are the key, not the order: they are append-only and never renamed.",
   "scope": {
@@ -192,7 +192,8 @@
         "UX-31": "Antes de proponer cómo se va a manejar algo, el agente pregunta hasta dónde tiene que llegar la cobertura —una demostración, un sistema productivo o uno de empresa— y dice de frente que la diferencia entre una demostración y un producto profesional son justamente los casos que se dejan afuera. Después investiga en profundidad y pone sobre la mesa el caso general, el caso más complejo, las casuísticas menores que enriquecen la solución y los casos borde que salen del uso más complejo que el marco funcional vuelve predecible, enumerados en todas sus variantes, con un marco que los resuelva a todos y no un parche por caso, y cada uno con su fuente de investigación, sus alternativas y su costo. El esfuerzo lo califica el agente; qué queda dentro y qué queda afuera lo elige el dueño, y lo que queda afuera queda escrito como dejado afuera. UX-29 rige la forma de la pregunta; ésta rige la cobertura de lo que se propone.",
         "CQ-27": "La licencia de todo lo que el proyecto arrastra se inventaría —cada dependencia, también las que trajo otra dependencia, con su nombre, su versión y su licencia— y lo que cae fuera de la lista que el proyecto declaró se informa con la obligación que impone el día que el producto se distribuya, y no sólo con su nombre. El método inventaría y avisa: aceptar esa consecuencia, o reemplazar la pieza, lo decide el dueño y queda escrito.",
         "CQ-28": "Toda afirmación sobre lo que el sistema tiene que cumplir es una fila de la tabla de la especificación, y no sólo las funcionalidades: la volumetría que soporta, el tiempo de respuesta pretendido, las condiciones de diseño generales, las de los casos particulares, las de los casos borde y las piezas que hay que construir. Cada fila declara su categoría, la prueba que la cubre, cómo se la vio fallar y qué peldaño completa cada celda; y el documento de la especificación se escribe desde esa tabla y no al lado de ella. Una afirmación que vive en la prosa no se puede contar ni contrastar.",
-        "CQ-29": "Que la tabla tenga TODA afirmación de cumplimiento del sistema lo juzga una persona, y el agente le deja el trabajo hecho: antes de que el bloque cierre recorre lo que el proyecto declaró y dice, afirmación por afirmación, cuál llegó a la tabla y cuál quedó en prosa. Una afirmación que quedó en prosa se informa como afirmación sin fila y nunca como afirmación que no existe."
+        "CQ-29": "Que la tabla tenga TODA afirmación de cumplimiento del sistema lo juzga una persona, y el agente le deja el trabajo hecho: antes de que el bloque cierre recorre lo que el proyecto declaró y dice, afirmación por afirmación, cuál llegó a la tabla y cuál quedó en prosa. Una afirmación que quedó en prosa se informa como afirmación sin fila y nunca como afirmación que no existe.",
+        "CQ-30": "Lo que el agente construye se corresponde con lo que declaró el documento que lo contrató, y el desvío se gobierna en vez de prohibirse: cada apartamiento se escribe donde vive ese documento —qué declaraba, qué se construyó en su lugar, por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir— y la aprobación del dueño va antes de construirlo. Un desvío que nadie escribió deja al documento declarando algo que ya no es cierto, y ese documento es el que leen los peldaños que vienen después."
       },
       "faces": {
         "CQ-19.1": "Toda medición que recorre un conjunto declara cuántos elementos esperaba recorrer al lado de cuántos recorrió, y falla cerrado cuando recorrió menos. No alcanza con distinguir el cero que es \"no hay\" del cero que es \"no pude mirar\": hay que distinguir el \"menos porque no miré todo\", que es el que se lee igual que la salud.",
@@ -252,7 +253,12 @@
         "CQ-28.6": "Cuántas afirmaciones hay, cuántas son funcionales y cuántas están cubiertas se deriva de las filas y no se escribe en ninguna prosa. Es la política que el método ya aplica a cualquier cifra pegada al nombre de una colección, acá donde la cifra es justamente la que el dueño va a querer leer.",
         "CQ-29.1": "Antes de que el bloque cierre, el agente recorre lo que el proyecto declaró —el dimensionamiento, el tiempo de respuesta pretendido, las condiciones de diseño, los casos particulares, los casos borde y las piezas— y entrega la lista de cuáles llegaron a la tabla y cuáles no. El dueño juzga sobre esa lista y no sobre su memoria.",
         "CQ-29.2": "Una afirmación que quedó en la prosa de un pendiente, de una decisión o de un documento se informa como afirmación sin fila, y nunca como afirmación que no existe: es CQ-19.1 aplicada acá, porque «no la encontré» se lee igual que «no había ninguna».",
-        "CQ-29.3": "Que la enumeración esté completa lo dice el dueño, con su nombre y su fecha, al cierre del bloque: ninguna comprobación puede mirar una lista de afirmaciones y decir si falta la que importa —si pudiera mirarla, la que falta ya estaría escrita—. Por eso esta regla avisa y queda fuera del porcentaje del tablero."
+        "CQ-29.3": "Que la enumeración esté completa lo dice el dueño, con su nombre y su fecha, al cierre del bloque: ninguna comprobación puede mirar una lista de afirmaciones y decir si falta la que importa —si pudiera mirarla, la que falta ya estaría escrita—. Por eso esta regla avisa y queda fuera del porcentaje del tablero.",
+        "CQ-30.1": "Cada pieza que el agente construye nombra el documento que la contrató y el lugar de ese documento que la declara. Una pieza sin documento nombrado no se puede contrastar contra nada, y la correspondencia se vuelve una opinión sobre el parecido.",
+        "CQ-30.2": "El apartamiento se anota en el documento del que se apartó, y no sólo en el pendiente, en el commit o en la conversación: el que lee la arquitectura seis meses después lee el documento y no el historial. Un desvío anotado en otro lugar es un desvío que el peldaño siguiente no va a encontrar.",
+        "CQ-30.3": "Cada desvío declara por qué, y de qué clase es: mejora encontrada construyendo, o prerrequisito que no se puede cumplir. Las dos se revisan distinto —una contra lo que mejora, la otra contra lo que resultó imposible— y un desvío sin clase obliga al dueño a reconstruir de qué se trata antes de poder decidir.",
+        "CQ-30.4": "El dueño aprueba el desvío antes de que se construya, con su nombre y su fecha. Una aprobación posterior no es una aprobación sino un aviso, y la decisión que informa la tomó el agente en lugar del dueño. Un desvío ya construido se informa como construido sin aprobación y nunca como aprobado: es CQ-19.1 aplicada acá.",
+        "CQ-30.5": "Que no haya desvíos escritos no se informa como correspondencia verificada: el informe dice qué piezas se contrastaron contra su documento y cuántas quedaron sin contrastar. Cero desvíos declarados y cero piezas contrastadas se leen igual en un informe y son cosas opuestas: es CQ-19.1 y CQ-19.3 aplicadas a esta verificación."
       },
       "face_titles": {
         "CQ-19.1": "El denominador",
@@ -312,7 +318,12 @@
         "CQ-28.6": "La cuenta se deriva",
         "CQ-29.1": "El barrido, antes de cerrar",
         "CQ-29.2": "La que quedó en prosa se informa",
-        "CQ-29.3": "El veredicto es del dueño y queda escrito"
+        "CQ-29.3": "El veredicto es del dueño y queda escrito",
+        "CQ-30.1": "El documento que contrató la pieza",
+        "CQ-30.2": "El desvío se escribe donde vive el documento",
+        "CQ-30.3": "La razón y la clase",
+        "CQ-30.4": "La aprobación va antes de construirlo",
+        "CQ-30.5": "No haber contrastado no es correspondencia"
       }
     },
     "en": {
@@ -412,7 +423,8 @@
         "UX-31": "Before proposing how something is going to be handled, the agent asks how far the coverage has to go -- a demonstration, a production system or an enterprise one -- and says outright that the difference between a demonstration and a professional product is exactly which cases are left out. Then it researches in depth and puts on the table the general case, the most complex case, the minor casuistics that enrich the solution and the edge cases that come out of the most complex use the functional frame makes predictable, enumerated in all their variants, with one framework that resolves all of them and not a patch per case, and each one with its research source, its alternatives and its cost. The agent rates the effort; what stays in and what stays out is chosen by the owner, and what stays out is written down as left out. UX-29 governs the form of the question; this one governs the coverage of what is proposed.",
         "CQ-27": "The licence of everything the project drags in is inventoried -- every dependency, including the ones another dependency brought, with its name, its version and its licence -- and whatever falls outside the list the project declared is reported together with the obligation it imposes the day the product is distributed, and not merely with its name. The method inventories and warns: accepting that consequence, or replacing the piece, is the decision of the owner and gets written down.",
         "CQ-28": "Every affirmation about what the system has to MEET is a row of the specification table, and not only the functionalities: the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases, the ones of the edge cases and the pieces to be built. Every row declares its category, the test that covers it, how it was seen failing and which step fills each cell; and the specification document is written FROM that table and not beside it. An affirmation that lives in prose can be neither counted nor contrasted.",
-        "CQ-29": "Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist."
+        "CQ-29": "Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist.",
+        "CQ-30": "What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read."
       },
       "faces": {
         "CQ-19.1": "Every measurement that walks a set declares how many elements it expected to walk next to how many it walked, and fails closed when it walked fewer. Telling the zero that means \"there are none\" from the zero that means \"I could not look\" is not enough: what has to be told apart is the \"fewer because I did not look at all of it\", which is the one that reads like health.",
@@ -472,7 +484,12 @@
         "CQ-28.6": "How many affirmations there are, how many are functional and how many are covered is derived from the rows and is never written in any prose. It is the policy the method already applies to any figure glued to the name of a collection, here where the figure is precisely the one the owner is going to want to read.",
         "CQ-29.1": "Before the block closes, the agent walks what the project declared -- the sizing, the pretended response time, the design conditions, the particular cases, the edge cases and the pieces -- and hands over the list of which ones reached the table and which did not. The owner judges over that list and not over his memory.",
         "CQ-29.2": "An affirmation that stayed in the prose of a pending item, of a decision or of a document is reported as an affirmation with no row, and never as an affirmation that does not exist: it is CQ-19.1 applied here, because I did not find it reads the same as there was none.",
-        "CQ-29.3": "Whether the enumeration is complete is said by the owner, with his name and his date, at the close of the block: no check can look at a list of affirmations and say whether the one that matters is missing -- if it could look at it, the missing one would already be written. That is why this rule warns and stays outside the percentage of the dashboard."
+        "CQ-29.3": "Whether the enumeration is complete is said by the owner, with his name and his date, at the close of the block: no check can look at a list of affirmations and say whether the one that matters is missing -- if it could look at it, the missing one would already be written. That is why this rule warns and stays outside the percentage of the dashboard.",
+        "CQ-30.1": "Every piece the agent builds names the document that contracted it and the place in that document that declares it. A piece with no named document cannot be contrasted against anything, and the correspondence turns into an opinion about resemblance.",
+        "CQ-30.2": "The departure is recorded in the document it departed from, and not only in the pending item, the commit or the conversation: whoever reads the architecture six months later reads the document and not the history. A deviation recorded somewhere else is a deviation the next step will not find.",
+        "CQ-30.3": "Every deviation declares why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met. The two are reviewed differently -- one against what it improves, the other against what turned out to be impossible -- and a deviation with no class forces the owner to reconstruct what it is about before being able to decide.",
+        "CQ-30.4": "The owner approves the deviation before it gets built, with his name and the date. An approval after the fact is not an approval but a notice, and the decision it reports was taken by the agent in place of the owner. A deviation already built is reported as built without approval and never as approved: it is CQ-19.1 applied here.",
+        "CQ-30.5": "The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification."
       },
       "face_titles": {
         "CQ-19.1": "The denominator",
@@ -532,7 +549,12 @@
         "CQ-28.6": "The count is derived",
         "CQ-29.1": "The sweep, before closing",
         "CQ-29.2": "The one that stayed in prose is reported",
-        "CQ-29.3": "The verdict belongs to the owner and gets written down"
+        "CQ-29.3": "The verdict belongs to the owner and gets written down",
+        "CQ-30.1": "The document that contracted the piece",
+        "CQ-30.2": "The deviation is written where the document lives",
+        "CQ-30.3": "The reason and the class",
+        "CQ-30.4": "The approval comes before it is built",
+        "CQ-30.5": "Not having contrasted is not correspondence"
       }
     },
     "pt": {
@@ -632,7 +654,8 @@
         "UX-31": "Antes de propor como algo vai ser tratado, o agente pergunta até onde tem de chegar a cobertura —uma demonstração, um sistema produtivo ou um de empresa— e diz de frente que a diferença entre uma demonstração e um produto profissional são justamente os casos que ficam de fora. Depois investiga em profundidade e põe sobre a mesa o caso geral, o caso mais complexo, as casuísticas menores que enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional torna previsível, enumerados em todas as suas variantes, com um quadro que os resolva a todos e não um remendo por caso, e cada um com a sua fonte de investigação, as suas alternativas e o seu custo. O esforço qualifica-o o agente; o que fica dentro e o que fica fora escolhe-o o dono, e o que fica fora fica escrito como deixado de fora. UX-29 rege a forma da pergunta; esta rege a cobertura do que se propõe.",
         "CQ-27": "A licença de tudo o que o projeto arrasta inventaria-se —cada dependência, também as que outra dependência trouxe, com o seu nome, a sua versão e a sua licença— e o que cai fora da lista que o projeto declarou informa-se com a obrigação que impõe no dia em que o produto se distribuir, e não só com o seu nome. O método inventaria e avisa: aceitar essa consequência, ou substituir a peça, decide-o o dono e fica escrito.",
         "CQ-28": "Toda afirmação sobre o que o sistema tem de cumprir é uma linha da tabela da especificação, e não só as funcionalidades: a volumetria que suporta, o tempo de resposta pretendido, as condições de desenho gerais, as dos casos particulares, as dos casos de borda e as peças que há que construir. Cada linha declara a sua categoria, a prova que a cobre, como se a viu falhar e que passo completa cada célula; e o documento da especificação escreve-se a partir dessa tabela e não ao lado dela. Uma afirmação que vive na prosa não se pode contar nem contrastar.",
-        "CQ-29": "Que a tabela tenha TODA afirmação de cumprimento do sistema é julgado por uma pessoa, e o agente deixa-lhe o trabalho feito: antes de o bloco fechar percorre o que o projeto declarou e diz, afirmação por afirmação, qual chegou à tabela e qual ficou na prosa. Uma afirmação que ficou na prosa informa-se como afirmação sem linha, e nunca como afirmação que não existe."
+        "CQ-29": "Que a tabela tenha TODA afirmação de cumprimento do sistema é julgado por uma pessoa, e o agente deixa-lhe o trabalho feito: antes de o bloco fechar percorre o que o projeto declarou e diz, afirmação por afirmação, qual chegou à tabela e qual ficou na prosa. Uma afirmação que ficou na prosa informa-se como afirmação sem linha, e nunca como afirmação que não existe.",
+        "CQ-30": "O que o agente constrói corresponde ao que declarou o documento que o contratou, e o desvio governa-se em vez de proibir-se: cada afastamento escreve-se onde vive esse documento — o que declarava, o que se construiu no seu lugar, por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir — e a aprovação do dono vai antes de o construir. Um desvio que ninguém escreveu deixa o documento a declarar algo que já não é verdade, e esse documento é o que leem os degraus que vêm depois."
       },
       "faces": {
         "CQ-19.1": "Toda medição que percorre um conjunto declara quantos elementos esperava percorrer ao lado de quantos percorreu, e falha fechado quando percorreu menos. Não basta distinguir o zero que é \"não há\" do zero que é \"não pude olhar\": há que distinguir o \"menos porque não olhei tudo\", que é o que se lê igual à saúde.",
@@ -692,7 +715,12 @@
         "CQ-28.6": "Quantas afirmações há, quantas são funcionais e quantas estão cobertas deriva-se das linhas e não se escreve em nenhuma prosa. É a política que o método já aplica a qualquer cifra colada ao nome de uma coleção, aqui onde a cifra é justamente a que o dono vai querer ler.",
         "CQ-29.1": "Antes de o bloco fechar, o agente percorre o que o projeto declarou — o dimensionamento, o tempo de resposta pretendido, as condições de desenho, os casos particulares, os casos de borda e as peças — e entrega a lista de quais chegaram à tabela e quais não. O dono julga sobre essa lista e não sobre a sua memória.",
         "CQ-29.2": "Uma afirmação que ficou na prosa de um pendente, de uma decisão ou de um documento informa-se como afirmação sem linha, e nunca como afirmação que não existe: é CQ-19.1 aplicada aqui, porque não a encontrei lê-se igual a não havia nenhuma.",
-        "CQ-29.3": "Que a enumeração esteja completa di-lo o dono, com o seu nome e a sua data, no fecho do bloco: nenhuma comprovação pode olhar uma lista de afirmações e dizer se falta a que importa — se a pudesse olhar, a que falta já estaria escrita. Por isso esta regra avisa e fica fora da percentagem do painel."
+        "CQ-29.3": "Que a enumeração esteja completa di-lo o dono, com o seu nome e a sua data, no fecho do bloco: nenhuma comprovação pode olhar uma lista de afirmações e dizer se falta a que importa — se a pudesse olhar, a que falta já estaria escrita. Por isso esta regra avisa e fica fora da percentagem do painel.",
+        "CQ-30.1": "Cada peça que o agente constrói nomeia o documento que a contratou e o lugar desse documento que a declara. Uma peça sem documento nomeado não se pode contrastar contra nada, e a correspondência torna-se uma opinião sobre a semelhança.",
+        "CQ-30.2": "O afastamento anota-se no documento do qual se afastou, e não só no pendente, no commit ou na conversa: quem lê a arquitetura seis meses depois lê o documento e não o histórico. Um desvio anotado noutro lugar é um desvio que o degrau seguinte não vai encontrar.",
+        "CQ-30.3": "Cada desvio declara por que, e de que classe é: melhoria encontrada construindo, ou pré-requisito que não se pode cumprir. As duas revêem-se de modo diferente — uma contra o que melhora, a outra contra o que resultou impossível — e um desvio sem classe obriga o dono a reconstruir de que se trata antes de poder decidir.",
+        "CQ-30.4": "O dono aprova o desvio antes de que se construa, com o seu nome e a sua data. Uma aprovação posterior não é uma aprovação mas um aviso, e a decisão que informa tomou-a o agente em lugar do dono. Um desvio já construído informa-se como construído sem aprovação e nunca como aprovado: é CQ-19.1 aplicada aqui.",
+        "CQ-30.5": "Que não haja desvios escritos não se informa como correspondência verificada: o informe diz que peças se contrastaram contra o seu documento e quantas ficaram sem contrastar. Zero desvios declarados e zero peças contrastadas leem-se igual num informe e são coisas opostas: é CQ-19.1 e CQ-19.3 aplicadas a esta verificação."
       },
       "face_titles": {
         "CQ-19.1": "O denominador",
@@ -752,7 +780,12 @@
         "CQ-28.6": "A conta deriva-se",
         "CQ-29.1": "O varrimento, antes de fechar",
         "CQ-29.2": "A que ficou na prosa informa-se",
-        "CQ-29.3": "O veredicto é do dono e fica escrito"
+        "CQ-29.3": "O veredicto é do dono e fica escrito",
+        "CQ-30.1": "O documento que contratou a peça",
+        "CQ-30.2": "O desvio escreve-se onde vive o documento",
+        "CQ-30.3": "A razão e a classe",
+        "CQ-30.4": "A aprovação vai antes de o construir",
+        "CQ-30.5": "Não ter contrastado não é correspondência"
       }
     },
     "fr": {
@@ -852,7 +885,8 @@
         "UX-31": "Avant de proposer comment quelque chose va être traité, l'agent demande jusqu'où la couverture doit aller —une démonstration, un système de production ou un système d'entreprise— et dit franchement que la différence entre une démonstration et un produit professionnel, ce sont justement les cas qu'on laisse de côté. Ensuite il étudie la question en profondeur et met sur la table le cas général, le cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans toutes leurs variantes, avec un cadre qui les résout tous et non une rustine par cas, et chacun avec sa source de recherche, ses alternatives et son coût. L'effort, c'est l'agent qui le qualifie ; ce qui reste dedans et ce qui reste dehors, c'est le propriétaire qui le choisit, et ce qui reste dehors est écrit comme laissé de côté. UX-29 régit la forme de la question ; celle-ci régit la couverture de ce qui est proposé.",
         "CQ-27": "La licence de tout ce que le projet traîne est inventoriée —chaque dépendance, y compris celles qu'une autre dépendance a amenées, avec son nom, sa version et sa licence— et ce qui tombe hors de la liste que le projet a déclarée est signalé avec l'obligation qu'elle impose le jour où le produit sera distribué, et non seulement avec son nom. La méthode inventorie et avertit : accepter cette conséquence, ou remplacer la pièce, c'est le propriétaire qui le décide et cela reste écrit.",
         "CQ-28": "Toute affirmation sur ce que le système doit respecter est une ligne du tableau de la spécification, et pas seulement les fonctionnalités : la volumétrie qu'il supporte, le temps de réponse visé, les conditions de conception générales, celles des cas particuliers, celles des cas limites et les pièces à construire. Chaque ligne déclare sa catégorie, le test qui la couvre, comment on l'a vue échouer et quelle étape remplit chaque cellule ; et le document de la spécification s'écrit À PARTIR de ce tableau et non à côté de lui. Une affirmation qui vit dans la prose ne peut être ni comptée ni contrastée.",
-        "CQ-29": "Que le tableau porte TOUTE affirmation de conformité du système, c'est une personne qui en juge, et l'agent lui laisse le travail fait : avant la fermeture du bloc il parcourt ce que le projet a déclaré et dit, affirmation par affirmation, laquelle est arrivée au tableau et laquelle est restée dans la prose. Une affirmation restée dans la prose est signalée comme affirmation sans ligne, et jamais comme affirmation qui n'existe pas."
+        "CQ-29": "Que le tableau porte TOUTE affirmation de conformité du système, c'est une personne qui en juge, et l'agent lui laisse le travail fait : avant la fermeture du bloc il parcourt ce que le projet a déclaré et dit, affirmation par affirmation, laquelle est arrivée au tableau et laquelle est restée dans la prose. Une affirmation restée dans la prose est signalée comme affirmation sans ligne, et jamais comme affirmation qui n'existe pas.",
+        "CQ-30": "Ce que l'agent construit correspond à ce qu'a déclaré le document qui l'a contracté, et l'écart se gouverne au lieu de s'interdire : chaque écart s'écrit là où vit ce document — ce qu'il déclarait, ce qui a été construit à sa place, pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli — et l'approbation du propriétaire vient avant de le construire. Un écart que personne n'a écrit laisse le document en train de déclarer quelque chose qui n'est plus vrai, et ce document est celui que lisent les échelons qui viennent après."
       },
       "faces": {
         "CQ-19.1": "Toute mesure qui parcourt un ensemble déclare combien d'éléments elle s'attendait à parcourir à côté de combien elle en a parcouru, et échoue fermé quand elle en a parcouru moins. Il ne suffit pas de distinguer le zéro qui veut dire \"il n'y en a pas\" du zéro qui veut dire \"je n'ai pas pu regarder\" : ce qu'il faut distinguer, c'est le \"moins parce que je n'ai pas tout regardé\", qui est celui qui se lit comme la santé.",
@@ -912,7 +946,12 @@
         "CQ-28.6": "Combien d'affirmations il y a, combien sont fonctionnelles et combien sont couvertes se dérive des lignes et ne s'écrit dans aucune prose. C'est la politique que la méthode applique déjà à tout chiffre collé au nom d'une collection, ici où le chiffre est justement celui que le propriétaire va vouloir lire.",
         "CQ-29.1": "Avant la fermeture du bloc, l'agent parcourt ce que le projet a déclaré — le dimensionnement, le temps de réponse visé, les conditions de conception, les cas particuliers, les cas limites et les pièces — et remet la liste de celles qui sont arrivées au tableau et de celles qui n'y sont pas. Le propriétaire juge sur cette liste et non sur sa mémoire.",
         "CQ-29.2": "Une affirmation restée dans la prose d'un élément en attente, d'une décision ou d'un document est signalée comme affirmation sans ligne, et jamais comme affirmation qui n'existe pas : c'est CQ-19.1 appliquée ici, parce que je ne l'ai pas trouvée se lit comme il n'y en avait aucune.",
-        "CQ-29.3": "Que l'énumération soit complète, c'est le propriétaire qui le dit, avec son nom et sa date, à la fermeture du bloc : aucune vérification ne peut regarder une liste d'affirmations et dire s'il manque celle qui compte — si elle pouvait la regarder, celle qui manque serait déjà écrite. C'est pourquoi cette règle avertit et reste hors du pourcentage du tableau de bord."
+        "CQ-29.3": "Que l'énumération soit complète, c'est le propriétaire qui le dit, avec son nom et sa date, à la fermeture du bloc : aucune vérification ne peut regarder une liste d'affirmations et dire s'il manque celle qui compte — si elle pouvait la regarder, celle qui manque serait déjà écrite. C'est pourquoi cette règle avertit et reste hors du pourcentage du tableau de bord.",
+        "CQ-30.1": "Chaque pièce que l'agent construit nomme le document qui l'a contractée et l'endroit de ce document qui la déclare. Une pièce sans document nommé ne peut être contrastée contre rien, et la correspondance devient une opinion sur la ressemblance.",
+        "CQ-30.2": "L'écart se note dans le document dont on s'est écarté, et pas seulement dans l'élément en attente, dans le commit ou dans la conversation : celui qui lit l'architecture six mois plus tard lit le document et non l'historique. Un écart noté ailleurs est un écart que l'échelon suivant ne va pas trouver.",
+        "CQ-30.3": "Chaque écart déclare pourquoi, et de quelle classe il est : amélioration trouvée en construisant, ou prérequis qui ne peut pas être rempli. Les deux se révisent différemment — l'une contre ce qu'elle améliore, l'autre contre ce qui s'est avéré impossible — et un écart sans classe oblige le propriétaire à reconstruire de quoi il s'agit avant de pouvoir décider.",
+        "CQ-30.4": "Le propriétaire approuve l'écart avant qu'il soit construit, avec son nom et sa date. Une approbation postérieure n'est pas une approbation mais un avis, et la décision qu'elle rapporte a été prise par l'agent à la place du propriétaire. Un écart déjà construit se rapporte comme construit sans approbation et jamais comme approuvé : c'est CQ-19.1 appliquée ici.",
+        "CQ-30.5": "Qu'il n'y ait pas d'écarts écrits ne se rapporte pas comme correspondance vérifiée : le rapport dit quelles pièces ont été contrastées contre leur document et combien sont restées sans contraste. Zéro écart déclaré et zéro pièce contrastée se lisent pareil dans un rapport et sont des choses opposées : c'est CQ-19.1 et CQ-19.3 appliquées à cette vérification."
       },
       "face_titles": {
         "CQ-19.1": "Le dénominateur",
@@ -972,7 +1011,12 @@
         "CQ-28.6": "Le compte se dérive",
         "CQ-29.1": "Le balayage, avant de fermer",
         "CQ-29.2": "Celle qui est restée dans la prose est signalée",
-        "CQ-29.3": "Le verdict appartient au propriétaire et reste écrit"
+        "CQ-29.3": "Le verdict appartient au propriétaire et reste écrit",
+        "CQ-30.1": "Le document qui a contracté la pièce",
+        "CQ-30.2": "L'écart s'écrit là où vit le document",
+        "CQ-30.3": "La raison et la classe",
+        "CQ-30.4": "L'approbation vient avant de le construire",
+        "CQ-30.5": "Ne pas avoir contrasté n'est pas une correspondance"
       }
     },
     "de": {
@@ -1072,7 +1116,8 @@
         "UX-31": "Bevor der Agent vorschlägt, wie etwas behandelt wird, fragt er, wie weit die Abdeckung reichen muss —eine Demonstration, ein Produktivsystem oder ein Unternehmenssystem— und sagt offen, dass der Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind, die draußen bleiben. Dann untersucht er die Sache in der Tiefe und legt auf den Tisch: den allgemeinen Fall, den komplexesten Fall, die kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten aufgezählt, mit einem Rahmen, der sie alle löst, und nicht einem Flicken pro Fall, und jeder mit seiner Rechercheherkunft, seinen Alternativen und seinen Kosten. Den Aufwand bewertet der Agent; was drin bleibt und was draußen bleibt, wählt der Eigentümer, und was draußen bleibt, wird als ausgelassen aufgeschrieben. UX-29 regelt die Form der Frage; diese regelt die Abdeckung dessen, was vorgeschlagen wird.",
         "CQ-27": "Die Lizenz von allem, was das Projekt mitschleppt, wird inventarisiert —jede Abhängigkeit, auch die, die eine andere Abhängigkeit mitgebracht hat, mit ihrem Namen, ihrer Version und ihrer Lizenz— und was aus der Liste herausfällt, die das Projekt erklärt hat, wird mit der Pflicht gemeldet, die es an dem Tag auferlegt, an dem das Produkt verteilt wird, und nicht bloß mit seinem Namen. Die Methode inventarisiert und warnt: diese Folge anzunehmen oder das Stück zu ersetzen, entscheidet der Eigentümer, und es bleibt geschrieben.",
         "CQ-28": "Jede Aussage darüber, was das System erfüllen muss, ist eine Zeile der Tabelle der Spezifikation, und nicht nur die Funktionalitäten: die Volumetrie, die es trägt, die beabsichtigte Antwortzeit, die allgemeinen Entwurfsbedingungen, die der besonderen Fälle, die der Randfälle und die Teile, die gebaut werden müssen. Jede Zeile erklärt ihre Kategorie, die Prüfung, die sie abdeckt, wie man sie scheitern gesehen hat und welche Stufe jede Zelle füllt; und das Dokument der Spezifikation wird AUS dieser Tabelle geschrieben und nicht neben ihr. Eine Aussage, die in der Prosa lebt, lässt sich weder zählen noch kontrastieren.",
-        "CQ-29": "Ob die Tabelle JEDE Aussage über die Erfüllung des Systems trägt, beurteilt ein Mensch, und der Agent legt ihm die Arbeit fertig vor: bevor der Block schließt, geht er durch, was das Projekt erklärt hat, und sagt, Aussage für Aussage, welche in der Tabelle angekommen ist und welche in der Prosa geblieben ist. Eine Aussage, die in der Prosa geblieben ist, wird als Aussage ohne Zeile gemeldet und niemals als Aussage, die es nicht gibt."
+        "CQ-29": "Ob die Tabelle JEDE Aussage über die Erfüllung des Systems trägt, beurteilt ein Mensch, und der Agent legt ihm die Arbeit fertig vor: bevor der Block schließt, geht er durch, was das Projekt erklärt hat, und sagt, Aussage für Aussage, welche in der Tabelle angekommen ist und welche in der Prosa geblieben ist. Eine Aussage, die in der Prosa geblieben ist, wird als Aussage ohne Zeile gemeldet und niemals als Aussage, die es nicht gibt.",
+        "CQ-30": "Was der Agent baut, entspricht dem, was das Dokument erklärt hat, das es in Auftrag gab, und die Abweichung wird regiert statt verboten: jede Abweichung wird dort geschrieben, wo dieses Dokument lebt — was es erklärte, was stattdessen gebaut wurde, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann —, und die Zustimmung des Eigentümers kommt, bevor sie gebaut wird. Eine Abweichung, die niemand geschrieben hat, lässt das Dokument etwas erklären, was nicht mehr wahr ist, und dieses Dokument ist das, was die Stufen danach lesen."
       },
       "faces": {
         "CQ-19.1": "Jede Messung, die eine Menge durchläuft, erklärt neben der Zahl der durchlaufenen Elemente auch, wie viele sie zu durchlaufen erwartete, und scheitert geschlossen, wenn sie weniger durchlief. Es genügt nicht, die Null, die „es gibt keine\" heißt, von der Null zu unterscheiden, die „ich konnte nicht hinsehen\" heißt: zu unterscheiden ist das „weniger, weil ich nicht alles angesehen habe\", und das ist dasjenige, das sich wie Gesundheit liest.",
@@ -1132,7 +1177,12 @@
         "CQ-28.6": "Wie viele Aussagen es gibt, wie viele funktional sind und wie viele abgedeckt sind, wird aus den Zeilen abgeleitet und in keiner Prosa geschrieben. Es ist die Politik, die die Methode schon auf jede Zahl anwendet, die am Namen einer Sammlung klebt, hier wo die Zahl genau die ist, die der Eigentümer lesen will.",
         "CQ-29.1": "Bevor der Block schließt, geht der Agent durch, was das Projekt erklärt hat — die Dimensionierung, die beabsichtigte Antwortzeit, die Entwurfsbedingungen, die besonderen Fälle, die Randfälle und die Teile —, und übergibt die Liste, welche in der Tabelle angekommen sind und welche nicht. Der Eigentümer urteilt über diese Liste und nicht über sein Gedächtnis.",
         "CQ-29.2": "Eine Aussage, die in der Prosa eines offenen Punktes, einer Entscheidung oder eines Dokuments geblieben ist, wird als Aussage ohne Zeile gemeldet und niemals als Aussage, die es nicht gibt: es ist CQ-19.1 hier angewandt, denn ich habe sie nicht gefunden liest sich genauso wie es gab keine.",
-        "CQ-29.3": "Ob die Aufzählung vollständig ist, sagt der Eigentümer, mit seinem Namen und seinem Datum, beim Schließen des Blocks: keine Prüfung kann eine Liste von Aussagen ansehen und sagen, ob die fehlt, die zählt — könnte sie sie ansehen, wäre die fehlende schon geschrieben. Darum warnt diese Regel und bleibt außerhalb des Prozentsatzes der Anzeigetafel."
+        "CQ-29.3": "Ob die Aufzählung vollständig ist, sagt der Eigentümer, mit seinem Namen und seinem Datum, beim Schließen des Blocks: keine Prüfung kann eine Liste von Aussagen ansehen und sagen, ob die fehlt, die zählt — könnte sie sie ansehen, wäre die fehlende schon geschrieben. Darum warnt diese Regel und bleibt außerhalb des Prozentsatzes der Anzeigetafel.",
+        "CQ-30.1": "Jedes Teil, das der Agent baut, nennt das Dokument, das es in Auftrag gab, und die Stelle dieses Dokuments, die es erklärt. Ein Teil ohne genanntes Dokument kann gegen nichts gegengehalten werden, und die Entsprechung wird zu einer Meinung über Ähnlichkeit.",
+        "CQ-30.2": "Die Abweichung wird in dem Dokument vermerkt, von dem sie abweicht, und nicht nur im offenen Punkt, im Commit oder im Gespräch: wer die Architektur sechs Monate später liest, liest das Dokument und nicht die Historie. Eine an anderer Stelle vermerkte Abweichung ist eine Abweichung, die die nächste Stufe nicht finden wird.",
+        "CQ-30.3": "Jede Abweichung erklärt, warum, und von welcher Klasse sie ist: beim Bauen gefundene Verbesserung, oder Voraussetzung, die nicht erfüllt werden kann. Die zwei werden unterschiedlich geprüft — die eine gegen das, was sie verbessert, die andere gegen das, was unmöglich war —, und eine Abweichung ohne Klasse zwingt den Eigentümer, erst zu rekonstruieren, worum es geht, bevor er entscheiden kann.",
+        "CQ-30.4": "Der Eigentümer stimmt der Abweichung zu, bevor sie gebaut wird, mit seinem Namen und seinem Datum. Eine nachträgliche Zustimmung ist keine Zustimmung, sondern eine Mitteilung, und die Entscheidung, die sie berichtet, hat der Agent anstelle des Eigentümers getroffen. Eine schon gebaute Abweichung wird als ohne Zustimmung gebaut berichtet und niemals als zugestimmt: es ist CQ-19.1, hier angewandt.",
+        "CQ-30.5": "Dass es keine geschriebenen Abweichungen gibt, wird nicht als geprüfte Entsprechung berichtet: der Bericht sagt, welche Teile gegen ihr Dokument gegengehalten wurden und wie viele ohne Gegenhalten blieben. Null erklärte Abweichungen und null gegengehaltene Teile lesen sich in einem Bericht gleich und sind entgegengesetzte Dinge: es ist CQ-19.1 und CQ-19.3, auf diese Prüfung angewandt."
       },
       "face_titles": {
         "CQ-19.1": "Der Nenner",
@@ -1192,7 +1242,12 @@
         "CQ-28.6": "Die Zählung wird abgeleitet",
         "CQ-29.1": "Der Durchgang, vor dem Schließen",
         "CQ-29.2": "Die in der Prosa gebliebene wird gemeldet",
-        "CQ-29.3": "Das Urteil gehört dem Eigentümer und wird aufgeschrieben"
+        "CQ-29.3": "Das Urteil gehört dem Eigentümer und wird aufgeschrieben",
+        "CQ-30.1": "Das Dokument, das das Teil in Auftrag gab",
+        "CQ-30.2": "Die Abweichung wird dort geschrieben, wo das Dokument lebt",
+        "CQ-30.3": "Der Grund und die Klasse",
+        "CQ-30.4": "Die Zustimmung kommt, bevor sie gebaut wird",
+        "CQ-30.5": "Nicht gegengehalten zu haben ist keine Entsprechung"
       }
     },
     "it": {
@@ -1292,7 +1347,8 @@
         "UX-31": "Prima di proporre come una cosa verrà gestita, l'agente chiede fin dove deve arrivare la copertura —una dimostrazione, un sistema produttivo o uno d'impresa— e dice in faccia che la differenza tra una dimostrazione e un prodotto professionale sono proprio i casi che restano fuori. Poi indaga a fondo e mette sul tavolo il caso generale, il caso più complesso, le casistiche minori che arricchiscono la soluzione e i casi limite che escono dall'uso più complesso che il quadro funzionale rende prevedibile, elencati in tutte le loro varianti, con un quadro che li risolva tutti e non una pezza per caso, e ognuno con la sua fonte d'indagine, le sue alternative e il suo costo. Lo sforzo lo valuta l'agente; cosa resta dentro e cosa resta fuori lo sceglie il proprietario, e quello che resta fuori resta scritto come lasciato fuori. UX-29 regge la forma della domanda; questa regge la copertura di quello che si propone.",
         "CQ-27": "La licenza di tutto quello che il progetto si trascina si inventaria —ogni dipendenza, anche quelle che un'altra dipendenza ha portato, con il suo nome, la sua versione e la sua licenza— e quello che cade fuori dalla lista che il progetto ha dichiarato si riporta con l'obbligo che impone il giorno in cui il prodotto verrà distribuito, e non solo con il suo nome. Il metodo inventaria e avvisa: accettare quella conseguenza, o sostituire il pezzo, lo decide il proprietario e resta scritto.",
         "CQ-28": "Ogni affermazione su quello che il sistema deve rispettare è una riga della tabella della specifica, e non solo le funzionalità: la volumetria che sostiene, il tempo di risposta preteso, le condizioni di progetto generali, quelle dei casi particolari, quelle dei casi limite e i pezzi che vanno costruiti. Ogni riga dichiara la sua categoria, la prova che la copre, come la si è vista fallire e quale gradino completa ogni cella; e il documento della specifica si scrive A PARTIRE da quella tabella e non accanto a essa. Un'affermazione che vive nella prosa non si può contare né contrastare.",
-        "CQ-29": "Che la tabella abbia OGNI affermazione di conformità del sistema lo giudica una persona, e l'agente le lascia il lavoro fatto: prima che il blocco chiuda percorre quello che il progetto ha dichiarato e dice, affermazione per affermazione, quale è arrivata alla tabella e quale è rimasta nella prosa. Un'affermazione rimasta nella prosa si informa come affermazione senza riga, e mai come affermazione che non esiste."
+        "CQ-29": "Che la tabella abbia OGNI affermazione di conformità del sistema lo giudica una persona, e l'agente le lascia il lavoro fatto: prima che il blocco chiuda percorre quello che il progetto ha dichiarato e dice, affermazione per affermazione, quale è arrivata alla tabella e quale è rimasta nella prosa. Un'affermazione rimasta nella prosa si informa come affermazione senza riga, e mai come affermazione che non esiste.",
+        "CQ-30": "Quello che l'agente costruisce corrisponde a quello che ha dichiarato il documento che lo ha incaricato, e la deviazione si governa invece di proibirsi: ogni scostamento si scrive dove vive quel documento — cosa dichiarava, cosa si è costruito al suo posto, perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare — e l'approvazione del proprietario viene prima di costruirla. Una deviazione che nessuno ha scritto lascia il documento a dichiarare qualcosa che non è più vero, e quel documento è quello che leggono i gradini che vengono dopo."
       },
       "faces": {
         "CQ-19.1": "Ogni misurazione che percorre un insieme dichiara quanti elementi si aspettava di percorrere accanto a quanti ne ha percorsi, e falla chiuso quando ne ha percorsi meno. Non basta distinguere lo zero che è \"non ce n'è\" dallo zero che è \"non ho potuto guardare\": va distinto il \"meno perché non ho guardato tutto\", che è quello che si legge come la salute.",
@@ -1352,7 +1408,12 @@
         "CQ-28.6": "Quante affermazioni ci sono, quante sono funzionali e quante sono coperte si deriva dalle righe e non si scrive in nessuna prosa. È la politica che il metodo applica già a qualsiasi cifra attaccata al nome di una collezione, qui dove la cifra è proprio quella che il proprietario vorrà leggere.",
         "CQ-29.1": "Prima che il blocco chiuda, l'agente percorre quello che il progetto ha dichiarato — il dimensionamento, il tempo di risposta preteso, le condizioni di progetto, i casi particolari, i casi limite e i pezzi — e consegna la lista di quali sono arrivate alla tabella e quali no. Il proprietario giudica su quella lista e non sulla sua memoria.",
         "CQ-29.2": "Un'affermazione rimasta nella prosa di una pendenza, di una decisione o di un documento si informa come affermazione senza riga, e mai come affermazione che non esiste: è CQ-19.1 applicata qui, perché non l'ho trovata si legge uguale a non ce n'era nessuna.",
-        "CQ-29.3": "Che l'enumerazione sia completa lo dice il proprietario, con il suo nome e la sua data, alla chiusura del blocco: nessuna verifica può guardare una lista di affermazioni e dire se manca quella che conta — se potesse guardarla, quella che manca sarebbe già scritta. Per questo questa regola avvisa e resta fuori dalla percentuale del pannello."
+        "CQ-29.3": "Che l'enumerazione sia completa lo dice il proprietario, con il suo nome e la sua data, alla chiusura del blocco: nessuna verifica può guardare una lista di affermazioni e dire se manca quella che conta — se potesse guardarla, quella che manca sarebbe già scritta. Per questo questa regola avvisa e resta fuori dalla percentuale del pannello.",
+        "CQ-30.1": "Ogni pezzo che l'agente costruisce nomina il documento che lo ha incaricato e il luogo di quel documento che lo dichiara. Un pezzo senza documento nominato non si può contrastare contro niente, e la corrispondenza diventa un'opinione sulla somiglianza.",
+        "CQ-30.2": "Lo scostamento si annota nel documento da cui si è scostato, e non solo nel pendente, nel commit o nella conversazione: chi legge l'architettura sei mesi dopo legge il documento e non la cronologia. Una deviazione annotata altrove è una deviazione che il gradino seguente non troverà.",
+        "CQ-30.3": "Ogni deviazione dichiara perché, e di che classe è: miglioria trovata costruendo, o prerequisito che non si può soddisfare. Le due si rivedono in modo diverso — una contro quello che migliora, l'altra contro quello che è risultato impossibile — e una deviazione senza classe obbliga il proprietario a ricostruire di cosa si tratta prima di poter decidere.",
+        "CQ-30.4": "Il proprietario approva la deviazione prima che si costruisca, con il suo nome e la sua data. Un'approvazione posteriore non è un'approvazione ma un avviso, e la decisione che riporta l'ha presa l'agente al posto del proprietario. Una deviazione già costruita si riporta come costruita senza approvazione e mai come approvata: è CQ-19.1 applicata qui.",
+        "CQ-30.5": "Che non ci siano deviazioni scritte non si riporta come corrispondenza verificata: il rapporto dice quali pezzi si sono contrastati contro il loro documento e quanti sono rimasti senza contrasto. Zero deviazioni dichiarate e zero pezzi contrastati si leggono uguale in un rapporto e sono cose opposte: è CQ-19.1 e CQ-19.3 applicate a questa verifica."
       },
       "face_titles": {
         "CQ-19.1": "Il denominatore",
@@ -1412,7 +1473,12 @@
         "CQ-28.6": "Il conto si deriva",
         "CQ-29.1": "La passata, prima di chiudere",
         "CQ-29.2": "Quella rimasta nella prosa si informa",
-        "CQ-29.3": "Il verdetto è del proprietario e resta scritto"
+        "CQ-29.3": "Il verdetto è del proprietario e resta scritto",
+        "CQ-30.1": "Il documento che ha incaricato il pezzo",
+        "CQ-30.2": "La deviazione si scrive dove vive il documento",
+        "CQ-30.3": "La ragione e la classe",
+        "CQ-30.4": "L'approvazione viene prima di costruirla",
+        "CQ-30.5": "Non avere contrastato non è corrispondenza"
       }
     },
     "ja": {
@@ -1512,7 +1578,8 @@
         "UX-31": "何かをどう扱うかを提案する前に、エージェントはカバー範囲がどこまで必要かを問う——デモか、本番運用の体系か、企業の体系か——。そして、デモと専門的な製品の違いはまさに外に置く事例だと、正面から言う。そのうえで深く調べ、一般的な事例、最も複雑な事例、解を豊かにする小さな事例群、そして機能の枠組みが予測可能にする最も複雑な使い方から出てくる境界事例を、すべての変種を列挙して机の上に置く。それらすべてを解く一つの枠組みとともに、事例ごとの継ぎ当てではなく。そして各事例には、その調査の出どころ、その代替案、その費用を添える。労力を評価するのはエージェントであり、何が中に残り何が外に出るかを選ぶのは所有者であり、外に出たものは外に置いたものとして書き残される。UX-29 は問いの形を司り、これは提案されるものの網羅を司る。",
         "CQ-27": "プロジェクトが引きずっているすべてのもののライセンスを棚卸しする——各依存関係、他の依存関係が連れてきたものも含めて、その名前、そのバージョン、そのライセンスとともに——そして、プロジェクトが宣言した一覧から外れるものは、その名前だけでなく、製品を配布する日に課される義務とともに報告する。方法は棚卸しして警告する。その帰結を受け入れるのか、その部品を取り替えるのかを決めるのは所有者であり、それは書かれて残る。",
         "CQ-28": "システムが満たさなければならないことについてのあらゆる言明は、仕様の表の一行である。機能だけではない。支えるボリューム、意図された応答時間、一般的な設計条件、個別事例の設計条件、境界事例の設計条件、そして作らなければならない部品。各行は、その区分、それを覆うテスト、どのように失敗するのを見たか、そしてどのステップが各セルを埋めるかを宣言する。そして仕様の文書は、その表の**横に**ではなく、その表**から**書かれる。散文の中に生きる言明は、数えることも対照することもできない。",
-        "CQ-29": "表がシステムの**すべての**遵守の言明を持っているかどうかを判断するのは人であり、エージェントはその人に仕事を終えた形で渡す。ブロックが閉じる前に、プロジェクトが宣言したものを辿り、言明ごとに、どれが表に届き、どれが散文に残ったかを言う。散文に残った言明は、行のない言明として報告され、存在しない言明としては決して報告されない。"
+        "CQ-29": "表がシステムの**すべての**遵守の言明を持っているかどうかを判断するのは人であり、エージェントはその人に仕事を終えた形で渡す。ブロックが閉じる前に、プロジェクトが宣言したものを辿り、言明ごとに、どれが表に届き、どれが散文に残ったかを言う。散文に残った言明は、行のない言明として報告され、存在しない言明としては決して報告されない。",
+        "CQ-30": "エージェントが構築するものは、それを委託した文書が宣言したものに対応する。そして逸脱は禁じるのではなく統治する。すべての逸脱は、その文書が生きている場所に書かれる——何を宣言していたか、代わりに何を構築したか、なぜか、そしてどの種類か——構築しながら見つけた改善か、満たすことができない前提条件か——そして所有者の承認は、それを構築する前に来る。誰も書かなかった逸脱は、もはや真でないことを宣言したままの文書を残し、その文書こそが、あとに続く段が読むものである。"
       },
       "faces": {
         "CQ-19.1": "集合を走査するすべての測定は、走査した数の横に、走査する予定だった要素の数を宣言し、より少なく走査したときは閉じて失敗する。「無い」という意味のゼロと「見ることができなかった」という意味のゼロを区別するだけでは足りない。区別すべきは「全部を見なかったから少ない」であり、それが健全と同じに読める値である。",
@@ -1572,7 +1639,12 @@
         "CQ-28.6": "言明がいくつあるか、いくつが機能的か、いくつが覆われているかは行から導出され、どの散文にも書かれない。これは、集合の名前に貼りついた数値について方法がすでに適用している方針であり、ここではその数値こそ所有者が読みたがるものである。",
         "CQ-29.1": "ブロックが閉じる前に、エージェントはプロジェクトが宣言したもの——寸法、意図された応答時間、設計条件、個別事例、境界事例、部品——を辿り、どれが表に届き、どれが届かなかったかの一覧を渡す。所有者は自分の記憶ではなくその一覧の上で判断する。",
         "CQ-29.2": "ペンディング、決定、あるいは文書の散文に残った言明は、行のない言明として報告され、存在しない言明としては決して報告されない。これはここに適用された CQ-19.1 である。「見つからなかった」は「一つもなかった」と同じに読まれるからである。",
-        "CQ-29.3": "列挙が完全であるかどうかを言うのは所有者であり、ブロックの閉鎖時に、名前と日付とともに言う。いかなる検査も言明の一覧を見て、肝心なものが欠けているかどうかを言うことはできない——見ることができるなら、欠けているものはすでに書かれている。だからこの規則は警告し、ダッシュボードの割合の外に置かれる。"
+        "CQ-29.3": "列挙が完全であるかどうかを言うのは所有者であり、ブロックの閉鎖時に、名前と日付とともに言う。いかなる検査も言明の一覧を見て、肝心なものが欠けているかどうかを言うことはできない——見ることができるなら、欠けているものはすでに書かれている。だからこの規則は警告し、ダッシュボードの割合の外に置かれる。",
+        "CQ-30.1": "エージェントが構築するすべての部品は、それを委託した文書と、その文書のどこがそれを宣言しているかを名指す。名指された文書のない部品は何とも対照できず、対応は似ているかどうかの意見になる。",
+        "CQ-30.2": "逸脱は、そこから逸れた当の文書に記す。保留項目やコミットや会話だけではない。六か月後にアーキテクチャを読む者は、履歴ではなく文書を読む。別の場所に記された逸脱は、次の段が見つけられない逸脱である。",
+        "CQ-30.3": "すべての逸脱は、なぜかと、どの種類かを宣言する。構築しながら見つけた改善か、満たすことができない前提条件か。二つは別の見方で検討される——一方は何を改善するかに対して、他方は何が不可能だったかに対して——。種類のない逸脱は、所有者が判断する前に、それが何の話なのかを組み立て直すことを強いる。",
+        "CQ-30.4": "所有者は、逸脱が構築される前に、自分の名前と日付をもって承認する。事後の承認は承認ではなく通知であり、それが報告する決定は、所有者の代わりにエージェントが下したものである。すでに構築された逸脱は、承認なしに構築されたものとして報告され、承認されたものとしては決して報告されない。ここに適用された CQ-19.1 である。",
+        "CQ-30.5": "書かれた逸脱がないことは、検証された対応として報告されない。報告は、どの部品がその文書に対して対照され、いくつが対照されずに残ったかを言う。宣言された逸脱ゼロと対照された部品ゼロは報告の上では同じに読めるが、正反対のことである。この検証に適用された CQ-19.1 と CQ-19.3 である。"
       },
       "face_titles": {
         "CQ-19.1": "分母",
@@ -1632,7 +1704,12 @@
         "CQ-28.6": "勘定は導出される",
         "CQ-29.1": "閉じる前の一巡",
         "CQ-29.2": "散文に残ったものは報告される",
-        "CQ-29.3": "判定は所有者のものであり、書き残される"
+        "CQ-29.3": "判定は所有者のものであり、書き残される",
+        "CQ-30.1": "その部品を委託した文書",
+        "CQ-30.2": "逸脱は文書が生きている場所に書く",
+        "CQ-30.3": "理由と種類",
+        "CQ-30.4": "承認は構築する前に来る",
+        "CQ-30.5": "対照していないことは対応ではない"
       }
     },
     "zh": {
@@ -1732,7 +1809,8 @@
         "UX-31": "在提出某件事要怎么处理之前，代理先问覆盖要做到多深——一个演示、一个生产系统，还是一个企业系统——并且当面说清楚：一个演示和一个专业产品的区别，正是那些被留在外面的情形。然后它深入研究，把这些摆上桌面：一般情形、最复杂的情形、让方案更丰富的次要情形，以及由功能框架使其可预见的最复杂使用方式所产生的边界情形，把它们的所有变体都列出来；配上一个能解决全部情形的框架，而不是一个情形一块补丁；每个情形都带着它的研究出处、它的备选方案和它的代价。工作量由代理评估；什么留在里面、什么留在外面由所有者选择，而留在外面的要写明是被留在外面的。UX-29 管提问的形式；这一条管所提方案的覆盖。",
         "CQ-27": "项目所拖进来的一切，其许可都要盘点——每一个依赖，也包括别的依赖带进来的，连同它的名字、它的版本和它的许可——而落在项目所声明的清单之外的，要连同它在产品分发那一天所施加的义务一起报出来，而不只是报出它的名字。方法做盘点并发出警告：接受那个后果，还是换掉那个部件，由所有者决定，并且写下来留着。",
         "CQ-28": "关于系统必须满足什么的每一条陈述，都是规格表里的一行，而不只是功能：它所承载的数据量、所意图的响应时间、一般的设计条件、特殊情形的设计条件、边界情形的设计条件，以及需要建造的部件。每一行都声明它的类别、覆盖它的测试、是怎么看见它失败的，以及哪一个台阶填哪一格；而规格文档是**从**那张表写出来的，不是摆在它旁边。活在散文里的陈述，既数不出来也比不出来。",
-        "CQ-29": "表里是否装着系统**每一条**合规陈述，由人来判断，而代理把活干完了交给他：在这一块关闭之前，走一遍项目所声明的东西，一条一条地说，哪一条进了表，哪一条留在散文里。留在散文里的陈述，要报成没有行的陈述，绝不能报成不存在的陈述。"
+        "CQ-29": "表里是否装着系统**每一条**合规陈述，由人来判断，而代理把活干完了交给他：在这一块关闭之前，走一遍项目所声明的东西，一条一条地说，哪一条进了表，哪一条留在散文里。留在散文里的陈述，要报成没有行的陈述，绝不能报成不存在的陈述。",
+        "CQ-30": "代理所构建的东西，与委托它的那份文档所声明的东西相对应；而偏离要被治理，不是被禁止：每一处偏离都写在那份文档所在的地方——它声明了什么、取而代之构建了什么、为什么、属于哪一类：构建中发现的改进，还是无法满足的前置条件——而所有者的批准要在构建它之前到来。没有人写下的偏离，会让那份文档继续声明一件已经不真的事，而那份文档正是后面的台阶所读的东西。"
       },
       "faces": {
         "CQ-19.1": "每一次走遍集合的测量，都要在“走了多少”旁边声明“本来预期要走多少”，并且走得更少时以关闭的方式失败。只区分“没有”的那个零和“我看不到”的那个零还不够：要区分的是“因为我没看全所以少”，那一个读起来和健康一样。",
@@ -1792,7 +1870,12 @@
         "CQ-28.6": "有多少条陈述、其中多少条是功能性的、多少条已被覆盖，都从行里推导，不写进任何散文。这是方法早已对任何贴在集合名字旁边的数字所采取的方针，而这里的数字正是所有者最想读的那个。",
         "CQ-29.1": "这一块关闭之前，代理走一遍项目所声明的东西——定量、所意图的响应时间、设计条件、特殊情形、边界情形和部件——，交出一份清单，说明哪些进了表、哪些没有。所有者是在这份清单上判断，而不是靠记忆。",
         "CQ-29.2": "留在某个待办项、某个决定或某份文档散文里的陈述，要报成没有行的陈述，绝不能报成不存在的陈述：这是 CQ-19.1 在这里的应用，因为「我没找到」和「本来就没有」读起来是一样的。",
-        "CQ-29.3": "列举是否完整由所有者来说，带上他的名字和日期，在这一块关闭的时候：没有任何检查能看着一份陈述清单、说出少掉的那条要紧的是不是少了——如果它能看见，少掉的那条就已经写在上面了。所以这条规则只警告，并留在看板的百分比之外。"
+        "CQ-29.3": "列举是否完整由所有者来说，带上他的名字和日期，在这一块关闭的时候：没有任何检查能看着一份陈述清单、说出少掉的那条要紧的是不是少了——如果它能看见，少掉的那条就已经写在上面了。所以这条规则只警告，并留在看板的百分比之外。",
+        "CQ-30.1": "代理构建的每一个部件，都要指明委托它的文档，以及那份文档里声明它的位置。没有指明文档的部件无法与任何东西相对照，对应就变成了关于相似程度的意见。",
+        "CQ-30.2": "偏离要记在它所偏离的那份文档里，而不只是记在待办项、提交或对话里：六个月后读架构的人读的是文档，不是历史。记在别处的偏离，是下一个台阶找不到的偏离。",
+        "CQ-30.3": "每一处偏离都声明为什么，以及属于哪一类：构建中发现的改进，还是无法满足的前置条件。两者的审视方式不同——一个对照它改进了什么，另一个对照什么确实不可能——而没有类别的偏离，逼着所有者先重建这是在说什么，然后才能决定。",
+        "CQ-30.4": "所有者在偏离被构建之前批准它，带着自己的名字和日期。事后的批准不是批准而是通知，而它所报告的决定是代理代替所有者作出的。已经构建的偏离，要报成未经批准就构建，绝不能报成已获批准：这是 CQ-19.1 用在这里。",
+        "CQ-30.5": "没有写下的偏离，不能报成已验证的对应：报告要说哪些部件对照过它们的文档，还有多少没有对照。零条声明的偏离和零个对照过的部件，在报告里读起来一样，却是相反的两件事：这是 CQ-19.1 和 CQ-19.3 用在这项验证上。"
       },
       "face_titles": {
         "CQ-19.1": "分母",
@@ -1852,7 +1935,12 @@
         "CQ-28.6": "数目是推导出来的",
         "CQ-29.1": "关闭之前的一遍",
         "CQ-29.2": "留在散文里的要报出来",
-        "CQ-29.3": "判决属于所有者，并且写下来"
+        "CQ-29.3": "判决属于所有者，并且写下来",
+        "CQ-30.1": "委托这个部件的文档",
+        "CQ-30.2": "偏离写在文档所在的地方",
+        "CQ-30.3": "理由和类别",
+        "CQ-30.4": "批准在构建它之前",
+        "CQ-30.5": "没有对照过不等于对应"
       }
     }
   }

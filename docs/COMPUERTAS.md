@@ -9,7 +9,7 @@ canonical language of the profession. Translating for the comprehension of an en
 of the consumer tool, not of this document.
 
 Catalog version: **2026.10.21** - schema **2**
-- content fingerprint `9a187814b9828765...` - published at `docs/html/api/gates.json`.
+- content fingerprint `04442f7a199f296b...` - published at `docs/html/api/gates.json`.
 
 ## What this is, and why it lives here
 
@@ -62,7 +62,7 @@ The ledger: gates/catalog.json#changelog records, for each catalog_version, the 
 - **2026.10.18** (2026-11-08, D-095) -- `3efa805d932c73ca...`
 - **2026.10.19** (2026-11-28, D-096) -- `fee1b5793ccb7af3...`
 - **2026.10.20** (2026-11-28, D-097) -- `7fe36295cc3a0864...`
-- **2026.10.21** (2026-11-29, D-098, D-099, D-100, D-101, D-102, D-103) -- `9a187814b9828765...`
+- **2026.10.21** (2026-11-30, D-098, D-099, D-100, D-101, D-102, D-103, D-105) -- `04442f7a199f296b...`
 
 ## Pinning: what a tool that freezes the method owes
 
@@ -757,13 +757,13 @@ called steps) and only then enters the Construction Loop at step 5.
 
 - Cada pendiente de deuda esta emparejado con el modulo que el pedido toca?
 
-## Annex H: 60 rules
+## Annex H: 61 rules
 
 The statement of every rule lives **only** in Annex H: it is extracted from there on every build,
 never transcribed. The published statement comes from [the English version](en/ANEXO_HEURISTICAS.md); the
 [Spanish one](ANEXO_HEURISTICAS.md) is the source of truth of the method, and the build demands that both carry
 the same rules with the same severities. What this data adds is the mechanical part: the group, the
-instrument, the initial severity, when it is looked at and the step where it hooks. There are 29 of
+instrument, the initial severity, when it is looked at and the step where it hooks. There are 30 of
 code quality and 31 of usability.
 
 The two switches (`code_quality` and `usability`) are turned on and off separately,
@@ -771,7 +771,7 @@ they live in the project configuration and the gate reads them: never inside the
 Switching a rule off is valid only as a recorded decision with reason, authorized_by, review_date.
 Switched off without a record: red: switching a rule off without a written reason is a failure of the gate, not the absence of a rule. A switched-off group is never read as fulfilled.
 
-### Code quality (CQ-01..CQ-29)
+### Code quality (CQ-01..CQ-30)
 
 Result per rule in `docs/CODE_QUALITY.md`.
 
@@ -806,6 +806,7 @@ Result per rule in `docs/CODE_QUALITY.md`.
 | CQ-27 | licensing | The licence of everything the project drags in is inventoried -- every dependency, including the ones another dependency brought, with its name, its version and its licence -- and whatever falls outside the list the project declared is reported together with the obligation it imposes the day the product is distributed, and not merely with its name. The method inventories and warns: accepting that consequence, or replacing the piece, is the decision of the owner and gets written down. | automatic gate + manual case | on every push and at block close | WARNS | 18 |
 | CQ-28 | specification | Every affirmation about what the system has to MEET is a row of the specification table, and not only the functionalities: the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases, the ones of the edge cases and the pieces to be built. Every row declares its category, the test that covers it, how it was seen failing and which step fills each cell; and the specification document is written FROM that table and not beside it. An affirmation that lives in prose can be neither counted nor contrasted. | automatic gate + matrix query | on every push and at block close | BLOCKS | 3, 5, 8, 9, 19 |
 | CQ-29 | specification | Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist. | manual case | at the close of the pending item | WARNS (human red) | 5 |
+| CQ-30 | correspondence | What the agent builds corresponds to what the document that contracted it declared, and a deviation is governed instead of forbidden: every departure is written down where that document lives -- what it declared, what was built instead, why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met -- and the approval of the owner comes before it is built. A deviation nobody wrote down leaves the document declaring something that is no longer true, and that document is the one the steps that come after it read. | manual case | at the close of the pending item | WARNS (human red) | 4, 8, 9, 15, 17, 19 |
 
 ### Usability (UX-01..UX-31)
 
@@ -849,12 +850,12 @@ The rules marked with `*` in the step column are not anchored by the annex expli
 derived from their instrument (the manual case runs at step 10, the automatic gate runs at step 9)
 and is declared as derived, not as a decision of the method.
 
-A **human red** is carried by nine of the sixty rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29 -- and those are tested by no tool
+A **human red** is carried by ten of the sixty-one rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30 -- and those are tested by no tool
 at all: they are verified at the close of the pending item, with the manual case in front, and
-never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and five warn (UX-28, UX-29, UX-30, UX-31, CQ-29):
+never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and six warn (UX-28, UX-29, UX-30, UX-31, CQ-29, CQ-30):
 a human red says who verifies a rule, not how hard it hits.
 
-### The fifty-eight faces, and how a single one is switched off
+### The sixty-three faces, and how a single one is switched off
 
 A face is a cut of the statement of one rule with an identifier of its own (CQ-19.1). Faces exist for a mechanical reason and not a drafting one: without an identifier a single one cannot be switched off, and a rule that can only be switched off whole pushes towards switching off too much. Their statement lives only in Annex H, like the statement of a rule, and the build extracts it (D-044).
 
@@ -918,12 +919,17 @@ A face is a cut of the statement of one rule with an identifier of its own (CQ-1
 | CQ-29.1 | The sweep, before closing | Before the block closes, the agent walks what the project declared -- the sizing, the pretended response time, the design conditions, the particular cases, the edge cases and the pieces -- and hands over the list of which ones reached the table and which did not. The owner judges over that list and not over his memory. | CQ-29 |
 | CQ-29.2 | The one that stayed in prose is reported | An affirmation that stayed in the prose of a pending item, of a decision or of a document is reported as an affirmation with no row, and never as an affirmation that does not exist: it is CQ-19.1 applied here, because I did not find it reads the same as there was none. | CQ-29 |
 | CQ-29.3 | The verdict belongs to the owner and gets written down | Whether the enumeration is complete is said by the owner, with his name and his date, at the close of the block: no check can look at a list of affirmations and say whether the one that matters is missing -- if it could look at it, the missing one would already be written. That is why this rule warns and stays outside the percentage of the dashboard. | CQ-29 |
+| CQ-30.1 | The document that contracted the piece | Every piece the agent builds names the document that contracted it and the place in that document that declares it. A piece with no named document cannot be contrasted against anything, and the correspondence turns into an opinion about resemblance. | CQ-30 |
+| CQ-30.2 | The deviation is written where the document lives | The departure is recorded in the document it departed from, and not only in the pending item, the commit or the conversation: whoever reads the architecture six months later reads the document and not the history. A deviation recorded somewhere else is a deviation the next step will not find. | CQ-30 |
+| CQ-30.3 | The reason and the class | Every deviation declares why, and of which class it is: an improvement found while building, or a prerequisite that cannot be met. The two are reviewed differently -- one against what it improves, the other against what turned out to be impossible -- and a deviation with no class forces the owner to reconstruct what it is about before being able to decide. | CQ-30 |
+| CQ-30.4 | The approval comes before it is built | The owner approves the deviation before it gets built, with his name and the date. An approval after the fact is not an approval but a notice, and the decision it reports was taken by the agent in place of the owner. A deviation already built is reported as built without approval and never as approved: it is CQ-19.1 applied here. | CQ-30 |
+| CQ-30.5 | Not having contrasted is not correspondence | The absence of written deviations is not reported as verified correspondence: the report says which pieces were contrasted against their document and how many were left uncontrasted. Zero declared deviations and zero contrasted pieces read the same in a report and are opposite things: it is CQ-19.1 and CQ-19.3 applied to this verification. | CQ-30 |
 
 Switching one off: The record of project_config.switch_off_record, with the id of a face written in its `rule` field. A record whose id resolves neither to a rule nor to a face is a dangling switch-off: red, by the same criterion as a rule switched off without a record.
 A rule with any face switched off is never reported as fulfilled. The report says "three of four faces, one switched off with its reason" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.
 On the scoreboard: For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.
 
-Fourteen of the sixty rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
+Fifteen of the sixty-one rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three, CQ-30: five). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
 
 ### The five anchors and the two prior inputs
 
@@ -1011,7 +1017,7 @@ so with a single figure the shortest path to a better number is to stop measurin
 
 Ruleset fingerprint on every record: `catalog_version`, `rules_active`, `rules_switched_off`, `adapter`, `tool_versions`.
 Ratchet over compliance: it goes down only with a recorded decision.
-Out of the percentage, because a person judges it: CQ-29, UX-06, UX-07, UX-27, UX-28, UX-29, UX-30, UX-31, every manual case.
+Out of the percentage, because a person judges it: CQ-29, CQ-30, UX-06, UX-07, UX-27, UX-28, UX-29, UX-30, UX-31, every manual case.
 The scoreboard **does not close blocks**, and an invalid ruleset emits no figures at all.
 
 Order in the step 12 report: binary verdict -> the two figures -> what is switched off and until when -> movement against the previous block with its cause.
@@ -1019,5 +1025,5 @@ Order in the step 12 report: binary verdict -> the two figures -> what is switch
 ## The decisions that govern this
 
 D-050 (the method owns the definition of the gates), D-051 (the data layer and this document are
-published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102. They are in the
+published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105. They are in the
 [decision register](DECISIONES.md), written in Spanish, which is the language of the method.

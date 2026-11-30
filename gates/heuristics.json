@@ -1,9 +1,9 @@
 {
-  "what": "The sixty rules of Annex H as data: 29 of code quality (CQ-01 to CQ-29) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+  "what": "The sixty-one rules of Annex H as data: 30 of code quality (CQ-01 to CQ-30) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
   "counts": {
-    "code_quality": 29,
+    "code_quality": 30,
     "usability": 31,
-    "total": 60
+    "total": 61
   },
   "decisions": [
     "D-043",
@@ -22,12 +22,13 @@
     "D-097",
     "D-099",
     "D-101",
-    "D-102"
+    "D-102",
+    "D-105"
   ],
   "groups": [
     {
       "id": "code_quality",
-      "range": "CQ-01..CQ-29",
+      "range": "CQ-01..CQ-30",
       "switch": {
         "lives_in": "the project configuration",
         "read_by": "the gate",
@@ -198,6 +199,7 @@
     },
     "human_outside_the_percentage": [
       "CQ-29",
+      "CQ-30",
       "UX-06",
       "UX-07",
       "UX-27",
@@ -2432,6 +2434,89 @@
           "statement": {
             "section": "4",
             "row": "CQ-29.3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CQ-30",
+      "since_schema": 2,
+      "since_version": "2026.10.21",
+      "group": "code_quality",
+      "family": "correspondence",
+      "instrument": [
+        "manual_case"
+      ],
+      "initial_severity": "warns",
+      "timing": {
+        "value": "pending_close",
+        "source": "rule"
+      },
+      "human_red": true,
+      "checker_declared_by": "owner",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          4,
+          8,
+          9,
+          15,
+          17,
+          19
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "4",
+        "row": "CQ-30"
+      },
+      "faces": [
+        {
+          "id": "CQ-30.1",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-30.1"
+          }
+        },
+        {
+          "id": "CQ-30.2",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-30.2"
+          }
+        },
+        {
+          "id": "CQ-30.3",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-30.3"
+          }
+        },
+        {
+          "id": "CQ-30.4",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-30.4"
+          }
+        },
+        {
+          "id": "CQ-30.5",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-30.5"
           }
         }
       ]

@@ -250,7 +250,11 @@ test('C: el diferencial desde la primera version publicada es la historia medida
     // UX-31 con sus ocho caras; D-100, la forma como INSUMO del peldano 4 con las tres preguntas
     // del desvio; D-101, CQ-27 con sus cinco caras, su umbral y las dos preguntas del peldano 18;
     // y D-102, CQ-28 con seis caras y CQ-29 con tres, los dos artefactos del peldano 5 y las seis
-    // preguntas repartidas en los peldanos 3, 5, 8, 9 y 19. Lo que la lista fija es el conjunto de
+    // preguntas repartidas en los peldanos 3, 5, 8, 9 y 19. Y el 2026-11-30, con la version
+    // todavia sin servir --produccion seguia entregando 2026.10.20, preguntado por red ese dia--,
+    // D-105 entro en ESTA MISMA entrada en vez de declarar otra, que es la norma corregida de
+    // D-103: CQ-30 con sus cinco caras, la correspondencia entre lo que el agente construye y lo
+    // que declaro el documento que lo contrato. Lo que la lista fija es el conjunto de
     // entradas, que el colapso no movio: lo unico que cambio es la etiqueta de version, y eso se
     // midio entrada por entrada antes de reescribirla.
     '2026.10.21 Before the block closes, did the agent walk what the project declared and say, affirmation by affirmation, which ones reached the table and which stayed in prose, and did the owner judge that list with his name and the date (CQ-29)?',
@@ -271,6 +275,12 @@ test('C: el diferencial desde la primera version publicada es la historia medida
     '2026.10.21 CQ-29.1',
     '2026.10.21 CQ-29.2',
     '2026.10.21 CQ-29.3',
+    '2026.10.21 CQ-30',
+    '2026.10.21 CQ-30.1',
+    '2026.10.21 CQ-30.2',
+    '2026.10.21 CQ-30.3',
+    '2026.10.21 CQ-30.4',
+    '2026.10.21 CQ-30.5',
     '2026.10.21 Did every measured number land in the cell of the row of the affirmation it verifies -- the pretended response time, the volumetry the system holds -- so that which non-functional affirmations are covered is DERIVED from the table instead of being read out of a run report (CQ-28.4)?',
     '2026.10.21 Does every affirmation of what the system has to MEET have its row in the specification table, with its category, and not only the functionalities: the volumetry it holds, the pretended response time, the design conditions of the general case, of the particular cases and of the edge cases, and the pieces to build (CQ-28.1)?',
     '2026.10.21 Does every licence finding close with the decision of the owner -- accepted with its consequence, or replaced -- with who and when? The method inventories and warns: the acceptance is the owner, and an entry nobody resolved is reported as undecided and never as accepted (CQ-27, CQ-22.4).',
@@ -394,9 +404,11 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
   // son el insumo del peldano 4 y las tres preguntas del desvio; las ocho de D-101, CQ-27 con sus
   // cinco caras, su umbral y las dos preguntas del peldano 18; y las veinticinco de D-102, que es
   // el lote que mas entradas agrego de una vez: CQ-28 con sus seis caras, CQ-29 con sus tres, los
-  // dos artefactos del peldano 5 y seis preguntas repartidas en cinco peldanos.
-  assert.equal(arbol.entradas.length, 196, 'las entradas agregadas despues del congelado, medidas el 2026-11-29');
-  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29'],
+  // dos artefactos del peldano 5 y seis preguntas repartidas en cinco peldanos. Y las seis de
+  // D-105: CQ-30 con sus cinco caras, sin ruta y sin pregunta, porque lo que exige lo enuncia una
+  // sola vez el anexo y el contrato que la necesita la ancla (D-044).
+  assert.equal(arbol.entradas.length, 202, 'las entradas agregadas despues del congelado, medidas el 2026-11-30');
+  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29', 'CQ-30'],
     'una regla agregada despues del congelado entra en el diferencial: sin esto un upgrade la omitia en silencio');
   // Y una cara, por el mismo argumento una capa adentro: se puede apagar sola, asi que un
   // diferencial que cuenta la regla y no sus caras dice que entra una cosa cuando entran cinco.
@@ -407,8 +419,9 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
       'UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5', 'UX-30.1', 'UX-30.2', 'UX-30.3', 'UX-30.4',
       'UX-31.1', 'UX-31.2', 'UX-31.3', 'UX-31.4', 'UX-31.5', 'UX-31.6', 'UX-31.7', 'UX-31.8',
       'CQ-27.1', 'CQ-27.2', 'CQ-27.3', 'CQ-27.4', 'CQ-27.5',
-      'CQ-28.1', 'CQ-28.2', 'CQ-28.3', 'CQ-28.4', 'CQ-28.5', 'CQ-28.6', 'CQ-29.1', 'CQ-29.2', 'CQ-29.3'],
-    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102)');
+      'CQ-28.1', 'CQ-28.2', 'CQ-28.3', 'CQ-28.4', 'CQ-28.5', 'CQ-28.6', 'CQ-29.1', 'CQ-29.2', 'CQ-29.3',
+      'CQ-30.1', 'CQ-30.2', 'CQ-30.3', 'CQ-30.4', 'CQ-30.5'],
+    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102, D-105)');
   assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window', 'minimum_text_size', 'minimum_tap_target', 'screen_sizes', 'layout_proportion', 'accepted_licences'],
     'un umbral agregado despues del congelado entra en el diferencial: declararlo o no cambia la severidad de su regla');
   assert.ok(arbol.versiones.length >= 7, 'el registro de versiones tiene al menos las siete publicadas');
