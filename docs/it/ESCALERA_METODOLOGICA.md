@@ -2069,6 +2069,13 @@ che la correzione lo metta in verde.
 
 **PROD (produzione)** — L'ambiente vero, quello che usa il cliente.
 
+**Protocollo (un nome come protocollo)** — Quando dico che il nome di un file *è protocollo*, voglio
+dire che non è un'etichetta da leggere: è l'indirizzo esatto con cui un'altra parte andrà a cercarlo.
+Una porta confronta percorsi letterali, quindi `docs/DECISIONS.md` e `docs/DECISIONES.md` sono due
+file distinti anche se dentro dicono esattamente la stessa cosa. Quello che si traduce è il
+contenuto; il nome viaggia nella lingua che il dato dichiara. È la stessa ragione per cui le chiavi
+della configurazione non si traducono (D-075) e per cui il livello dei dati è in inglese (D-051).
+
 **Promozione (UAT → PROD)** — Passare qualcosa dall'ambiente di test a quello di produzione in
 modo controllato.
 

@@ -300,7 +300,9 @@ detectar em dez segundos uma pendência fora de escopo.
   não pode olhar um arquivo cujo nome ninguém sabe, e enquanto não o declarou, a matriz do degrau 8
   podia continuar sendo inventada contra uma lista que nada obrigava a existir. O que exige continua
   sendo o mesmo: que existam, que se possam encontrar a partir do arquivo de projeto e que estejam
-  antes do degrau 5.
+  antes do degrau 5. E esses nomes **são protocolo e não se traduzem** —quem o diz é o contrato de convivência, na regra
+  do nome dos arquivos—: a comporta compara rotas literais, então um `docs/GLOSARIO.md` é, para ela, um
+  arquivo que não existe, com o trabalho feito dentro. O que vai no seu idioma é o conteúdo.
 - Nos três, uma data de última atualização.
 - No contrato, as duas regras novas.
 - No arquivo de projeto, uma linha dizendo com qual versão do método o projeto trabalha: a

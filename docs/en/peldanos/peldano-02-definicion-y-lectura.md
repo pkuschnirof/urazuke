@@ -214,7 +214,9 @@ and what lets you spot an out-of-scope pending item in ten seconds.
   cannot look at a file whose name nobody knows, and while it declared none, the matrix of step 8
   could keep being invented against a list that nothing obliged to exist. What it demands is still
   the same: that they exist, that they can be found from the project file, and that they are there
-  before step 5.
+  before step 5. And those names **are protocol and do not get translated** -- the working agreement says so, in the
+  rule about the names of files: the gate compares literal paths, so a `docs/GLOSARIO.md` is, to it, a file
+  that does not exist, with the work done inside it. What goes in your language is the content.
 - In all three, a date of last update.
 - In the agreement, the two new rules.
 - In the project file, one line saying which version of the method the project works with: the

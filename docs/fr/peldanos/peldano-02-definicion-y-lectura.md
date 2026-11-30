@@ -311,7 +311,11 @@ périmètre.
   une porte ne peut pas regarder un fichier dont personne ne connaît le nom, et tant qu'elle n'en
   déclarait aucun, la matrice de l'échelon 8 pouvait continuer à s'inventer contre une liste que
   rien n'obligeait à exister. Ce qu'elle exige reste le même : qu'ils existent, qu'on puisse les
-  trouver depuis le fichier de projet et qu'ils soient là avant l'échelon 5.
+  trouver depuis le fichier de projet et qu'ils soient là avant l'échelon 5. Et ces noms **sont du
+  protocole et ne se traduisent pas** — c'est le contrat de collaboration qui le dit, dans la
+  règle sur le nom des fichiers : la porte
+  compare des chemins littéraux, donc un `docs/GLOSSAIRE.md` est, pour elle, un fichier qui
+  n'existe pas, avec le travail fait dedans. Ce qui va dans ta langue, c'est le contenu.
 - Dans les trois, une date de dernière mise à jour.
 - Dans le contrat, les deux règles nouvelles.
 - Dans le fichier de projet, une ligne disant avec quelle version de la méthode le projet

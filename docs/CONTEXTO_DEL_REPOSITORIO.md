@@ -1524,3 +1524,33 @@ idiomas decían *«las seis reglas mínimas»*, **un mes** después de que el co
 pieza inglesa está candada byte a byte y ningún programa mira lo que dice un bloque traducido. La
 cuenta, además, salió de la prosa de los ocho manuales: ahora dicen «las reglas mínimas», que es
 `D-090` aplicado donde ya se había cobrado dos veces.
+
+## El nombre de archivo es protocolo: la décima regla del contrato de convivencia
+
+`D-108` (`PND-079`), del experimento. El dueño decidió la regla el 2026-11-01 con una frase y en el
+acto —*«Ya lo decidí: el nombre de archivo es protocolo y no se traduce»*—; lo que faltaba, y es lo
+que entra hoy, es que **el método lo diga**. Hasta ahora lo decía una herramienta, en un mensaje de
+error, que es el peor lugar posible: lo lee el que ya está en rojo.
+
+El daño medido no es hipotético y es de la clase que más incomoda, porque le pasa al lector que
+**obedece**. El brazo autónomo escribió `docs/ARQUITECTURA.md` y `docs/DECISIONES.md` porque el
+expediente del dueño pedía la documentación en castellano; la compuerta exigía `docs/DECISIONS.md` y
+reportó **0 de 29 artefactos presentes**, con el contenido escrito y bien escrito. Y la tensión que
+lo produjo no es error de nadie: el método entero empuja hacia el idioma del dueño —el nivel
+principiante, el «respondé en mi idioma»— mientras su catálogo espera nombres en inglés.
+
+Lo llamativo es que el principio ya estaba escrito dos veces y nunca había llegado a las rutas.
+Medido sobre el dato el mismo día: las cuarenta y dos rutas que declaran los veinticuatro peldaños y
+las ocho estaciones no tienen una sola tilde ni una eñe, y el corpus decía *«no se traducen»* **una
+sola vez**, de las claves del archivo de configuración (D-075). El nivel de datos va en inglés
+porque no está traducido (D-051); las claves que una herramienta lee no se traducen (D-075); y las
+rutas de los artefactos, que son nivel de datos por el mismo argumento y son lo primero que un
+proyecto escribe, no las cubría ninguna de las dos.
+
+Entra en tres lugares y ninguno es un peldaño nuevo. El **contrato de convivencia**, como la décima
+regla mínima y la única de las diez que no habla de conducta sino de **direcciones**. El contrato
+del **peldaño 2**, en la oración que ya declara sus cinco rutas y que ya decía que una compuerta no
+puede mirar un archivo cuyo nombre nadie sabe. Y el **glosario** del documento principal, en los
+ocho idiomas, porque «protocolo» usado así —el nombre como contrato— es vocabulario que el método
+venía usando sin explicar. Lo que **no** entra, y es parte de la decisión: alias por idioma, que era
+la otra salida y el dueño decidió la contraria.

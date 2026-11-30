@@ -432,6 +432,7 @@ pre.mermaid{background:var(--card);border:1px solid var(--line);border-radius:8p
 <p><strong>查询预算（Presupuesto de consultas）</strong> — 应用的一条路径对数据库可以做的最大查询数，测量过并由测试保护。</p>
 <p><strong>先证红（Probado en rojo）</strong> — 一个在修复让它变绿之前，被证明对旧代码<strong>失败</strong>的测试。</p>
 <p><strong>PROD（生产）</strong> — 真正的环境，客户用的那个。</p>
+<p><strong>协议（名字作为协议）</strong> — 当我说一个文件的名字*是协议*时，意思是它不是给你读的标签，而是另一个部件去找它时用的确切地址。闸门比较的是字面路径，所以 <code>docs/DECISIONS.md</code> 和 <code>docs/DECISIONES.md</code> 是两个不同的文件，即使里面说的完全一样。被翻译的是内容；名字按数据声明的语言出行。这和配置键不翻译（D-075）、数据层用英文（D-051）是同一个理由。</p>
 <p><strong>提升（Promoción, UAT → PROD）</strong> — 以受控方式把某物从测试环境传到生产环境。</p>
 <p><strong>负载测试（Prueba de carga）</strong> — 一个保存在仓库里、带着它自己的测试的程序，它模拟很多用户同时使用系统，用来测量吞吐量、延迟和错误，并找到断裂点。第 19 级台阶。</p>
 <p><strong>变异测试（Pruebas de mutación）</strong> — 一个程序，它故意把代码弄坏，一次一个小改动（反转一个条件、删掉一行、改一个运算符），跑测试，然后数一数这些错误里有多少被抓住了。每一个没有任何测试抓住的错误都是一个"存活的变异体"；被抓住的比例就是分数。它在第 9 级台阶里对任何有用户的项目都是必需的（只在没有真实用户时可选），也是对"代理可以伪造红色"这条反对意见的回答。不要和表征测试的"变异产生的红"混淆，后者是同一个想法手工应用到单个流程上。</p>

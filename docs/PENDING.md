@@ -6389,7 +6389,10 @@ la frase del método diga ese umbral, no que lo deje implícito.
   traduce"*, y la herramienta ya lo implementó con su mensaje. Lo que falta es **que el método lo
   diga como regla**, no sólo que la herramienta lo explique en un error.
 - **Quién decide:** la regla está decidida; el dueño aprueba **el texto** y dónde va.
-- **Estado: abierto** — especificación escrita, borrador pendiente de aprobación.
+- **Decisión del dueño (2026-11-30):** la salida (1), contestada por número —*«3) 1»*—: una regla
+  mínima nueva del **contrato de convivencia**, y no una regla del Anexo H con su compuerta.
+- **Estado: CERRADO** el 2026-11-30 con **D-108**, con la regla (10) en los ocho idiomas, la línea
+  del peldaño 2 y la entrada del glosario.
 
 **Qué está mal.** La compuerta compara **rutas literales**. El dato declara `docs/DECISIONS.md` y el
 proyecto escribió `docs/DECISIONES.md`, con el contenido completo y bien hecho; la compuerta informó
@@ -6443,6 +6446,95 @@ idiomas, en el mismo commit. Conviene además que el glosario lo lleve, porque "
 **Lo que esta entrada no incluye.** La mitad de la herramienta, que ya está hecha: el mensaje que
 explica el rojo cuando encuentra el archivo con el nombre traducido. Y no propone aceptar alias por
 idioma, que era la otra salida posible y el dueño ya decidió la contraria.
+
+**Qué se hizo.** La regla entró como la **décima regla mínima** del contrato de convivencia, en la
+pieza inglesa —una sola, idéntica en las ocho versiones— y en los ocho bloques traducidos: *el
+nombre de un archivo que el método o una compuerta te piden es protocolo y no se traduce; viaja en
+el idioma que declara el dato, y lo que se traduce es lo que está adentro*. Y lleva el daño adentro
+del enunciado, que es lo que la vuelve una regla y no un consejo: *un archivo renombrado a mi idioma
+deja el peldaño en rojo con el trabajo hecho y sin que nadie pueda ver por qué*. La verificación de
+completitud del contrato explica que es la única de las diez que no habla de conducta sino de
+**direcciones**.
+
+**Dónde más, y por qué ahí.** El contrato del **peldaño 2**, en la oración que ya declara sus cinco
+rutas y que ya decía que *una compuerta no puede mirar un archivo cuyo nombre nadie sabe*: ahora
+sigue con que esos nombres no se traducen, y con el ejemplo —`docs/GLOSARIO.md` es, para la
+compuerta, un archivo que no existe—. Es el peldaño que la entrada pedía, y es el primero que un
+proyecto choca: declara cinco archivos de golpe, con el nombre en inglés, el primer día. Y la
+palabra **«protocolo»** usada así —el nombre como contrato— entró al **glosario** del documento
+principal en los ocho idiomas, porque era vocabulario que el método venía usando sin explicar, y el
+glosario es una obligación de este proyecto para cada expresión que aparece.
+
+**Lo que este cierre no promete.** Que una compuerta avise bien cuando el nombre está traducido.
+Eso es la mitad de la herramienta, ya hecha y fuera de este repositorio. Lo que el método hace es
+dejar de callarse: el lector que pide la documentación en su idioma ahora encuentra escrito, en el
+contrato que lee cada sesión y en el peldaño que declara las rutas, que el pedido es sobre el
+contenido.
+
+---
+
+## PND-148 — El puntero a una regla del contrato se escribe con su número, y la guarda de cifras sólo lo ve de diez para arriba *(propia, medida por la guarda de D-090 al escribir la regla (10) del contrato de convivencia)*
+
+- **Nodo:** `corpus/contratos` [nodo propuesto]
+- **Origen:** propia, el 2026-11-30, escribiendo `D-108`. No la encontró una relectura: **la encontró
+  la guarda**, en el acto, sobre un texto que yo acababa de escribir en seis idiomas.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Hay dos salidas y ninguna es obvia; la elección cambia qué puede
+  decir la prosa del método sobre sus propios contratos.
+- **Estado: abierto.** Los seis casos medidos están arreglados en el árbol, en el mismo lote que los
+  produjo, citando la regla por su **contenido** y no por su número; lo que falta es la decisión
+  sobre la forma.
+
+**Qué pasó, medido.** Escribiendo la línea del peldaño 2 de `D-108` puse, en los ocho idiomas, *«es
+la regla (10) del contrato de convivencia»*. `node build/cuenta_de_reglas.mjs` devolvió **6
+hallazgos** —castellano, inglés, portugués, francés, alemán e italiano; el japonés y el chino no,
+porque la forma que esa comprobación busca es la del numeral latino— y la suite cayó en **5 de 617**.
+La comprobación es la forma **A** de `D-090`: ninguna cifra de diez o más, deletreada o en dígitos,
+pegada al sustantivo de regla. Y tenía razón por un motivo que yo no había pensado: **un número de
+regla escrito en otro documento es una cifra a mano que envejece**. Si el contrato de convivencia
+renumera sus reglas, el puntero del peldaño 2 queda apuntando a otra cosa, y no hay nada que lo
+mire. Es exactamente lo que `D-090` persigue, en un lugar donde yo lo estaba escribiendo de nuevo.
+
+**Y lo incómodo es la frontera.** La misma guarda **no vio** el puntero que este mismo trabajo había
+escrito un lote antes: el peldaño 12 decía *«cuya regla (9) dice cómo se verifica una escritura»*, y
+`(9)` es menor que diez, así que la forma A no lo mira. El defecto es idéntico y la visibilidad
+depende de cuántas reglas tenga el contrato el día que uno escribe el puntero. Es la familia de
+`PND-116` y de `PND-145`: una guarda que ve la mitad de su universo y da verde por la otra mitad.
+Lo arreglé igual —los dos punteros citan ahora la regla por su contenido— pero el arreglo fue mío y
+no de ninguna comprobación.
+
+**Mi reproducción (2026-11-30).**
+
+```
+node build/cuenta_de_reglas.mjs   ->  6 hallazgos, uno por idioma de numeral latino
+                                      ("regla (10", "rule (10", "regola (10", ...)
+node --test                       ->  612 de 617, 5 fallos
+grep -n "regla (9)" en los ocho peldaños 12  ->  8 ocurrencias, 0 hallazgos de la guarda
+```
+
+**Las dos salidas, con su costo.** (a) **Ningún puntero numerado entre documentos**: la regla se cita
+por su contenido —*«la regla del nombre de los archivos»*— y el número vive sólo adentro del
+documento que la numera, que es donde el número ES su identidad porque el prompt dice «acepto las
+reglas 1 a 10». Es lo que hice hoy, y el costo es que un lector tiene que buscar la regla por lo que
+dice y no por su número. (b) **Extender la forma A a cualquier cifra pegada al sustantivo de regla**,
+y no sólo de diez para arriba: atrapa el caso de `(9)` y el de `(5)`, y entonces hay que registrar
+como exención el documento que **sí** tiene que numerarlas —el contrato de convivencia, en los ocho
+idiomas, donde el número es la identidad— con el riesgo de que esa exención se vuelva el agujero por
+donde pasa lo que la guarda vino a mirar. Mi recomendación es **(a) y nada más**: es la misma
+decisión que `D-090` ya tomó para las cuentas —sacar la cifra en vez de vigilarla— y no toca una
+guarda que hoy funciona.
+
+**Criterio de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P7 (lector que adapta el método):* dado cualquier documento del corpus que mande obedecer una
+  regla del contrato de convivencia, cuando el contrato renumera sus reglas, entonces ningún
+  documento queda apuntando a un número que cambió de dueño.
+- *P8 (dueño de proyecto que aplica el método):* dado el peldaño 2, cuando lee por qué el nombre del
+  archivo no se traduce, entonces encuentra **qué** regla lo dice y no tiene que contar reglas en
+  otro archivo para saber de cuál le hablan.
+
+**Lo que esta entrada no incluye.** La numeración interna del contrato de convivencia, que no se
+toca: ahí el número es la identidad de la regla y el prompt de cierre la usa para aceptarlas.
 
 ---
 
@@ -12496,11 +12588,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 76 | 24 | 52 | 12 |
+| G-METODO | 77 | 24 | 53 | 11 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **147** | **50** | **97** | **17** |
+| **total** | **148** | **50** | **98** | **16** |
 
-Las entradas van de `PND-001` a `PND-147`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-148`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.

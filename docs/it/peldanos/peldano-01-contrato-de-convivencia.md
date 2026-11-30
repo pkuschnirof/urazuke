@@ -66,7 +66,11 @@ l'agente:
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -117,7 +121,11 @@ l'agente:
 > promette. (9) Dopo aver scritto un file, rileggilo dal disco e riporta ciò che hai letto e non
 > ciò che hai scritto: che esista, che abbia la dimensione che ti aspettavi, che inizi e finisca
 > dove deve, e che non abbia byte che nessuno ha messo. È il meccanismo della regola (5) e non una
-> regola accanto: lo strato che scrive non è il disco, e la sua risposta non è una lettura.
+> regola accanto: lo strato che scrive non è il disco, e la sua risposta non è una lettura. (10) Il
+> nome di un file che il metodo o una porta ti chiedono è protocollo e non si traduce: viaggia nella
+> lingua che il dato dichiara, e quello che si traduce è ciò che sta dentro. Se ti chiedo la
+> documentazione nella mia lingua, è sul contenuto: un file rinominato nella mia lingua lascia il
+> gradino in rosso con il lavoro fatto e senza che nessuno possa vedere perché.
 > Aggiungi le regole che ritieni che questo progetto richieda, marcate come proposte. Se
 > hai bisogno di sapere qualcosa su come lavoro per scrivere questo, chiedimelo.
 >
@@ -151,7 +159,7 @@ l'agente:
 > che io aggiungerei e che tu non hai visto. Lo sforzo lo valuti tu; cosa resta dentro e cosa
 > resta fuori lo scelgo io, e quello che resta fuori resta scritto come lasciato fuori.
 
-Cosa gli sto chiedendo: le nove regole minime, ciascuna con il fallimento che evita (è questo che
+Cosa gli sto chiedendo: le dieci regole minime, ciascuna con il fallimento che evita (è questo che
 le rende regole e non consigli); che proponga regole proprie del progetto ma le marchi come
 proposte, perché tu le accetti o le rifiuti; e che chieda ciò che ha bisogno di sapere su di te. Un
 patto redatto senza una sola domanda è sospetto: l'agente non conosce la persona con cui lavorerà.
@@ -167,7 +175,7 @@ patto redatto senza una sola domanda è sospetto: l'agente non conosce la person
 - Stato minimo accettabile: non resta nessuna regola proposta senza verdetto. Una regola che non
   hai né accettato né rifiutato resta nel patto come se l'avessi accettata.
 
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -201,7 +209,7 @@ patto redatto senza una sola domanda è sospetto: l'agente non conosce la person
 > stays out, and what stays out gets written down as left out.
 
 > [it]
-> Accetto le regole da 1 a 9 e le tue proposte [X, Y]; rifiuto [Z] perché [ragione]. Chiudi il
+> Accetto le regole da 1 a 10 e le tue proposte [X, Y]; rifiuto [Z] perché [ragione]. Chiudi il
 > patto con la data di oggi e un numero di versione. Poi aggiungi al file di progetto l'istruzione
 > di leggere questo patto all'inizio di ogni sessione.
 >
@@ -252,12 +260,14 @@ ogni sessione.
 
 ## 4. Verifica di completezza
 
-- Ci sono le nove regole minime, ciascuna con il fallimento che evita? Le regole (7) e (8) sono la
+- Ci sono le dieci regole minime, ciascuna con il fallimento che evita? Le regole (7) e (8) sono la
   versione di condotta delle due regole della ricevuta dell'Allegato H (CQ-19 e CQ-20) e non una
   copia del loro enunciato: l'allegato esige la ricevuta dagli strumenti del sistema, e il patto la
   esige dalle cifre che l'agente ti consegna nella conversazione e da cui dipende una decisione. E
   la (9) non è una regola in più: è il **meccanismo** della (5), perché tra «l'ho scritto» e «è
-  scritto» c'è un disco che nessuno ha letto.
+  scritto» c'è un disco che nessuno ha letto. E la (10) è la sola che non parla di condotta ma di
+  **indirizzi**: il nome del file è l'indirizzo con cui un'altra parte lo cerca, quindi chiedere la
+  documentazione nella tua lingua è chiedere il contenuto e mai il nome.
 - C'è qualche regola scritta come aspirazione ("cercare di…", "per quanto possibile…")? Se c'è,
   non serve: le regole si rispettano o no.
 - Il file di progetto ordina di leggerlo in ogni sessione?

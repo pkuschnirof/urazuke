@@ -300,7 +300,9 @@ e ciò che ti permette di rilevare in dieci secondi una voce fuori perimetro.
   può guardare un file di cui nessuno sa il nome, e finché non lo ha dichiarato, la matrice del
   gradino 8 poteva continuare a inventarsi contro una lista che niente obbligava a esistere. Quello
   che esige resta lo stesso: che esistano, che si possano trovare dal file di progetto e che ci
-  siano prima del gradino 5.
+  siano prima del gradino 5. E quei nomi **sono protocollo e non si traducono** —lo dice il patto di convivenza, nella regola
+  sul nome dei file—: la porta confronta percorsi letterali, quindi un `docs/GLOSSARIO.md` è,
+  per lei, un file che non esiste, con il lavoro fatto dentro. Nella tua lingua va il contenuto.
 - In tutti e tre, una data di ultimo aggiornamento.
 - Nel patto, le due regole nuove.
 - Nel file di progetto, una riga che dica con quale versione del metodo lavora il progetto: la

@@ -1994,6 +1994,13 @@ teste de carga.
 
 **PROD (produção)** — O ambiente de verdade, o que o cliente usa.
 
+**Protocolo (um nome como protocolo)** — Quando digo que o nome de um arquivo *é protocolo*, quero
+dizer que não é um rótulo para você ler: é o endereço exato pelo qual outra peça vai procurá-lo. Uma
+comporta compara rotas literais, então `docs/DECISIONS.md` e `docs/DECISIONES.md` são dois arquivos
+distintos mesmo que dentro digam exatamente o mesmo. O que se traduz é o conteúdo; o nome viaja no
+idioma que o dado declara. É a mesma razão pela qual as chaves da configuração não se traduzem
+(D-075) e pela qual o nível de dados vai em inglês (D-051).
+
 **Promoção (UAT → PROD)** — Passar algo do ambiente de teste para o de produção de forma
 controlada.
 

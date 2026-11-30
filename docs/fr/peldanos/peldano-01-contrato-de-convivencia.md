@@ -69,7 +69,11 @@ faites, pas l'agent :
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -121,7 +125,11 @@ faites, pas l'agent :
 > disque et rapporte ce que tu as lu et non ce que tu as écrit : qu'il existe, qu'il ait la taille
 > attendue, qu'il commence et finisse là où il doit, et qu'il n'ait pas d'octets que personne n'y a
 > mis. C'est le mécanisme de la règle (5) et non une règle à côté : la couche qui écrit n'est pas
-> le disque, et sa réponse n'est pas une lecture. Ajoute les règles dont tu penses que ce projet a besoin,
+> le disque, et sa réponse n'est pas une lecture. (10) Le nom d'un fichier que la méthode ou une
+> porte te demandent est du protocole et ne se traduit pas : il voyage dans la langue que la donnée
+> déclare, et ce qui se traduit, c'est ce qu'il y a dedans. Si je te demande la documentation dans ma
+> langue, c'est au sujet du contenu : un fichier renommé dans ma langue laisse l'échelon au rouge
+> avec le travail fait et sans que personne puisse voir pourquoi. Ajoute les règles dont tu penses que ce projet a besoin,
 > marquées comme propositions. Si tu as besoin de savoir quelque chose sur ma façon de travailler
 > pour écrire ceci, demande-le-moi.
 >
@@ -157,7 +165,7 @@ faites, pas l'agent :
 > dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
 > laissé de côté.
 
-Ce que je lui demande : les neuf règles minimales, chacune avec l'échec qu'elle évite (c'est ce
+Ce que je lui demande : les dix règles minimales, chacune avec l'échec qu'elle évite (c'est ce
 qui en fait des règles et non des conseils) ; qu'il propose des règles propres au projet mais les
 marque comme propositions, pour que vous les acceptiez ou les refusiez ; et qu'il demande ce qu'il
 a besoin de savoir sur vous. Un contrat rédigé sans une seule question est suspect : l'agent ne
@@ -174,7 +182,7 @@ connaît pas la personne avec qui il va travailler.
 - Les réponses à ce qu'il vous a demandé sur votre façon de travailler, déjà données dans le chat.
 - État minimum acceptable : aucune règle proposée ne reste sans verdict. Une règle que vous n'avez
   ni acceptée ni rejetée reste dans le contrat comme si vous l'aviez acceptée.
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -208,7 +216,7 @@ connaît pas la personne avec qui il va travailler.
 > stays out, and what stays out gets written down as left out.
 
 > [fr]
-> J'accepte les règles 1 à 9 et tes propositions [X, Y] ; je refuse [Z] parce que [raison].
+> J'accepte les règles 1 à 10 et tes propositions [X, Y] ; je refuse [Z] parce que [raison].
 > Finalise le contrat avec la date d'aujourd'hui et un numéro de version. Ensuite ajoute au
 > fichier de projet l'instruction de lire ce contrat au début de chaque session.
 >
@@ -263,12 +271,15 @@ début de chaque session.
 
 ## 4. Vérification de complétude
 
-- Les neuf règles minimales y sont-elles, chacune avec l'échec qu'elle évite ? Les règles (7) et
+- Les dix règles minimales y sont-elles, chacune avec l'échec qu'elle évite ? Les règles (7) et
   (8) sont la version de conduite des deux règles du reçu de l'Annexe H (CQ-19 et CQ-20) et non une
   copie de leur énoncé : l'annexe exige le reçu des instruments du système, et le contrat l'exige
   des chiffres que l'agent te remet dans la conversation et dont dépend une décision. Et la (9)
   n'est pas une règle de plus : c'est le **mécanisme** de la (5), parce qu'entre « je l'ai écrit »
-  et « c'est écrit » il y a un disque que personne n'a lu.
+  et « c'est écrit » il y a un disque que personne n'a lu. Et la (10) est la seule qui ne parle pas
+  de conduite mais d'**adresses** : le nom du fichier est l'adresse par laquelle une autre pièce le
+  cherche, donc demander la documentation dans ta langue, c'est demander le contenu et jamais le
+  nom.
 - Y a-t-il une règle écrite comme une aspiration (« essayer de… », « dans la mesure du
   possible… ») ? S'il y en a une, elle ne sert à rien : les règles se respectent ou ne se
   respectent pas.

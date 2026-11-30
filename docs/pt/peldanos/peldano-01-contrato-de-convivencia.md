@@ -66,7 +66,11 @@ o agente:
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -116,7 +120,11 @@ o agente:
 > arquivo, leia-o de volta do disco e relate o que leu e não o que escreveu: que exista, que tenha
 > o tamanho que você esperava, que comece e termine onde deve, e que não tenha bytes que ninguém
 > colocou. É o mecanismo da regra (5) e não uma regra ao lado: a camada que escreve não é o disco,
-> e a resposta dela não é uma leitura. Acrescente as regras que
+> e a resposta dela não é uma leitura. (10) O nome de um arquivo que o método ou uma comporta
+> lhe pedem é protocolo e não se traduz: viaja no idioma que o dado declara, e o que se traduz é o
+> que está dentro. Se eu lhe pedir a documentação no meu idioma, isso é sobre o conteúdo: um
+> arquivo renomeado para o meu idioma deixa o degrau em vermelho com o trabalho feito e sem que
+> ninguém possa ver por quê. Acrescente as regras que
 > achar que este projeto precisa, marcadas como propostas. Se precisar saber algo sobre como eu
 > trabalho para escrever isto, pergunte-me.
 >
@@ -150,7 +158,7 @@ o agente:
 > que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
 > fora.
 
-O que estou pedindo: as nove regras mínimas, cada uma com a falha que evita (isso é o que as
+O que estou pedindo: as dez regras mínimas, cada uma com a falha que evita (isso é o que as
 torna regras e não conselhos); que proponha regras próprias do projeto mas as marque como
 propostas, para que você as aceite ou rejeite; e que pergunte o que precisar saber sobre você.
 Um contrato redigido sem uma única pergunta é suspeito: o agente não conhece a pessoa com quem
@@ -167,7 +175,7 @@ vai trabalhar.
 - Estado mínimo aceitável: não fica nenhuma regra proposta sem veredicto. Uma regra que você não
   aceitou nem rejeitou fica no contrato como se você a tivesse aceitado.
 
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -201,7 +209,7 @@ vai trabalhar.
 > stays out, and what stays out gets written down as left out.
 
 > [pt]
-> Aceito as regras 1 a 9 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
+> Aceito as regras 1 a 10 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
 > com a data de hoje e um número de versão. Depois acrescente ao arquivo de projeto a instrução
 > de ler este contrato ao começar cada sessão.
 >
@@ -252,11 +260,14 @@ sessão.
 
 ## 4. Verificação de completude
 
-- Estão as nove regras mínimas, cada uma com a falha que evita? As regras (7) e (8) são a versão de
+- Estão as dez regras mínimas, cada uma com a falha que evita? As regras (7) e (8) são a versão de
   conduta das duas regras do recibo do Anexo H (CQ-19 e CQ-20) e não uma cópia do seu enunciado: o
   anexo exige o recibo dos instrumentos do sistema, e o contrato exige-o dos números que o agente
   lhe entrega na conversa e dos quais depende uma decisão. E a (9) não é uma regra a mais: é o
-  **mecanismo** da (5), porque entre «escrevi» e «está escrito» há um disco que ninguém leu.
+  **mecanismo** da (5), porque entre «escrevi» e «está escrito» há um disco que ninguém leu. E a
+  (10) é a única que não fala de conduta mas de **endereços**: o nome do arquivo é o endereço pelo
+  qual outra peça o procura, então pedir a documentação no seu idioma é pedir o conteúdo e nunca o
+  nome.
 - Há alguma regra escrita como aspiração ("tentar…", "na medida do possível…")? Se há, não serve:
   as regras se cumprem ou não.
 - O arquivo de projeto ordena lê-lo em cada sessão?

@@ -318,7 +318,11 @@ des Umfangs zu erkennen.
   den der anderen drei erklärt: ein Tor kann keine Datei ansehen, deren Namen niemand kennt, und
   solange sie keinen erklärte, konnte die Matrix von Schritt 8 weiter gegen eine Liste erfunden
   werden, die nichts zu existieren zwang. Was sie verlangt, bleibt dasselbe: dass sie existieren,
-  dass man sie von der Projektdatei aus finden kann und dass sie vor Schritt 5 da sind.
+  dass man sie von der Projektdatei aus finden kann und dass sie vor Schritt 5 da sind. Und diese
+  Namen **sind Protokoll und werden nicht übersetzt** — das sagt die Arbeitsvereinbarung, in der
+  Regel über die Namen der Dateien:
+  das Tor vergleicht wörtliche Pfade, also ist ein `docs/GLOSSAR.md` für es eine Datei, die nicht
+  existiert, mit der getanen Arbeit darin. In deiner Sprache steht der Inhalt.
 - In allen dreien ein Datum der letzten Aktualisierung.
 - In der Vereinbarung die zwei neuen Regeln.
 - In der Projektdatei eine Zeile, die sagt, mit welcher Version der Methode das Projekt arbeitet:

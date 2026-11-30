@@ -35,9 +35,9 @@
     "value": "3def826224358b07f3ace315a4dd5a77a3e78b5d54d8c450ada113727d346d45",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "7a8d783",
+  "git_commit": "ffb312b",
   "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-11-30T21:49:59.400Z",
+  "generated_at": "2026-11-30T22:03:06.709Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "Apache-2.0",
   "counts": {

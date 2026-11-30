@@ -2002,6 +2002,13 @@ are the documentation of what was done.
 
 **PROD (production)** — The real environment, the one the client uses.
 
+**Protocol (a name as protocol)** — When I say that the name of a file *is protocol*, I mean it is
+not a label for you to read: it is the exact address another piece will look it up by. A gate
+compares literal paths, so `docs/DECISIONS.md` and `docs/DECISIONES.md` are two different files even
+if what is inside them says exactly the same thing. What gets translated is the content; the name
+travels in the language the data declares. It is the same reason configuration keys do not get
+translated (D-075) and the data level is in English (D-051).
+
 **Promotion (UAT → PROD)** — Moving something from the test environment to production in a
 controlled way.
 

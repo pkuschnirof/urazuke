@@ -2025,6 +2025,14 @@ arreglo lo ponga en verde.
 
 **PROD (producción)** — El entorno de verdad, el que usa el cliente.
 
+**Protocolo (un nombre como protocolo)** — Cuando digo que el nombre de un archivo *es protocolo*,
+quiero decir que no es una etiqueta para que lo leas vos: es la dirección exacta por la que otra
+pieza lo va a buscar. Una compuerta compara rutas literales, así que `docs/DECISIONS.md` y
+`docs/DECISIONES.md` son dos archivos distintos aunque dentro diga exactamente lo mismo. Lo que se
+traduce es el contenido; el nombre viaja en el idioma que declara el dato. Es la misma razón por la
+que no se traducen las claves de la configuración (D-075) y por la que el nivel de datos va en
+inglés (D-051).
+
 **Promoción (UAT → PROD)** — Pasar algo del entorno de prueba al de producción de forma controlada.
 
 **Prueba de carga** — Un programa, guardado en el repositorio y con su test, que simula a muchos

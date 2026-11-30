@@ -2182,6 +2182,14 @@ Spezifikation, und die geschlossenen Posten sind die Dokumentation des Erledigte
 
 **PROD (Produktion)** — Die echte Umgebung, die der Kunde benutzt.
 
+**Protokoll (ein Name als Protokoll)** — Wenn ich sage, dass der Name einer Datei *Protokoll ist*,
+meine ich: er ist kein Schild zum Lesen, sondern die genaue Adresse, unter der ein anderes Stück sie
+sucht. Ein Tor vergleicht wörtliche Pfade, also sind `docs/DECISIONS.md` und `docs/DECISIONES.md`
+zwei verschiedene Dateien, auch wenn darin genau dasselbe steht. Übersetzt wird der Inhalt; der Name
+reist in der Sprache, die die Daten erklären. Das ist derselbe Grund, aus dem
+Konfigurationsschlüssel nicht übersetzt werden (D-075) und die Datenebene auf Englisch ist
+(D-051).
+
 **Pull / Push** — Code vom bzw. zum entfernten Repository (GitHub) herunter- und hochladen.
 
 **Ratsche** — Ein Mechanismus, der sich nur in eine Richtung dreht. In Kikan ein Zähler von

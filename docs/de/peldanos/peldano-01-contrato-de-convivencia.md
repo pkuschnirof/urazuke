@@ -70,7 +70,11 @@ machst es, nicht der Agent:
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -123,7 +127,11 @@ machst es, nicht der Agent:
 > hast: dass sie existiert, dass sie die erwartete Größe hat, dass sie dort beginnt und endet, wo
 > sie soll, und dass keine Bytes darin stehen, die niemand hineingeschrieben hat. Das ist der
 > Mechanismus von Regel (5) und keine Regel daneben: die Schicht, die schreibt, ist nicht die
-> Platte, und ihre Antwort ist keine Lesung. Füge die Regeln hinzu, die dieses Projekt
+> Platte, und ihre Antwort ist keine Lesung. (10) Der Name einer Datei, die die Methode oder ein Tor
+> von dir verlangt, ist Protokoll und wird nicht übersetzt: er reist in der Sprache, die die Daten
+> erklären, und übersetzt wird, was darin steht. Wenn ich die Dokumentation in meiner Sprache
+> verlange, geht es um den Inhalt: eine in meine Sprache umbenannte Datei lässt den Schritt rot
+> stehen, mit der Arbeit getan und ohne dass jemand sehen kann, warum. Füge die Regeln hinzu, die dieses Projekt
 > deiner Meinung nach braucht, als Vorschläge markiert. Wenn du etwas darüber wissen musst, wie
 > ich arbeite, um das zu schreiben, frag mich.
 >
@@ -159,7 +167,7 @@ machst es, nicht der Agent:
 > bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
 > aufgeschrieben.
 
-Was ich hier verlange: die neun Mindestregeln, jede mit dem Fehler, den sie verhindert (das ist
+Was ich hier verlange: die zehn Mindestregeln, jede mit dem Fehler, den sie verhindert (das ist
 es, was sie zu Regeln macht und nicht zu Ratschlägen); dass er projekteigene Regeln vorschlägt,
 sie aber als Vorschläge markiert, damit du sie annimmst oder ablehnst; und dass er fragt, was er
 über dich wissen muss. Eine Vereinbarung, die ohne eine einzige Frage verfasst wurde, ist
@@ -178,7 +186,7 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 - Akzeptabler Mindestzustand: keine vorgeschlagene Regel bleibt ohne Urteil. Eine Regel, die du
   weder angenommen noch abgelehnt hast, bleibt in der Vereinbarung, als hättest du sie angenommen.
 
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -212,7 +220,7 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 > stays out, and what stays out gets written down as left out.
 
 > [de]
-> Ich akzeptiere die Regeln 1 bis 9 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
+> Ich akzeptiere die Regeln 1 bis 10 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
 > Schließe die Vereinbarung mit dem heutigen Datum und einer Versionsnummer ab. Füge dann der
 > Projektdatei die Anweisung hinzu, diese Vereinbarung zu Beginn jeder Sitzung zu lesen.
 >
@@ -267,13 +275,15 @@ jeder Sitzung zu lesen.
 
 ## 4. Vollständigkeitsprüfung
 
-- Sind die neun Mindestregeln da, jede mit dem Fehler, den sie verhindert? Die Regeln (7) und (8)
+- Sind die zehn Mindestregeln da, jede mit dem Fehler, den sie verhindert? Die Regeln (7) und (8)
   sind die Verhaltensfassung der zwei Belegregeln von Anhang H (CQ-19 und CQ-20) und keine Kopie
   ihres Wortlauts: der Anhang verlangt den Beleg von den Instrumenten des Systems, und die
   Vereinbarung verlangt ihn von den Zahlen, die der Agent dir im Gespräch gibt und von denen eine
   Entscheidung abhängt. Und die (9) ist keine weitere Regel: sie ist der **Mechanismus** der (5),
   denn zwischen «ich habe es geschrieben» und «es steht da» liegt eine Platte, die niemand gelesen
-  hat.
+  hat. Und die (10) ist die einzige, die nicht vom Verhalten spricht, sondern von **Adressen**: der
+  Name der Datei ist die Adresse, unter der ein anderes Stück sie sucht, also heißt die
+  Dokumentation in deiner Sprache zu verlangen, den Inhalt zu verlangen und niemals den Namen.
 - Ist irgendeine Regel als Absichtserklärung geschrieben („versuchen, …“, „nach Möglichkeit …“)?
   Wenn ja, taugt sie nichts: Regeln werden eingehalten oder nicht.
 - Ordnet die Projektdatei an, sie in jeder Sitzung zu lesen?

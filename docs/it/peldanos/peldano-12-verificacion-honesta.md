@@ -30,8 +30,8 @@ prompt, con il loro contenuto e il loro stato minimo, stanno nella sezione 2, ne
 inviare il prompt" che precede ciascuno.
 
 - Il lavoro fatto e la voce in sospeso che lo chiedeva.
-- Il patto di convivenza (gradino 1), che già vieta di annunciare ciò che non è stato fatto e la
-  cui regola (9) dice **come** si verifica una scrittura: rileggendola dal disco e riportando la
+- Il patto di convivenza (gradino 1), che già vieta di annunciare ciò che non è stato fatto e
+  che dice **come** si verifica una scrittura: rileggendola dal disco e riportando la
   lettura.
 
 ## 2. Prompt

@@ -65,7 +65,11 @@
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -115,7 +119,11 @@
 > ありません。(9) ファイルを書いたあとは、ディスクから読み直し、書いた内容ではなく読んだ内容を
 > 報告してください。存在すること、予期した大きさであること、始まりと終わりがあるべきところに
 > あること、誰も置いていないバイトがないこと。これはルール(5)の仕組みであって、その隣に並ぶ別の
-> ルールではありません。書き込む層はディスクではなく、その返事は読み取りではありません。
+> ルールではありません。書き込む層はディスクではなく、その返事は読み取りではありません。(10)
+> 方法やゲートがあなたに求めるファイルの名前はプロトコルであり、訳しません。名前はデータが
+> 宣言する言語で旅をし、訳されるのは中にあるものです。私が自分の言語でドキュメントを求めるとき、
+> それは中身のことです。私の言語に改名されたファイルは、仕事が済んでいるのに段を赤のまま残し、
+> しかも誰にもその理由が見えません。
 > このプロジェクトに必要だと思うルールを、提案と
 > して印して追加してください。これを書くために私の働き方について知る必要があれば、私に聞い
 > てください。
@@ -130,7 +138,7 @@
 >
 > 何かをどう扱うかを提案する前に、カバー範囲がどこまで必要かを私に訊き、それを `coverage_depth` ——`demo`、`production`、`enterprise` ——に書いてほしい。宣言するのはプロジェクトであり、既定値はなく、宣言がなければ勝手に仮定しないでほしい。その同じ問いの中で、作るものには専門的な知識が要ることと、デモと専門的な製品の違いはまさに外に置く事例だということを言ってほしい。そのうえで、その事柄を深く調べ、UX-31（`docs/ANEXO_HEURISTICAS.md`）の八つの要求を伴って持ってきてほしい。一般的な事例、最も複雑な事例、解を豊かにする小さな事例群、そして機能の枠組みが予測可能にする最も複雑な使い方から出てくる境界事例を、すべての変種を列挙して。それらすべてを解く一つの枠組みを、事例ごとの継ぎ当てではなく。各事例について、どこで調べたのか、あなたの代替案と、それにかかる費用を。そして、私なら加えるのにあなたが見ていない事例があるかという問いを。労力を評価するのはあなたであり、何を中に残し何を外に出すかを選ぶのは私である。外に出したものは、外に置いたものとして書き残される。
 
-何を求めているか：九つの最低限のルール、それぞれが防ぐ失敗とともに（それがルールを助言
+何を求めているか：十の最低限のルール、それぞれが防ぐ失敗とともに（それがルールを助言
 ではなくルールにする）。プロジェクト固有のルールを提案するが、あなたが受け入れるか拒否
 できるよう提案として印すこと。そしてあなたについて知る必要があることを質問すること。
 一つも質問せずに起草された約束は疑わしい。エージェントは一緒に働く相手を知らないのだ。
@@ -146,7 +154,7 @@
 - 最低限受け入れられる状態：判定のない提案ルールが一つも残っていないこと。受け入れも拒みもし
   なかったルールは、受け入れたかのように約束に残ります。
 
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -180,7 +188,7 @@
 > stays out, and what stays out gets written down as left out.
 
 > [ja]
-> ルール1から9とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。今日の日付
+> ルール1から10とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。今日の日付
 > とバージョン番号で約束を確定してください。その後、プロジェクトファイルに、毎セッションの
 > 最初にこの約束を読むという指示を追加してください。
 >
@@ -211,11 +219,13 @@
 
 ## 4. 完全性の検証
 
-- 九つの最低限のルールが、それぞれ防ぐ失敗とともにあるか？ ルール(7)と(8)は附属書H のレシート
+- 十の最低限のルールが、それぞれ防ぐ失敗とともにあるか？ ルール(7)と(8)は附属書H のレシート
   の二つの規則（CQ-19 と CQ-20）の**行動版**であり、その文面の写しではない。附属書はシステム
   の道具にレシートを要求し、この約束は会話のなかでエージェントが渡す数字のうち、判断がそれに
   依るものにそれを要求する。そして(9)はもう一つのルールではなく、(5)の**仕組み**である。
-  「書いた」と「書かれている」のあいだには、誰も読んでいないディスクがある。
+  「書いた」と「書かれている」のあいだには、誰も読んでいないディスクがある。そして(10)だけは
+  振る舞いの話ではなく**住所**の話である。ファイルの名前は別の部品がそれを探す住所なので、
+  自分の言語でドキュメントを求めることは中身を求めることであり、名前を求めることでは決してない。
 - 願望として書かれたルールがあるか（「…するよう努める」「可能な限り…」）？ あるなら役に
   立たない。ルールは守られるか守られないかだ。
 - プロジェクトファイルは毎セッションこれを読むよう命じているか？

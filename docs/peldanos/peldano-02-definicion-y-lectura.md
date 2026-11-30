@@ -303,7 +303,10 @@ lo que te permite detectar en diez segundos un pendiente fuera de alcance.
   compuerta no puede mirar un archivo cuyo nombre nadie sabe, y mientras no lo declaró, la matriz
   del peldaño 8 se podía seguir inventando contra una lista que nada obligaba a existir. Lo que
   exige sigue siendo lo mismo: que existan, que se puedan encontrar desde el archivo de proyecto y
-  que estén antes del peldaño 5.
+  que estén antes del peldaño 5. Y esos nombres **son protocolo y no se traducen** —lo dice el contrato de convivencia, en la
+  regla del nombre de los archivos—: la compuerta compara rutas literales, así que un
+  `docs/GLOSARIO.md` es, para ella, un archivo que no existe, con el trabajo hecho adentro. Lo que
+  va en tu idioma es el contenido.
 - En los tres, una fecha de última actualización.
 - En el contrato, las dos reglas nuevas.
 - En el archivo de proyecto, una línea que diga con qué versión del método trabaja el proyecto:

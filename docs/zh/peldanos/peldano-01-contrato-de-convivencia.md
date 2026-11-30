@@ -56,7 +56,11 @@
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -102,6 +106,9 @@
 > 都没变这件事是量出来的，不是承诺出来的。(9) 写完一个文件之后，从磁盘把它读回来，报告你读到的
 > 而不是你写下的：它存在，大小和你预期的一样，开头和结尾在该在的地方，没有谁都没放进去的字节。
 > 这是规则(5)的机制，而不是它旁边的另一条规则：写入的那一层不是磁盘，它的回答不是一次读取。
+> (10) 方法或闸门向你要的文件的名字是协议，不翻译：名字按数据声明的语言出行，被翻译的是里面的
+> 内容。如果我用我的语言要文档，那说的是内容：一个改成我的语言的文件名，会让这级台阶在活已经
+> 干完的情况下还是红的，而且谁也看不出为什么。
 > 加上你认为这个项目需要的规则，标为提案。如果为了写这个你需要
 > 了解我怎么工作，问我。
 >
@@ -114,7 +121,7 @@
 >
 > 在你提出某件事要怎么处理之前，先问我覆盖要做到多深，并把它写进 `coverage_depth` ——`demo`、`production` 或 `enterprise`：由项目声明，没有默认值，没有声明就不要自己假定一个。在同一个问题里告诉我，所建的东西需要专业知识，而一个演示和一个专业产品的区别，正是那些被留在外面的情形。然后把这件事深入研究，带着 UX-31（`docs/ANEXO_HEURISTICAS.md`）的八项要求拿出来：一般情形、最复杂的情形、让方案更丰富的次要情形，以及由功能框架使其可预见的最复杂使用方式所产生的边界情形，把它们的所有变体都列出来；一个能解决全部情形的框架，而不是一个情形一块补丁；每个情形注明你在哪里研究到它、你的备选方案和它的代价；以及一个提问：是否有我会补上而你没有看到的情形。工作量由你评估；什么留在里面、什么留在外面由我选择，而留在外面的要写明是被留在外面的。
 
-我在要求什么：九条最低规则，每条附它避免的故障（这正是让它们成为规则而不是建议的东西）；它
+我在要求什么：十条最低规则，每条附它避免的故障（这正是让它们成为规则而不是建议的东西）；它
 提出项目自己的规则但标为提案，由你接受或拒绝；以及问它需要了解的关于你的事。一份一个问题都
 没问就写出来的契约是可疑的：代理不认识它将要共事的人。
 
@@ -129,7 +136,7 @@
 - 最低可接受状态：没有一条提议的规则留着没有裁决。一条你既没接受也没拒绝的规则，会像你接受了
   一样留在契约里。
 
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -163,7 +170,7 @@
 > stays out, and what stays out gets written down as left out.
 
 > [zh]
-> 我接受规则 1 到 9 和你的提案 [X, Y]；我拒绝 [Z]，因为 [原因]。用今天的日期和一个版本号
+> 我接受规则 1 到 10 和你的提案 [X, Y]；我拒绝 [Z]，因为 [原因]。用今天的日期和一个版本号
 > 定稿契约。然后在项目文件中加上每次会话开始时读这份契约的指令。
 >
 > 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个
@@ -191,10 +198,12 @@
 
 ## 4. 完整性检验
 
-- 九条最低规则是否都在，每条附它避免的故障？规则(7)和(8)是附录H 里凭据那两条规则（CQ-19 和
+- 十条最低规则是否都在，每条附它避免的故障？规则(7)和(8)是附录H 里凭据那两条规则（CQ-19 和
   CQ-20）的**行为版**，不是它们表述的副本：附录要求的是系统的器具出凭据，而这份契约要求的是
   代理在对话里交给你的、有决定依赖于它的那些数字出凭据。而(9)不是多出来的一条规则：它是(5)的
-  **机制**，因为在「我写了」和「它写在那里」之间，有一块谁都没读过的磁盘。
+  **机制**，因为在「我写了」和「它写在那里」之间，有一块谁都没读过的磁盘。而(10)是唯一一条
+  不讲行为而讲**地址**的：文件的名字就是另一个部件去找它用的地址，所以用你的语言要文档，是在要
+  内容，从来不是在要名字。
 - 有没有哪条规则写成了愿望（"尽量……"、"尽可能……"）？有的话，它没用：规则要么遵守要么
   不遵守。
 - 项目文件是否命令每次会话都读它？

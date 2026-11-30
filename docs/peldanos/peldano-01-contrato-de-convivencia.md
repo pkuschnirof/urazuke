@@ -66,7 +66,11 @@ el agente:
 > (9) After writing a file, read it back from disk and report what you read and not what you wrote:
 > that it exists, that it has the size you expected, that it starts and ends where it should, and
 > that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
-> the layer that writes is not the disk, and its answer is not a reading.
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 >
@@ -116,7 +120,11 @@ el agente:
 > a leerlo del disco y reportá lo que leíste y no lo que escribiste: que exista, que tenga el
 > tamaño que esperabas, que empiece y termine donde debe, y que no tenga bytes que nadie puso. Es
 > el mecanismo de la regla (5) y no una regla al lado: la capa que escribe no es el disco, y su
-> respuesta no es una lectura. Agregá las reglas que creas que este
+> respuesta no es una lectura. (10) El nombre de un archivo que el método o una compuerta te piden
+> es protocolo y no se traduce: viaja en el idioma que declara el dato, y lo que se traduce es lo que
+> está adentro. Si te pido la documentación en mi idioma, eso es sobre el contenido: un archivo
+> renombrado a mi idioma deja el peldaño en rojo con el trabajo hecho y sin que nadie pueda ver por
+> qué. Agregá las reglas que creas que este
 > proyecto necesita, marcadas como propuestas. Si necesitás saber algo sobre cómo trabajo para
 > escribir esto, preguntame.
 >
@@ -150,7 +158,7 @@ el agente:
 > calificás vos; qué queda dentro y qué queda afuera lo elijo yo, y lo que queda afuera queda
 > escrito como dejado afuera.
 
-Qué le estoy pidiendo: las nueve reglas mínimas, cada una con el fallo que evita (eso es lo que las
+Qué le estoy pidiendo: las diez reglas mínimas, cada una con el fallo que evita (eso es lo que las
 vuelve reglas y no consejos); que proponga reglas propias del proyecto pero las marque como
 propuestas, para que vos las aceptes o rechaces; y que pregunte lo que necesite saber sobre vos.
 Un contrato redactado sin una sola pregunta es sospechoso: el agente no conoce a la persona con
@@ -167,7 +175,7 @@ la que va a trabajar.
 - Estado mínimo aceptable: no queda ninguna regla propuesta sin veredicto. Una regla que no
   aceptaste ni rechazaste queda en el contrato como si la hubieras aceptado.
 
-> I accept rules 1 to 9 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -201,7 +209,7 @@ la que va a trabajar.
 > stays out, and what stays out gets written down as left out.
 
 > [es]
-> Acepto las reglas 1 a 9 y tus propuestas [X, Y]; rechazo [Z] porque [razón]. Cerrá el contrato
+> Acepto las reglas 1 a 10 y tus propuestas [X, Y]; rechazo [Z] porque [razón]. Cerrá el contrato
 > con la fecha de hoy y un número de versión. Después agregá al archivo de proyecto la
 > instrucción de leer este contrato al empezar cada sesión.
 >
@@ -252,12 +260,14 @@ cada sesión.
 
 ## 4. Verificación de completitud
 
-- ¿Están las nueve reglas mínimas, cada una con el fallo que evita? Las reglas (7) y (8) son la
+- ¿Están las diez reglas mínimas, cada una con el fallo que evita? Las reglas (7) y (8) son la
   versión de conducta de las dos reglas del recibo del Anexo H (CQ-19 y CQ-20) y no una copia de su
   enunciado: el anexo exige el recibo a los instrumentos del sistema, y el contrato se lo exige a
   los números que el agente te entrega en la conversación y de los que depende una decisión. Y la
   (9) no es una regla más: es el **mecanismo** de la (5), porque entre «lo escribí» y «está
-  escrito» hay un disco que nadie leyó.
+  escrito» hay un disco que nadie leyó. Y la (10) es la única que no habla de conducta sino de
+  **direcciones**: el nombre del archivo es la dirección por la que otra pieza lo busca, así que
+  pedir la documentación en tu idioma es pedir el contenido y nunca el nombre.
 - ¿Hay alguna regla escrita como aspiración ("tratar de…", "en lo posible…")? Si la hay, no
   sirve: las reglas se cumplen o no.
 - ¿El archivo de proyecto ordena leerlo en cada sesión?
