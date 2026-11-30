@@ -769,6 +769,8 @@ item?
 
 **Deliverable.** `docs/PENDING.md` with the first block specified, the routine in the agreement,
 and the first pending item in progress.
+And the table of the specification with its first rows, and the specification document written
+from it.
 
 **Typical mistakes.** Accepting one-line specifications: the agent wrote them to comply, and it
 is going to invent what is missing at the moment of building. Not reading the specifications: it
@@ -1741,7 +1743,7 @@ schedule, with a test.
 
 **What you need to understand.** A *vulnerability* is a defect somebody can use to get in, steal
 data or make the system do what it should not. The audit (lesson 13) looks for them with
-judgement, every so often; this lesson looks for them by machine, all the time, in four layers:
+judgement, every so often; this lesson looks for them by machine, all the time, layer by layer:
 the *dependencies* (other people's pieces that your system uses, with their known defects
 published), the code (*static analysis*), the secrets in the repository's history, and the
 server's configuration. And one rule: upgrading a dependency is a change, and it goes through the
@@ -1773,7 +1775,8 @@ upgrade, the awareness that it is going to run the regression suite and the end-
 pending item closed with evidence? Is the scan a gate in `docs/GATES.md`? Do you know when the
 next scheduled scan runs?
 
-**Deliverable.** The four-layer scan in the chain and on a schedule, `docs/SECURITY_[date].md`,
+**Deliverable.** The scan in the chain and on a schedule, with all of its layers -- the licence
+of every dependency among them, `docs/SECURITY_[date].md`,
 `docs/SECURITY.md`, the P0s and P1s fixed, the gate.
 
 **Typical mistakes.** A scan that is "clean on the first try" on a system more than a month old: a

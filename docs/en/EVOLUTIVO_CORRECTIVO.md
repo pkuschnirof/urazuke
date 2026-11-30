@@ -243,6 +243,19 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for: that the prerequisites be verified **by doing** (setting up, reading,
@@ -279,6 +292,19 @@ the prior project is taken on now, later, or never (and then the system is not e
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 Completeness check: does every prerequisite have evidence of something the agent **did**, not an
 answer from you? Does `docs/FUNCTIONALITY_RECOVERED.md` exist, and did you read it as the owner:
@@ -346,6 +372,19 @@ in one afternoon for a system nobody understands. The agent answered instead of 
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 What I am asking for: the usual eight rules, and five that exist because a model faced with
 somebody else's code does three things by reflex: it reorders it, it "fixes" it wherever it looks
@@ -434,6 +473,19 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for: that it read everything and declare what it could not read (the
@@ -477,6 +529,19 @@ many of those).
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 What I am asking for: that the decision about each discrepancy end up in the usual three places
 (the decision register, the pending item if something has to change, the tree if it is confirmed),
@@ -559,6 +624,19 @@ the agent:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -659,6 +737,19 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for: the skeleton of step 4 built around something that already exists, with
@@ -702,6 +793,19 @@ closed before this suite or as part of it.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -792,6 +896,19 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for: the inventory of steps 14 and 11 in a single pass, because they walk the
@@ -865,6 +982,19 @@ that never happens; it failed to look at the scheduled tasks or at the database 
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -948,6 +1078,19 @@ the agent:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -1040,6 +1183,19 @@ without a written reproduction, each round fixes a different symptom.
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for: the reproduction **before** the diagnosis, because a model diagnoses with
@@ -1100,6 +1256,19 @@ the way back (the N0 backup or the previous version) at hand.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 

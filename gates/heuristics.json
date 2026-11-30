@@ -1,9 +1,9 @@
 {
-  "what": "The fifty-six rules of Annex H as data: 26 of code quality (CQ-01 to CQ-26) and 30 of usability (UX-01 to UX-30). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
+  "what": "The sixty rules of Annex H as data: 29 of code quality (CQ-01 to CQ-29) and 31 of usability (UX-01 to UX-31). The mechanical fields live here. The STATEMENT of every rule and of every face lives ONLY in Annex H: this file carries the pointer and the build extracts the text (D-044). Ids are append-only.",
   "counts": {
-    "code_quality": 26,
-    "usability": 30,
-    "total": 56
+    "code_quality": 29,
+    "usability": 31,
+    "total": 60
   },
   "decisions": [
     "D-043",
@@ -17,12 +17,17 @@
     "D-078",
     "D-087",
     "D-089",
-    "D-095"
+    "D-095",
+    "D-096",
+    "D-097",
+    "D-099",
+    "D-101",
+    "D-102"
   ],
   "groups": [
     {
       "id": "code_quality",
-      "range": "CQ-01..CQ-26",
+      "range": "CQ-01..CQ-29",
       "switch": {
         "lives_in": "the project configuration",
         "read_by": "the gate",
@@ -32,7 +37,7 @@
     },
     {
       "id": "usability",
-      "range": "UX-01..UX-30",
+      "range": "UX-01..UX-31",
       "switch": {
         "lives_in": "the project configuration",
         "read_by": "the gate",
@@ -159,6 +164,11 @@
       "path": "docs/PROFILE_MATRIX.md",
       "status": "new",
       "what": "the matrix: a document and the source of the menu at the same time"
+    },
+    {
+      "path": "docs/SPEC.md",
+      "status": "new",
+      "what": "the specification document, written FROM the specification table and updated in the same pending item that moves it"
     }
   ],
   "scoreboard": {
@@ -187,10 +197,14 @@
       "lowers_only_with": "a recorded decision"
     },
     "human_outside_the_percentage": [
+      "CQ-29",
       "UX-06",
       "UX-07",
       "UX-27",
+      "UX-28",
+      "UX-29",
       "UX-30",
+      "UX-31",
       "every manual case"
     ],
     "closes_blocks": false,
@@ -2091,6 +2105,336 @@
           }
         }
       ]
+    },
+    {
+      "id": "UX-31",
+      "since_schema": 2,
+      "since_version": "2026.10.21",
+      "group": "usability",
+      "family": "B6",
+      "instrument": [
+        "manual_case"
+      ],
+      "initial_severity": "warns",
+      "timing": {
+        "value": "pending_close",
+        "source": "rule"
+      },
+      "human_red": true,
+      "checker_declared_by": "owner",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          2
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "5",
+        "row": "UX-31"
+      },
+      "faces": [
+        {
+          "id": "UX-31.1",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.1"
+          }
+        },
+        {
+          "id": "UX-31.2",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.2"
+          }
+        },
+        {
+          "id": "UX-31.3",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.3"
+          }
+        },
+        {
+          "id": "UX-31.4",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.4"
+          }
+        },
+        {
+          "id": "UX-31.5",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.5"
+          }
+        },
+        {
+          "id": "UX-31.6",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.6"
+          }
+        },
+        {
+          "id": "UX-31.7",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.7"
+          }
+        },
+        {
+          "id": "UX-31.8",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "5",
+            "row": "UX-31.8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CQ-27",
+      "since_schema": 2,
+      "since_version": "2026.10.21",
+      "group": "code_quality",
+      "family": "licensing",
+      "instrument": [
+        "auto_gate",
+        "manual_case"
+      ],
+      "initial_severity": "warns",
+      "timing": null,
+      "human_red": false,
+      "checker_declared_by": "adapter",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          18
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "4",
+        "row": "CQ-27"
+      },
+      "faces": [
+        {
+          "id": "CQ-27.1",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-27.1"
+          }
+        },
+        {
+          "id": "CQ-27.2",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-27.2"
+          }
+        },
+        {
+          "id": "CQ-27.3",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-27.3"
+          }
+        },
+        {
+          "id": "CQ-27.4",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-27.4"
+          }
+        },
+        {
+          "id": "CQ-27.5",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-27.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CQ-28",
+      "since_schema": 2,
+      "since_version": "2026.10.21",
+      "group": "code_quality",
+      "family": "specification",
+      "instrument": [
+        "auto_gate",
+        "matrix_query"
+      ],
+      "initial_severity": "blocks",
+      "timing": null,
+      "human_red": false,
+      "checker_declared_by": "adapter",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          3,
+          5,
+          8,
+          9,
+          19
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "4",
+        "row": "CQ-28"
+      },
+      "faces": [
+        {
+          "id": "CQ-28.1",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-28.1"
+          }
+        },
+        {
+          "id": "CQ-28.2",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-28.2"
+          }
+        },
+        {
+          "id": "CQ-28.3",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-28.3"
+          }
+        },
+        {
+          "id": "CQ-28.4",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-28.4"
+          }
+        },
+        {
+          "id": "CQ-28.5",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-28.5"
+          }
+        },
+        {
+          "id": "CQ-28.6",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-28.6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CQ-29",
+      "since_schema": 2,
+      "since_version": "2026.10.21",
+      "group": "code_quality",
+      "family": "specification",
+      "instrument": [
+        "manual_case"
+      ],
+      "initial_severity": "warns",
+      "timing": {
+        "value": "pending_close",
+        "source": "rule"
+      },
+      "human_red": true,
+      "checker_declared_by": "owner",
+      "applies_to": {
+        "declared_by": "project",
+        "value": null
+      },
+      "anchor": {
+        "steps": [
+          5
+        ],
+        "source": "annex"
+      },
+      "statement": {
+        "section": "4",
+        "row": "CQ-29"
+      },
+      "faces": [
+        {
+          "id": "CQ-29.1",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-29.1"
+          }
+        },
+        {
+          "id": "CQ-29.2",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-29.2"
+          }
+        },
+        {
+          "id": "CQ-29.3",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "statement": {
+            "section": "4",
+            "row": "CQ-29.3"
+          }
+        }
+      ]
     }
   ],
   "faces": {
@@ -2106,5 +2450,50 @@
     "since_schema": 2,
     "since_version": "2026.10.12",
     "added_after_publication": "A rule that is already published can gain a face, and CQ-21.4 is the first one: it comes in as a NEW entry with its own since_version, so the differential of an upgrade counts it, and the statement of the rule it hangs from is not edited. What cannot be done is renaming a face, recycling its ordinal or changing what it means (D-089)."
+  },
+  "specification_table": {
+    "what": "The table of the specification: one row per affirmation of what the system has to MEET, and not only per functionality (CQ-28 and CQ-29, D-102). It is the instrument of family B2 grown up: the functional rows are the matrix the usability rules already consult, and beside them come the affirmations that are not functionalities -- the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases and of the edge cases, and the pieces to build -- each one with its category. An affirmation that lives only in prose can be neither counted nor contrasted.",
+    "path": "docs/PROFILE_MATRIX.md",
+    "path_note": "The file keeps the name it was born with -- the functionality-by-profile matrix -- because a declared path is protocol and renaming it would break every consumer that already reads it. What grew is the table, not its address.",
+    "document": "docs/SPEC.md",
+    "document_note": "Written FROM the table and updated in the same pending item that moves it: the table produces and the document consumes, never the other way round. A specification document that runs ahead of the table is a third copy of the same truth, which is what the method refuses everywhere else.",
+    "categories": [
+      "functional",
+      "non_functional"
+    ],
+    "categories_note": "The two values a row writes in its category cell, with the names the data declares. The CLASS of a non-functional affirmation -- volumetry, response time, design condition, particular case, edge case, piece to build -- is written by the project in its own words and this list is NOT closed: what gets verified is that the category is there, not that the class comes out of a catalogue (CQ-28.1).",
+    "cells_filled_by": [
+      {
+        "cell": "affirmation",
+        "step": 5,
+        "note": "An affirmation the owner declared at step 3 -- the volumetry, the hardware envelope, the pretended response time -- comes in as a row when the table is born at step 5, because the table does not exist before it, and the row says step 3 is where it was declared."
+      },
+      {
+        "cell": "category",
+        "step": 5
+      },
+      {
+        "cell": "covering_test",
+        "step": 8
+      },
+      {
+        "cell": "red_receipt",
+        "step": 8
+      },
+      {
+        "cell": "mutation",
+        "step": 9
+      },
+      {
+        "cell": "measured_number",
+        "step": 19,
+        "note": "The cell of a non-functional affirmation whose verification is a measurement: the number the run of step 19 measured, contrasted against the affirmation (CQ-22)."
+      }
+    ],
+    "cells_filled_by_what": "Which step fills which cell, declared here so that a cell empty AT its step is a finding and a cell empty BEFORE its step is not (CQ-28.4). The table is filled by several steps and no cell is left orphaned.",
+    "count_is_derived": "How many affirmations there are, how many are functional and how many are covered is derived from the rows and is never written in prose (D-077, D-090, CQ-28.6).",
+    "decision": "D-102",
+    "since_schema": 2,
+    "since_version": "2026.10.21"
   }
 }

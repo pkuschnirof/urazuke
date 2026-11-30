@@ -31,6 +31,9 @@ with their content and their minimum state, are in section 2, in the "Before sen
 prompt" block that precedes each one.
 
 - `docs/SIZING.md` (step 3): the chosen option defines the skeleton.
+- `docs/ARCHITECTURE.md` (step 3): the shape of the system chosen there —how many programs, in
+  what layers, the persistence split or not, with a buffer or without one— is the one the
+  skeleton has to hold to, axis by axis.
 - Environments survey: where it is going to run (cloud, own server), whether there is a test
   environment and a production one, who has access, how it is deployed today if there is
   anything.
@@ -56,21 +59,34 @@ the agent:
   created, tested by you once (log into the panel), and kept outside the repository (in an
   environment file on your machine or in your tool's secret manager). The agent is told where
   they are; they are not pasted into the chat.
-- `PROJECT.md` (step 2) and `docs/SIZING.md` (step 3), closed: the skeleton is built on the
-  option chosen there, and the agent has to read it.
+- `PROJECT.md` (step 2), `docs/SIZING.md` and `docs/ARCHITECTURE.md` (step 3), closed: the
+  skeleton is built on the option and the shape chosen there, the agent has to read them, and if
+  while building it sees that one of them cannot hold, it has to ask you before deviating.
 - Minimum acceptable state: you can log into the service where it is going to be deployed
   yourself, and the survey says which one the test environment is. Without that, the skeleton
   stays on your machine and the step is not climbed.
 
 > We are going to build the skeleton of the system, with no functionality at all. Read
-> `PROJECT.md`, `docs/SIZING.md` and the environments survey. Evaluate whether you have what is
-> needed for the skeleton to run in the test environment (access, URL, deployment method); if
-> anything is missing, ask me before starting. Then build: the folder structure; the server and
-> the UI starting up; the test structure with one smoke test that passes; continuous
-> integration running that test suite on every push; and the deployment to the test
-> environment. Declare the gates of the workflow (what must be green to move from one stage to
-> the next) in `docs/GATES.md`. When done, take a screenshot of the empty UI running in the
+> `PROJECT.md`, `docs/SIZING.md`, `docs/ARCHITECTURE.md` and the environments survey. Evaluate
+> whether you have what is needed for the skeleton to run in the test environment (access, URL,
+> deployment method); if anything is missing, ask me before starting. Then build: the folder
+> structure; the server and the UI starting up; the test structure with one smoke test that
+> passes; continuous integration running that test suite on every push; and the deployment to the
+> test environment. Declare the gates of the workflow (what must be green to move from one stage
+> to the next) in `docs/GATES.md`. When done, take a screenshot of the empty UI running in the
 > test environment and show it to me. Do not add any functionality "while you are at it".
+>
+> The skeleton and the continuous integration chain have to correspond to the shape
+> `docs/ARCHITECTURE.md` declared, axis by axis: one program or several that talk to each other,
+> one persistence or several, the layers it is split into and whether each one is deployed on its
+> own, and with or without the buffer that absorbs the peaks. You are the one who builds the
+> skeleton and the one who builds the chain, so holding to what was decided is the expectation and
+> not a favour. If while building you find a better shape, or a prerequisite that record takes for
+> granted turns out to be impossible, do not deviate on your own and do not deviate in silence:
+> write the deviation in `docs/ARCHITECTURE.md` -- what the record says, what you would build
+> instead, why, and whether it is an improvement you found or a prerequisite that cannot be met --
+> and ask me to approve it before you build it. A deviation nobody wrote leaves a record that has
+> stopped being true, and that record is what the steps after this one read.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -88,6 +104,19 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for: that it verify it has the access before starting (without that the skeleton
@@ -95,7 +124,11 @@ stays on the agent's machine); the exact list of what a skeleton is (structure, 
 test, continuous integration, deployment to test); the gates written down; a real screenshot of
 the test environment, which is the only valid evidence that it was deployed; and the explicit
 prohibition on adding functionality, because the model tends to "while I am at it" and that
-breaks the exact scope.
+breaks the exact scope. And the correspondence with the shape step 3 chose: the agent builds the
+skeleton and it builds the chain too, so holding to what was decided is the expectation and not
+a favour; a deviation —an improvement it found on the fly, or a prerequisite that turned out to
+be impossible— is written where the shape lives and is asked approved before it is built,
+because an approval after the fact is not an approval: it is a notice.
 
 **Closing:**
 
@@ -128,6 +161,19 @@ breaks the exact scope.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 What I am asking for: leaving the three commands where the next session will find them, and
 proving that the deployment is repeatable (running it twice without breaking anything). That
@@ -140,6 +186,8 @@ second run is the proof that the procedure is a procedure and not luck.
   the green run).
 - The deployment to the test environment working, with the URL, and run twice.
 - `docs/GATES.md`: the list of gates, each with the condition to pass.
+- `docs/ARCHITECTURE.md` with the deviations written down, if there were any: what it said, what
+  was built instead, why, and your approval.
 - A screenshot of the empty system running in the test environment.
 - `docs/STATUS.md` updated with the three commands (run, test, deploy).
 
@@ -150,6 +198,9 @@ second run is the proof that the procedure is a procedure and not luck.
 - Is there a link to a green continuous-integration run?
 - Was the deployment run twice, and did the second run break nothing?
 - Are the gates written down, each with a verifiable condition?
+- Does the skeleton correspond to the shape step 3 chose, axis by axis?
+- Is every deviation written down with its reason, and was it asked approved before it was built
+  and not after?
 - Is there any functionality you did not ask for? If there is, the agent violated the exact
   scope.
 
@@ -160,3 +211,8 @@ second run is the proof that the procedure is a procedure and not luck.
 - The screenshot is from the agent's machine, not from the test environment. Ask for the URL.
 - The gates say things like "the code has good quality". A gate is a verifiable condition: "the
   test suite is green", "the deployment to test worked".
+- The skeleton has a shape the architecture does not state, and nobody named it. A deviation
+  that was not written down leaves a record that has stopped being true, and that record is
+  what the steps after this one read.
+- The deviation turned up in the final report, already built. The approval goes before: after,
+  it is not an approval, it is a notice.

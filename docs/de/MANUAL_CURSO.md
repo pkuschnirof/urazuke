@@ -927,6 +927,8 @@ aufgetaucht?
 
 **Ergebnis.** `docs/PENDING.md` mit dem ersten Block spezifiziert, die Routine in der
 Vereinbarung, und der erste offene Posten in Arbeit.
+Und die Tabelle der Spezifikation mit ihren ersten Zeilen, und das Dokument der Spezifikation,
+aus ihr geschrieben.
 
 **Typische Fehler.** Einzeilige Spezifikationen akzeptieren: der Agent hat sie der Form halber
 geschrieben und wird beim Bauen erfinden, was fehlt. Die Spezifikationen nicht lesen: es ist der
@@ -2087,7 +2089,7 @@ Agenda, mit Test.
 **Was du verstehen musst.** Eine *Schwachstelle* ist ein Defekt, den jemand nutzen kann, um
 einzudringen, Daten zu stehlen oder das System tun zu lassen, was es nicht soll. Das Audit
 (Lektion 13) sucht sie mit Urteilsvermögen, hin und wieder; diese Lektion sucht sie maschinell,
-die ganze Zeit, in vier Schichten: die *Abhängigkeiten* (Bausteine anderer, die dein System
+die ganze Zeit, Schicht für Schicht: die *Abhängigkeiten* (Bausteine anderer, die dein System
 benutzt, mit ihren veröffentlichten bekannten Defekten), den Code (*statische Analyse*), die
 Geheimnisse in der Historie des Repositorys, und die Konfiguration des Servers. Und eine Regel:
 eine Abhängigkeit zu aktualisieren ist eine Änderung und geht durch die Schleife; „ich habe die
@@ -2121,7 +2123,8 @@ Batterie laufen werden.
 jedes P0 seinen mit Beleg geschlossenen offenen Posten? Ist der Scan ein Tor in `docs/GATES.md`?
 Weißt du, wann der nächste geplante Scan läuft?
 
-**Ergebnis.** Der Scan in vier Schichten in der Kette und mit Zeitplan,
+**Ergebnis.** Der Scan in der Kette und mit Zeitplan, mit allen seinen Schichten —die Lizenz
+jeder Abhängigkeit darunter—,
 `docs/SECURITY_[Datum].md`, `docs/SECURITY.md`, die reparierten P0 und P1, das Tor.
 
 **Typische Fehler.** Ein Scan, der „beim ersten Mal sauber“ ist, in einem System, das älter als

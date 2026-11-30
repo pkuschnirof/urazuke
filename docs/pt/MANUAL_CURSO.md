@@ -862,6 +862,8 @@ pendência? Apareceu no código algo sem pendência?
 
 **Entrega.** `docs/PENDING.md` com o primeiro bloco especificado, a rotina no contrato, e a
 primeira pendência em curso.
+E a tabela da especificação com as suas primeiras linhas, e o documento da especificação escrito
+a partir dela.
 
 **Erros típicos.** Aceitar especificações de uma linha: o agente as escreveu para cumprir, e vai
 inventar o que falta na hora de construir. Não ler as especificações: é o único momento em que
@@ -1948,8 +1950,7 @@ arquivam ao fim de um ano; os turnos, nunca. Orçamento: 4 consultas para a agen
 
 **O que você tem que entender.** Uma *vulnerabilidade* é um defeito que alguém pode usar para
 entrar, roubar dados ou fazer com que o sistema faça o que não deve. A auditoria (lição 13) as
-busca com critério, de vez em quando; esta lição as busca por máquina, o tempo todo, em quatro
-camadas: as *dependências* (peças de terceiros que o seu sistema usa, com os seus defeitos
+busca com critério, de vez em quando; esta lição as busca por máquina, o tempo todo, camada por camada: as *dependências* (peças de terceiros que o seu sistema usa, com os seus defeitos
 conhecidos publicados), o código (*análise estática*), os segredos no histórico do repositório, e
 a configuração do servidor. E uma regra: atualizar uma dependência é uma mudança, e passa pelo
 ciclo; "subi a versão para fechar o achado" sem regressão é a forma mais comum de quebrar a
@@ -1979,7 +1980,8 @@ de dependência, a consciência de que vai rodar a regressão e a ponta a ponta.
 tem pendência fechada com evidência? A varredura é comporta em `docs/GATES.md`? Você sabe quando
 roda a próxima varredura programada?
 
-**Entrega.** A varredura em quatro camadas na cadeia e com calendário, `docs/SECURITY_[data].md`,
+**Entrega.** A varredura na cadeia e com calendário, com todas as suas camadas —a licença de
+cada dependência entre elas—, `docs/SECURITY_[data].md`,
 `docs/SECURITY.md`, os P0 e P1 corrigidos, a comporta.
 
 **Erros típicos.** Uma varredura "limpa de primeira" num sistema de mais de um mês: faltou uma

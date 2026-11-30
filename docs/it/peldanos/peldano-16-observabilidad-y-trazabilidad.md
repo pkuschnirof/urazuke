@@ -106,6 +106,19 @@ l'agente:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [it]
 > Faremo in modo che questo sistema sia osservabile e tracciabile, da un capo all'altro, con un
@@ -146,6 +159,19 @@ l'agente:
 > dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
 > fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
 >
+> Prima di proporre come una cosa verrà gestita, chiedimi fin dove deve arrivare la copertura e
+> scrivilo in `coverage_depth` — `demo`, `production` o `enterprise`: lo dichiara il progetto, non
+> c'è un valore predefinito e, se non è dichiarato, non supporne nessuno. Dimmi nella stessa
+> domanda che quello che si costruisce richiede conoscenza professionale e che la differenza tra
+> una dimostrazione e un prodotto professionale sono proprio i casi che restano fuori. Poi indaga
+> la questione a fondo e porta, con le otto esigenze della UX-31 (`docs/ANEXO_HEURISTICAS.md`): il
+> caso generale, il caso più complesso, le casistiche minori che arricchiscono la soluzione e i
+> casi limite che escono dall'uso più complesso che il quadro funzionale rende prevedibile,
+> elencati in tutte le loro varianti; un quadro che li risolva tutti e non una pezza per caso; di
+> ogni caso, dove l'hai cercato, le tue alternative e quanto costa; e la domanda se c'è un caso
+> che io aggiungerei e che tu non hai visto. Lo sforzo lo valuti tu; cosa resta dentro e cosa
+> resta fuori lo scelgo io, e quello che resta fuori resta scritto come lasciato fuori.
+>
 > Rispondi nella mia lingua.
 
 Cosa gli sto chiedendo: i cinque pezzi, e due dimostrazioni che sono la prova del gradino: **un
@@ -185,6 +211,19 @@ luogo dove più dati personali si disperdono senza che nessuno lo decida.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [it]
 > Ogni modulo, processo o integrazione nuova scrive record di log strutturati con l'identificatore
@@ -209,6 +248,19 @@ luogo dove più dati personali si disperdono senza che nessuno lo decida.
 > e prima di completare una regola di progettazione di basso livello che la progettazione non dice,
 > dimmi cosa vai a inferire e da dove lo prendi, e chiedimi se ho regole mie per quello. Nel dubbio
 > fra decidere e scoprire, tratta la domanda come di quelle che scoprono.
+>
+> Prima di proporre come una cosa verrà gestita, chiedimi fin dove deve arrivare la copertura e
+> scrivilo in `coverage_depth` — `demo`, `production` o `enterprise`: lo dichiara il progetto, non
+> c'è un valore predefinito e, se non è dichiarato, non supporne nessuno. Dimmi nella stessa
+> domanda che quello che si costruisce richiede conoscenza professionale e che la differenza tra
+> una dimostrazione e un prodotto professionale sono proprio i casi che restano fuori. Poi indaga
+> la questione a fondo e porta, con le otto esigenze della UX-31 (`docs/ANEXO_HEURISTICAS.md`): il
+> caso generale, il caso più complesso, le casistiche minori che arricchiscono la soluzione e i
+> casi limite che escono dall'uso più complesso che il quadro funzionale rende prevedibile,
+> elencati in tutte le loro varianti; un quadro che li risolva tutti e non una pezza per caso; di
+> ogni caso, dove l'hai cercato, le tue alternative e quanto costa; e la domanda se c'è un caso
+> che io aggiungerei e che tu non hai visto. Lo sforzo lo valuti tu; cosa resta dentro e cosa
+> resta fuori lo scelgo io, e quello che resta fuori resta scritto come lasciato fuori.
 
 Cosa gli sto chiedendo: che l'osservabilità non si degradi con ogni modulo nuovo, che è ciò che
 succede sempre se non è una regola: il modulo del terzo mese non registra niente ed è proprio

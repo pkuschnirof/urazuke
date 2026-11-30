@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { raiz, huellaDeContenido, CARPETA_INMUTABLE, caminoInmutable, urlInmutable, BASE_API } from '../build/gates_lib.mjs';
 import {
   DIR_API, RECURSOS, registroDe, rutaCongelada, congeladasEnDisco, verificar, congelar,
+  versionEnLaHistoria, partirPorPublicacion,
 } from '../build/version_inmutable.mjs';
 
 /** Una copia de docs/html/api/ en un arbol de mentira, para que los rojos no toquen el real. */
@@ -107,14 +108,83 @@ test('la forma de la direccion vive una sola vez, y el recurso declara su camino
  * Los rojos
  * ------------------------------------------------------------------ */
 
-test('ROJO: falta la copia de una version del registro, y sale nombrada', () => {
+test('ROJO: falta la copia de una version PUBLICADA, y sale nombrada', () => {
   const dir = apiDeMentira();
   const recurso = RECURSOS[0];
   const version = registroDe(recurso)[0].version;
   rmSync(rutaCongelada(recurso, version, dir));
   const { hallazgos } = verificar(dir);
   assert.equal(hallazgos.length, 1);
-  assert.match(hallazgos[0].que, new RegExp('la version ' + version.replace(/\./g, '\\.') + ' esta en el registro y no tiene copia'));
+  assert.match(hallazgos[0].que, new RegExp('la version ' + version.replace(/\./g, '\\.') + ' esta publicada y no tiene copia'));
+});
+
+/* ------------------------------------------------------------------ *
+ * Que versiones deben su copia (D-103, PND-142)
+ * ------------------------------------------------------------------ *
+ * La norma corregida: la copia se debe por cada version que se SIRVIO, mas la que se esta
+ * preparando. La primera version de esta guarda se la exigia a toda version DECLARADA, y eso
+ * pedia una copia que no se puede escribir sin inventarla. Los de abajo le pasan a la guarda
+ * una historia mentida, porque la historia de un repositorio real no se puede mover desde una
+ * prueba, y es la unica forma de ver caer el hallazgo nuevo.
+ */
+
+test('la historia dice que version esta publicada, y es la del ultimo commit', () => {
+  const recurso = RECURSOS[0];
+  const registro = registroDe(recurso);
+  const enLaHistoria = versionEnLaHistoria(recurso);
+  assert.ok(enLaHistoria, 'se pudo leer la version que publica el ultimo commit');
+  assert.ok(registro.some((e) => e.version === enLaHistoria),
+    enLaHistoria + ' tiene que estar en el registro: una version que se sirvio no se funde ni se borra');
+  const { publicadas, sinPublicar } = partirPorPublicacion(recurso, registro);
+  assert.deepEqual([...publicadas, ...sinPublicar], registro.map((e) => e.version), 'la particion no pierde ni repite');
+  assert.ok(sinPublicar.length <= 1,
+    'como maximo UNA en preparacion, y hoy hay ' + sinPublicar.length + ': ' + sinPublicar.join(', '));
+});
+
+test('la norma: una version que nadie sirvio y que ya no es la vigente NO debe copia', () => {
+  const dir = apiDeMentira();
+  const recurso = RECURSOS[0];
+  const registro = registroDe(recurso);
+  const anteultima = registro.at(-2).version;
+  // Una historia que se quedo dos versiones atras: la anteultima y la vigente quedan sin
+  // publicar. Le borramos la copia a la anteultima, que es exactamente el estado de las once
+  // versiones de PND-142: declarada, nunca servida, sin contenido en ninguna parte.
+  rmSync(rutaCongelada(recurso, anteultima, dir));
+  const historia = (r) => (r.name === recurso.name ? registro.at(-3).version : versionEnLaHistoria(r));
+  const salieron = dichos(verificar(dir, raiz, { enLaHistoria: historia }).hallazgos);
+  assert.equal(salieron.filter((x) => x.includes('no tiene copia')).length, 0,
+    'la copia que falta es de una version que nadie sirvio: exigirla era pedir una copia inventada. ' + salieron.join(' | '));
+});
+
+test('ROJO: mas de una version sin publicar, que es el estado en que se pierde el contenido', () => {
+  const dir = apiDeMentira();
+  const recurso = RECURSOS[0];
+  const registro = registroDe(recurso);
+  const historia = (r) => (r.name === recurso.name ? registro.at(-3).version : versionEnLaHistoria(r));
+  const hallazgos = verificar(dir, raiz, { enLaHistoria: historia }).hallazgos;
+  assert.equal(hallazgos.length, 1, dichos(hallazgos).join(' | '));
+  assert.match(hallazgos[0].que, /hay 2 versiones declaradas que nadie publico/);
+  assert.match(hallazgos[0].arreglo, /ACTUALIZA su entrada en vez de declarar otra/);
+});
+
+test('ROJO: la version que el ultimo commit publica no esta en el registro', () => {
+  const dir = apiDeMentira();
+  const recurso = RECURSOS[0];
+  const historia = (r) => (r.name === recurso.name ? '2026.99.7' : versionEnLaHistoria(r));
+  const hallazgos = verificar(dir, raiz, { enLaHistoria: historia }).hallazgos;
+  assert.equal(hallazgos.length, 1);
+  assert.match(hallazgos[0].que, /el ultimo commit publica la version 2026.99.7 y el registro no la anota/);
+});
+
+test('no haber podido mirar la historia NO da permisos: corre la regla estricta (D-057)', () => {
+  const dir = apiDeMentira();
+  const recurso = RECURSOS[0];
+  const vieja = registroDe(recurso)[4].version;
+  rmSync(rutaCongelada(recurso, vieja, dir));
+  const { hallazgos, sinHistoria } = verificar(dir, raiz, { enLaHistoria: () => null });
+  assert.deepEqual(sinHistoria, RECURSOS.map((r) => r.name), 'informa que no pudo mirar, y no se lo calla');
+  assert.equal(hallazgos.length, 1);
+  assert.match(hallazgos[0].que, /esta publicada y no tiene copia/);
 });
 
 test('ROJO: una copia alterada en una clave que la huella cubre', () => {

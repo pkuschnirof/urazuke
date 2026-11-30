@@ -917,6 +917,8 @@ attente est-il apparu dans le code ?
 
 **Livrable.** `docs/PENDING.md` avec le premier bloc spécifié, la routine dans le contrat, et le
 premier élément en attente en cours.
+Et le tableau de la spécification avec ses premières lignes, et le document de la spécification
+écrit à partir de lui.
 
 **Erreurs typiques.** Accepter des spécifications d'une ligne : l'agent les a écrites pour
 s'acquitter, et il inventera ce qui manque au moment de construire. Ne pas lire les
@@ -2063,7 +2065,7 @@ requêtes pour l'agenda, avec test.
 **Ce que vous devez comprendre.** Une *vulnérabilité* est un défaut que quelqu'un peut utiliser
 pour entrer, voler des données ou faire que le système fasse ce qu'il ne doit pas. L'audit (leçon
 13) les cherche avec discernement, de temps en temps ; cette leçon les cherche par machine, tout
-le temps, en quatre couches : les *dépendances* (morceaux d'autres gens que votre système utilise,
+le temps, couche par couche : les *dépendances* (morceaux d'autres gens que votre système utilise,
 avec leurs défauts connus publiés), le code (*analyse statique*), les secrets dans l'historique du
 dépôt, et la configuration du serveur. Et une règle : mettre à jour une dépendance est un
 changement, et cela passe par la boucle ; « j'ai monté la version pour fermer le constat » sans
@@ -2095,7 +2097,8 @@ régression est la façon la plus courante de casser la production un vendredi
 Chaque P0 a-t-il son élément en attente clos avec sa preuve ? Le scan est-il une porte dans
 `docs/GATES.md` ? Savez-vous quand tourne le prochain scan programmé ?
 
-**Livrable.** Le scan en quatre couches dans la chaîne et avec un calendrier,
+**Livrable.** Le scan dans la chaîne et avec un calendrier, avec toutes ses couches —la licence
+de chaque dépendance parmi elles—,
 `docs/SECURITY_[date].md`, `docs/SECURITY.md`, les P0 et P1 corrigés, la porte.
 
 **Erreurs typiques.** Un scan « propre du premier coup » sur un système de plus d'un mois : il a

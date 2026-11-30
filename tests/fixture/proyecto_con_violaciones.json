@@ -3,6 +3,7 @@
   "config": {
     "frontend": "react-vite",
     "communication_depth": "decision_maker",
+    "coverage_depth": "production",
     "real_users": true,
     "switches": { "code_quality": true, "usability": true },
     "switched_off": [],

@@ -1244,3 +1244,176 @@ es el defecto de D-077.
 Y lo que esta guarda **no** promete, que está escrito en su cabecera y no aparece cuando falla: que
 el prompt de la lección diga lo mismo que el del contrato. No tiene que decirlo. Lo que una persona
 tiene que poder hacer es abrir la lección y el contrato y ver la diferencia **declarada**.
+
+## La cobertura de lo que se propone: `UX-31`
+
+D-099, y la pidió el dueño como **premisa**: «el modelo NO lo sabe todo, y lo que no sabe debe
+investigarlo en profundidad». `PND-137`. Es la mitad que le faltaba a `UX-29`: esa regla gobierna la
+**forma** de la pregunta cuando el agente necesita averiguar —sin lista cerrada, abierta, con su
+espacio en el diseño, con la inferencia declarada— y no dice nada sobre **lo que se pone sobre la
+mesa**. El agujero no se ve desde afuera: un agente puede cumplir `UX-29` al pie de la letra
+preguntando abierto sobre el caso general y no haber mirado nunca el borde, y la conversación se
+siente completa. Medido el 2026-11-29 sobre el corpus castellano: «casuística», **cero apariciones**;
+«caso borde» sólo como un campo que el lector llena; y ninguna regla del anexo exigía investigar
+antes de proponer —lo más cercano era `UX-29.4`, que obliga a decir qué se infiere, no a averiguarlo.
+
+**Las ocho caras son ocho obligaciones dictadas, no una redacción dividida en ocho.** El dueño las
+dijo en dos mensajes del mismo día, y cada una tiene que poder apagarse sola, que es para lo que las
+caras existen: el nivel de cobertura preguntado **primero**; la investigación **con su fuente**,
+porque un caso sin fuente no se distingue de uno inventado y el dueño no tiene con qué juzgar si el
+agente sabía o estaba completando; las cuatro clases de caso —el general, el más complejo, las
+casuísticas menores que enriquecen y los casos borde del uso más complejo predecible— enumeradas en
+todas sus variantes; **un marco que los resuelva a todos** y no un parche por caso, porque una lista
+de parches crece sin converger y nadie puede decir cuándo está cubierta; la calificación de
+alternativas, esfuerzo y costo, que es trabajo del agente y no del dueño; el caso que el agente no
+vio, preguntado de frente; la elección del alcance, que es del dueño, caso por caso, con lo que
+queda afuera escrito **como dejado afuera**; y la frase que vuelve informada esa elección.
+
+**El límite lo resolvió el dueño convirtiéndolo en otra pregunta.** Le pregunté dónde pincha él lo
+que cuenta como cubierto, porque una enumeración de variantes puede crecer para siempre y el método
+tenía que distinguir la casuística que enriquece de la que sólo infla. No contestó con un criterio:
+contestó con la **primera** pregunta de todas —hasta dónde tiene que llegar la cobertura, una
+demostración, un sistema productivo o uno de empresa—. Vive en el dato como
+`project_config.coverage_depth` y es **el primer campo de la configuración de proyecto sin valor por
+omisión**, con su razón escrita: `communication_depth` es una preferencia de estilo y el método puede
+elegir por el dueño sin daño, y el nivel de cobertura es el **alcance de lo que se va a construir**.
+Sin declarar se informa como no declarado, que no es lo mismo que cubierto, y lo que el nivel cambia
+es cuánta casuística entra, nunca si los casos se enumeran.
+
+**El ejemplo del túnel de viento, que es del dueño y no es de aerodinámica.** Un simulador sobre
+Navier-Stokes: el caso general es la maqueta de un Fórmula 1 con un Reynolds proporcional al largo;
+el más complejo pide el Reynolds **de cada pieza**, con su longitud característica; y los casos
+borde —que Reynolds y Mach no se igualan a la vez a escala, la burbuja laminar que aparece en una
+cuerda chica y no existe en el auto real, la huella de la rueda sobre suelo móvil, el ala que se
+deforma y cambia la altura de marcha, el difusor bi-estable donde el barrido que sube y el que baja
+dan dos verdades— son los que separan un juguete de un instrumento profesional. Lo que vale para el
+método es la forma general: un caso general bien elegido **tapa** la casuística que el borde revela,
+y el artefacto se siente terminado justo antes de dejar de serlo.
+
+**Entra al prompt, y la excepción escrita no se amplía: ya era de una clase.** D-096 dejó dicho que
+lo que la excepción a D-044 cubre no es «UX-28» sino **las reglas sobre la conversación**, que son
+las que ninguna compuerta puede medir sobre un artefacto. `UX-31` es una de ésas: lo que exige ocurre
+en la conversación en la que se decide el alcance, **antes** de que exista el artefacto que una
+compuerta podría medir. Son tres cláusulas y no dos, cada una acotada a nombrar su regla y lo que su
+regla exige, en una sola pieza inglesa idéntica en las ocho versiones; `build/forma_de_la_pregunta.mjs`
+vigila las tres y su comprobación C pasó a correr **una vez por cláusula que nombra un campo** del
+dato, porque ahora hay dos campos y no uno. El enunciado completo sigue viviendo una sola vez, en el
+Anexo H.
+
+**Y una corrección viajó en el mismo lote, nombrada porque era un productor y un consumidor
+desincronizados.** La lista del dato que enumera lo que queda **fuera del porcentaje del tablero**
+nombraba `UX-06`, `UX-07`, `UX-27` y `UX-30`, y no nombraba `UX-28` ni `UX-29`, que el anexo declara
+afuera desde el día en que entró cada una. Un consumidor que leyera el dato para armar el tablero
+habría metido en el porcentaje dos reglas que ninguna máquina puede medir. Ahora están las tres.
+
+**Lo que esto no promete, escrito acá y no cuando falle:** que la enumeración esté completa. Ninguna
+prueba puede mirar una lista de casos y decir si falta el que importa —si pudiera mirarlo, el caso
+faltante ya estaría en la lista—, así que la regla **avisa**, la juzga el dueño al cierre del
+pendiente y queda fuera del porcentaje junto con todo lo demás que sólo puede juzgar una persona.
+
+## La licencia de lo que el proyecto arrastra: `CQ-27`
+
+D-101 (`PND-129`), y la severidad la decidió el dueño. Sale del mismo contraste que `UX-29`, `CQ-26`
+y `UX-30`: el conjunto de reglas de afuera que el dueño trajo el 2026-11-28 pedía en una línea que
+sólo se use software de licencia permisiva. Medido ese día sobre los contratos castellanos, la raíz
+«licenc» no aparecía en ninguno. El peldaño 18 escanea la cadena de suministro y recorre las
+dependencias, el código, los secretos del historial y la configuración; la licencia de lo que el
+proyecto arrastra no es ninguna de ésas, así que un proyecto podía subir la escalera entera en verde
+y llevar adentro una dependencia cuya licencia lo obliga a publicar su código completo el día que
+distribuya el producto. Y lo que lo volvía indefendible es que **este repositorio ya lo hacía sobre
+sí mismo**: reparte sus dos licencias por escrito, cada recurso publicado declara la suya y una
+prueba lo vigila en cada corrida. Lo practicábamos y no se lo pedíamos al lector, que es D-063 y
+D-064 leídas al revés.
+
+**Por qué una capa del 18 y no un peldaño nuevo.** Es la misma pieza de trabajo —recorrer el árbol de
+dependencias con una herramienta y resolver lo que aparece— y el 18 ya tiene lo que esto más
+necesita, el calendario: la licencia de una dependencia **puede cambiar entre dos versiones** y un
+escaneo de una sola vez no lo ve. Un peldaño nuevo habría duplicado la compuerta y el informe para
+repetir un recorrido que ya existe, y además los ids de peldaño son append-only y la cuenta de
+peldaños viaja en los ocho idiomas, en el dato y en los dos manuales.
+
+**Por qué avisa, y qué sí bloquea.** Las palabras del dueño quedaron citadas en D-101: la aceptación
+de las licencias es del usuario, el método inventaría y avisa, le advierte las consecuencias de las
+no permisivas que arrastra y el usuario decide aceptarlas o no. La parte mecánica es el inventario y
+el contraste contra la lista; la que no lo es es si una obligación es aceptable para este producto,
+que depende de cómo se distribuye y de qué se firmó con quién. Y conviene decir qué sí bloquea,
+porque no es que nada lo haga: una entrada del inventario que nadie resolvió es `CQ-22.4`, que exige
+una decisión por entrada y bloquea. Lo que avisa es la licencia; lo que no cierra es la falta de
+decisión.
+
+**Lo que no se negocia de este lote.** La lista de licencias aceptadas la declara el **proyecto** —el
+umbral `accepted_licences`, sin valor por omisión y publicado nulo si nadie lo declaró—, porque qué
+es aceptable depende de cómo se entrega el producto. El resumen del peldaño 18 en `gates/steps.json`
+**no** se toca: es base congelada, y la capa entra como dos entradas nuevas con su `since_schema`. Y
+la cifra de las capas salió de la prosa en vez de subir a cinco, en los ocho idiomas, que es lo que
+D-077 y D-090 ya decidieron dos veces.
+
+**Lo que esto no promete, escrito acá y no cuando falle:** que el proyecto sea legal. Ninguna
+compuerta puede decidir si una obligación de distribución se cumple, ni leer el contrato que el dueño
+firmó con su cliente. Lo que una máquina mira es el inventario, la lista declarada y la decisión
+escrita al lado de cada hallazgo; la verdad de esa decisión la decide una persona, y para lo que pasa
+de ahí hay abogados.
+
+## La tabla de la especificación: `CQ-28` y `CQ-29`
+
+D-102 (`PND-136`), y la pidió el dueño el 2026-11-29 con una frase que vale copiar: *«cada afirmación
+relativa a cumplimiento del sistema ES UNA definición de SPEC»*. Lo que había era la matriz de la
+familia B2, que desde `PND-125` ata cada **funcionalidad** a la prueba que la cubre. Lo que no había
+era todo lo demás que un sistema tiene que cumplir: la volumetría que soporta, el tiempo de respuesta
+pretendido, las condiciones de diseño del caso general, las de los casos particulares, las de los
+casos borde y las piezas que hay que construir. Medido ese día sobre el corpus castellano: el tiempo
+de respuesta aparece en los peldaños 19 y 21 —que lo **miden** y lo **monitorean**— y en ningún lugar
+que lo declare de antemano como obligación contrastable; y la palabra «casuística», **cero
+apariciones** en todo el corpus. Un sistema podía subir los veinticuatro peldaños con cada compuerta
+en verde y con todos sus requisitos no funcionales sin una sola fila que los nombrara.
+
+**Entran de a par, y eso es la decisión y no un detalle de empaque.** Es el mismo argumento de D-097,
+del día anterior: la forma de la fila —que tenga su categoría, su prueba, su rojo y su peldaño por
+celda— la mira una máquina, así que `CQ-28` **bloquea**; que la enumeración de afirmaciones esté
+**completa** no lo puede mirar ninguna comprobación —si pudiera mirar la lista, la que falta ya
+estaría escrita—, así que `CQ-29` **avisa**, la juzga el dueño al cierre del bloque y queda fuera del
+porcentaje del tablero. Con una sola regla, o bloqueaba lo que nadie puede verificar, o avisaba sobre
+lo que sí se puede medir. `CQ-29` es, además, la primera regla de la Parte A que queda fuera del
+porcentaje: hasta hoy las siete que estaban afuera eran todas de usabilidad.
+
+**La cara que el dueño nombró antes que nadie.** Las celdas de la tabla **no las llena un solo
+peldaño**: la afirmación y su categoría al planificar (5), el rojo en el 8, el mutante en el 9, el
+número medido en el 19. Así que la tabla tiene que poder estar **incompleta sin estar mal**, y por
+eso cada celda declara de quién es: vacía **en** el peldaño que le toca es un hallazgo, vacía
+**antes** no lo es. Confundir esas dos cosas es lo que convierte una tabla honesta en una tabla que
+nadie actualiza.
+
+**La ruta conserva su nombre, y eso también es decisión.** La tabla vive donde ya vivía la matriz,
+`docs/PROFILE_MATRIX.md`, y el archivo **no se renombra**: una ruta declarada es protocolo, la leen
+cinco reglas publicadas y dos evaluadores, y renombrarla rompería a todo el que ya la lee. Lo que
+creció es la tabla, no su dirección. Queda escrito en el dato (`heuristics.specification_table`) y en
+el anexo para que el nombre no se lea como un olvido.
+
+**Y el choque con `PND-132` queda resuelto en vez de ignorado.** Ese pendiente tiene escrito, desde
+el 2026-11-28, que un documento de especificación global sería una **tercera copia** de la misma
+verdad y un retroceso contra el peldaño 5, que declara que la lista de pendientes ES el plan. El
+dueño pidió ese documento. No es una contradicción porque entra **derivado**: la tabla produce, el
+documento consume, se actualiza en el mismo pendiente que mueve la tabla, y una afirmación que está
+en uno y no en el otro es un hallazgo. Es el patrón que el método ya usa dos veces —el menú se deriva
+de la matriz (`UX-10`) y `docs/COMPUERTAS.md` se genera del dato—. Lo que `PND-132` sigue pidiendo y
+este lote no hizo es el índice de los temas de relevamiento con el peldaño de cada uno.
+
+**Los prompts llevan el artefacto y no la regla.** Las cuatro piezas nuevas —peldaños 5, 8, 9 y 19—
+dicen QUÉ escribir en qué archivo y citan el anexo, que es lo que D-044 pide de todo prompt. Ni una
+palabra del enunciado de `CQ-28` ni de `CQ-29` se copió: la excepción escrita es de una **clase** —las
+reglas sobre la conversación— y estas dos son exigencias sobre el sistema.
+
+**Dos defectos del lote anterior viajan corregidos, y los dos son de la familia que este proyecto
+persigue.** El rango que el grupo de calidad declara se había quedado en `CQ-01..CQ-26` con `CQ-27`
+ya en el archivo, y el arreglo de decisiones no llevaba `D-101` (`PND-141`); el rango ahora lo
+contrasta el validador contra los ids reales, con su rojo deliberado fijado en la prueba. Y la guarda
+de la cuenta de reglas informó dos hallazgos que no eran reales en cuanto el total cayó en sesenta,
+porque la unidad del porcentaje estaba declarada en cinco idiomas y faltaba en portugués y en japonés
+(`PND-140`). Las dos son lo mismo que D-090 y `PND-133` midieron antes: una cifra o una lista que el
+dato dejó atrás.
+
+**Lo que esto no promete, escrito acá y no cuando falle:** ninguna comprobación mira la tabla de un
+proyecto adoptante. Lo que entró es la **exigencia** —en el dato, en el anexo de los ocho idiomas, en
+los prompts y en las preguntas de verificación de cinco peldaños— y no un verificador. Y no entró
+evaluador nuevo, por la razón ya registrada ocho veces: el vocabulario es append-only y un nombre que
+una instalación no conoce le frena el peldaño a todos los consumidores.

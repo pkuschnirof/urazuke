@@ -74,8 +74,8 @@ tiene el mismo bloque antes de cada prompt de cada lección.
 ## Los peldaños de calidad operativa (16 a 22)
 
 Cuarto tramo (D-025): 16 observabilidad y trazabilidad con nivel configurable; 17 optimización de
-la persistencia medida antes y después; 18 escaneo y solución de vulnerabilidades en la cadena y
-con calendario; 19 pruebas de rendimiento en volumen y punto de ruptura; 21 monitoreo de recursos,
+la persistencia medida antes y después; 18 escaneo y solución de vulnerabilidades, con el inventario
+de licencias de lo que el proyecto arrastra, en la cadena y con calendario; 19 pruebas de rendimiento en volumen y punto de ruptura; 21 monitoreo de recursos,
 funciones y consultas fuera de rango con reporte cíclico; 22 monitoreo de errores con reporte
 cíclico. 16 a 19 van en la fase 3 (antes del primer despliegue); 21 y 22 en la fase 4. Valen para
 los dos casos de uso; el camino evolutivo-correctivo dice cómo se ubican en un legado. La escalera
@@ -141,18 +141,19 @@ Anexo H o la cadena**; acá queda sólo la obligación. Las decisiones completas
 - **El Anexo H.** Se nombra en la Parte A, en la apertura de la Parte C y en la **ficha** de cada
   peldaño que lo ancla, en los ocho idiomas; una ruta que el dato declara, el contrato de su peldaño
   la nombra; una regla con cualquier cara apagada **no se informa como cumplida**.
-- **Las reglas nuevas (D-070 UX-28, D-078, D-087, D-089, D-095, D-096 UX-29, D-097 CQ-26 y UX-30).** Entran como reglas
+- **Las reglas nuevas (D-070 UX-28, D-078, D-087, D-089, D-095, D-096 UX-29, D-097 CQ-26 y UX-30,
+  D-099 UX-31, D-101 CQ-27, D-102 CQ-28 y CQ-29).** Entran como reglas
   **nuevas** con su procedencia y sus caras, y lo que una máquina mira es **la declaración**: la
   verdad de la declaración la decide una persona leyendo. Eso va escrito en el anexo y en el
   contrato, en los ocho idiomas, en vez de simulado. La excepción escrita a D-044 (una regla adentro
   de un prompt) es de una **clase y no de una regla** (D-096): cubre las reglas sobre la
-  **conversación** —hoy UX-28 y UX-29, las dos acotadas— y **no autoriza copiar ninguna regla sobre
+  **conversación** —hoy UX-28, UX-29 y UX-31, las tres acotadas— y **no autoriza copiar ninguna regla sobre
   el sistema**.
 - **Las claves de configuración** van en inglés, en ASCII puro, con el nombre exacto que el dato
   declara e idénticas en los ocho idiomas; los **valores** que escribe una persona, en su idioma
   (D-075).
 
-## La forma de la pregunta (UX-28 para decidir, UX-29 para descubrir)
+## La forma de la pregunta (UX-28 decide, UX-29 descubre, UX-31 cubre)
 
 D-070, y la pidió el dueño. Toda pregunta que necesita una decisión del dueño llega con sus cuatro
 partes y **en este orden**: los datos que la hacen necesaria, enumerados; un párrafo de no más de
@@ -175,6 +176,16 @@ estuviera descubriendo; eso lo juzga el dueño y queda fuera del porcentaje del 
 cláusula y el dato son un solo par**: los tres niveles que la cláusula de UX-28 nombra son
 exactamente los que declara `enums.communication_depth`, cada cláusula nombra una regla que el
 catálogo declara, y la guarda cae si uno cambia sin el otro.
+
+Y desde D-099 son **tres** cláusulas: `UX-31` rige la **cobertura** de lo que el agente pone sobre
+la mesa antes de preguntar —el nivel de cobertura preguntado **primero** y declarado en
+`coverage_depth`, que es el **único campo sin valor por omisión** porque es el alcance de lo que se
+va a construir; la investigación con su fuente; el caso general, el más complejo, las casuísticas
+menores y los casos borde, enumerados, con **un marco que los resuelva a todos**; la calificación
+de esfuerzo y costo, que es del agente; el caso que el agente no vio, preguntado de frente; y la
+elección del alcance, que es del dueño y queda escrita, con lo que se deja afuera escrito **como
+dejado afuera**—. Ocho caras, avisa, y la comprobación del par cláusula-dato corre ahora una vez
+**por campo**. El relato largo, en `docs/CONTEXTO_DEL_REPOSITORIO.md`.
 
 ## Los prompts del curso son una versión didáctica declarada
 

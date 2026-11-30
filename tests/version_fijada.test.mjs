@@ -242,6 +242,64 @@ test('C: el diferencial desde la primera version publicada es la historia medida
     '2026.10.20 minimum_tap_target',
     '2026.10.20 minimum_text_size',
     '2026.10.20 screen_sizes',
+    // Las cuarenta y siete de 2026.10.21 son los CINCO lotes que el 2026-11-29 se declararon como
+    // 2026.10.21 a 2026.10.25 sobre el arbol de trabajo y que ninguno sirvio: D-103 las fundio en
+    // una sola version publicada (PND-142), asi que todo lo que entro entre el 2026.10.20 servido
+    // y esta publicacion declara la misma procedencia. Por decision: D-098 trae el tercer prompt
+    // del peldano 3 --la forma del sistema, con su artefacto y sus cuatro preguntas--; D-099,
+    // UX-31 con sus ocho caras; D-100, la forma como INSUMO del peldano 4 con las tres preguntas
+    // del desvio; D-101, CQ-27 con sus cinco caras, su umbral y las dos preguntas del peldano 18;
+    // y D-102, CQ-28 con seis caras y CQ-29 con tres, los dos artefactos del peldano 5 y las seis
+    // preguntas repartidas en los peldanos 3, 5, 8, 9 y 19. Lo que la lista fija es el conjunto de
+    // entradas, que el colapso no movio: lo unico que cambio es la etiqueta de version, y eso se
+    // midio entrada por entrada antes de reescribirla.
+    '2026.10.21 Before the block closes, did the agent walk what the project declared and say, affirmation by affirmation, which ones reached the table and which stayed in prose, and did the owner judge that list with his name and the date (CQ-29)?',
+    '2026.10.21 CQ-27',
+    '2026.10.21 CQ-27.1',
+    '2026.10.21 CQ-27.2',
+    '2026.10.21 CQ-27.3',
+    '2026.10.21 CQ-27.4',
+    '2026.10.21 CQ-27.5',
+    '2026.10.21 CQ-28',
+    '2026.10.21 CQ-28.1',
+    '2026.10.21 CQ-28.2',
+    '2026.10.21 CQ-28.3',
+    '2026.10.21 CQ-28.4',
+    '2026.10.21 CQ-28.5',
+    '2026.10.21 CQ-28.6',
+    '2026.10.21 CQ-29',
+    '2026.10.21 CQ-29.1',
+    '2026.10.21 CQ-29.2',
+    '2026.10.21 CQ-29.3',
+    '2026.10.21 Did every measured number land in the cell of the row of the affirmation it verifies -- the pretended response time, the volumetry the system holds -- so that which non-functional affirmations are covered is DERIVED from the table instead of being read out of a run report (CQ-28.4)?',
+    '2026.10.21 Does every affirmation of what the system has to MEET have its row in the specification table, with its category, and not only the functionalities: the volumetry it holds, the pretended response time, the design conditions of the general case, of the particular cases and of the edge cases, and the pieces to build (CQ-28.1)?',
+    '2026.10.21 Does every licence finding close with the decision of the owner -- accepted with its consequence, or replaced -- with who and when? The method inventories and warns: the acceptance is the owner, and an entry nobody resolved is reported as undecided and never as accepted (CQ-27, CQ-22.4).',
+    '2026.10.21 Does the inventory of what the project drags in carry the LICENCE of every dependency, including the transitive ones, and is every licence outside the list the project declared reported with the obligation it imposes the day the product is distributed rather than with its name alone? A licence that could not be determined is reported as undetermined and never as permissive (CQ-27).',
+    '2026.10.21 Does the record of the shape of the system exist, and does every axis of it name the magnitude that forces that choice? An axis chosen with no magnitude beside it is a preference, and the step measured the magnitudes so that it would not be one.',
+    '2026.10.21 Does the record say what the system does under high demand so as not to saturate its own stack, or state that it does nothing? Stating that it does nothing is an answer; saying nothing is not.',
+    '2026.10.21 Does the row of every affirmation name the mutant its test caught, so that a green nobody saw in red is not reported as coverage (CQ-28.3)?',
+    '2026.10.21 Does the row of every affirmation this item covers name the test that covers it AND the red with which that test was seen failing, instead of the green alone (CQ-28.2, CQ-28.3)?',
+    '2026.10.21 Does the skeleton correspond, axis by axis, to the shape the record of step 3 declared -- one program or several that talk to each other, one persistence or several, the layers it is split into and whether each one is deployed on its own, and with or without the buffer that absorbs the peaks? The agent builds the skeleton and the agent builds the chain, so holding to what was decided is the expectation and not a favour.',
+    '2026.10.21 Is every deviation from that shape written down where the shape lives, saying what the record declared, what was built instead, why, and whether it is an improvement found while building or a prerequisite that turned out to be impossible? A deviation nobody wrote leaves a record that has stopped being true, and that record is what the steps after this one read.',
+    '2026.10.21 Is every figure this step declared written as an affirmation that will become a ROW of the specification table when it is born at step 5 -- the volumetry, the hardware envelope, the pretended response time -- instead of staying in the prose of this record? An affirmation in prose can be neither counted nor contrasted (CQ-28.1).',
+    '2026.10.21 Is the cost of migrating to the other options written, axis by axis? The decision is not only which shape, but how much being wrong about it costs.',
+    '2026.10.21 Is the specification document written FROM the table and updated in the same pending item that moved it, with no affirmation that is in one and not in the other (CQ-28.5)?',
+    '2026.10.21 Is there anything written outside the fixed axes, particular to this system? A set of axes covers what repeats, never what only this system has.',
+    '2026.10.21 UX-31',
+    '2026.10.21 UX-31.1',
+    '2026.10.21 UX-31.2',
+    '2026.10.21 UX-31.3',
+    '2026.10.21 UX-31.4',
+    '2026.10.21 UX-31.5',
+    '2026.10.21 UX-31.6',
+    '2026.10.21 UX-31.7',
+    '2026.10.21 UX-31.8',
+    '2026.10.21 Was each deviation approved by the owner BEFORE it was built? An approval after the fact is not an approval: it is a notice, and the decision it reports was taken by the agent in place of the owner.',
+    '2026.10.21 accepted_licences',
+    '2026.10.21 docs/ARCHITECTURE.md',
+    '2026.10.21 docs/ARCHITECTURE.md',
+    '2026.10.21 docs/PROFILE_MATRIX.md',
+    '2026.10.21 docs/SPEC.md',
     '2026.10.4 Does the recovery-manual run leave its record -- the measured end-to-end time, the exact point where the person got stuck and every word they did not understand, with a date and the name of whoever ran it -- and did every one of those words open a pending item?',
     '2026.10.5 docs/GLOSSARY.md',
     '2026.10.5 docs/PROFILES.md',
@@ -329,8 +387,16 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
   // Las catorce ultimas son de D-097, el primer lote que entra de a par: dos reglas con cuatro
   // caras cada una y CUATRO umbrales --tres que declara el dueno y uno que el anexo sugiere--, que
   // es el lote que mas umbrales trajo hasta hoy, y tampoco agrega ninguna ruta ni ninguna pregunta.
-  assert.equal(arbol.entradas.length, 149, 'las entradas agregadas despues del congelado, medidas el 2026-11-28');
-  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30'],
+  // Las cinco que siguen son de D-098: el artefacto de la forma del sistema y sus cuatro
+  // preguntas, que es trabajo de un peldano y no una exigencia del anexo. Y las nueve ultimas
+  // son de D-099: una regla con sus OCHO caras, las mas de cualquier regla, y ninguna ruta ni
+  // pregunta, por lo mismo que D-096 -- lo que exige es sobre la conversacion. Las cuatro de D-100
+  // son el insumo del peldano 4 y las tres preguntas del desvio; las ocho de D-101, CQ-27 con sus
+  // cinco caras, su umbral y las dos preguntas del peldano 18; y las veinticinco de D-102, que es
+  // el lote que mas entradas agrego de una vez: CQ-28 con sus seis caras, CQ-29 con sus tres, los
+  // dos artefactos del peldano 5 y seis preguntas repartidas en cinco peldanos.
+  assert.equal(arbol.entradas.length, 196, 'las entradas agregadas despues del congelado, medidas el 2026-11-29');
+  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.rules')).map((e) => e.que), ['CQ-19', 'CQ-20', 'CQ-21', 'CQ-22', 'CQ-23', 'CQ-24', 'CQ-25', 'CQ-26', 'UX-28', 'UX-29', 'UX-30', 'UX-31', 'CQ-27', 'CQ-28', 'CQ-29'],
     'una regla agregada despues del congelado entra en el diferencial: sin esto un upgrade la omitia en silencio');
   // Y una cara, por el mismo argumento una capa adentro: se puede apagar sola, asi que un
   // diferencial que cuenta la regla y no sus caras dice que entra una cosa cuando entran cinco.
@@ -338,9 +404,12 @@ test('E: la comprobacion reviso algo, y lo dice con su cuenta', () => {
     ['CQ-19.1', 'CQ-19.2', 'CQ-19.3', 'CQ-19.4', 'CQ-20.1', 'CQ-20.2', 'CQ-21.1', 'CQ-21.2', 'CQ-21.3', 'CQ-21.4',
       'CQ-22.1', 'CQ-22.2', 'CQ-22.3', 'CQ-22.4', 'CQ-23.1', 'CQ-23.2', 'CQ-23.3', 'CQ-24.1', 'CQ-24.2',
       'CQ-25.1', 'CQ-25.2', 'CQ-25.3', 'CQ-25.4', 'CQ-26.1', 'CQ-26.2', 'CQ-26.3', 'CQ-26.4',
-      'UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5', 'UX-30.1', 'UX-30.2', 'UX-30.3', 'UX-30.4'],
-    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097)');
-  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window', 'minimum_text_size', 'minimum_tap_target', 'screen_sizes', 'layout_proportion'],
+      'UX-29.1', 'UX-29.2', 'UX-29.3', 'UX-29.4', 'UX-29.5', 'UX-30.1', 'UX-30.2', 'UX-30.3', 'UX-30.4',
+      'UX-31.1', 'UX-31.2', 'UX-31.3', 'UX-31.4', 'UX-31.5', 'UX-31.6', 'UX-31.7', 'UX-31.8',
+      'CQ-27.1', 'CQ-27.2', 'CQ-27.3', 'CQ-27.4', 'CQ-27.5',
+      'CQ-28.1', 'CQ-28.2', 'CQ-28.3', 'CQ-28.4', 'CQ-28.5', 'CQ-28.6', 'CQ-29.1', 'CQ-29.2', 'CQ-29.3'],
+    'las caras entran en el diferencial con su procedencia (D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102)');
+  assert.deepEqual(arbol.entradas.filter((e) => e.donde.startsWith('catalog.thresholds')).map((e) => e.que), ['end_users_outside_the_organisation', 'acceptable_data_loss_window', 'minimum_text_size', 'minimum_tap_target', 'screen_sizes', 'layout_proportion', 'accepted_licences'],
     'un umbral agregado despues del congelado entra en el diferencial: declararlo o no cambia la severidad de su regla');
   assert.ok(arbol.versiones.length >= 7, 'el registro de versiones tiene al menos las siete publicadas');
 });

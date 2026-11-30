@@ -91,6 +91,13 @@ o agente:
 > one: the same system passes at twenty people and fails at two hundred, so a threshold
 > without its condition cannot be contrasted against anything.
 >
+> And every number you measure goes into the cell of the row of the affirmation
+> it verifies, in `docs/PROFILE_MATRIX.md`: the pretended response time, the
+> volumetry the system holds. That cell is born empty when the affirmation is
+> written and is filled here, so that which non-functional affirmations are
+> covered is derived from the table and not read out of this report (Annex H,
+> CQ-28.4).
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -106,6 +113,19 @@ o agente:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -133,6 +153,12 @@ o agente:
 > peça-ma em vez de supô-la: o mesmo sistema passa a vinte pessoas e falha a duzentas, então um
 > limiar sem a sua condição não se pode contrastar contra nada.
 >
+> E cada número que meças vai para a célula da linha da afirmação que verifica, em
+> `docs/PROFILE_MATRIX.md`: o tempo de resposta pretendido, a volumetria que o sistema suporta.
+> Essa célula nasce vazia quando se escreve a afirmação e enche-se aqui, para que quais afirmações
+> não funcionais estão cobertas se derive da tabela e não se leia deste relatório (Anexo H,
+> CQ-28.4).
+>
 > Quando você precisar de uma decisão minha, peça-a com as quatro partes da UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) e nesta ordem: os dados que tornam a pergunta necessária,
 > enumerados; um parágrafo de no máximo cinco linhas que os ligue e deixe ver a dúvida; a pergunta
@@ -148,6 +174,20 @@ o agente:
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 >
 > Responda no meu idioma.
 
@@ -190,6 +230,19 @@ e **nada de otimizar ainda**, porque otimizar sem ler o diagnóstico é mudar o 
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [pt]
 > Registre em `docs/PERFORMANCE.md`: o volume esperado, o volume vezes dez, o ponto de ruptura
@@ -216,6 +269,20 @@ e **nada de otimizar ainda**, porque otimizar sem ler o diagnóstico é mudar o 
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: os limiares de alerta derivados do ponto de ruptura, que é o encaixe com o
 degrau 21; os gargalos como pendências com o número como critério (assim se fecham com evidência

@@ -30,6 +30,9 @@ prompt, con su contenido y su estado mínimo, están en la sección 2, en el blo
 el prompt" que precede a cada uno.
 
 - `docs/SIZING.md` (peldaño 3): la opción elegida define el esqueleto.
+- `docs/ARCHITECTURE.md` (peldaño 3): la forma del sistema elegida ahí —cuántos programas, en
+  qué capas, la persistencia partida o no, con amortiguador o sin él— es la que el esqueleto
+  tiene que respetar, eje por eje.
 - Relevamiento de entornos: dónde va a correr (nube, servidor propio), si hay un entorno de prueba
   y uno de producción, quién tiene acceso, cómo se despliega hoy si hay algo.
 - Las credenciales del lugar donde se va a desplegar, aunque sea un servicio gratuito.
@@ -53,21 +56,35 @@ el agente:
   probadas por vos una vez (entrar al panel), y guardadas fuera del repositorio (en un archivo de
   entorno de tu máquina o en el gestor de secretos de tu herramienta). Al agente se le dice dónde
   están; no se le pegan en el chat.
-- `PROJECT.md` (peldaño 2) y `docs/SIZING.md` (peldaño 3), cerrados: el esqueleto se construye
-  sobre la opción elegida ahí, y el agente lo tiene que leer.
+- `PROJECT.md` (peldaño 2), `docs/SIZING.md` y `docs/ARCHITECTURE.md` (peldaño 3), cerrados: el
+  esqueleto se construye sobre la opción y la forma elegidas ahí, el agente las tiene que leer,
+  y si al construir ve que alguna no se puede sostener, te lo tiene que pedir antes de
+  desviarse.
 - Estado mínimo aceptable: podés entrar vos al servicio donde se va a desplegar, y el relevamiento
   dice cuál es el entorno de prueba. Sin eso, el esqueleto se queda en tu máquina y el peldaño no
   se sube.
 
 > We are going to build the skeleton of the system, with no functionality at all. Read
-> `PROJECT.md`, `docs/SIZING.md` and the environments survey. Evaluate whether you have what is
-> needed for the skeleton to run in the test environment (access, URL, deployment method); if
-> anything is missing, ask me before starting. Then build: the folder structure; the server and
-> the UI starting up; the test structure with one smoke test that passes; continuous
-> integration running that test suite on every push; and the deployment to the test
-> environment. Declare the gates of the workflow (what must be green to move from one stage to
-> the next) in `docs/GATES.md`. When done, take a screenshot of the empty UI running in the
+> `PROJECT.md`, `docs/SIZING.md`, `docs/ARCHITECTURE.md` and the environments survey. Evaluate
+> whether you have what is needed for the skeleton to run in the test environment (access, URL,
+> deployment method); if anything is missing, ask me before starting. Then build: the folder
+> structure; the server and the UI starting up; the test structure with one smoke test that
+> passes; continuous integration running that test suite on every push; and the deployment to the
+> test environment. Declare the gates of the workflow (what must be green to move from one stage
+> to the next) in `docs/GATES.md`. When done, take a screenshot of the empty UI running in the
 > test environment and show it to me. Do not add any functionality "while you are at it".
+>
+> The skeleton and the continuous integration chain have to correspond to the shape
+> `docs/ARCHITECTURE.md` declared, axis by axis: one program or several that talk to each other,
+> one persistence or several, the layers it is split into and whether each one is deployed on its
+> own, and with or without the buffer that absorbs the peaks. You are the one who builds the
+> skeleton and the one who builds the chain, so holding to what was decided is the expectation and
+> not a favour. If while building you find a better shape, or a prerequisite that record takes for
+> granted turns out to be impossible, do not deviate on your own and do not deviate in silence:
+> write the deviation in `docs/ARCHITECTURE.md` -- what the record says, what you would build
+> instead, why, and whether it is an improvement you found or a prerequisite that cannot be met --
+> and ask me to approve it before you build it. A deviation nobody wrote leaves a record that has
+> stopped being true, and that record is what the steps after this one read.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -85,18 +102,44 @@ el agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [es]
 > Vamos a construir el esqueleto del sistema, sin ninguna funcionalidad. Leé `PROJECT.md`,
-> `docs/SIZING.md` y el relevamiento de entornos. Evaluá si tenés lo necesario para que el
-> esqueleto corra en el entorno de prueba (acceso, URL, forma de desplegar); si falta algo,
+> `docs/SIZING.md`, `docs/ARCHITECTURE.md` y el relevamiento de entornos. Evaluá si tenés lo
+> necesario para que el esqueleto corra en el entorno de prueba (acceso, URL, forma de
+> desplegar); si falta algo,
 > pedímelo antes de empezar. Después construí: la estructura de carpetas; el servidor y la
 > interfaz arrancando; la estructura de tests con un test de humo que pasa; la integración
 > continua corriendo esa batería en cada push; y el despliegue al entorno de prueba. Declará las
 > compuertas del flujo (qué tiene que estar en verde para pasar de una etapa a la siguiente) en
 > `docs/GATES.md`. Cuando termines, sacá una captura de la interfaz vacía corriendo en el entorno
 > de prueba y mostrámela. No agregues ninguna funcionalidad "ya que estás".
+>
+> El esqueleto y la cadena de integración continua tienen que corresponderse con la forma que
+> declaró `docs/ARCHITECTURE.md`, eje por eje: un programa o varios que se hablan, una
+> persistencia o varias, en qué capas se divide y si cada una se despliega sola, y con o sin el
+> amortiguador que absorbe los picos. El esqueleto lo armás vos y la cadena también, así que
+> adherir a lo decidido es lo esperable y no un favor. Si mientras construís encontrás una forma
+> mejor, o un prerrequisito que ese registro da por sentado y resulta imposible, no te desvíes
+> por tu cuenta ni en silencio: escribí el desvío en `docs/ARCHITECTURE.md` —qué dice el
+> registro, qué construirías en su lugar, por qué, y si es una mejora que encontraste o un
+> prerrequisito que no se puede cumplir— y pedime que lo apruebe antes de construirlo. Un desvío
+> que nadie escribió deja un registro que dejó de ser cierto, y ese registro es lo que leen los
+> peldaños que vienen.
 >
 > Cuando necesites una decisión mía, pedila con las cuatro partes de la UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) y en este orden: los datos que hacen necesaria la pregunta,
@@ -114,6 +157,20 @@ el agente:
 > dónde lo sacás, y preguntame si tengo reglas propias para eso. En la duda entre decidir y
 > averiguar, tratá la pregunta como de las que averiguan.
 >
+> Antes de proponer cómo se va a manejar algo, preguntame hasta dónde tiene que llegar la
+> cobertura y escribilo en `coverage_depth` —`demo`, `production` o `enterprise`—: lo declara el
+> proyecto, no hay valor por omisión y, si no está declarado, no supongas ninguno. Decime en esa
+> misma pregunta que lo que se construye pide conocimiento profesional y que la diferencia entre
+> una demostración y un producto profesional son justamente los casos que se dejan afuera. Después
+> investigá el asunto en profundidad y traé, con las ocho exigencias de la UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): el caso general, el caso más complejo, las casuísticas menores
+> que enriquecen la solución y los casos borde que salen del uso más complejo que el marco
+> funcional vuelve predecible, enumerados en todas sus variantes; un marco que los resuelva a
+> todos y no un parche por caso; de cada caso, dónde lo investigaste, tus alternativas y lo que
+> cuesta; y la pregunta de si hay algún caso que yo agregaría y que vos no viste. El esfuerzo lo
+> calificás vos; qué queda dentro y qué queda afuera lo elijo yo, y lo que queda afuera queda
+> escrito como dejado afuera.
+>
 > Respondé en mi idioma.
 
 Qué le estoy pidiendo: que verifique que tiene los accesos antes de empezar (sin eso el esqueleto
@@ -121,7 +178,11 @@ se queda en la máquina del agente); la lista exacta de lo que es un esqueleto (
 arranque, un test, integración continua, despliegue a prueba); las compuertas escritas; una
 captura real del entorno de prueba, que es la única evidencia válida de que se desplegó; y la
 prohibición explícita de agregar funcionalidad, porque el modelo tiende a "ya que estoy" y eso
-rompe el alcance exacto.
+rompe el alcance exacto. Y la correspondencia con la forma que el peldaño 3 eligió: el esqueleto
+lo arma el agente y la cadena también, así que adherir a lo decidido es lo esperable y no un
+favor; un desvío —una mejora que vio al vuelo, o un prerrequisito que resultó imposible— se
+escribe donde vive la forma y se pide aprobado antes de construirlo, porque una aprobación
+después del hecho no es una aprobación: es un aviso.
 
 **De cierre:**
 
@@ -153,6 +214,19 @@ rompe el alcance exacto.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [es]
 > Esqueleto aprobado. Registrá en `docs/STATUS.md` la URL del entorno de prueba, el comando para
@@ -174,6 +248,20 @@ rompe el alcance exacto.
 > completar una regla de diseño de bajo nivel que el diseño no dice, decime qué vas a inferir y de
 > dónde lo sacás, y preguntame si tengo reglas propias para eso. En la duda entre decidir y
 > averiguar, tratá la pregunta como de las que averiguan.
+>
+> Antes de proponer cómo se va a manejar algo, preguntame hasta dónde tiene que llegar la
+> cobertura y escribilo en `coverage_depth` —`demo`, `production` o `enterprise`—: lo declara el
+> proyecto, no hay valor por omisión y, si no está declarado, no supongas ninguno. Decime en esa
+> misma pregunta que lo que se construye pide conocimiento profesional y que la diferencia entre
+> una demostración y un producto profesional son justamente los casos que se dejan afuera. Después
+> investigá el asunto en profundidad y traé, con las ocho exigencias de la UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): el caso general, el caso más complejo, las casuísticas menores
+> que enriquecen la solución y los casos borde que salen del uso más complejo que el marco
+> funcional vuelve predecible, enumerados en todas sus variantes; un marco que los resuelva a
+> todos y no un parche por caso; de cada caso, dónde lo investigaste, tus alternativas y lo que
+> cuesta; y la pregunta de si hay algún caso que yo agregaría y que vos no viste. El esfuerzo lo
+> calificás vos; qué queda dentro y qué queda afuera lo elijo yo, y lo que queda afuera queda
+> escrito como dejado afuera.
 
 Qué le estoy pidiendo: dejar los tres comandos donde la próxima sesión los encuentre, y probar
 que el despliegue es repetible (correrlo dos veces sin romper nada). Esa segunda corrida es la
@@ -186,6 +274,8 @@ prueba de que el procedimiento es un procedimiento y no una suerte.
   corrida en verde).
 - El despliegue al entorno de prueba funcionando, con la URL, y corrido dos veces.
 - `docs/GATES.md`: la lista de compuertas, cada una con la condición para pasar.
+- `docs/ARCHITECTURE.md` con los desvíos escritos, si hubo: qué decía, qué se construyó en su
+  lugar, por qué, y tu aprobación.
 - Una captura de pantalla del sistema vacío corriendo en el entorno de prueba.
 - `docs/STATUS.md` actualizado con los tres comandos (correr, testear, desplegar).
 
@@ -195,6 +285,9 @@ prueba de que el procedimiento es un procedimiento y no una suerte.
 - ¿Hay un enlace a una corrida de integración continua en verde?
 - ¿El despliegue se corrió dos veces y la segunda no rompió nada?
 - ¿Las compuertas están escritas con una condición verificable cada una?
+- ¿El esqueleto se corresponde con la forma que eligió el peldaño 3, eje por eje?
+- ¿Cada desvío está escrito con su razón, y te lo pidió aprobado antes de construirlo y no
+  después?
 - ¿Hay alguna funcionalidad que no pediste? Si la hay, el agente violó el alcance exacto.
 
 ## 5. Señales de alarma
@@ -204,3 +297,8 @@ prueba de que el procedimiento es un procedimiento y no una suerte.
 - La captura de pantalla es de la máquina del agente, no del entorno de prueba. Pedí la URL.
 - Las compuertas dicen cosas como "el código tiene buena calidad". Una compuerta es una condición
   verificable: "la batería está en verde", "el despliegue a prueba funcionó".
+- El esqueleto tiene una forma que la arquitectura no dice, y nadie la nombró. Un desvío que no
+  se escribió deja un registro que dejó de ser cierto, y ese registro es lo que leen los
+  peldaños que vienen.
+- El desvío apareció en el informe del final, ya construido. La aprobación va antes: después no
+  es una aprobación, es un aviso.

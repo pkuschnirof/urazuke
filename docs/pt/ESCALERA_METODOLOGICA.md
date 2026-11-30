@@ -689,6 +689,10 @@ se tomam com números, e os números primários o negócio tem, não o modelo.
   e a escolhida; e as decisões "assimétricas" declaradas explicitamente, por exemplo "a interface
   de persistência é assíncrona desde a linha um mesmo que o primeiro motor seja síncrono", porque
   se você está errado custa pouco e se não faz custa uma fortuna.
+- **Segundo artefato**: a forma do sistema, escolhida contra esses mesmos números —
+  `docs/ARCHITECTURE.md`—, eixo por eixo, com a magnitude que força cada escolha, o custo de migrar
+  para as outras e o que é próprio do sistema que nenhum eixo cobre. O desenho que o nome do degrau
+  anuncia se contrata aqui, no seu terceiro prompt.
 - **Comporta**: o dimensionamento está registrado antes de montar o esqueleto.
 - **Quem decide**: o dono escolhe entre as opções fixas; o agente as apresenta com números.
 - **Falha que evita**: começar com um armazenamento que não aguenta a volumetria e descobrir
@@ -708,13 +712,15 @@ arranque.
   ainda.
 - **Quando**: uma vez, no final do arranque, depois do dimensionamento e antes de qualquer
   funcionalidade. É o fechamento da fase de arranque.
-- **Entradas**: o dimensionamento (degrau 3), o levantamento de ambientes, e as credenciais do
-  lugar onde vai ser implantado.
+- **Entradas**: o dimensionamento e a forma do sistema (degrau 3), o levantamento de ambientes,
+  e as credenciais do lugar onde vai ser implantado.
 - **Artefato**: o esqueleto com a integração contínua em verde, a estrutura de testes montada com
   um teste de fumaça, uma implantação num ambiente de teste que funciona e foi rodada duas vezes,
   e as comportas do fluxo declaradas por escrito.
 - **Comporta**: o esqueleto está em verde, a integração contínua roda, e a implantação no
   ambiente de teste funciona com zero funcionalidade. O dono abriu a URL e viu a tela vazia.
+  E o esqueleto se corresponde com a forma que o degrau 3 escolheu, com cada desvio escrito,
+  razoado e aprovado antes de construí-lo.
 - **Quem decide**: o agente executa; o dono aprova visualmente.
 - **Falha que evita**: descobrir a implantação um mês depois do arranque e pagar cinco pendências
   seguidas para que funcione, com funcionalidade em jogo [Ref. 32](REFERENCIAS.md#ref-32).
@@ -749,6 +755,11 @@ porque isso é o que você vai olhar em vez de olhar o código.
   (o que a pessoa veio fazer, que é por onde se agrupa a funcionalidade), os **perfis** que a têm,
   e **um critério de aceitação por perfil**. Sem essa declaração a pendência não passa o degrau, e
   isso não é uma recomendação: é o que a comporta mede.
+- **A tabela da especificação**: toda afirmação sobre o que o sistema tem de cumprir — não só as
+  funcionalidades — é uma linha com a sua categoria, a sua prova e o vermelho com que se a viu
+  falhar, e as células enchem-nas vários passos: a afirmação aqui, o vermelho no 8, o mutante no
+  9, o número medido no 19. O documento da especificação escreve-se a partir dessa tabela e não
+  ao lado dela (CQ-28 e CQ-29 do [Anexo H](ANEXO_HEURISTICAS.md)).
 - **Contrato**: `peldanos/peldano-05-pendientes.md`.
 
 ### Passo 6 — As decisões se escrevem junto ao código
@@ -829,7 +840,9 @@ até o backend, são os que substituem a sua leitura do código.
   se derivam o menu, as rotas e as permissões em vez de escrevê-las três vezes em três lugares. O
   teste de ponta a ponta compara, por cada perfil, o que é alcançável contra sua linha da matriz:
   nem menos nem mais. É a forma de pegar quem vê um botão que não lhe corresponde, e quem tem a
-  permissão e não encontra a tela.
+  permissão e não encontra a tela. E aqui a linha ganha a sua última célula: qual teste cobre a
+  funcionalidade, anotado quando o teste existe, para que «quantas funcionalidades ficaram
+  cobertas» se derive da matriz e não se conte à mão.
 - **Contrato**: `peldanos/peldano-08-tests-en-rojo.md`.
 
 ### Passo 9 — Qualidade do código verificada por máquina, com comporta
@@ -1106,11 +1119,13 @@ ciclo.
   cada push e com calendário semanal. Num legado, a primeira rodada é parte de N3.
 - **Entradas**: a integração contínua (4 e 13), o levantamento de ambientes, a auditoria
   anterior, e o critério do dono sobre o que é urgente.
-- **Artefato**: a varredura em quatro camadas rodando na cadeia e com calendário;
+- **Artefato**: a varredura rodando na cadeia e com calendário, com todas as suas camadas —a
+  licença de cada dependência entre elas—;
   `docs/SECURITY_[data].md` com os achados e o não varrido; `docs/SECURITY.md` com a política; a
   comporta em `docs/GATES.md`; os P0 e P1 corrigidos com a sua pendência.
 - **Comporta**: nenhum P0 aberto se promove para produção; um P1 novo abre uma pendência sozinho.
 - **Quem decide**: o dono define o que é P0 e aprova as correções; o agente monta e roda.
+  O dono também aceita ou rejeita a consequência de cada licença que cai fora da sua lista.
 - **Falha que evita**: a vulnerabilidade conhecida que apareceu na auditoria de qualidade
   [Ref. 41](REFERENCIAS.md#ref-41); as portas de administrador que só outra sessão viu
   [Ref. 40](REFERENCIAS.md#ref-40); a segurança tratada como uma lista que se marca uma vez
@@ -1360,7 +1375,7 @@ linha desta tabela. Este documento está na sua versão 4 por isso.
 | 15 Integração e implantação | mínimo: testes sozinhos, configuração fora, caminho de volta | obrigatório, completo |
 | 16 Observabilidade e rastreabilidade | mínimo: registros estruturados com nível configurável e um identificador por ação | obrigatório, completo, com auditoria imutável |
 | 17 Persistência | proporcional: os índices das consultas reais e o fim dos laços N+1 | obrigatório, com orçamentos por caminho |
-| 18 Vulnerabilidades | obrigatório: dependências e segredos na cadeia | obrigatório, as quatro camadas e com calendário |
+| 18 Vulnerabilidades | obrigatório: dependências e segredos na cadeia | obrigatório, todas as camadas e com calendário |
 | 19 Desempenho | proporcional: uma rodada ao volume esperado e uma ao "vezes dez" | obrigatório, com ponto de ruptura e limiares |
 | 20 Documentação | mínimo: recuperação | os três manuais |
 | 21 Monitoramento de recursos | mínimo: um relatório mensal e dois alertas (disco, banco) | obrigatório, com limiares por função e relatório semanal |
@@ -1568,7 +1583,7 @@ alerta, e se corrige ou se elimina.
 programador), UAT (teste do cliente) e PROD (produção, o de verdade).
 
 **Análise estática** — Ler o código por máquina, sem executá-lo, buscando padrões perigosos
-conhecidos (uma injeção, uma chave escrita no código). É uma das quatro camadas da varredura de
+conhecidos (uma injeção, uma chave escrita no código). É uma das camadas da varredura de
 vulnerabilidades do degrau 18.
 
 **Âncora (do Anexo H)** — O ponto onde uma peça do Anexo H se torna condição de um degrau: se a
@@ -1851,6 +1866,13 @@ reclamam). Degraus 19 e 21.
 
 **Legado (legacy)** — Um sistema antigo que continua em uso.
 
+**Licença (permissiva, com atribuição, contagiosa)** — A permissão que vem com cada peça de
+software de outros e diz o que você pode fazer com ela. As *permissivas* deixam usá-la, vendê-la
+e colocá-la dentro do seu produto; as de *atribuição* pedem também que você diga que a usou; as
+*contagiosas* pedem que, se você distribuir o seu programa, publique o seu código inteiro. O
+degrau 18 as inventaria e avisa quais caem fora da lista que você declarou; aceitar a
+consequência ou substituir a peça é decisão do dono.
+
 **Limiar** — Um número limite a partir do qual o monitoramento avisa. No método não se põe "a
 olho": sai do ponto de ruptura (19) com uma margem, e não se sobe para calar um alerta sem uma
 razão medida escrita (21).
@@ -1871,10 +1893,15 @@ que o agente diz que fez, olhe o registro.
 
 **MariaDB** — O motor de banco de dados SQL que o Kikan usa em produção.
 
-**Matriz de funcionalidade por perfil** — Uma tabela com os perfis nas linhas e as funcionalidades
-nas colunas, que diz quem pode fazer o quê. O menu, as rotas e as permissões se **derivam** dela em
+**Matriz de funcionalidade por perfil** — Uma tabela com uma linha por funcionalidade, que diz
+quais perfis a tem, por onde se entra e qual teste a cobre. As colunas as define o Anexo H. O menu, as rotas e as permissões se **derivam** dela em
 vez de serem escritos três vezes em três lugares, que é por onde se dessincronizam sozinhos. É o
 instrumento da âncora 2 (degrau 8) do Anexo H.
+E desde CQ-28 essa mesma tabela é a **tabela da especificação**: além das funcionalidades leva
+toda outra afirmação de cumprimento do sistema — a volumetria, o tempo de resposta pretendido,
+as condições de desenho, os casos de borda, as peças a construir —, cada uma com a sua categoria
+(funcional ou não funcional), com a prova que a cobre e com o vermelho com que se a viu falhar; e
+o documento da especificação (`docs/SPEC.md`) escreve-se a partir dela.
 
 **Medidor com guarda** — Um script que mede algo (quantas consultas, quantos laços) e que tem um
 teste próprio que verifica que o medidor mede bem. "Com guarda" quer dizer "protegido por um
@@ -2115,7 +2142,7 @@ nenhum teste encontra.
 
 **Vulnerabilidade** — Um defeito que alguém pode usar para entrar, roubar dados ou fazer com que
 o sistema faça algo que não deveria. As conhecidas em peças de software de terceiros publicam-se
-com um número CVE. O degrau 18 as busca por máquina em quatro camadas e as trata como pendências.
+com um número CVE. O degrau 18 as busca por máquina, camada por camada, e as trata como pendências.
 
 **Watchdog (vigia de silêncio)** — Um processo que verifica se outro continua dando sinais de
 vida, e o mata se fica calado tempo demais.

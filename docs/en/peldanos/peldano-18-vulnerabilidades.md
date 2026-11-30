@@ -36,6 +36,17 @@ is still there even if it was deleted afterwards. And in the *configuration*: op
 were not needed, default passwords, missing *security headers* (instructions the server sends to
 the browser to protect it).
 
+**And the licence, which is not a vulnerability and travels in the same pass.** Every piece of other
+people's software your system uses comes with a permission that says what you can do with it. Some
+are wide -- use it, sell it, do not come to us; others ask you to say that you used it; and the most
+demanding one asks that, if you distribute your program, you publish your entire code. That piece
+does not come with a red sign: it is usually three levels down the dependency tree, another piece
+brought it, and nobody chose it. The method **inventories it and warns you** -- it tells you which
+non-permissive licences you have inside and what they oblige you to the day you distribute -- and
+accepting that consequence or replacing the piece **is your decision**. You declare the list of
+licences you accept, because what is acceptable depends on how you hand the product over: a system
+that runs on your server and one the client installs at home do not have the same list.
+
 ## 1. Required context
 
 What follows is the generic list. The concrete files you have to have made before each prompt,
@@ -48,6 +59,8 @@ block that precedes each one.
 - The previous audit (13, or N3), so as not to report what is already known.
 - Your criteria about what is a P0: what lets somebody in, what exposes personal data, what allows
   charging or sending without control.
+- The list of licences you accept, and how you distribute the product, because the licence inventory
+  is contrasted against that list and the method does not invent it.
 
 ## 2. Prompts
 
@@ -66,6 +79,9 @@ the agent:
   without control.
 - Read access for the agent to the server for the configuration baseline; if you do not give it,
   that part stays as not scanned, and it has to say so.
+- The list of licences you accept, written down, even if it is three lines. If you have not decided
+  it yet, say so: the report will mark it as not declared, which means nobody looked at the
+  licences, and it will not invent one.
 - Minimum acceptable state: continuous integration runs, you know the quota, and you wrote down
   what a P0 is.
 
@@ -83,6 +99,16 @@ the agent:
 > clean. Then propose the fixes for every P0 and P1, one pending item each. Do not apply any
 > upgrade yet: an upgrade is a change and goes through the full routine.
 >
+> And in the same pass, inventory the LICENCE of everything this project drags in: every
+> dependency, the transitive ones included, with its name, its version and its licence,
+> contrasted against the list of licences I accept: [accepted licences]. For every licence
+> outside that list, say what it obliges the day I distribute the product -- what would have to
+> be published, what would have to be credited, what could not be done -- and not its name
+> alone; a licence you could not determine is reported as undetermined and never as permissive.
+> If I have not declared the list, report it as not declared instead of assuming one. The
+> licences do not block: you inventory and warn, I accept the consequence or replace the piece,
+> and whichever I choose gets written down beside its entry with the date.
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -99,10 +125,23 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
-What I am asking for: the four layers of scanning (dependencies, code, secrets in the history,
-configuration), in the chain **and on a schedule**, because new vulnerabilities do not wait for
+What I am asking for: the layers of the scan (dependencies, code, secrets in the history,
+configuration, and the licence of every dependency), in the chain **and on a schedule**, because new vulnerabilities do not wait for
 your next push; the report with the shape of step 13, with the "not scanned" clause instead of
 "clean"; the P0 criteria given by me; and the ban on upgrading without going through the loop,
 which is the one that avoids the broken Friday.
@@ -123,6 +162,11 @@ which is the one that avoids the broken Friday.
 > promoted to production with an open P0, and a new P1 opens a pending item automatically. Record
 > the policy, the schedule and what is not covered in `docs/SECURITY.md`.
 >
+> And write the licence inventory in that same `docs/SECURITY.md`, with my decision beside every
+> entry outside my list -- accepted with its consequence, or to be replaced -- with who decided
+> and when, and with the schedule on which it is refreshed, because the licence of a dependency
+> can change between two versions and an upgrade brings the new one in without anybody looking.
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -138,6 +182,19 @@ which is the one that avoids the broken Friday.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 What I am asking for: one pending item per fix, with the red of step 8 where it is possible (a
 vulnerability fixed without a test comes back with the next refactor); the repeated scan as
@@ -146,7 +203,9 @@ looking at it.
 
 ## 3. Expected result
 
-- The four-layer scan running on every push and weekly.
+- The scan running on every push and weekly, with all of its layers.
+- The licence inventory, with the obligation of every licence that falls outside your list and
+  your decision written beside it.
 - `docs/SECURITY_[date].md` with the findings and what was not scanned; `docs/SECURITY.md` with
   the policy, the schedule, the gate and the coverage.
 - The P0s and P1s fixed, each with its pending item and its test where it applies.
@@ -160,6 +219,12 @@ looking at it.
 - Ask it to introduce on purpose a dependency with a known vulnerability on a branch: does the
   chain go red?
 - Do you know when the next scheduled scan runs?
+- Does the inventory carry the licence of every dependency, including the ones another dependency
+  brought? And does one that could not be determined appear as undetermined rather than as
+  permissive?
+- Does every licence outside your list appear with what it obliges you to the day you distribute,
+  and with your decision beside it -- accepted with its consequence, or to be replaced -- with who
+  and when?
 
 ## 5. Warning signs
 
@@ -169,3 +234,7 @@ looking at it.
   and no after; it is the broken Friday waiting to happen.
 - The scan is there but it is not a gate: it produces reports nobody reads.
 - There is an "accepted" P0 with no pending item, no date and no signature.
+- The report says every licence is permissive and names none. That is almost never true of a real
+  tree: either the transitive dependencies were not walked, or the undetermined ones were counted
+  as clean.
+- There is a licence outside your list marked as accepted and you did not accept it in writing.

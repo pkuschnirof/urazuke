@@ -115,6 +115,12 @@ test('rojo 11: el enum nombrado por su nombre suelto, que es el defecto que orig
   // Esto es, textual, lo que 2026.10.8 publico: el nombre sin camino y sin lista de valores.
   pub.recursos['gates.json'].project_config.fields.communication_depth =
     'One of communication_depth: the technical depth at which the agent speaks to the owner (UX-28).';
+  // El otro campo que nombra un enum se aplana igual, y no es decoracion: si queda con su camino
+  // con punto, la regla A lo ve colgante y la ultima afirmacion de esta prueba --que A no veia
+  // nada-- deja de medir lo que midio el 2026-10-27. Entro el 2026-11-29, con coverage_depth ya
+  // en el contrato (PND-143).
+  pub.recursos['gates.json'].project_config.fields.coverage_depth =
+    'One of coverage_depth: how far the coverage of cases has to go (UX-31).';
   delete pub.recursos['gates.json'].project_config.enums;
   delete pub.recursos['gates.json'].project_config.enums_what;
   const h = enumsDeLaConfiguracion(pub);

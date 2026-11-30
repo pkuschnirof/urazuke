@@ -30,6 +30,13 @@ canonical example: if the engine ends up synchronous, one `await` was superfluou
 asynchronous and you did not plan for it, everything has to be rewritten. Make those decisions
 whenever they are cheap, even if they are not needed today.
 
+And there is a second half that the name of the step has announced since day one: **the design**.
+Sizing is not an end; it is what lets you choose the coarse shape of the system -- one program or
+several that talk to each other, one database or several, with or without a buffer between the parts
+-- with the numbers in plain sight. That is why the step has a third prompt, chained to the record
+the second one has just written: the same numbers, used for the most expensive decision to change
+later.
+
 ## 1. Required context
 
 What follows is the generic list. The concrete files you have to have made before each prompt,
@@ -43,6 +50,12 @@ prompt" block that precedes each one.
 - If there is a previous system: read access to its database to get real numbers instead of
   estimates.
 - `PROJECT.md` and the semantic tree (step 2): the entities in the tree are the ones to size.
+
+- **The magnitudes that force the shape of the system**, named generically: users, relevant data,
+  clients and stored data, transactions per day per client and per user, interfaces with other
+  systems and exchanges per interface, features that use artificial intelligence and calls per day,
+  and whatever is particular to the system that none of those lines names. They are business data:
+  the agent asks for them, it does not estimate them.
 
 ## 2. Prompts
 
@@ -96,6 +109,19 @@ the agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 What I am asking for, clause by clause: distinguish primary from derived (it is the distinction
@@ -140,10 +166,111 @@ neither choose nor write code, because this step is about deciding, not building
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 What I am asking for: the complete record, with sources and arithmetic; the chosen option and the
 reason; and the asymmetric decisions written down, because if they stay implicit they are not
 respected.
+
+**Architecture:**
+
+**Before sending the prompt**, you have to have this, and the magnitudes are written by you, not
+by the agent:
+
+- `docs/SIZING.md`, closed by the previous prompt: the primary data with its source, the derived
+  data with its arithmetic, the chosen option and the asymmetric decisions. The shape of the system
+  is chosen against those numbers; if they are not there, there is nothing to choose it against.
+- The magnitudes of the system, added to the survey (`docs/VOLUME_SURVEY.md`) with the source of
+  each one: how many users; how much relevant data; how many clients and how much stored data; how
+  many transactions per day, per client and per user; how many interfaces with other systems and how
+  many exchanges per interface per day; how many features are going to use artificial intelligence
+  and how many calls per day; and whatever is particular to your system that none of those lines
+  names. That last line is not filler: it is what keeps the shape of the system from being chosen
+  against somebody else's list.
+- The magnitude you do not know, write as "I do not know" and not as a number. The agent is going to
+  ask you for it, and that request is the step working: a figure invented here is paid for in the
+  shape of the system, which is the most expensive decision to change later.
+- Minimum acceptable state: the sizing closed, every magnitude with a value and its source or with a
+  written "I do not know", and you with time to choose, because this choice is not delegated.
+
+> Now we are going to choose the shape of the system, against the numbers we have just measured
+> and not by taste. Read `docs/SIZING.md`, `PROJECT.md` and the volume survey in
+> `docs/VOLUME_SURVEY.md`. The magnitudes that force the shape are these, and they are facts of
+> my business, never yours to estimate: how many users; how much relevant data; how many clients
+> and how much stored data; how many transactions per day, per client and per user; how many
+> interfaces with other systems and how many exchanges per interface per day; how many features
+> will use artificial intelligence and how many calls to it per day; and whatever is particular
+> to this system that none of those lines names. Evaluate whether those magnitudes are complete;
+> if any one of them is missing, or is written as something I do not know, ask me for all the
+> missing ones before going on, and never estimate one. With them complete, present the shape of
+> the system along these axes, and for each axis give the option you recommend, the magnitude
+> that forces it, and what it would cost to migrate to the other options later: one program or
+> several that talk to each other; one persistence or a split one; which layers the system is
+> divided into and whether each one can be deployed on its own; with or without a buffer between
+> the parts that absorbs the peaks; and, when the magnitudes say the demand is high, what the
+> system does so as not to saturate its own stack -- if it does nothing, say so in those words
+> instead of leaving it out. Then, outside those axes, write what is particular to this system
+> and no axis covers: that space is part of the answer and not an extra. Do not choose: I
+> choose. Once I have chosen, record it in `docs/ARCHITECTURE.md`: the magnitudes with their
+> source, the shape chosen axis by axis with the magnitude that forces it and the cost of
+> migrating, what is particular to this system, what it does under high demand, and the
+> questions you asked me with my answers. Do not write code.
+>
+> When you need a decision from me, ask it with the four parts of UX-28
+> (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
+> listed; one paragraph of at most five lines that links that data and lets the question be seen;
+> the question itself with its possible answers numbered; and your recommendation. Say it at the
+> technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
+> `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
+> Reply in my language.
+
+What I am asking for, clause by clause: that the shape of the system be chosen **against the
+numbers** and not against a habit; that the magnitudes be mine and that it ask me for them instead
+of estimating them, which is the same demand as the first prompt applied to the most expensive
+decision to reverse; fixed axes, because there are things that get decided in every system and it is
+better to decide them in plain sight than by omission; that each axis name **the magnitude that
+forces it**, which is the only thing that tells an architecture that was chosen from one inherited
+from the model's habit; the cost of migrating, because the question is not only "which one" but "how
+much does it cost to be wrong"; the open space outside the axes, because no list of axes covers what
+is particular to a system and UX-29 asks for that space in the design too; what it does under high
+demand **stated even when it does nothing**, because "it does nothing" is an answer and silence is
+not; and that it neither choose nor write code, because this step is still about deciding, not
+building.
 
 ## 3. Expected result
 
@@ -159,6 +286,17 @@ A file `docs/SIZING.md` with:
 - The asymmetric decisions, listed.
 - The questions the agent asked and the answers.
 
+And a `docs/ARCHITECTURE.md` file with:
+
+- Date and who chose.
+- The magnitudes, with their value and their source. None with source "assumption".
+- The chosen shape, axis by axis: the option, the magnitude that forces it and the cost of migrating
+  to the others.
+- What is particular to this system, outside the axes.
+- What the system does under high demand so as not to saturate its own stack, or the sentence that
+  says it does nothing.
+- The questions the agent asked and the answers.
+
 ## 4. Completeness check
 
 - Is there any primary figure with source "assumption" or with no source? If there is, the step
@@ -171,6 +309,14 @@ A file `docs/SIZING.md` with:
 - Did the agent ask? If it presented numbers without having asked a single question, be
   suspicious.
 
+- Does `docs/ARCHITECTURE.md` exist, dated and saying who chose?
+- Does each axis name the magnitude that forces it? An axis chosen with no number next to it is
+  taste written up in a format.
+- Is the cost of migrating to the other options there, axis by axis?
+- Is there anything written outside the axes? If there is nothing particular, the shape was chosen
+  against somebody else's list and not against your system.
+- Does it say what it does under high demand? "It does nothing" counts; saying nothing does not.
+
 ## 5. Warning signs
 
 - The three option scenarios lead to the same conclusion. The agent had already chosen and built
@@ -179,3 +325,8 @@ A file `docs/SIZING.md` with:
   from "about 5,000 families"). The precision is false.
 - The "times ten" scenario says "nothing happens". Something always happens; if it did not find
   it, it did not look.
+- The chosen shape is the one the agent always proposes, and the numbers appear on no line. It chose
+  before measuring and then looked for something to justify it with.
+- The magnitudes of the architecture came out complete and round without the agent asking anything.
+  Either it estimated them, or it copied them from the survey without looking at whether they were
+  there.

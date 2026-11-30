@@ -1,5 +1,5 @@
 // La forma de la pregunta esta en todos los prompts, y en los ocho idiomas (UX-28, D-070;
-// UX-29, D-096).
+// UX-29, D-096; UX-31, D-099).
 //
 // Por que existe. El metodo les ordena a sus prompts PREGUNTAR: veintidos veces, en quince de
 // los veintisiete archivos del corpus publicado. Y hasta el 2026-10-27 no decia en ninguna parte
@@ -14,14 +14,22 @@
 // son reglas sobre la conversacion, que es la clase que la excepcion escrita cubre, y por eso las
 // dos viven en el prompt y las dos se vigilan igual.
 //
+// Y desde el 2026-11-29 son TRES (D-099). UX-31 rige la COBERTURA de lo que el agente pone
+// sobre la mesa antes de preguntar: el nivel de cobertura preguntado primero, la investigacion
+// con su fuente, las cuatro clases de caso, el marco que las resuelve, la calificacion del
+// esfuerzo, el caso que el agente no vio, la eleccion del dueno y la frase que la vuelve
+// informada. Es una regla sobre la conversacion como las otras dos --lo que exige ocurre antes
+// de que exista el artefacto que una compuerta podria medir-- y por eso vive en el prompt.
+//
 // Lo que exige, y es lo unico que una maquina puede exigir de esto:
-//   A. cada prompt del corpus lleva las DOS clausulas inglesas, BYTE A BYTE las mismas, en los
+//   A. cada prompt del corpus lleva las TRES clausulas inglesas, BYTE A BYTE las mismas, en los
 //      ocho idiomas. Es la misma regla que ya rige a los prompts (D-013): una sola pieza inglesa.
-//   B. cada bloque de traduccion `> [xx]` lleva las dos clausulas traducidas de SU idioma.
-//   C. simetria productor/consumidor con el dato: los tres niveles que la clausula de UX-28
-//      nombra son exactamente los que declara `enums.communication_depth`, y el contrato de
-//      configuracion de proyecto declara el campo. Si el dato cambiara un valor y la clausula no,
-//      el modelo escribiria un nivel que la herramienta no sabe leer.
+//   B. cada bloque de traduccion `> [xx]` lleva las tres clausulas traducidas de SU idioma.
+//   C. simetria productor/consumidor con el dato, UNA VEZ POR CLAUSULA QUE NOMBRA UN CAMPO: los
+//      niveles que la clausula de UX-28 nombra son exactamente los que declara
+//      `enums.communication_depth`, los que nombra la de UX-31 son los de `enums.coverage_depth`,
+//      y el contrato de configuracion de proyecto declara los dos campos. Si el dato cambiara un
+//      valor y la clausula no, el modelo escribiria un nivel que la herramienta no sabe leer.
 //   D. simetria con el catalogo: cada clausula nombra una regla, y el Anexo H como dato la
 //      declara --misma familia, misma severidad-- con sus caras. Una clausula que nombra una
 //      regla que el catalogo no tiene le pide al modelo obedecer algo que no existe.
@@ -88,17 +96,51 @@ export const TRADUCCIONES_DESCUBRIR = {
   zh: 'UX-29（`docs/ANEXO_HEURISTICAS.md`）的四项要求',
 };
 
+/** La pieza inglesa de UX-31: la cobertura de lo que se propone (D-099). Tambien una sola. */
+export const CLAUSULA_COBERTURA_EN = 'Before you propose how something will be handled, ask me '
+  + 'how deep the coverage has to go and write it in `coverage_depth` -- `demo`, `production` or '
+  + '`enterprise`; the project declares it, there is no default, and if it is not declared do not '
+  + 'assume one. Say in that same question that what gets built asks for professional knowledge '
+  + 'and that the difference between a demonstration and a professional product is exactly which '
+  + 'cases are left out. Then research the matter in depth and bring, with the eight demands of '
+  + 'UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general case, the most complex case, the minor '
+  + 'casuistics that enrich the solution, and the edge cases that come out of the most complex '
+  + 'use the functional frame makes predictable, enumerated in all their variants; one framework '
+  + 'that resolves all of them and not a patch per case; for each case, where you researched it, '
+  + 'your alternatives and what it costs; and the question of whether there is a case I would add '
+  + 'that you did not see. You rate the effort; I choose what stays in and what stays out, and '
+  + 'what stays out gets written down as left out.';
+
+/** El trozo traducido de la clausula de UX-31, por idioma. Mismo criterio que arriba. */
+export const TRADUCCIONES_COBERTURA = {
+  es: 'las ocho exigencias de la UX-31',
+  pt: 'as oito exig\u00eancias da UX-31',
+  fr: "les huit exigences de l'UX-31",
+  de: 'den acht Forderungen von UX-31',
+  it: 'le otto esigenze della UX-31',
+  ja: 'UX-31\uff08`docs/ANEXO_HEURISTICAS.md`\uff09\u306e\u516b\u3064\u306e\u8981\u6c42',
+  zh: 'UX-31\uff08`docs/ANEXO_HEURISTICAS.md`\uff09\u7684\u516b\u9879\u8981\u6c42',
+};
+
 /**
- * Las dos clausulas, con la regla que cada una nombra. El orden es el de la lectura: primero
- * la que decide, despues la que descubre.
+ * Las tres clausulas, con la regla que cada una nombra y, si nombra uno, el campo de
+ * configuracion cuyos valores tiene que repetir. El orden es el de la lectura: primero la que
+ * decide, despues la que descubre, despues la que cubre.
  */
 export const CLAUSULAS = [
-  { regla: 'UX-28', en: CLAUSULA_EN, traducciones: TRADUCCIONES },
+  { regla: 'UX-28', en: CLAUSULA_EN, traducciones: TRADUCCIONES, campo: 'communication_depth' },
   { regla: 'UX-29', en: CLAUSULA_DESCUBRIR_EN, traducciones: TRADUCCIONES_DESCUBRIR },
+  { regla: 'UX-31', en: CLAUSULA_COBERTURA_EN, traducciones: TRADUCCIONES_COBERTURA, campo: 'coverage_depth' },
 ];
 
-/** El nombre del campo de configuracion y el nombre del enum, en el dato. */
+/**
+ * El nombre del campo de configuracion de UX-28. Se conserva exportado porque era la unica
+ * forma de nombrarlo antes de que las clausulas llevaran su campo adentro.
+ */
 export const CAMPO = 'communication_depth';
+
+/** El nombre del campo de configuracion de UX-31 (D-099). */
+export const CAMPO_COBERTURA = 'coverage_depth';
 
 const normalizar = (s) => s.replace(/\s+/g, ' ').trim();
 
@@ -186,27 +228,38 @@ export function simetriaConElCatalogo(heuristics, clausulas = CLAUSULAS) {
   return hallazgos;
 }
 
-/** La comprobacion C: lo que la clausula nombra es lo que el dato declara. */
-export function simetriaConElDato(schema, clausula = CLAUSULA_EN) {
+/**
+ * La comprobacion C, para UNA clausula y el campo que nombra: los niveles que la clausula
+ * escribe son exactamente los que el dato declara, en los dos sentidos, y el contrato de
+ * configuracion de proyecto declara el campo. Las clausulas que no nombran ningun campo --hoy
+ * la de UX-29-- no pasan por aca: no hay nada que contrastar.
+ */
+export function simetriaDeUnaClausula(schema, campo, clausula) {
   const hallazgos = [];
-  const niveles = schema.enums?.[CAMPO];
+  const niveles = schema.enums?.[campo];
   if (!Array.isArray(niveles) || !niveles.length) {
-    hallazgos.push('gates/schema.json no declara el enum ' + CAMPO + ': la clausula nombra niveles que el dato no tiene');
+    hallazgos.push('gates/schema.json no declara el enum ' + campo + ': la clausula nombra niveles que el dato no tiene');
     return hallazgos;
   }
   for (const n of niveles) {
-    if (!clausula.includes('`' + n + '`')) hallazgos.push('la clausula no nombra el nivel "' + n + '", que el dato declara');
+    if (!clausula.includes('`' + n + '`')) hallazgos.push('la clausula de ' + campo + ' no nombra el nivel "' + n + '", que el dato declara');
   }
   const enLaClausula = [...clausula.matchAll(/`([a-z_]+)`/g)].map((m) => m[1]);
   for (const n of enLaClausula) {
-    if (n === CAMPO) continue;
-    if (!niveles.includes(n)) hallazgos.push('la clausula nombra "' + n + '", que el dato no declara como nivel');
+    if (n === campo) continue;
+    if (!niveles.includes(n)) hallazgos.push('la clausula de ' + campo + ' nombra "' + n + '", que el dato no declara como nivel');
   }
-  if (!clausula.includes('`' + CAMPO + '`')) hallazgos.push('la clausula no nombra el campo ' + CAMPO);
-  if (!(CAMPO in (schema.project_config?.fields ?? {}))) {
-    hallazgos.push('el contrato de configuracion de proyecto no declara el campo ' + CAMPO + ': una herramienta tendria que adivinarlo');
+  if (!clausula.includes('`' + campo + '`')) hallazgos.push('la clausula no nombra el campo ' + campo);
+  if (!(campo in (schema.project_config?.fields ?? {}))) {
+    hallazgos.push('el contrato de configuracion de proyecto no declara el campo ' + campo + ': una herramienta tendria que adivinarlo');
   }
   return hallazgos;
+}
+
+/** La comprobacion C sobre todas las clausulas que nombran un campo del dato. */
+export function simetriaConElDato(schema, clausulas = CLAUSULAS) {
+  const lista = Array.isArray(clausulas) ? clausulas : [clausulas];
+  return lista.filter((c) => c.campo).flatMap((c) => simetriaDeUnaClausula(schema, c.campo, c.en));
 }
 
 /** El arbol de este repositorio, leido del disco. */

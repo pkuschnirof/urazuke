@@ -240,6 +240,19 @@ o agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -279,6 +292,20 @@ o agente:
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
 >
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
+>
 > Responda no meu idioma.
 
 O que estou pedindo: que os pré-requisitos se verifiquem **fazendo** (montar, ler, escrever o
@@ -315,6 +342,19 @@ prévio se encara agora, depois, ou nunca (e então o sistema não é elegível)
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [pt]
 > Decisão: [vai / vai depois destes projetos prévios: … / não vai]. Escreva a ficha final em
@@ -338,6 +378,20 @@ prévio se encara agora, depois, ou nunca (e então o sistema não é elegível)
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 Verificação de completude: cada pré-requisito tem evidência de algo que o agente **fez**, e não
 uma resposta sua? Existe `docs/FUNCTIONALITY_RECOVERED.md`, e você o leu como o dono: ele descreve
@@ -404,6 +458,19 @@ sistema que ninguém entende. O agente respondeu em vez de fazer.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [pt]
 > Antes de tocar em nada, vamos fixar o contrato de convivência entre você e eu para um sistema
@@ -439,6 +506,20 @@ sistema que ninguém entende. O agente respondeu em vez de fazer.
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: as oito regras de sempre, e cinco que existem porque um modelo diante de um
 código alheio faz três coisas por reflexo: reordena-o, "conserta-o" onde lhe parece errado, e
@@ -526,6 +607,19 @@ o agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -561,6 +655,20 @@ o agente:
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: que leia tudo e declare o que não pôde ler (a cláusula de completude na sua
 forma de legado: a lacuna se marca, não se preenche); que o levantamento e a árvore saiam com
@@ -602,6 +710,19 @@ se muda; ou fica aberta com data, e não demasiadas).
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [pt]
 > Confirmo estes nós: [lista]. Corrija estes: [lista]. As discrepâncias se decidem assim: [uma
@@ -628,6 +749,20 @@ se muda; ou fica aberta com data, e não demasiadas).
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: que a decisão sobre cada discrepância fique nos três lugares de sempre (o
 registro de decisões, a pendência se for preciso mudar, a árvore se for confirmada), e que as
@@ -710,6 +845,19 @@ o agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -741,6 +889,20 @@ o agente:
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 >
 > Responda no meu idioma.
 
@@ -839,6 +1001,19 @@ o agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -874,6 +1049,20 @@ o agente:
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: o esqueleto do degrau 4 construído em volta de algo que já existe, com a
 metade do degrau 15 adiantada (segredos fora, implantação documentada) porque num legado os
@@ -916,6 +1105,19 @@ antes ou como parte desta bateria.
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -947,6 +1149,20 @@ antes ou como parte desta bateria.
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 >
 > Responda no meu idioma.
 
@@ -1035,6 +1251,19 @@ o agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -1067,6 +1296,20 @@ o agente:
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 >
 > Responda no meu idioma.
 
@@ -1143,6 +1386,19 @@ isso nunca acontece; faltou olhar as tarefas agendadas ou os gatilhos do banco.
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -1176,6 +1432,20 @@ isso nunca acontece; faltou olhar as tarefas agendadas ou os gatilhos do banco.
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: medir em vez de perguntar, que é o que o legado permite e o projeto novo não;
 o medidor com teste e a auditoria nas duas direções do degrau 7, porque os medidores mentem
@@ -1257,6 +1527,19 @@ o agente:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -1292,6 +1575,20 @@ o agente:
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: o degrau 5 completo (a especificação detalhada vive em cada pendência, também
 nas de normalização), com as duas marcas que fazem este caminho: a velocidade, que diz quando se
@@ -1381,6 +1678,19 @@ me ensinou que, sem reprodução escrita, cada rodada conserta um sintoma difere
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -1420,6 +1730,20 @@ me ensinou que, sem reprodução escrita, cada rodada conserta um sintoma difere
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 >
 > Responda no meu idioma.
 
@@ -1481,6 +1805,19 @@ forma de voltar atrás (a cópia de segurança de N0 ou a versão anterior) à m
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [pt]
@@ -1506,6 +1843,20 @@ forma de voltar atrás (a cópia de segurança de N0 ou a versão anterior) à m
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 >
 > Responda no meu idioma.
 

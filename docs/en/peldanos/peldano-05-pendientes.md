@@ -38,6 +38,19 @@ the functional history of the system: what was built, why, when and how it was t
 come the changelog, the new sections of the manual, and the answer to "why does the system do
 this?" six months later.
 
+And since 2026-11-29 this step writes one more piece, and it is the one that makes everything
+above countable: **the table of the specification**. It is not a list of functionalities. Every
+affirmation about what the system has to meet -- the volumetry it holds, the pretended response
+time, the design conditions of the general case, those of the particular cases, those of the edge
+cases, the pieces to be built -- comes in as a row with its category, functional or non
+functional, with the test that covers it and with the red with which it was seen failing. It
+lives in `docs/PROFILE_MATRIX.md`, which is the matrix of Annex H grown up, and the specification
+document -- `docs/SPEC.md` -- **is written FROM that table and never beside it**: that way there
+is no third copy of the same truth, which is exactly what this step exists to avoid. The cells
+are not filled by one single step, and each one says whose it is: the affirmation and its
+category here, the red at step 8, the mutant at step 9, the measured number at step 19 (Annex H,
+CQ-28 and CQ-29).
+
 ## 1. Required context
 
 What follows is the generic list. The concrete files you have to have made before each prompt,
@@ -50,6 +63,9 @@ prompt" block that precedes each one.
 - The semantic tree (step 2), to hang each pending item from its node.
 - The audits and the findings of human testing, if there have been any.
 - `PROJECT.md` and `docs/STATUS.md`.
+- The affirmations you already declared at step 3 -- the volumetry, the hardware envelope, the
+  pretended response time -- because they come in as rows of the specification table as soon as
+  the table is born here.
 
 ## 2. Prompts
 
@@ -71,6 +87,8 @@ the agent:
 - If there were audits (step 13) or human tests (the human view at the close of the previous
   block): their findings, in `docs/AUDIT_[date].md` or noted down in the living status, because
   they are candidate pending items for this block.
+- If step 3 already ran: `docs/SIZING.md` and `docs/ARCHITECTURE.md` at hand, because what they
+  declare turns into rows of the specification table and is not asked for twice.
 - Minimum acceptable state: the block's request is written in the client's words, and the tree
   has the nodes of that block, or the request makes it visible which ones are missing.
 
@@ -94,10 +112,28 @@ the agent:
 > criterion per affected profile, written as "given profile X, this person
 > can do Y and cannot do Z". It also adds or updates its row in
 > `docs/PROFILE_MATRIX.md`: the functionality, its group, its profiles and
-> its entry route. A pending item that touches a screen without that row is
-> not planned: the row is written here, not invented later in the code. The
+> its entry route. The column that says which test covers it stays empty here
+> and is filled at step 8, when the test exists. A pending item that touches a
+> screen without that row is not planned: the row is written here, not invented
+> later in the code. The
 > catalogue lives in `docs/ANEXO_HEURISTICAS.md`: cite it, do not restate
 > it.
+>
+> And `docs/PROFILE_MATRIX.md` carries more than the functionalities. Every
+> affirmation of what the system has to MEET gets its row there, with its
+> category -- `functional` or `non_functional`: the volumetry it holds, the
+> pretended response time, the design conditions of the general case, of the
+> particular cases and of the edge cases, and the pieces to be built. The ones
+> I declared at step 3 come in here, because the table did not exist before.
+> Every row says which test covers it, how that test was seen failing, and
+> which step fills each cell: the affirmation and its category here, the red at
+> step 8, the mutant at step 9, the measured number at step 19. A cell empty at
+> the step that fills it does not close the pending item; empty before that
+> step, it is fine. Write `docs/SPEC.md` FROM that table and never beside it,
+> updated in the same pending item that moves the table, and do not write how
+> many affirmations there are: derive it from the rows. And before the block
+> closes, tell me, affirmation by affirmation, which ones reached the table and
+> which stayed in prose (Annex H, CQ-28, CQ-29).
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -114,6 +150,19 @@ the agent:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -160,6 +209,19 @@ confirm it or change it.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 What I am asking for: the discipline of every session: announce what is being taken and reread
 the specification (the agent starts without memory, and the specification is its memory of the
@@ -177,6 +239,10 @@ last clause is the one that protects the exact scope when the model "sees someth
 - The detailed specification: description, business rules with decision and date, data, screens,
   edge cases, acceptance criteria, how it is verified.
 - On closing: the evidence, the commit, the date, the decisions taken along the way.
+- `docs/PROFILE_MATRIX.md`: one row per affirmation of compliance, with its category, the test
+  that covers it, how it was seen failing and which step fills each cell.
+- `docs/SPEC.md`: the specification document, written from that table and updated in the same
+  pending item that moves it.
 
 And the routine in the working agreement.
 
@@ -195,6 +261,12 @@ And the routine in the working agreement.
 - Take three commits at random: do they cite their pending item?
 - Did something show up in the code that has no pending item? That is where the agent stepped out
   of scope.
+- Take an affirmation that is not a functionality -- the response time, the volumetry: does it
+  have its row, with its category? If it lives in the prose of a pending item and not in the
+  table, it can be neither counted nor contrasted.
+- Does `docs/SPEC.md` say the same as the table? An affirmation that is in one and not in the
+  other is a finding, and the count of how many there are is not written: it is derived from the
+  rows.
 
 ## 5. Warning signs
 

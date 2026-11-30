@@ -206,12 +206,49 @@
         {
           "path": "docs/SIZING.md",
           "label": "dimensionamiento escrito"
+        },
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "min_bytes": 80,
+          "label": "the shape of the system, chosen against the numbers",
+          "since_schema": 2,
+          "since_version": "2026.10.21"
         }
       ],
       "verify": [
         "Cada numero tiene su fuente (vos, el negocio, medido), no una estimacion del agente?",
         "La persistencia elegida tiene su envoltura de validez escrita?",
-        "El registro de dimensionamiento esta admisible?"
+        "El registro de dimensionamiento esta admisible?",
+        {
+          "text": "Does the record of the shape of the system exist, and does every axis of it name the magnitude that forces that choice? An axis chosen with no magnitude beside it is a preference, and the step measured the magnitudes so that it would not be one.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-098"
+        },
+        {
+          "text": "Is the cost of migrating to the other options written, axis by axis? The decision is not only which shape, but how much being wrong about it costs.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-098"
+        },
+        {
+          "text": "Is there anything written outside the fixed axes, particular to this system? A set of axes covers what repeats, never what only this system has.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-098"
+        },
+        {
+          "text": "Does the record say what the system does under high demand so as not to saturate its own stack, or state that it does nothing? Stating that it does nothing is an answer; saying nothing is not.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-098"
+        },
+        {
+          "text": "Is every figure this step declared written as an affirmation that will become a ROW of the specification table when it is born at step 5 -- the volumetry, the hardware envelope, the pretended response time -- instead of staying in the prose of this record? An affirmation in prose can be neither counted nor contrasted (CQ-28.1).",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
+        }
       ],
       "evaluators": [
         {
@@ -238,6 +275,13 @@
         },
         {
           "path": "docs/SIZING.md"
+        },
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "min_bytes": 80,
+          "label": "the shape of the system chosen at step 3, which the skeleton has to hold to",
+          "since_schema": 2,
+          "since_version": "2026.10.21"
         }
       ],
       "artifacts": [
@@ -256,7 +300,25 @@
       "verify": [
         "La cadena corre sola en cada push y se pone en rojo cuando corresponde?",
         "Hay un comando conocido para correr la bateria, anotado en STATUS?",
-        "Las compuertas estan escritas en GATES.md?"
+        "Las compuertas estan escritas en GATES.md?",
+        {
+          "text": "Does the skeleton correspond, axis by axis, to the shape the record of step 3 declared -- one program or several that talk to each other, one persistence or several, the layers it is split into and whether each one is deployed on its own, and with or without the buffer that absorbs the peaks? The agent builds the skeleton and the agent builds the chain, so holding to what was decided is the expectation and not a favour.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-100"
+        },
+        {
+          "text": "Is every deviation from that shape written down where the shape lives, saying what the record declared, what was built instead, why, and whether it is an improvement found while building or a prerequisite that turned out to be impossible? A deviation nobody wrote leaves a record that has stopped being true, and that record is what the steps after this one read.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-100"
+        },
+        {
+          "text": "Was each deviation approved by the owner BEFORE it was built? An approval after the fact is not an approval: it is a notice, and the decision it reports was taken by the agent in place of the owner.",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-100"
+        }
       ],
       "evaluators": [
         {
@@ -293,6 +355,22 @@
           "label": "the functionality-by-profile matrix",
           "since_schema": 2,
           "since_version": "2026.10.1"
+        },
+        {
+          "path": "docs/PROFILE_MATRIX.md",
+          "must_contain": [
+            "functional"
+          ],
+          "label": "every row of the specification table declares its category with the name the data declares (functional or non_functional)",
+          "since_schema": 2,
+          "since_version": "2026.10.21"
+        },
+        {
+          "path": "docs/SPEC.md",
+          "min_bytes": 80,
+          "label": "the specification document, written FROM the specification table",
+          "since_schema": 2,
+          "since_version": "2026.10.21"
         }
       ],
       "verify": [
@@ -310,6 +388,24 @@
           "since_schema": 2,
           "since_version": "2026.10.17",
           "decision": "D-089"
+        },
+        {
+          "text": "Does every affirmation of what the system has to MEET have its row in the specification table, with its category, and not only the functionalities: the volumetry it holds, the pretended response time, the design conditions of the general case, of the particular cases and of the edge cases, and the pieces to build (CQ-28.1)?",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
+        },
+        {
+          "text": "Is the specification document written FROM the table and updated in the same pending item that moved it, with no affirmation that is in one and not in the other (CQ-28.5)?",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
+        },
+        {
+          "text": "Before the block closes, did the agent walk what the project declared and say, affirmation by affirmation, which ones reached the table and which stayed in prose, and did the owner judge that list with his name and the date (CQ-29)?",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
         }
       ],
       "evaluators": [
@@ -438,6 +534,12 @@
           "since_schema": 2,
           "since_version": "2026.10.17",
           "decision": "D-089"
+        },
+        {
+          "text": "Does the row of every affirmation this item covers name the test that covers it AND the red with which that test was seen failing, instead of the green alone (CQ-28.2, CQ-28.3)?",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
         }
       ],
       "evaluators": [
@@ -597,6 +699,12 @@
           "since_schema": 2,
           "since_version": "2026.10.17",
           "decision": "D-089"
+        },
+        {
+          "text": "Does the row of every affirmation name the mutant its test caught, so that a green nobody saw in red is not reported as coverage (CQ-28.3)?",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
         }
       ],
       "evaluators": [
@@ -1298,7 +1406,19 @@
       ],
       "verify": [
         "La cadena se pone en rojo con una dependencia vulnerable conocida?",
-        "Cada hallazgo tiene pendiente o excepcion con razon y fecha?"
+        "Cada hallazgo tiene pendiente o excepcion con razon y fecha?",
+        {
+          "text": "Does the inventory of what the project drags in carry the LICENCE of every dependency, including the transitive ones, and is every licence outside the list the project declared reported with the obligation it imposes the day the product is distributed rather than with its name alone? A licence that could not be determined is reported as undetermined and never as permissive (CQ-27).",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-101"
+        },
+        {
+          "text": "Does every licence finding close with the decision of the owner -- accepted with its consequence, or replaced -- with who and when? The method inventories and warns: the acceptance is the owner, and an entry nobody resolved is reported as undecided and never as accepted (CQ-27, CQ-22.4).",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-101"
+        }
       ],
       "evaluators": [
         {
@@ -1361,6 +1481,12 @@
           "since_schema": 2,
           "since_version": "2026.10.17",
           "decision": "D-089"
+        },
+        {
+          "text": "Did every measured number land in the cell of the row of the affirmation it verifies -- the pretended response time, the volumetry the system holds -- so that which non-functional affirmations are covered is DERIVED from the table instead of being read out of a run report (CQ-28.4)?",
+          "since_schema": 2,
+          "since_version": "2026.10.21",
+          "decision": "D-102"
         }
       ],
       "evaluators": [

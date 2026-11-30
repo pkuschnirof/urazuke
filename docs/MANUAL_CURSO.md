@@ -862,6 +862,8 @@ especificación y su documentación de cierre? Tomá tres commits al azar: ¿cit
 
 **Entregable.** `docs/PENDING.md` con el primer bloque especificado, la rutina en el contrato, y
 el primer pendiente en curso.
+Y la tabla de la especificación con sus primeras filas, y el documento de la especificación
+escrito desde ella.
 
 **Errores típicos.** Aceptar especificaciones de una línea: el agente las escribió para cumplir,
 y va a inventar lo que falta en el momento de construir. No leer las especificaciones: es el
@@ -1949,7 +1951,7 @@ se archivan al año; los turnos, nunca. Presupuesto: 4 consultas para la agenda,
 
 **Qué tenés que entender.** Una *vulnerabilidad* es un defecto que alguien puede usar para entrar,
 robar datos o hacer que el sistema haga lo que no debe. La auditoría (lección 13) las busca con
-criterio, cada tanto; esta lección las busca por máquina, todo el tiempo, en cuatro capas: las
+criterio, cada tanto; esta lección las busca por máquina, todo el tiempo, capa por capa: las
 *dependencias* (piezas de otros que tu sistema usa, con sus defectos conocidos publicados), el
 código (*análisis estático*), los secretos en el historial del repositorio, y la configuración
 del servidor. Y una regla: actualizar una dependencia es un cambio, y pasa por el bucle; "subí la
@@ -1980,7 +1982,8 @@ de dependencia, la conciencia de que va a correr la regresión y la punta a punt
 ¿Cada P0 tiene pendiente cerrado con evidencia? ¿El escaneo es compuerta en `docs/GATES.md`?
 ¿Sabés cuándo corre el próximo escaneo programado?
 
-**Entregable.** El escaneo en cuatro capas en la cadena y con calendario, `docs/SECURITY_[fecha].md`,
+**Entregable.** El escaneo en la cadena y con calendario, con todas sus capas —la licencia de
+cada dependencia entre ellas—, `docs/SECURITY_[fecha].md`,
 `docs/SECURITY.md`, los P0 y P1 arreglados, la compuerta.
 
 **Errores típicos.** Un escaneo "limpio a la primera" en un sistema de más de un mes: faltó una

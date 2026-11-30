@@ -39,6 +39,9 @@ const CASOS = [
   ['una familia que no es la del anexo', (f) => { regla(f, 'CQ-01').family = 'interface'; }, 'E_ANEXO_FAMILIA'],
   ['una regla del anexo que la compuerta no tiene', (f) => { f.heuristics.rules = f.heuristics.rules.filter((r) => r.id !== 'UX-27'); f.heuristics.counts.usability = 26; f.heuristics.counts.total = 44; }, 'E_ANEXO_HUERFANA'],
   ['una cuenta que no coincide con las reglas', (f) => { f.heuristics.counts.total = 27; }, 'E_CUENTA'],
+  // El rango que un grupo declara es lo que un consumidor lee para saber que ids esperar, y el
+  // 2026-11-29 el de calidad se quedo en CQ-01..CQ-26 con CQ-27 ya en el archivo (PND-141).
+  ['el rango de un grupo que el dato dejo atras', (f) => { f.heuristics.groups.find((g) => g.id === 'code_quality').range = 'CQ-01..CQ-26'; }, 'E_RANGO'],
   ['un ancla que apunta a un peldano que no existe', (f) => { f.heuristics.anchors[0].step = 24; }, 'E_ANCLA_INEXISTENTE'],
   ['un ancla cuyo evaluador no esta enganchado en su peldano', (f) => { f.heuristics.anchors[2].step = 11; }, 'E_ANCLA_SIN_ENGANCHE'],
   ['una regla anclada en un peldano que no existe', (f) => { regla(f, 'UX-12').anchor.steps = [99]; }, 'E_ANCLA_INEXISTENTE'],

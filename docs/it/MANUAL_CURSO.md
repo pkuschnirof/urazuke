@@ -874,6 +874,8 @@ chiusura? Prendi tre commit a caso: citano la loro voce? È comparso nel codice 
 
 **Consegna.** `docs/PENDING.md` con il primo blocco specificato, la routine nel patto, e la prima
 voce in corso.
+E la tabella della specifica con le sue prime righe, e il documento della specifica scritto a
+partire da essa.
 
 **Errori tipici.** Accettare specifiche di una riga: l'agente le ha scritte per adempiere, e
 inventerà ciò che manca nel momento di costruire. Non leggere le specifiche: è l'unico momento in
@@ -1987,7 +1989,7 @@ l'agenda, con test.
 
 **Cosa devi capire.** Una *vulnerabilità* è un difetto che qualcuno può usare per entrare, rubare
 dati o far fare al sistema ciò che non deve. L'audit (lezione 13) le cerca con criterio, ogni
-tanto; questa lezione le cerca a macchina, tutto il tempo, in quattro strati: le *dipendenze*
+tanto; questa lezione le cerca a macchina, tutto il tempo, strato per strato: le *dipendenze*
 (pezzi di altri che il tuo sistema usa, con i loro difetti noti pubblicati), il codice (*analisi
 statica*), i segreti nella storia del repository, e la configurazione del server. E una regola:
 aggiornare una dipendenza è una modifica, e passa dal ciclo; "ho alzato la versione per chiudere
@@ -2018,7 +2020,8 @@ aggiornamento di dipendenza, la consapevolezza che eseguirà la regressione e l'
 P0 ha la sua voce in sospeso chiusa con prova? La scansione è un cancello in `docs/GATES.md`? Sai
 quando gira la prossima scansione programmata?
 
-**Consegna.** La scansione in quattro strati nella catena e con un calendario,
+**Consegna.** La scansione nella catena e con un calendario, con tutti i suoi strati —la licenza
+di ogni dipendenza tra essi—,
 `docs/SECURITY_[data].md`, `docs/SECURITY.md`, i P0 e i P1 sistemati, il cancello.
 
 **Errori tipici.** Una scansione "pulita al primo colpo" in un sistema di più di un mese: è

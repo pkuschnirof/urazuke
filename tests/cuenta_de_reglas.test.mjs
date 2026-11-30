@@ -8,6 +8,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   leerArbol, comprobar, deletreos, cuentasDeclaradas, documentos, idiomaDe,
   EXENTOS, EXENTOS_DE_ARBOL,
@@ -38,13 +41,33 @@ test('cada exencion lleva su razon escrita, y la razon no es una linea sola', ()
   }
 });
 
+// Las cuentas se derivan del dato: la unica forma de probarlo es alimentar al derivador con un
+// dato DISTINTO y exigir que devuelva los numeros de ese dato. Hasta el 2026-11-29 esta prueba
+// comparaba el arbol de trabajo contra `git show HEAD:gates/heuristics.json`, y eso tenia un
+// defecto que la volvia roja por algo que no estaba comprobando: cualquier lote que agrega una
+// regla y todavia no se commiteo deja el arbol y HEAD con cuentas distintas, que es exactamente
+// el estado en el que se escribe una regla nueva. Cayo asi durante cinco lotes seguidos
+// (PND-143). Ahora el dato distinto se arma en un directorio temporal, que es independiente de
+// verdad y no depende de lo que este commiteado.
 test('las cuentas se derivan del dato y no estan escritas en el programa', () => {
   const c = cuentasDeclaradas();
-  const h = JSON.parse(execFileSync('git', ['show', 'HEAD:gates/heuristics.json'], { cwd: raiz, encoding: 'utf8' }));
-  assert.equal(c.total, h.counts.total);
-  assert.equal(c.total_menos_uno, h.counts.total - 1);
-  assert.equal(c.usabilidad, h.counts.usability);
-  assert.equal(c.caras, h.rules.reduce((n, r) => n + (r.faces?.length ?? 0), 0));
+  const real = JSON.parse(readFileSync(join(raiz, 'gates/heuristics.json'), 'utf8'));
+  assert.equal(c.total, real.counts.total);
+  assert.equal(c.total_menos_uno, real.counts.total - 1);
+  assert.equal(c.usabilidad, real.counts.usability);
+  assert.equal(c.caras, real.rules.reduce((n, r) => n + (r.faces?.length ?? 0), 0));
+
+  // Y el dato mutado: si alguna de las cuatro estuviera escrita en el programa, esta mitad cae.
+  const dir = mkdtempSync(join(tmpdir(), 'urazuke-cuenta-'));
+  mkdirSync(join(dir, 'gates'));
+  const mutado = structuredClone(real);
+  mutado.counts = { code_quality: 7, usability: 9, total: 16 };
+  mutado.rules = [{ id: 'CQ-01', group: 'code_quality', faces: [{ id: 'CQ-01.1' }, { id: 'CQ-01.2' }] }];
+  writeFileSync(join(dir, 'gates/heuristics.json'), JSON.stringify(mutado));
+  const m = cuentasDeclaradas(dir);
+  assert.deepEqual(m, { total: 16, total_menos_uno: 15, calidad: 7, usabilidad: 9, caras: 2 },
+    'el derivador devolvio algo que no sale del dato que se le dio');
+  rmSync(dir, { recursive: true, force: true });
 });
 
 test('el universo es el indice de git y no un recorrido del disco', () => {
@@ -101,7 +124,7 @@ test('la guarda NO ve una cifra que el dato dejo atras por mas de uno y sin sust
 test('y SI la ve el dia que se escribe, que es la forma en que esa frase nacio', () => {
   const copia = { ...arbol };
   copia['docs/ANEXO_HEURISTICAS.md'] = copia['docs/ANEXO_HEURISTICAS.md']
-    .replace('se diferencia de las demás:', 'se diferencia de las otras cincuenta y cinco:');
+    .replace('se diferencia de las demás:', 'se diferencia de las otras cincuenta y nueve:');
   const r = comprobar(copia, cuentas);
   assert.equal(r.hallazgos.length, 1);
   assert.equal(r.hallazgos[0].comprobacion, 'B');

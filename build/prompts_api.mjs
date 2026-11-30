@@ -106,7 +106,7 @@ export function verificar(salida, catalogo, valor) {
     errores.push('E_VERSION: el contenido no es el que la version ' + entrada.corpus_version + ' tiene registrado.\n'
       + '    registrada: ' + entrada.content_hash + '\n'
       + '    calculada:  ' + valor + '\n'
-      + '    arreglo: cambio el corpus. Subi corpus_version y agrega la entrada nueva con la huella calculada, o volve atras el cambio.\n'
+      + '    arreglo: cambio el corpus. Si la version vigente ya se sirvio, subila y agrega la entrada nueva con la huella calculada; si todavia NO se sirvio, actualiza LA HUELLA DE SU ENTRADA en vez de declarar otra version, porque una version que nadie recibio no es un contrato con nadie y declarar una por cambio pierde el contenido de cada version intermedia (D-103). O volve atras el cambio.\n'
       + '    Dos contenidos distintos bajo una misma version declarada dejan ilegible lo que un proyecto congelo.');
   }
   return errores;

@@ -34,6 +34,11 @@
 //       aparece tambien es un hallazgo: el inventario quedo diciendo algo que dejo de ser
 //       cierto, y eso es la copia vencida que este repositorio persigue desde D-077.
 //   S6. LOS RECURSOS QUE EL INVENTARIO PUBLICA bajan de la red con la huella que declaran.
+//   S7. LA VERSION QUE PRODUCCION SIRVE TIENE SU DIRECCION INMUTABLE, y lo que esa direccion
+//       devuelve es el contenido que su huella cubre. Es la mitad por red de la norma que D-103
+//       corrigio: la copia inmutable se debe por cada version SERVIDA, y quien decide que se
+//       sirvio es produccion y no el arbol (D-094). Un proyecto que fijo la version que esta
+//       servida y no puede releerla por direccion se queda sin la mitad de su obligacion.
 //
 // Lo que NO promete, dicho aca y no cuando falle:
 //   - No ve lo que un script agrega en tiempo de ejecucion. Esto es el HTML que el servidor
@@ -61,7 +66,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { raiz, esLineaDeComandos } from './gates_lib.mjs';
+import { raiz, esLineaDeComandos, huellaDeContenido, caminoInmutable } from './gates_lib.mjs';
+import { RECURSOS as RECURSOS_DEL_INDICE } from './index_api.mjs';
 import { leerInventario, referenciasQueEjecuta, esAjena } from './terceros.mjs';
 
 export const BASE = 'https://yujin.app/urazuke/docs';
@@ -139,8 +145,9 @@ export function resolver(rutaPagina, url) {
  *   recursos:    [ { ruta, arbol: { sha256, bytes }|null, servido: { status, sha256, bytes } | { error } } ]
  *   inyecciones: inyeccionesDeclaradas(inv)
  *   publicados:  las rutas que el arbol publicado tiene, relativas a RAIZ_PUBLICADA
+ *   inmutables:  [ { recurso, version, ruta, declarada, servido: { status, huella } | { error } } ]
  */
-export function comprobar({ paginas, recursos = [], inyecciones = [], publicados = [] }) {
+export function comprobar({ paginas, recursos = [], inyecciones = [], publicados = [], inmutables = [] }) {
   const h = [];
   const enElArbol = new Set(publicados);
   const vistas = vistasPorInyeccion(paginas, inyecciones);
@@ -225,6 +232,22 @@ export function comprobar({ paginas, recursos = [], inyecciones = [], publicados
     }
   }
 
+  // S7. la version SERVIDA tiene su direccion inmutable, y devuelve lo que su huella cubre.
+  for (const x of inmutables) {
+    if (x.servido.error) {
+      h.push('[S7] ' + x.ruta + ': no se pudo leer de produccion (' + x.servido.error
+        + '): no haber podido mirar es rojo y nunca verde');
+    } else if (x.servido.status !== 200) {
+      h.push('[S7] ' + x.recurso + ': produccion sirve la version ' + x.version + ' y su direccion inmutable ('
+        + x.ruta + ') contesta ' + x.servido.status + ': una version servida sin direccion que la devuelva deja '
+        + 'al proyecto que la fijo sin de donde releerla, que es la mitad de la obligacion de fijacion (D-103)');
+    } else if (x.servido.huella !== x.declarada) {
+      h.push('[S7] ' + x.recurso + ': la direccion inmutable de ' + x.version + ' devuelve la huella '
+        + String(x.servido.huella).slice(0, 12) + ' y la version servida declara ' + String(x.declarada).slice(0, 12)
+        + ': la direccion promete el contenido que su version registro, no otro');
+    }
+  }
+
   return h;
 }
 
@@ -267,6 +290,8 @@ export function informe(estado, hallazgos) {
     + estado.base + ', ' + estado.legibles + ' legibles, ' + estado.bytes + ' bytes leidos, '
     + estado.inyecciones.length + ' inyecciones declaradas (' + (encontradas.join('; ') || 'ninguna')
     + '), ' + estado.recursos.length + ' recursos con su huella recalculada, '
+    + (estado.inmutables ?? []).length + ' direcciones inmutables de la version servida pedidas por red ('
+    + ((estado.inmutables ?? []).map((x) => x.recurso + ' ' + x.version).join(', ') || 'ninguna') + '), '
     + hallazgos.length + ' hallazgos');
   return l.join('\n');
 }
@@ -306,15 +331,46 @@ async function principal() {
       ruta,
       arbol: propio ? { sha256: sha256(propio), bytes: propio.length } : null,
       servido: s.error ? { error: s.error } : { status: s.status, sha256: sha256(s.buf), bytes: s.buf.length },
+      cuerpo: s.buf ?? null,   // lo usa S7: la version servida se lee de lo servido
     });
     if (s.buf) bytes += s.buf.length;
   }
 
-  const hallazgos = comprobar({ paginas, recursos, inyecciones, publicados });
+  // S7. a la version que produccion sirve se le pide su direccion inmutable. La version y la
+  // huella salen de lo SERVIDO y no del arbol: preguntarle al arbol que version esta servida es
+  // justo el lado equivocado del cable (D-094).
+  const inmutables = [];
+  for (const r of RECURSOS_DEL_INDICE) {
+    const ruta = 'api/' + r.name;
+    const servidoVivo = recursos.find((x) => x.ruta === ruta);
+    if (!servidoVivo || servidoVivo.servido.error || servidoVivo.servido.status !== 200) continue;
+    let json = null;
+    try { json = JSON.parse(servidoVivo.cuerpo.toString('utf8')); } catch { /* lo dice S6 */ }
+    const version = json?.[r.version_field];
+    const declarada = json?.content_hash?.value;
+    if (!version || !declarada) continue;
+    const rutaInmutable = 'api/' + caminoInmutable(r.name, version);
+    const s = await pedir(base + '/' + rutaInmutable, timeout);
+    if (s.buf) bytes += s.buf.length;
+    let huella = null;
+    if (s.buf) {
+      try {
+        const copia = JSON.parse(s.buf.toString('utf8'));
+        huella = huellaDeContenido(copia, copia.content_hash?.covers ?? []);
+      } catch { huella = 'no es JSON legible'; }
+    }
+    inmutables.push({
+      recurso: r.name, version, ruta: rutaInmutable, declarada,
+      servido: s.error ? { error: s.error } : { status: s.status, huella },
+    });
+  }
+
+  const hallazgos = comprobar({ paginas, recursos, inyecciones, publicados, inmutables });
   console.log(informe({
     base,
     paginas,
     recursos,
+    inmutables,
     inyecciones,
     vistas: vistasPorInyeccion(paginas, inyecciones),
     bytes,

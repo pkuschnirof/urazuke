@@ -229,7 +229,7 @@ pre.mermaid{background:var(--card);border:1px solid var(--line);border-radius:8p
 <div class="pbox"><blockquote class="prompt"><p>Add this routine to <code>docs/WORKING_AGREEMENT.md</code>: "Before touching any code, open <code>docs/PENDING.md</code>, tell me which item you are taking and why, and re-read its specification. Every commit cites its pending item. A pending item is closed with written evidence (the test counts red and green, the screenshot, the measured number), never with 'done'. When you close it, keep it in the register with its full specification and add: the evidence, the commit, the date, and any decision that was taken along the way; that record is the documentation of what was built. If along the way you see something that is not on the list, add it as a new pending item with its specification; do not do it."</p></blockquote><blockquote class="prompt tr" lang="zh" hidden><p>把这条例行加到 <code>docs/WORKING_AGREEMENT.md</code>："在碰任何代码之前，打开 <code>docs/PENDING.md</code>，告诉我你取哪个待办项以及为什么，并重读它的规格。每次提交都引用它的待办项。一个待办项凭书面证据关闭（测试红色和绿色的数字、截图、测量的数字），绝不凭'搞定'。关闭时，把它连同完整规格留在登记册里，并加上：证据、提交、日期，以及途中做出的任何决策；那条记录就是所构建之物的文档。如果途中你看到列表上没有的东西，把它作为新待办项加上并附规格；不要去做。"</p></blockquote><button type="button" class="trbtn" data-a="翻译成中文" data-b="查看英文原文">翻译成中文</button></div>
 <ol start="5"><li>现在可以开始构建了。让它取第一个待办项。从这里起，每次会话都以"你取哪个待办项、为什么"开始，每次关闭都留下记录好的待办项。</li></ol>
 <p><strong>完整性检验。</strong> 随机读一个待办项的规格：它有所有字段吗，描述的是你要求的东西吗？每个待办项是否挂在一个你认得的树节点下？每一个都说了如何验证吗？有没有标为"缺失，已询问"却没问过你的规则？有没有没有证据也没有提交就"关闭"的待办项？已关闭的是否保留了规格和关闭文档？随机取三次提交：它们引用了待办项吗？代码里出现了没有待办项的东西吗？</p>
-<p><strong>交付物。</strong> 带第一个功能块规格的 <code>docs/PENDING.md</code>、契约里的例行，以及进行中的第一个待办项。</p>
+<p><strong>交付物。</strong> 带第一个功能块规格的 <code>docs/PENDING.md</code>、契约里的例行，以及进行中的第一个待办项。以及带着最初几行的规格表，和从那张表写出来的规格文档。</p>
 <p><strong>常见错误。</strong> 接受一行的规格：代理写它们是为了交差，构建时它会编出缺的东西。不读规格：那是你能在付出代价之前拦住一个误解的唯一时刻。让代理因为"我已经看它跑了"就不带证据地关闭待办项。让它不记录就关闭：六个月后没人知道系统为什么这样做。还有最难纠正的：让它做列表之外的 "一件小事"。你第一次放行，范围精确就丢了。</p>
 <p><strong>在引导项目中。</strong> Turnera 的第一个功能块大约是六个待办项，挂在树的"日程"领域下：PND-001 看某一天的预约；PND-002 登记一个带患者、专业人员、日期和时间的预约；PND-003 阻止同一专业人员同一时间的两个预约；PND-004 取消一个预约（标记，不删除：第 6 课的决策）；PND-005 按姓名或电话查找患者；PND-006 带最少数据的患者建档。比如 PND-003 的规格写着：节点 日程 → 流程"登记预约" → 实体 预约；故事："同一个专业人员同一时间不能有两个预约，用本子的时候我碰到过两次"（负责人的原话）；规则："只有专业人员启用了才允许双重预约"（决策待定，已询问）；数据：专业人员、日期、开始时间、时长；界面：登记表单；边界情况：部分重叠的预约、时长不同的预约；验收标准： "给定 A 医生 10:00 有一个预约，当我试图再登记一个 A 医生 10:00 的预约，那么界面提示且数据库不保存"；验证：表单的端到端测试加数据库查询。这才是一份规格。</p>
 <h3 id="第-6-课-决策写在代码旁边" class="peldano">第 6 课 — 决策写在代码旁边</h3>
@@ -473,7 +473,7 @@ pre.mermaid{background:var(--card);border:1px solid var(--line);border-radius:8p
 <p><strong>常见错误。</strong> 用骨架里那十条记录来测量。接受"我们还是迁移到另一个数据库吧"。还有改好了一个数字却弄坏了读那张表的月度报表：漏了地图。</p>
 <p><strong>在引导项目中。</strong> 当天的日程每个预约做一条查询（第 7 课那个循环）：50 个预约的 52 条查询变成 3 条。按姓名搜患者原本读整张表：一个索引在一万名患者下把它从 800 毫秒降到 4 毫秒。保留期：消息满一年归档；预约，永不。预算：日程 4 条查询，带测试。</p>
 <h3 id="第-18-课-漏洞的扫描与解决" class="peldano">第 18 课 — 漏洞的扫描与解决</h3>
-<p><strong>你需要理解什么。</strong> 一个*漏洞*是一个别人可以用来进来、偷数据或者让系统做它不该做的事的缺陷。审计（第 13 课）带着判断力、每隔一段时间去找它们；这节课由机器去找，一直找，分四层：*依赖*（你的系统用的别人的组件，它们的已知缺陷是公开的）、代码（*静态分析*）、仓库历史里的密钥，以及服务器的配置。还有一条规则：更新一个依赖是一次变更，它要走循环；"升了个版本把发现关掉"而没有回归，是在星期五弄坏生产最常见的方式 <a class="ref" href="REFERENCIAS.html#ref-41">Ref. 41</a>、 <a class="ref" href="REFERENCIAS.html#ref-23">Ref. 23</a>。</p>
+<p><strong>你需要理解什么。</strong> 一个*漏洞*是一个别人可以用来进来、偷数据或者让系统做它不该做的事的缺陷。审计（第 13 课）带着判断力、每隔一段时间去找它们；这节课由机器去找，一直找，一层一层地：*依赖*（你的系统用的别人的组件，它们的已知缺陷是公开的）、代码（*静态分析*）、仓库历史里的密钥，以及服务器的配置。还有一条规则：更新一个依赖是一次变更，它要走循环；"升了个版本把发现关掉"而没有回归，是在星期五弄坏生产最常见的方式 <a class="ref" href="REFERENCIAS.html#ref-41">Ref. 41</a>、 <a class="ref" href="REFERENCIAS.html#ref-23">Ref. 23</a>。</p>
 <div class="antes"><p><strong>发送提示词之前</strong>，用你自己的手：</p>
 <ul class="ficha"><li>持续集成在跑（第 4 和 13 课），以及你还剩多少配额：扫描会多花几分钟。</li><li><code>docs/ENVIRONMENTS_SURVEY.md</code>，带服务器、端口和谁管理域名。</li><li><code>docs/AUDIT_[日期].md</code>（第 13 课），好让它不重复已知的东西。</li><li>你那两行的 P0 判断准则：对 Turnera 来说，能不带凭证就进来的、能暴露患者数据的、能不经控制就发消息或收钱的。</li></ul>
 </div>
@@ -482,7 +482,7 @@ pre.mermaid{background:var(--card);border:1px solid var(--line);border-radius:8p
 </div>
 <ol start="3"><li>把第 18 级台阶契约的收尾提示词贴给它。</li><li>让它在一个分支里故意放进一个有已知漏洞的依赖：链条必须变红。</li></ol>
 <p><strong>完整性检验。</strong> 最近一次扫描运行是绿的吗，是哪一天的？每个 P0 都有带证据关闭的待办项吗？扫描是 <code>docs/GATES.md</code> 里的闸门吗？你知道下一次计划的扫描什么时候跑吗？</p>
-<p><strong>交付物。</strong> 链条里带日程的四层扫描、<code>docs/SECURITY_[日期].md</code>、<code>docs/SECURITY.md</code>、修好的 P0 和 P1，以及那道闸门。</p>
+<p><strong>交付物。</strong> 链条里带日程的扫描，带着它的全部层——每一个依赖的许可也在其中、<code>docs/SECURITY_[日期].md</code>、<code>docs/SECURITY.md</code>、修好的 P0 和 P1，以及那道闸门。</p>
 <p><strong>常见错误。</strong> 一个存在超过一个月的系统，扫描"第一次就干净"：少了一层。在一次提交里更新十个依赖。一个"被接受"的 P0，没有待办项也没有日期。</p>
 <p><strong>在引导项目中。</strong> Turnera 的扫描找到：PDF 生成器的一个依赖带着一个已知漏洞（P1，带回归和端到端地更新）；那个阻止把日程嵌进别的站点的响应头缺失（P1，一行配置，带测试）；仓库历史里一把支付供应商的测试密钥（P0：轮换掉，哪怕它是测试用的）；以及测试服务器上一个对全世界开着的数据库端口（P0：关掉）。扫描留作闸门，每周一跑。</p>
 <h3 id="第-19-课-量级下的性能测试与断裂点" class="peldano">第 19 课 — 量级下的性能测试与断裂点</h3>

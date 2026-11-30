@@ -45,7 +45,7 @@ const MUTACIONES = [
   // formas de una lista dice "0 hallazgos" con razon y no mira lo que importa.
   ['una forma nueva, con otro sustantivo, que ninguna lista preveia',
     { archivo: 'docs/ESCALERA_METODOLOGICA.md', comprobacion: 'B', cuenta: 'total' },
-    (c) => { c['docs/ESCALERA_METODOLOGICA.md'] = c['docs/ESCALERA_METODOLOGICA.md'].replace('Son reglas verificables', 'El anexo tiene cincuenta y seis criterios verificables, y son reglas verificables'); }],
+    (c) => { c['docs/ESCALERA_METODOLOGICA.md'] = c['docs/ESCALERA_METODOLOGICA.md'].replace('Son reglas verificables', 'El anexo tiene sesenta criterios verificables, y son reglas verificables'); }],
 
   // EL DEFECTO QUE SE MIDIO DOS VECES: el dato crece y la prosa se queda con la cifra de ayer.
   ['el dato sube a cincuenta y tres y la prosa se queda en cincuenta y dos',
@@ -55,8 +55,8 @@ const MUTACIONES = [
 
   // La cifra en digitos, que es la otra mitad de la comprobacion A.
   ['la cuenta escrita en digitos al lado del sustantivo',
-    { archivo: 'docs/ANEXO_HEURISTICAS.md', comprobacion: 'A', fragmento: /56 reglas|reglas.*56/ },
-    (c) => { c['docs/ANEXO_HEURISTICAS.md'] = c['docs/ANEXO_HEURISTICAS.md'].replace('Son reglas transversales', 'Son 56 reglas transversales'); }],
+    { archivo: 'docs/ANEXO_HEURISTICAS.md', comprobacion: 'A', fragmento: /60 reglas|reglas.*60/ },
+    (c) => { c['docs/ANEXO_HEURISTICAS.md'] = c['docs/ANEXO_HEURISTICAS.md'].replace('Son reglas transversales', 'Son 60 reglas transversales'); }],
 
   // Las dos escrituras ideograficas, donde el numeral va pegado a su clasificador.
   ['la cuenta en chino, con su clasificador',
@@ -71,7 +71,7 @@ const MUTACIONES = [
   // exacta de la exencion, y tiene que caer sin ella.
   ['la nota apilada del anexo sin su fecha',
     { archivo: 'docs/ANEXO_HEURISTICAS.md', comprobacion: 'B' },
-    (c) => { c['docs/ANEXO_HEURISTICAS.md'] = c['docs/ANEXO_HEURISTICAS.md'].replace('**Y desde el 2026-11-28, en el segundo lote del mismo día, son cincuenta y seis.**', '**Y ahora son cincuenta y seis.**'); }],
+    (c) => { c['docs/ANEXO_HEURISTICAS.md'] = c['docs/ANEXO_HEURISTICAS.md'].replace('**Y desde el 2026-11-29, en el tercer lote del mismo día, son sesenta.**', '**Y ahora son sesenta.**'); }],
 ];
 
 for (const [nombre, espera, mutar, cuentasMutadas] of MUTACIONES) {

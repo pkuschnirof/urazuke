@@ -111,6 +111,19 @@ machst es, nicht der Agent:
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [de]
@@ -155,6 +168,21 @@ machst es, nicht der Agent:
 > schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
 > Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
 >
+> Bevor du vorschlägst, wie etwas behandelt wird, frag mich, wie weit die Abdeckung reichen muss,
+> und schreib es in `coverage_depth` — `demo`, `production` oder `enterprise`: das Projekt erklärt
+> es, es gibt keinen Vorgabewert, und wenn es nicht erklärt ist, nimm keinen an. Sag mir in
+> derselben Frage, dass das, was gebaut wird, professionelles Wissen verlangt, und dass der
+> Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind,
+> die draußen bleiben. Dann untersuche die Sache in der Tiefe und bring, mit den acht Forderungen
+> von UX-31 (`docs/ANEXO_HEURISTICAS.md`): den allgemeinen Fall, den komplexesten Fall, die
+> kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten
+> Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten
+> aufgezählt; einen Rahmen, der sie alle löst, und nicht einen Flicken pro Fall; zu jedem Fall, wo
+> du ihn recherchiert hast, deine Alternativen und was er kostet; und die Frage, ob es einen Fall
+> gibt, den ich hinzufügen würde und den du nicht gesehen hast. Den Aufwand bewertest du; was drin
+> bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
+> aufgeschrieben.
+>
 > Antworte in meiner Sprache.
 
 **Das Fenster der Messung.** Der zyklische Bericht vergleicht die beobachteten Zeilen pro Jahr mit dem, was Stufe 3 erklärt hat. Eine richtige Zahl mit einem falschen Fenster öffnet einen falschen offenen Punkt: in der Übung mit dem geerbten Turnera wurden 30.000 Zeilen aus drei Jahren übergeben, als wären sie aus einem. Deshalb trägt die Messung ihr **überprüfbares** Fenster: den ersten und den letzten Datensatz, aus der Datenbank oder dem Protokoll gelesen, keine von Hand getippte Zahl. Kann das Werkzeug die Datenbank nicht lesen, erklärt es das als blinden Fleck; ein von Hand getipptes Fenster wird im Bericht als solches markiert und warnt nur, es öffnet nie von allein einen offenen Punkt. (Entscheidung D-039.)
@@ -197,6 +225,19 @@ Posten mit Zahl; und die zwei Beweise: den ersten Bericht und einen provozierten
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [de]
 > Mit jedem zyklischen Bericht über Ressourcen und Leistung: geh ihn mit mir durch, Ereignis für
@@ -222,6 +263,21 @@ Posten mit Zahl; und die zwei Beweise: den ersten Bericht und einen provozierten
 > Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
 > schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
 > Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
+>
+> Bevor du vorschlägst, wie etwas behandelt wird, frag mich, wie weit die Abdeckung reichen muss,
+> und schreib es in `coverage_depth` — `demo`, `production` oder `enterprise`: das Projekt erklärt
+> es, es gibt keinen Vorgabewert, und wenn es nicht erklärt ist, nimm keinen an. Sag mir in
+> derselben Frage, dass das, was gebaut wird, professionelles Wissen verlangt, und dass der
+> Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind,
+> die draußen bleiben. Dann untersuche die Sache in der Tiefe und bring, mit den acht Forderungen
+> von UX-31 (`docs/ANEXO_HEURISTICAS.md`): den allgemeinen Fall, den komplexesten Fall, die
+> kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten
+> Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten
+> aufgezählt; einen Rahmen, der sie alle löst, und nicht einen Flicken pro Fall; zu jedem Fall, wo
+> du ihn recherchiert hast, deine Alternativen und was er kostet; und die Frage, ob es einen Fall
+> gibt, den ich hinzufügen würde und den du nicht gesehen hast. Den Aufwand bewertest du; was drin
+> bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
+> aufgeschrieben.
 
 Was ich hier verlange: dass der Bericht gelesen wird und entschieden wird, mit Spur; und die
 Regel des Schwellenwerts, die verhindert, dass das Monitoring nach und nach stumm wird.

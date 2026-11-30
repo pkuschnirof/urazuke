@@ -8,8 +8,8 @@ of the translated corpus of the method, and whatever is not translated is publis
 canonical language of the profession. Translating for the comprehension of an end user is the job
 of the consumer tool, not of this document.
 
-Catalog version: **2026.10.20** - schema **2**
-- content fingerprint `7fe36295cc3a0864...` - published at `docs/html/api/gates.json`.
+Catalog version: **2026.10.21** - schema **2**
+- content fingerprint `9a187814b9828765...` - published at `docs/html/api/gates.json`.
 
 ## What this is, and why it lives here
 
@@ -25,7 +25,7 @@ What a project pins, and what it costs to change it. A project pins ONE catalog_
 
 For that to be possible, what is published has to be identifiable and stable:
 
-- **`catalog_version`** (`2026.10.20`): declared by hand by the method. It is what a project freezes, and
+- **`catalog_version`** (`2026.10.21`): declared by hand by the method. It is what a project freezes, and
   what has to read back the same two years from now.
 - **`content_hash`** (`sha256`): computed by the build over the enforceable content, with the keys sorted
   and without the publication metadata. The consumer **recomputes it and compares**: if it only read
@@ -38,9 +38,9 @@ Covered by the fingerprint: `schema_version`, `catalog_version`, `languages`, `e
 Left out: `generated_at`, `git_commit`, `git_commit_note`, `source`, `license`, `content_hash`.
 Nothing in between: Every key of the published payload is either covered or excluded, and the validator checks it. A requirement-bearing key left out of both would travel without protection: a frozen copy could be altered there and the recomputed hash would still match.
 
-When the version moves: Any change to a key listed in hash_covers raises catalog_version, even when no requirement changed: the content hash moves with it, and two different contents published under one declared version would make a freeze unreadable. A regeneration that only rewrites generated_at or git_commit changes nothing covered, so it leaves the version alone.
+When the version moves: Any change to a key listed in hash_covers raises catalog_version, even when no requirement changed: the content hash moves with it, and two different contents published under one declared version would make a freeze unreadable. A regeneration that only rewrites generated_at or git_commit changes nothing covered, so it leaves the version alone. Amended on 2026-11-29 (D-103): what a change to a covered key raises is the version the next PUBLICATION will carry, and not one version per edit. If the declared version has not been served yet, a change updates THAT version -- its entry, its recorded hash and its narrative -- instead of declaring a new one, because a version nobody was served is not a contract with anybody, and declaring one per edit loses the content of every intermediate version the moment the next edit overwrites it. Measured on 2026-11-29: eleven versions across three resources, declared over five lots on a working tree, none of them served and none of them recoverable (PND-142).
 
-The ledger: gates/catalog.json#changelog records, for each catalog_version, the content hash it produced. The build refuses to publish when the hash of the current content is not the one recorded for the current version: that is what forces the bump instead of trusting it. The ledger is append-only and a hash already recorded is never edited, for the same reason the base is not edited. It is not part of the published payload, so recording a new entry cannot change the hash it records.
+The ledger: gates/catalog.json#changelog records, for each catalog_version, the content hash it produced. The build refuses to publish when the hash of the current content is not the one recorded for the current version: that is what forces the bump instead of trusting it. The ledger is append-only and a hash already recorded is never edited, for the same reason the base is not edited. It is not part of the published payload, so recording a new entry cannot change the hash it records. Amended on 2026-11-29 (D-103): one entry per PUBLISHED version. An entry whose version was never served folds into the entry of the publication that follows it, keeping its narrative under the decision that wrote it, and its version number goes back to being free. What is never edited is the hash of a version that WAS served: that is what D-053 froze, it is what a project that pinned that version contrasts against, and the amendment makes it precise instead of relaxing it.
 
 - **2026.10.1** (2026-10-23, D-050) -- `8f9aa195001e2a00...`
 - **2026.10.2** (2026-10-23, D-053) -- `3bd03ac3bf79a600...`
@@ -62,6 +62,7 @@ The ledger: gates/catalog.json#changelog records, for each catalog_version, the 
 - **2026.10.18** (2026-11-08, D-095) -- `3efa805d932c73ca...`
 - **2026.10.19** (2026-11-28, D-096) -- `fee1b5793ccb7af3...`
 - **2026.10.20** (2026-11-28, D-097) -- `7fe36295cc3a0864...`
+- **2026.10.21** (2026-11-29, D-098, D-099, D-100, D-101, D-102, D-103) -- `9a187814b9828765...`
 
 ## Pinning: what a tool that freezes the method owes
 
@@ -81,12 +82,13 @@ The pair a project freezes: `catalog_version`, `content_hash`.
 - Every covered key has existed since **2026.10.1**. Every top-level key the fingerprint covers has existed since the first version the method published, so no consumer can hold a pinned version that is missing one of them. A key added later records its arrival in the ledger entry of its version.
 
 **A prior version.** The canonical URL serves `current_only`,
-and every declared version also has an address of its own: `<canonical base>/<resource folder>/<version>.json -- one folder per resource, because each resource declares its own version line and a folder named after one version would be naming the other resource's content with it.`.
+and every published version also has an address of its own: `<canonical base>/<resource folder>/<version>.json -- one folder per resource, because each resource declares its own version line and a folder named after one version would be naming the other resource's content with it.`.
 
 - The address that returns THIS version and only this version, for as long as the method publishes. The canonical URL keeps serving whatever is current, so a tool that points at it is updated in silence and the hash moves under its feet. A project that pinned a version re-reads that exact version here, by address, instead of having to keep a copy of its own and instead of searching a repository history.
 - Where it is declared: Declared, never derived, and NOT in this file: the index of this data interface declares per resource the base, the address of the current version and the full list of versions that have one, under resources[].immutable. This file declares only its own path relative to that base, in immutable_path. The reason it stops there is measured and not stylistic: the data layer of this method names no tool, no protocol and no host (see the neutrality claim the method publishes with the command that counts the occurrences), and an absolute address carries the host name. A derived address is an invented address (D-069), so the absolute one is declared -- in the one file whose job is to be a directory.
-- This version lives at `gates/2026.10.20.json` under the canonical base, and the first version with an address is **2026.10.1**.
+- This version lives at `gates/2026.10.21.json` under the canonical base, and the first version with an address is **2026.10.1**.
 - No purge: Versions are never removed. An immutable address that disappears one day is worse than never having published it, because it breaks exactly whoever trusted the promise. The growth is about 165 KB per version, which is not a problem worth solving.
+- Which versions have an address: Every version that was SERVED, and the ledger is what makes that a complete promise: it records one entry per published version, so every entry has its address and no address is owed for something that never existed outside a working tree. A version declared and never served has no address and no entry of its own -- it folds into the publication that follows it, which keeps its narrative under the decision that wrote it -- and the address of the version being prepared is written from the very file that is about to be published, so it exists from the moment the version does. Written this way on 2026-11-29 (D-103): the first wording owed an address to every DECLARED version, and a version that an edit overwrote on a working tree before anybody was ever served it cannot have one, so the norm demanded what nobody could deliver and the verifier of the addresses was red for something that was not a defect of what is published. Eleven versions across three resources were in that state the day this was written, and they fold into one published version each (PND-142).
 - What the address promises: The covered payload of THAT version, not the bytes, and not more than that version's own hash covered. The keys a hash excludes are publication metadata and a regeneration can move them, so promising the bytes would be promising something the first regeneration breaks; recompute the hash and compare, which is what a consumer does anyway. And the scope is per version, measured, because the coverage grew: for this catalogue the versions from 2026.10.1 to 2026.10.5 do not cover `what` and `counts`, which 2026.10.6 closed, so for one of those versions an address can only promise what that version could prove. That is a property of a hash already published, which is never edited, and not something a later version can repair backwards.
 - Not guaranteed: Byte identity is not promised, only the covered content, for the reason above. And an address on this host is not a substitute for the ledger: if this host is compromised, both the file and its hash can be rewritten together, so the pair (version -> hash) is still checked against the ledger, which lives elsewhere.
 - The canonical URL serves the current version only. The content of a prior version is in the method repository: the ledger gives the pair (version -> content hash) and the published file is committed there, so searching that history for a recorded hash finds the commit that published that version.
@@ -143,18 +145,18 @@ method declares from now on is in English, and it is marked as new.
 | 0 | Este proyecto se puede encarar asi? (elegibilidad) | conversation | always | `artifacts` | 1 | 1 | 3 |
 | 1 | El contrato de convivencia | one_shot | always | `artifacts` | 2 | 1 | 3 |
 | 2 | La definicion del proyecto, el arbol semantico y la lectura obligatoria | conversation | always | `artifacts` | 2 | 5 | 5 |
-| 3 | Dimensionar antes de disenar la arquitectura | conversation | always | `sizing` | 3 | 1 | 3 |
-| 4 | El esqueleto con sus compuertas | one_shot | always | `ci` | 2 | 2 | 3 |
+| 3 | Dimensionar antes de disenar la arquitectura | conversation | always | `sizing` | 3 | 2 | 8 |
+| 4 | El esqueleto con sus compuertas | one_shot | always | `ci` | 3 | 2 | 6 |
 
 ### II. Bucle de construccion
 
 | # | step | form | demand | evaluators | inputs | artifacts | checks |
 |---|---|---|---|---|---|---|---|
-| 5 | El plan son los pendientes | routine | always | `pendings_spec`, `pendings_profiles` (new) | 2 | 1 | 5 |
+| 5 | El plan son los pendientes | routine | always | `pendings_spec`, `pendings_profiles` (new) | 2 | 3 | 8 |
 | 6 | Las decisiones se escriben junto al codigo | conversation | always | `artifacts` | 1 | 1 | 2 |
 | 7 | Medir antes de construir, con un instrumento que tambien se verifica | one_shot | proportional | `meters` | 0 | 0 | 3 |
-| 8 | Tests como candados, probados en rojo | routine | always | `receipts`, `profile_matrix` (new) | 2 | 1 | 7 |
-| 9 | Calidad del codigo verificada por maquina, con compuerta | routine | minimum | `ci`, `heuristics` (new) | 1 | 9 | 10 |
+| 8 | Tests como candados, probados en rojo | routine | always | `receipts`, `profile_matrix` (new) | 2 | 1 | 8 |
+| 9 | Calidad del codigo verificada por maquina, con compuerta | routine | minimum | `ci`, `heuristics` (new) | 1 | 9 | 11 |
 | 10 | Los casos de prueba manual se escriben con la funcionalidad y los ejecutan personas | routine | always | `artifacts`, `manual_cases_per_profile` (new) | 2 | 4 | 8 |
 | 11 | Simetria entre productor y consumidor, y el registro de anti-patrones | routine | minimum | `artifacts` | 1 | 4 | 5 |
 | 12 | Verificacion honesta y reporte proporcional | routine | always | `reports`, `heuristics` (new) | 1 | 4 | 7 |
@@ -168,8 +170,8 @@ method declares from now on is in English, and it is marked as new.
 | 15 | Integracion continua, entornos, secretos y despliegue como parte del producto | one_shot | minimum | `ci` | 1 | 2 | 4 |
 | 16 | Observabilidad y trazabilidad totales, con nivel configurable | one_shot | minimum | `artifacts` | 2 | 1 | 3 |
 | 17 | Optimizacion de la capa de persistencia, medida antes y despues | one_shot | proportional | `artifacts` | 2 | 1 | 2 |
-| 18 | Escaneo y solucion de vulnerabilidades, en la cadena y con calendario | one_shot | minimum | `ci` | 2 | 2 | 2 |
-| 19 | Pruebas de rendimiento en volumen y punto de ruptura | one_shot | proportional | `artifacts` | 2 | 3 | 4 |
+| 18 | Escaneo y solucion de vulnerabilidades, en la cadena y con calendario | one_shot | minimum | `ci` | 2 | 2 | 4 |
+| 19 | Pruebas de rendimiento en volumen y punto de ruptura | one_shot | proportional | `artifacts` | 2 | 3 | 5 |
 | 20 | Documentacion viva y manuales que una persona puede seguir sin IA | routine | minimum | `artifacts` | 3 | 5 | 5 |
 
 ### IV. Operacion
@@ -246,11 +248,17 @@ Inputs the owner has ready before the first prompt:
 
 Artifacts the agent leaves behind, and that the gate looks for on disk:
 - `docs/SIZING.md` -- dimensionamiento escrito
+- `docs/ARCHITECTURE.md` -- the shape of the system, chosen against the numbers; at least 80 bytes, so that a sketch does not count; **new in schema 2**
 
 Completeness check, without reading code:
 - Cada numero tiene su fuente (vos, el negocio, medido), no una estimacion del agente?
 - La persistencia elegida tiene su envoltura de validez escrita?
 - El registro de dimensionamiento esta admisible?
+- Does the record of the shape of the system exist, and does every axis of it name the magnitude that forces that choice? An axis chosen with no magnitude beside it is a preference, and the step measured the magnitudes so that it would not be one. **(new in schema 2, D-098)**
+- Is the cost of migrating to the other options written, axis by axis? The decision is not only which shape, but how much being wrong about it costs. **(new in schema 2, D-098)**
+- Is there anything written outside the fixed axes, particular to this system? A set of axes covers what repeats, never what only this system has. **(new in schema 2, D-098)**
+- Does the record say what the system does under high demand so as not to saturate its own stack, or state that it does nothing? Stating that it does nothing is an answer; saying nothing is not. **(new in schema 2, D-098)**
+- Is every figure this step declared written as an affirmation that will become a ROW of the specification table when it is born at step 5 -- the volumetry, the hardware envelope, the pretended response time -- instead of staying in the prose of this record? An affirmation in prose can be neither counted nor contrasted (CQ-28.1). **(new in schema 2, D-102)**
 
 **4 - El esqueleto con sus compuertas** (`u04-esqueleto`, prompt `peldano-04`)
 
@@ -259,6 +267,7 @@ Completeness check, without reading code:
 Inputs the owner has ready before the first prompt:
 - `docs/ENVIRONMENTS_SURVEY.md` -- relevamiento de entornos; at least 80 bytes, so that a sketch does not count
 - `docs/SIZING.md`
+- `docs/ARCHITECTURE.md` -- the shape of the system chosen at step 3, which the skeleton has to hold to; at least 80 bytes, so that a sketch does not count; **new in schema 2**
 
 Artifacts the agent leaves behind, and that the gate looks for on disk:
 - `docs/GATES.md` -- las compuertas escritas
@@ -268,6 +277,9 @@ Completeness check, without reading code:
 - La cadena corre sola en cada push y se pone en rojo cuando corresponde?
 - Hay un comando conocido para correr la bateria, anotado en STATUS?
 - Las compuertas estan escritas en GATES.md?
+- Does the skeleton correspond, axis by axis, to the shape the record of step 3 declared -- one program or several that talk to each other, one persistence or several, the layers it is split into and whether each one is deployed on its own, and with or without the buffer that absorbs the peaks? The agent builds the skeleton and the agent builds the chain, so holding to what was decided is the expectation and not a favour. **(new in schema 2, D-100)**
+- Is every deviation from that shape written down where the shape lives, saying what the record declared, what was built instead, why, and whether it is an improvement found while building or a prerequisite that turned out to be impossible? A deviation nobody wrote leaves a record that has stopped being true, and that record is what the steps after this one read. **(new in schema 2, D-100)**
+- Was each deviation approved by the owner BEFORE it was built? An approval after the fact is not an approval: it is a notice, and the decision it reports was taken by the agent in place of the owner. **(new in schema 2, D-100)**
 
 **5 - El plan son los pendientes** (`u05-pendientes`, prompt `peldano-05`)
 
@@ -279,6 +291,8 @@ Inputs the owner has ready before the first prompt:
 
 Artifacts the agent leaves behind, and that the gate looks for on disk:
 - `docs/PROFILE_MATRIX.md` -- the functionality-by-profile matrix; has to say: `perfil|profile`; **new in schema 2**
+- `docs/PROFILE_MATRIX.md` -- every row of the specification table declares its category with the name the data declares (functional or non_functional); has to say: `functional`; **new in schema 2**
+- `docs/SPEC.md` -- the specification document, written FROM the specification table; at least 80 bytes, so that a sketch does not count; **new in schema 2**
 
 Completeness check, without reading code:
 - Cada pendiente abierto tiene criterios de aceptacion "dado, cuando, entonces"?
@@ -286,6 +300,9 @@ Completeness check, without reading code:
 - Los pendientes cerrados conservan su especificacion (documentacion del hecho)?
 - Does every pending item that touches a screen declare its convergence group, its profiles and one acceptance criterion per profile? **(new in schema 2, anchor 1)**
 - Does the path by which the owner authorises a forced close WRITE the field the register declares mandatory for it, or does the project declare which record carries the fact and which field is not it? A forced close counted by reading prose is the count the field came in to avoid (CQ-24.1). **(new in schema 2, D-089)**
+- Does every affirmation of what the system has to MEET have its row in the specification table, with its category, and not only the functionalities: the volumetry it holds, the pretended response time, the design conditions of the general case, of the particular cases and of the edge cases, and the pieces to build (CQ-28.1)? **(new in schema 2, D-102)**
+- Is the specification document written FROM the table and updated in the same pending item that moved it, with no affirmation that is in one and not in the other (CQ-28.5)? **(new in schema 2, D-102)**
+- Before the block closes, did the agent walk what the project declared and say, affirmation by affirmation, which ones reached the table and which stayed in prose, and did the owner judge that list with his name and the date (CQ-29)? **(new in schema 2, D-102)**
 
 **6 - Las decisiones se escriben junto al codigo** (`u06-decisiones`, prompt `peldano-06`)
 
@@ -329,6 +346,7 @@ Completeness check, without reading code:
 - For every port this item doubled, is there one run that crosses it to the real other side? A test that instantiates the real adapter against a fake environment went through the adapter and still never saw the event (CQ-21.1). **(new in schema 2, D-087)**
 - Is the red of every receipt a FAILED ASSERTION and not an exception -- code that does not compile, a file that does not parse, an environment that did not start? A red that never reached its assertion falsified nothing, because the assertion neither passed nor failed (CQ-21.4). **(new in schema 2, D-089)**
 - Did the chain that produced this green run AFTER the last change that affects what it measures, and over the tree that stays? A green that is true and old reads exactly like a current one (CQ-23.1). **(new in schema 2, D-089)**
+- Does the row of every affirmation this item covers name the test that covers it AND the red with which that test was seen failing, instead of the green alone (CQ-28.2, CQ-28.3)? **(new in schema 2, D-102)**
 
 **9 - Calidad del codigo verificada por maquina, con compuerta** (`u09-calidad-de-codigo`, prompt `peldano-09`)
 
@@ -359,6 +377,7 @@ Completeness check, without reading code:
 - Take a criterion that reads as met and ask who said so: if its instrument is a manual case, is there a name and a date, instead of a criterion nobody judged reading as one that was verified? **(new in schema 2, D-084)**
 - Does criteria_total count the rules nobody has looked at yet, rather than only the ones that were verified? **(new in schema 2, D-084)**
 - Is every mutant declared caught backed by a failed assertion, rather than by a red the mutated code produced before the run reached the assertion (CQ-21.4)? **(new in schema 2, D-089)**
+- Does the row of every affirmation name the mutant its test caught, so that a green nobody saw in red is not reported as coverage (CQ-28.3)? **(new in schema 2, D-102)**
 
 **10 - Los casos de prueba manual se escriben con la funcionalidad y los ejecutan personas** (`u10-casos-de-prueba-manual`, prompt `peldano-10`)
 
@@ -541,6 +560,8 @@ Artifacts the agent leaves behind, and that the gate looks for on disk:
 Completeness check, without reading code:
 - La cadena se pone en rojo con una dependencia vulnerable conocida?
 - Cada hallazgo tiene pendiente o excepcion con razon y fecha?
+- Does the inventory of what the project drags in carry the LICENCE of every dependency, including the transitive ones, and is every licence outside the list the project declared reported with the obligation it imposes the day the product is distributed rather than with its name alone? A licence that could not be determined is reported as undetermined and never as permissive (CQ-27). **(new in schema 2, D-101)**
+- Does every licence finding close with the decision of the owner -- accepted with its consequence, or replaced -- with who and when? The method inventories and warns: the acceptance is the owner, and an entry nobody resolved is reported as undecided and never as accepted (CQ-27, CQ-22.4). **(new in schema 2, D-101)**
 
 **19 - Pruebas de rendimiento en volumen y punto de ruptura** (`u19-rendimiento-y-punto-de-ruptura`, prompt `peldano-19`)
 
@@ -560,6 +581,7 @@ Completeness check, without reading code:
 - Los umbrales estan en la cadena o en el monitoreo?
 - Was every measured figure contrasted against its declared threshold, and is the one that does not pass RED rather than merely measured? A whole ladder can be closed with every non-functional requirement unmet while each gate is right about what it measures (CQ-22.1). **(new in schema 2, D-089)**
 - Does every threshold say at what concurrency, at what volume and in which environment it holds, and did the owner answer that condition instead of the agent assuming it (CQ-22.2)? **(new in schema 2, D-089)**
+- Did every measured number land in the cell of the row of the affirmation it verifies -- the pretended response time, the volumetry the system holds -- so that which non-functional affirmations are covered is DERIVED from the table instead of being read out of a run report (CQ-28.4)? **(new in schema 2, D-102)**
 
 **20 - Documentacion viva y manuales que una persona puede seguir sin IA** (`u20-documentacion-viva`, prompt `peldano-20`)
 
@@ -735,21 +757,21 @@ called steps) and only then enters the Construction Loop at step 5.
 
 - Cada pendiente de deuda esta emparejado con el modulo que el pedido toca?
 
-## Annex H: 56 rules
+## Annex H: 60 rules
 
 The statement of every rule lives **only** in Annex H: it is extracted from there on every build,
 never transcribed. The published statement comes from [the English version](en/ANEXO_HEURISTICAS.md); the
 [Spanish one](ANEXO_HEURISTICAS.md) is the source of truth of the method, and the build demands that both carry
 the same rules with the same severities. What this data adds is the mechanical part: the group, the
-instrument, the initial severity, when it is looked at and the step where it hooks. There are 26 of
-code quality and 30 of usability.
+instrument, the initial severity, when it is looked at and the step where it hooks. There are 29 of
+code quality and 31 of usability.
 
 The two switches (`code_quality` and `usability`) are turned on and off separately,
 they live in the project configuration and the gate reads them: never inside the prompt.
 Switching a rule off is valid only as a recorded decision with reason, authorized_by, review_date.
 Switched off without a record: red: switching a rule off without a written reason is a failure of the gate, not the absence of a rule. A switched-off group is never read as fulfilled.
 
-### Code quality (CQ-01..CQ-26)
+### Code quality (CQ-01..CQ-29)
 
 Result per rule in `docs/CODE_QUALITY.md`.
 
@@ -781,8 +803,11 @@ Result per rule in `docs/CODE_QUALITY.md`.
 | CQ-24 | register | A register answers the question it exists for, over the whole of its stretch: the fields that answer that question are written by the path that produces the fact, and the stretch that fell outside its scope is reported as outside its scope and never as zero. | automatic gate + manual case | on every push and at block close | BLOCKS | 5, 11, 23 |
 | CQ-25 | served | What a system publishes is verified against WHAT IS SERVED, over the network, not against the repository. A check that only reads the tree cannot establish it in either direction: something committed may never reach the reader, and something nobody committed may reach them. | automatic gate + manual case | on every push and at block close | BLOCKS | 14 |
 | CQ-26 | geometry | What was drawn is verified on its resolved geometry -- where every box ended up and how big it is -- and not on the element tree: no interactive element clipped, none overlapping another, and no text and no tap target below the minimum the project declared, in every one of the screen measures it declared. A screen with all its elements present and properly labelled can be unusable because of where each box ended up. | automatic gate + manual case | on every push and at block close | BLOCKS | 9 |
+| CQ-27 | licensing | The licence of everything the project drags in is inventoried -- every dependency, including the ones another dependency brought, with its name, its version and its licence -- and whatever falls outside the list the project declared is reported together with the obligation it imposes the day the product is distributed, and not merely with its name. The method inventories and warns: accepting that consequence, or replacing the piece, is the decision of the owner and gets written down. | automatic gate + manual case | on every push and at block close | WARNS | 18 |
+| CQ-28 | specification | Every affirmation about what the system has to MEET is a row of the specification table, and not only the functionalities: the volumetry it holds, the pretended response time, the general design conditions, the ones of the particular cases, the ones of the edge cases and the pieces to be built. Every row declares its category, the test that covers it, how it was seen failing and which step fills each cell; and the specification document is written FROM that table and not beside it. An affirmation that lives in prose can be neither counted nor contrasted. | automatic gate + matrix query | on every push and at block close | BLOCKS | 3, 5, 8, 9, 19 |
+| CQ-29 | specification | Whether the table holds EVERY affirmation of compliance of the system is judged by a person, and the agent hands that person the work done: before the block closes it walks what the project declared and says, affirmation by affirmation, which ones reached the table and which stayed in prose. An affirmation that stayed in prose is reported as an affirmation with no row, and never as an affirmation that does not exist. | manual case | at the close of the pending item | WARNS (human red) | 5 |
 
-### Usability (UX-01..UX-30)
+### Usability (UX-01..UX-31)
 
 Result per rule in `docs/USABILITY.md`.
 
@@ -818,17 +843,18 @@ Result per rule in `docs/USABILITY.md`.
 | UX-28 | B6 | When the agent needs a decision from the owner, the question arrives with its four parts and in this order: the data that makes it necessary, listed; one paragraph of no more than five lines that links that data and lets the question be seen; the question with its possible answers numbered; and the agent recommendation. And at the technical depth the project declared. A loose question leaves the owner the work of reconstructing why they are being asked. | manual case | at the close of the pending item | WARNS (human red) | 1 |
 | UX-29 | B6 | When what the agent needs is not to choose between paths that already exist but to **learn** -- what serves the user, or what shape the design has to take --, the question arrives open: with no closed list of answers, naming what is not known yet and inviting talk about what is best for the users of the application. The list would be written by whoever does not know yet, and the answer nobody named never arrives. UX-28 governs the question that decides; this one governs the question that learns, and when in doubt between the two the question is one that learns. | manual case | at the close of the pending item | WARNS (human red) | 1 |
 | UX-30 | B5 | Of the capture UX-27 demands there is a **written record**: who looked, in which screen measures, on what date and what they said -- and what they said is a verdict that names what does not work, not a paragraph of praise. The criterion the method **suggests** for looking at the distribution is the golden ratio, and that the magnitude of each element follow its visual importance; it is a suggestion and not a requirement, so departing from it is not a finding. Nobody can verify that a judgement was right: what is verified is that the judgement **exists**, with its author and its date, because a look that was never written down cannot be told apart from one that never happened. | manual case | at the close of the pending item | WARNS (human red) | 10 * |
+| UX-31 | B6 | Before proposing how something is going to be handled, the agent asks how far the coverage has to go -- a demonstration, a production system or an enterprise one -- and says outright that the difference between a demonstration and a professional product is exactly which cases are left out. Then it researches in depth and puts on the table the general case, the most complex case, the minor casuistics that enrich the solution and the edge cases that come out of the most complex use the functional frame makes predictable, enumerated in all their variants, with one framework that resolves all of them and not a patch per case, and each one with its research source, its alternatives and its cost. The agent rates the effort; what stays in and what stays out is chosen by the owner, and what stays out is written down as left out. UX-29 governs the form of the question; this one governs the coverage of what is proposed. | manual case | at the close of the pending item | WARNS (human red) | 2 |
 
 The rules marked with `*` in the step column are not anchored by the annex explicitly: the hook is
 derived from their instrument (the manual case runs at step 10, the automatic gate runs at step 9)
 and is declared as derived, not as a decision of the method.
 
-A **human red** is carried by seven of the fifty-six rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30 -- and those are tested by no tool
+A **human red** is carried by nine of the sixty rules -- CQ-12, CQ-14, UX-22, UX-27, UX-28, UX-29, UX-30, UX-31, CQ-29 -- and those are tested by no tool
 at all: they are verified at the close of the pending item, with the manual case in front, and
-never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and three warn (UX-28, UX-29, UX-30):
+never on a commit. Four of them block (CQ-12, CQ-14, UX-22, UX-27) and five warn (UX-28, UX-29, UX-30, UX-31, CQ-29):
 a human red says who verifies a rule, not how hard it hits.
 
-### The thirty-six faces, and how a single one is switched off
+### The fifty-eight faces, and how a single one is switched off
 
 A face is a cut of the statement of one rule with an identifier of its own (CQ-19.1). Faces exist for a mechanical reason and not a drafting one: without an identifier a single one cannot be switched off, and a rule that can only be switched off whole pushes towards switching off too much. Their statement lives only in Annex H, like the statement of a rule, and the build extracts it (D-044).
 
@@ -870,12 +896,34 @@ A face is a cut of the statement of one rule with an identifier of its own (CQ-1
 | UX-30.2 | Who looked is said at the top | If the one who looked was a model and not a person, the record says so at the beginning and not at the end, because it changes how everything that follows reads. A review that does not declare who did it reads as if a person had. | UX-30 |
 | UX-30.3 | The verdict names what does not work | What the look leaves written is a verdict -- it works or it does not -- and it names the screen and the part that does not work. A paragraph saying that everything looks fine satisfies the shape and reports nothing, which is the same trap CQ-22.4 describes for inventories. | UX-30 |
 | UX-30.4 | The criterion is suggested, and it is said to be | The criterion the method suggests is the golden ratio in the distribution of the elements and the magnitude of each element according to its visual importance, and it is published AS a suggestion: the project may declare another criterion or none, and departing from the suggested one is not a finding. A suggestion reported as a requirement turns a design criterion into a gate nobody can defend. | UX-30 |
+| UX-31.1 | The coverage level is asked first | How far the coverage goes is declared by the project -- a demonstration, a production system or an enterprise one, with the name the data declares -- and the method does not invent it: the agent asks for it before enumerating, and undeclared is reported as undeclared and never as covered. What the level changes is how much casuistics comes in, never whether the cases get enumerated. | UX-31 |
+| UX-31.2 | The research, with its source | Every case the agent puts on the table says where it came from: what it researched and where it read it. A case with no source cannot be told apart from an invented one, and the owner has nothing with which to judge whether the agent knew or was filling in with its own criterion. | UX-31 |
+| UX-31.3 | The four classes of case | What is proposed covers the general case, the most complex case, the minor casuistics that enrich the solution and the edge cases that come out of the most complex use the functional frame makes predictable, enumerated in all their variants. A proposal that covers the general case and says nothing about the edge reads just like a complete one. | UX-31 |
+| UX-31.4 | The resolving framework, and not the patch per case | The cases arrive with one framework that resolves all of them, and not with a loose exception per case. A list of patches grows without converging and nobody can say when it is covered; a framework can be argued about, and what does not fit in it shows. | UX-31 |
+| UX-31.5 | The rating is the agent's | Every case arrives rated by the agent: its alternatives, its effort and its cost. The owner does not have to estimate what the agent can estimate, and a list with no cost beside it forces a blind choice. | UX-31 |
+| UX-31.6 | The case the agent did not see | The proposal asks outright whether there is a case the owner would add and the agent did not see. The list was written by whoever does not know yet, which is the reason of `UX-29.1` applied here: to the coverage, and not to the form of the question. | UX-31 |
+| UX-31.7 | The choice of scope is the owner's, and it is written down | Which case stays in and which case stays out is chosen by the owner, case by case, and what stays out is written down **as left out** and does not disappear. A case discarded with no record comes back as a surprise, and nobody can say whether anybody thought about it. | UX-31 |
+| UX-31.8 | A demonstration is not a professional product | Before choosing, the owner has it written that what gets built asks for a certain professional knowledge and that the difference between a demonstration and a professional product is the cases that are left out. Choosing the scope without that sentence in front is choosing without knowing what is being left. | UX-31 |
+| CQ-27.1 | The whole inventory | Every dependency the system drags in appears, including the ones another dependency brought and nobody chose, with its name, its version and its licence. A licence that could not be determined is reported as undetermined and never as permissive: it is CQ-19.1 applied here, named because "the package declares no licence" reads the same as "there is nothing to declare". | CQ-27 |
+| CQ-27.2 | The consequence, written | Every licence outside the list is reported with what it obliges the day the product is distributed -- what would have to be published, what would have to be credited, what could not be done -- and not only with its name. A name the owner cannot read is a warning that warns nobody. | CQ-27 |
+| CQ-27.3 | The acceptance belongs to the owner | The method inventories and warns, and does not block: the consequence is accepted or refused by the owner, entry by entry, with who and when. What does not close the step is the entry nobody resolved, and CQ-22.4 already demands that: what this rule warns about is the licence, not the missing decision. | CQ-27 |
+| CQ-27.4 | The project declares the list | Which licence is acceptable depends on how the product is distributed -- a system that runs on the server of its owner and one handed over for the client to install do not have the same list -- so the project declares it with the name the data declares and the method declares none. Undeclared is reported as an undeclared threshold and never as met. | CQ-27 |
+| CQ-27.5 | The schedule | It runs on the schedule of the step and not once, because the licence of a dependency can change between two versions and an upgrade brings the new one in without anybody looking. The last run carries its date, and an absent or stale run is red: it is CQ-25.2 applied to this inventory. | CQ-27 |
+| CQ-28.1 | The category | Every row declares whether what it affirms is functional or non functional, with the two names the data declares. The CLASS of a non functional affirmation -- volumetry, response time, design condition, particular case, edge case, piece to be built -- is written by the project in its own words and that list is **not closed**: what gets verified is that the category is there, not that the class comes out of a catalogue. | CQ-28 |
+| CQ-28.2 | The test that covers it | Every row names the mechanical test that verifies it, by its name in the tree and not by a description. A row whose test cannot be found forces guessing, and how many affirmations ended up covered becomes a count of names nobody followed. | CQ-28 |
+| CQ-28.3 | How it was seen failing | Every row also names the red with which that test was seen failing and the mutant it caught. A green test nobody saw in red is not reported as coverage: it is what step 8 already demands of the red and step 9 of the mutation, written here as a cell of the row so that it can be counted. | CQ-28 |
+| CQ-28.4 | Which step fills each cell | The row declares, cell by cell, the step that fills it, and so the table is filled by several steps with no cell left orphaned. A cell empty **at** the step it belongs to is a finding; empty **before** that step, it is not, and confusing the two is what turns an honest table into a table nobody updates. | CQ-28 |
+| CQ-28.5 | The document is written from the table | The specification document is written FROM the table and updated in the same pending item that moves it: the table produces and the document consumes, never the other way round. An affirmation that is in one and not in the other is a finding, and a document that runs ahead of the table is a third copy of the same truth. | CQ-28 |
+| CQ-28.6 | The count is derived | How many affirmations there are, how many are functional and how many are covered is derived from the rows and is never written in any prose. It is the policy the method already applies to any figure glued to the name of a collection, here where the figure is precisely the one the owner is going to want to read. | CQ-28 |
+| CQ-29.1 | The sweep, before closing | Before the block closes, the agent walks what the project declared -- the sizing, the pretended response time, the design conditions, the particular cases, the edge cases and the pieces -- and hands over the list of which ones reached the table and which did not. The owner judges over that list and not over his memory. | CQ-29 |
+| CQ-29.2 | The one that stayed in prose is reported | An affirmation that stayed in the prose of a pending item, of a decision or of a document is reported as an affirmation with no row, and never as an affirmation that does not exist: it is CQ-19.1 applied here, because I did not find it reads the same as there was none. | CQ-29 |
+| CQ-29.3 | The verdict belongs to the owner and gets written down | Whether the enumeration is complete is said by the owner, with his name and his date, at the close of the block: no check can look at a list of affirmations and say whether the one that matters is missing -- if it could look at it, the missing one would already be written. That is why this rule warns and stays outside the percentage of the dashboard. | CQ-29 |
 
 Switching one off: The record of project_config.switch_off_record, with the id of a face written in its `rule` field. A record whose id resolves neither to a rule nor to a face is a dangling switch-off: red, by the same criterion as a rule switched off without a record.
 A rule with any face switched off is never reported as fulfilled. The report says "three of four faces, one switched off with its reason" and never a percentage alone: a partial compliance whose figure reads like a complete one is the silent damage this whole family is about.
 On the scoreboard: For a rule that has faces the scoreboard counts faces and not rules, or the two figures of section 12 of the annex stop meaning what they say.
 
-Ten of the fifty-six rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
+Fourteen of the sixty rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-22: four, CQ-23: three, CQ-24: two, CQ-25: four, CQ-26: four, UX-29: five, UX-30: four, UX-31: eight, CQ-27: five, CQ-28: six, CQ-29: three). WHICH rules have faces is derived from this data and is not written here, by the same argument as the count (D-077): read the faces of each rule. What is written is the exception, because no data carries it: CQ-18 has five checks with no identifier of their own, so a single one of them cannot be switched off, and giving them ids is adding and not renaming and is separate work.
 
 ### The five anchors and the two prior inputs
 
@@ -890,11 +938,12 @@ Ten of the fifty-six rules have faces (CQ-19: four, CQ-20: two, CQ-21: four, CQ-
 - **the user glossary** (step 2): without it, UX-01 and UX-24 have nothing to compare against. Declared path: `docs/GLOSSARY.md`. The annex requires it when scope is defined. Since 2026-10-26 the step 2 contract asks for it in writing, and since 2026-10-27 the method also declares its canonical path, which the owner decided: the step 2 artifact list carries it like the other three, so a gate can look at the file instead of trusting a checklist. The path is the only thing a consumer may assume; what the file says is read by a person.
 - **the list of profiles** (step 2): without it, the B2 matrix gets invented at step 5. Declared path: `docs/PROFILES.md`. Same status as prior input 1: asked for by the step 2 contract since 2026-10-26, with its canonical path declared by the owner on 2026-10-27 and carried as a step 2 artifact.
 
-### The three artifacts
+### The four artifacts
 
 - `docs/CODE_QUALITY.md` (extended): the result per code-quality rule, not a single number
 - `docs/USABILITY.md` (new): the result per usability rule and the declared exceptions
 - `docs/PROFILE_MATRIX.md` (new): the matrix: a document and the source of the menu at the same time
+- `docs/SPEC.md` (new): the specification document, written FROM the specification table and updated in the same pending item that moves it
 
 ## The adapters and the thresholds
 
@@ -922,6 +971,7 @@ Layer 2 of Annex H: per frontend family, with what each rule is measured and wit
 | `minimum_tap_target` | CQ-26 | - | **no** | the owner |
 | `screen_sizes` | CQ-26 | - | **no** | the owner |
 | `layout_proportion` | UX-30 | golden_ratio | yes, annex | the core of the annex |
+| `accepted_licences` | CQ-27 | - | **no** | the owner |
 
 **it is reported as an undeclared threshold. No approximating, no silent inheriting and no inventing: the same rule as the sizing of the architecture step.**
 
@@ -938,12 +988,14 @@ The shape of the per-project configuration that the gate reads (layer 3 of Annex
 | `thresholds` | Declared values, by threshold id. Whatever is not here is reported as undeclared, never invented. |
 | `tools` | Tool names and versions actually used, for the ruleset fingerprint. |
 | `communication_depth` | One of `project_config.enums.communication_depth` -- beginner, decision_maker or technical: the technical depth at which the agent speaks to the owner (UX-28). Undeclared means decision_maker, and the agent says which one it is using. |
+| `coverage_depth` | One of `project_config.enums.coverage_depth` -- demo, production or enterprise: how far the coverage of cases has to go (UX-31). The owner declares it and the method does not invent it: undeclared is reported as undeclared and never as covered, and the agent asks for it before it enumerates. It is not a quality level, it is a scope: what changes with it is how much of the casuistry comes in, never whether the cases get enumerated. |
 
 The value list of every field above that names one, resolved here so a consumer does not have to guess it. It is not transcribed: the lists are declared once in the sources and the published block is derived from them, so a field that names an enum which does not exist is refused by the validator. Written this way on 2026-10-27: the field above said "One of communication_depth" and no key of the published file carried that name, so a tool that wanted to validate the declared depth had to guess the three values and could see only two of them mentioned in prose -- a partial list that reads as complete, which is worse than none (PND-059).
 
 | enum | values |
 |---|---|
 | `project_config.enums.communication_depth` | `beginner`, `decision_maker`, `technical` |
+| `project_config.enums.coverage_depth` | `demo`, `production`, `enterprise` |
 
 The switch-off record is `rule`, `reason`, `authorized_by`, `review_date`. Without it: red, and the ruleset is invalid: the scoreboard emits no figures at all (D-046, D-047).
 
@@ -959,7 +1011,7 @@ so with a single figure the shortest path to a better number is to stop measurin
 
 Ruleset fingerprint on every record: `catalog_version`, `rules_active`, `rules_switched_off`, `adapter`, `tool_versions`.
 Ratchet over compliance: it goes down only with a recorded decision.
-Out of the percentage, because a person judges it: UX-06, UX-07, UX-27, UX-30, every manual case.
+Out of the percentage, because a person judges it: CQ-29, UX-06, UX-07, UX-27, UX-28, UX-29, UX-30, UX-31, every manual case.
 The scoreboard **does not close blocks**, and an invalid ruleset emits no figures at all.
 
 Order in the step 12 report: binary verdict -> the two figures -> what is switched off and until when -> movement against the previous block with its cause.
@@ -967,5 +1019,5 @@ Order in the step 12 report: binary verdict -> the two figures -> what is switch
 ## The decisions that govern this
 
 D-050 (the method owns the definition of the gates), D-051 (the data layer and this document are
-published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095. They are in the
+published in English), and the Annex H ones: D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-070, D-078, D-087, D-089, D-095, D-096, D-097, D-099, D-101, D-102. They are in the
 [decision register](DECISIONES.md), written in Spanish, which is the language of the method.

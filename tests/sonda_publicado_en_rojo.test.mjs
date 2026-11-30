@@ -130,6 +130,54 @@ test('ROJO [S6]: el recurso publicado no se pudo leer', () => {
   assert.match(unico(e, 'S6'), /ENOTFOUND/);
 });
 
+/* ------------------------------------------------------------------ *
+ * S7: la version SERVIDA tiene su direccion inmutable (D-103, PND-142)
+ * ------------------------------------------------------------------ *
+ * Es la mitad por red de la norma que D-103 corrigio. La copia inmutable se debe por cada
+ * version que se SIRVIO, y quien contesta que se sirvio es produccion y no el arbol (D-094):
+ * una guarda que lee el arbol no puede saber si el espejo llego. Lo que se miente aca es
+ * justo eso -- la direccion de la version que el lector esta recibiendo.
+ */
+
+/** El estado sano de S7, colgado del mismo estado sano de arriba. */
+const conInmutable = () => {
+  const e = sano();
+  e.inmutables = [{
+    recurso: 'gates.json',
+    version: '2026.10.21',
+    ruta: 'api/gates/2026.10.21.json',
+    declarada: 'abc123',
+    servido: { status: 200, huella: 'abc123' },
+  }];
+  return e;
+};
+
+test('VERDE: la version servida tiene su direccion y devuelve el contenido que su huella cubre', () => {
+  assert.deepEqual(comprobar(conInmutable()), []);
+});
+
+test('ROJO [S7]: produccion sirve una version cuya direccion inmutable no esta', () => {
+  const e = conInmutable();
+  e.inmutables[0].servido = { status: 404, huella: null };
+  const h = unico(e, 'S7');
+  assert.match(h, /sirve la version 2026.10.21 y su direccion inmutable/);
+  assert.match(h, /sin de donde releerla/);
+});
+
+test('ROJO [S7]: la direccion inmutable devuelve OTRO contenido que el de su version', () => {
+  const e = conInmutable();
+  e.inmutables[0].servido = { status: 200, huella: 'f0f0f0' };
+  assert.match(unico(e, 'S7'), /devuelve la huella f0f0f0 y la version servida declara abc123/);
+});
+
+test('ROJO [S7]: no se pudo pedir la direccion inmutable -- rojo y nunca verde (D-057)', () => {
+  const e = conInmutable();
+  e.inmutables[0].servido = { error: 'TypeError / fetch failed / ENOTFOUND' };
+  const h = unico(e, 'S7');
+  assert.match(h, /ENOTFOUND/);
+  assert.match(h, /rojo y nunca verde/);
+});
+
 test('VERDE que fija el limite: la sonda NO ve lo que un script agrega en tiempo de ejecucion', () => {
   // Esto no es un rojo: es la afirmacion del limite, verde a proposito, para que nadie lea
   // "0 hallazgos" como "el navegador del lector no baja nada mas". La sonda mira el HTML que el

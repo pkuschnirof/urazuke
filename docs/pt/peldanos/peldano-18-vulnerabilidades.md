@@ -36,6 +36,17 @@ repositório continua lá mesmo que depois tenha sido apagado. E na *configuraç
 que não eram necessárias, senhas padrão, *cabeçalhos de segurança* (instruções que o servidor
 manda ao navegador para protegê-lo) que faltam.
 
+**E a licença, que não é uma vulnerabilidade e viaja na mesma passada.** Toda peça de software de
+outros que o seu sistema usa vem com uma permissão que diz o que você pode fazer com ela. Algumas
+são largas —use, venda, não nos reclame—; outras pedem que você diga que a usou; e a mais exigente
+pede que, se você distribuir o seu programa, publique o seu código inteiro. Essa peça não vem com
+uma placa vermelha: costuma estar três níveis abaixo na árvore de dependências, outra peça a trouxe,
+e ninguém a escolheu. O método a **inventaria e avisa** —diz quais licenças não permissivas você tem
+dentro e a que elas o obrigam no dia em que distribuir— e aceitar essa consequência ou substituir a
+peça **você decide**. A lista de licenças que você aceita é você que declara, porque o que é
+aceitável depende de como você entrega o produto: um sistema que roda no seu servidor e um que o
+cliente instala na casa dele não têm a mesma lista.
+
 ## 1. Contexto necessário
 
 O que segue é a lista genérica. Os arquivos concretos que você tem que ter prontos antes de cada
@@ -48,6 +59,8 @@ prompt" que precede cada um.
 - A auditoria anterior (11, ou N3), para não reportar o que já é conhecido.
 - O seu critério sobre o que é P0: o que permite entrar, o que expõe dados pessoais, o que
   permite cobrar ou enviar sem controle.
+- A lista de licenças que você aceita, e como distribui o produto, porque o inventário de licenças
+  se contrasta contra essa lista e o método não a inventa.
 
 ## 2. Prompts
 
@@ -66,6 +79,9 @@ o agente:
   apagar sem controle.
 - Acesso de leitura do agente ao servidor para a linha base de configuração; se você não o der,
   essa parte fica como não varrida, e ele tem que dizê-lo.
+- A lista de licenças que você aceita, escrita, mesmo que em três linhas. Se ainda não a decidiu,
+  diga: o relatório vai marcá-la como não declarada, que é «ninguém olhou as licenças», e não vai
+  inventá-la.
 - Estado mínimo aceitável: a integração contínua roda, você sabe a cota, e escreveu o que é P0.
 
 > We are going to scan this system for vulnerabilities and fix what matters before production.
@@ -82,6 +98,16 @@ o agente:
 > clean. Then propose the fixes for every P0 and P1, one pending item each. Do not apply any
 > upgrade yet: an upgrade is a change and goes through the full routine.
 >
+> And in the same pass, inventory the LICENCE of everything this project drags in: every
+> dependency, the transitive ones included, with its name, its version and its licence,
+> contrasted against the list of licences I accept: [accepted licences]. For every licence
+> outside that list, say what it obliges the day I distribute the product -- what would have to
+> be published, what would have to be credited, what could not be done -- and not its name
+> alone; a licence you could not determine is reported as undetermined and never as permissive.
+> If I have not declared the list, report it as not declared instead of assuming one. The
+> licences do not block: you inventory and warn, I accept the consequence or replace the piece,
+> and whichever I choose gets written down beside its entry with the date.
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -97,6 +123,19 @@ o agente:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -117,6 +156,16 @@ o agente:
 > cada uma. Não aplique nenhuma atualização ainda: uma atualização é uma mudança e passa pela
 > rotina completa.
 >
+> E na mesma passada, inventarie a LICENÇA de tudo o que este projeto arrasta: cada dependência,
+> também as que outra dependência trouxe, com o seu nome, a sua versão e a sua licença,
+> contrastadas contra a lista de licenças que eu aceito: [licenças aceitas]. De cada licença que
+> caia fora dessa lista, diga-me a que me obriga no dia em que distribuir o produto —o que
+> haveria que publicar, o que haveria que atribuir, o que não se poderia fazer— e não só o seu
+> nome; uma licença que você não tenha podido determinar informa-se como indeterminada e nunca
+> como permissiva. Se eu não declarei a lista, informe-a como não declarada em vez de supor uma.
+> As licenças não bloqueiam: você inventaria e avisa, eu aceito a consequência ou substituo a
+> peça, e o que eu escolher fica escrito ao lado da sua entrada com a data.
+>
 > Quando você precisar de uma decisão minha, peça-a com as quatro partes da UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) e nesta ordem: os dados que tornam a pergunta necessária,
 > enumerados; um parágrafo de no máximo cinco linhas que os ligue e deixe ver a dúvida; a pergunta
@@ -133,10 +182,24 @@ o agente:
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
 >
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
+>
 > Responda no meu idioma.
 
-O que estou pedindo: as quatro camadas de varredura (dependências, código, segredos no histórico,
-configuração), na cadeia **e com calendário**, porque as vulnerabilidades novas não esperam o seu
+O que estou pedindo: as camadas da varredura (dependências, código, segredos no histórico,
+configuração, e a licença de cada dependência), na cadeia **e com calendário**, porque as vulnerabilidades novas não esperam o seu
 próximo push; o relatório com a forma do degrau 13, com a cláusula de "não varrido" em vez de
 "limpo"; o critério de P0 dado por mim; e a proibição de atualizar sem passar pelo ciclo, que é a
 que evita a sexta-feira quebrada.
@@ -157,6 +220,11 @@ que evita a sexta-feira quebrada.
 > promoted to production with an open P0, and a new P1 opens a pending item automatically. Record
 > the policy, the schedule and what is not covered in `docs/SECURITY.md`.
 >
+> And write the licence inventory in that same `docs/SECURITY.md`, with my decision beside every
+> entry outside my list -- accepted with its consequence, or to be replaced -- with who decided
+> and when, and with the schedule on which it is refreshed, because the licence of a dependency
+> can change between two versions and an upgrade brings the new one in without anybody looking.
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -172,6 +240,19 @@ que evita a sexta-feira quebrada.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [pt]
 > Corrija [lista], cada um como pendência própria, com o seu teste provado em vermelho onde um
@@ -181,6 +262,12 @@ que evita a sexta-feira quebrada.
 > varredura uma comporta em `docs/GATES.md`: nada se promove para produção com um P0 aberto, e um
 > P1 novo abre uma pendência automaticamente. Registre a política, o calendário e o que não está
 > coberto em `docs/SECURITY.md`.
+>
+> E escreva o inventário de licenças nesse mesmo `docs/SECURITY.md`, com a minha decisão ao lado
+> de cada entrada que cai fora da minha lista —aceita com a sua consequência, ou a substituir—,
+> com quem decidiu e quando, e com o calendário com que se repassa, porque a licença de uma
+> dependência pode mudar entre duas versões e uma atualização traz a nova sem que ninguém a
+> olhe.
 >
 > Quando você precisar de uma decisão minha, peça-a com as quatro partes da UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) e nesta ordem: os dados que tornam a pergunta necessária,
@@ -197,6 +284,20 @@ que evita a sexta-feira quebrada.
 > desenho de baixo nível que o desenho não diz, diz-me o que vais inferir e de onde o tiras, e
 > pergunta-me se tenho regras próprias para isso. Na dúvida entre decidir e averiguar, trata a
 > pergunta como das que averiguam.
+>
+> Antes de propor como algo vai ser tratado, pergunta-me até onde a cobertura tem de chegar e
+> escreve-o em `coverage_depth` — `demo`, `production` ou `enterprise`: quem o declara é o
+> projeto, não há valor por omissão e, se não estiver declarado, não suponhas nenhum. Diz-me nessa
+> mesma pergunta que o que se constrói pede conhecimento profissional e que a diferença entre uma
+> demonstração e um produto profissional são justamente os casos que ficam de fora. Depois
+> investiga o assunto em profundidade e traz, com as oito exigências da UX-31
+> (`docs/ANEXO_HEURISTICAS.md`): o caso geral, o caso mais complexo, as casuísticas menores que
+> enriquecem a solução e os casos de borda que saem do uso mais complexo que o quadro funcional
+> torna previsível, enumerados em todas as suas variantes; um quadro que os resolva a todos e não
+> um remendo por caso; de cada caso, onde o investigaste, as tuas alternativas e o que custa; e a
+> pergunta de se há algum caso que eu acrescentaria e que tu não viste. O esforço qualificas tu; o
+> que fica dentro e o que fica fora escolho eu, e o que fica fora fica escrito como deixado de
+> fora.
 
 O que estou pedindo: uma pendência por correção, com o vermelho do degrau 8 onde é possível (uma
 vulnerabilidade corrigida sem teste volta com a próxima refatoração); a varredura repetida como
@@ -205,7 +306,9 @@ olha.
 
 ## 3. Resultado esperado
 
-- A varredura em quatro camadas rodando em cada push e semanalmente.
+- A varredura rodando em cada push e semanalmente, com todas as suas camadas.
+- O inventário de licenças, com a obrigação de cada uma que cai fora da sua lista e a sua decisão
+  escrita ao lado.
 - `docs/SECURITY_[data].md` com os achados e o não varrido; `docs/SECURITY.md` com a política, o
   calendário, a comporta e a cobertura.
 - Os P0 e P1 corrigidos, cada um com a sua pendência e o seu teste onde se aplica.
@@ -219,6 +322,10 @@ olha.
 - Peça-lhe que introduza de propósito uma dependência com vulnerabilidade conhecida num ramo: a
   cadeia fica em vermelho?
 - Você sabe quando roda a próxima varredura programada?
+- O inventário traz a licença de cada dependência, também as que outra dependência trouxe? E uma
+  que não se pôde determinar aparece como indeterminada, em vez de como permissiva?
+- Cada licença que cai fora da sua lista aparece com o que o obriga no dia em que distribuir, e
+  com a sua decisão ao lado —aceita com a sua consequência, ou a substituir—, com quem e quando?
 
 ## 5. Sinais de alerta
 
@@ -228,3 +335,7 @@ olha.
   nem depois; é a sexta-feira quebrada esperando.
 - A varredura está lá mas não é comporta: produz relatórios que ninguém lê.
 - Há um P0 "aceito" sem pendência, sem data e sem assinatura.
+- O relatório diz que todas as licenças são permissivas e não nomeia nenhuma. Quase nunca é
+  verdade numa árvore real: ou não se percorreram as transitivas, ou as indeterminadas foram
+  contadas como limpas.
+- Há uma licença fora da sua lista marcada como «aceita» e você não a aceitou por escrito.

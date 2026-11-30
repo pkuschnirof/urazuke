@@ -48,8 +48,8 @@ const MUTACIONES = [
 
   // La misma familia, en el encabezado de una seccion del documento generado.
   ['un encabezado del documento con la cuenta cambiada',
-    /dice "nine artifacts" y el dato declara 3/,
-    (c) => { c['docs/COMPUERTAS.md'] = c['docs/COMPUERTAS.md'].replace('### The three artifacts', '### The nine artifacts'); }],
+    /dice "nine artifacts" y el dato declara 4/,
+    (c) => { c['docs/COMPUERTAS.md'] = c['docs/COMPUERTAS.md'].replace('### The four artifacts', '### The nine artifacts'); }],
 
   ['el encabezado de los anclajes con la cuenta cambiada',
     /dice "eight anchors" y el dato declara 5/,
@@ -61,8 +61,8 @@ const MUTACIONES = [
     /labels\.json.*dice "Twelve evaluator names" y el dato declara 13/,
     (c) => editarJson(c, 'gates/evaluators.json', (j) => j.evaluators.push({ name: 'inventado', checks: 'nada' }))],
 
-  ['una regla nueva, y el documento generado sigue diciendo cincuenta y seis',
-    /dice "fifty-six rules" y el dato declara 57/,
+  ['una regla nueva, y el documento generado sigue diciendo sesenta',
+    /dice "sixty rules" y el dato declara 61/,
     (c) => editarJson(c, 'gates/heuristics.json', (j) => j.rules.push({ id: 'UX-99', group: 'usability', family: 'b6' }))],
 
   // La fuente que se mantiene a mano, que es la otra punta del universo.

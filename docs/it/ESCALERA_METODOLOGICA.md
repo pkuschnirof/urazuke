@@ -706,6 +706,10 @@ strutturali si prendono con numeri, e i numeri primari li ha il business, non il
   e quella scelta; e le decisioni "asimmetriche" dichiarate esplicitamente, per esempio
   "l'interfaccia di persistenza è asincrona dalla riga uno anche se il primo motore è sincrono",
   perché se ti sbagli costa poco e se non lo fai costa una fortuna.
+- **Secondo artefatto**: la forma del sistema, scelta contro quegli stessi numeri —
+  `docs/ARCHITECTURE.md`—, asse per asse, con la grandezza che forza ogni scelta, il costo di
+  migrare alle altre e quello che è proprio del sistema che nessun asse copre. La progettazione che
+  il nome del gradino annuncia si contratta qui, nel suo terzo prompt.
 - **Cancello**: il dimensionamento è registrato prima di montare lo scheletro.
 - **Chi decide**: il proprietario sceglie tra le opzioni fisse; l'agente le presenta con numeri.
 - **Fallimento che evita**: partire con uno storage che non regge la volumetria e scoprirlo
@@ -725,14 +729,15 @@ più lungo dell'avvio.
   funzionalità ancora.
 - **Quando**: una volta, alla fine dell'avvio, dopo il dimensionamento e prima di
   qualunque funzionalità. È la chiusura della fase di avvio.
-- **Input**: il dimensionamento (gradino 3), la rilevazione degli ambienti, e le credenziali del
-  posto in cui si distribuirà.
+- **Input**: il dimensionamento e la forma del sistema (gradino 3), la rilevazione degli
+  ambienti, e le credenziali del posto in cui si distribuirà.
 - **Artefatto**: lo scheletro con l'integrazione continua in verde, la struttura di test montata
   con un test di fumo, un deployment su un ambiente di test che funziona e si è eseguito due
   volte, e i cancelli del flusso dichiarati per iscritto.
 - **Cancello**: lo scheletro è in verde, l'integrazione continua gira, e il deployment
   all'ambiente di test funziona con zero funzionalità. Il proprietario ha aperto l'URL e ha visto
-  la schermata vuota.
+  la schermata vuota. E lo scheletro corrisponde alla forma che il gradino 3 ha scelto, con ogni
+  deviazione scritta, motivata e approvata prima di costruirla.
 - **Chi decide**: l'agente esegue; il proprietario approva visivamente.
 - **Fallimento che evita**: scoprire il deployment un mese dopo l'avvio e pagare cinque voci in
   sospeso di fila perché funzioni, con funzionalità in gioco [Ref. 32](REFERENCIAS.md#ref-32).
@@ -768,6 +773,11 @@ come si verifica, perché è quello che tu guarderai invece di guardare il codic
   raggruppa la funzionalità), i **profili** che la hanno, e **un criterio di accettazione per
   profilo**. Senza quella dichiarazione la voce non passa il gradino, e non è una raccomandazione: è
   quello che la paratia misura.
+- **La tabella della specifica**: ogni affermazione su quello che il sistema deve rispettare —
+  non solo le funzionalità — è una riga con la sua categoria, la sua prova e il rosso con cui la
+  si è vista fallire, e le celle le riempiono vari gradini: l'affermazione qui, il rosso nell'8,
+  il mutante nel 9, il numero misurato nel 19. Il documento della specifica si scrive a partire
+  da quella tabella e non accanto a essa (CQ-28 e CQ-29 dell'[Allegato H](ANEXO_HEURISTICAS.md)).
 - **Contratto**: `peldanos/peldano-05-pendientes.md`.
 
 ### Passo 6 — Le decisioni si scrivono accanto al codice
@@ -852,7 +862,9 @@ sono quelle che sostituiscono la tua lettura del codice.
   profilo, dalla quale si derivano il menu, le rotte e i permessi invece di scriverli tre volte in
   tre posti. Il test da punta a punta confronta, per ogni profilo, ciò che è raggiungibile con la sua
   riga della matrice: né meno né più. È il modo di beccare chi vede un pulsante che non gli spetta,
-  e chi ha il permesso e non trova la schermata.
+  e chi ha il permesso e non trova la schermata. E qui la riga guadagna la sua ultima cella: quale
+  test copre la funzionalità, annotato quando il test esiste, perché «quante funzionalità sono
+  coperte» si derivi dalla matrice invece di contarsi a mano.
 - **Contratto**: `peldanos/peldano-08-tests-en-rojo.md`.
 
 ### Passo 9 — Qualità del codice verificata dalla macchina, con cancello
@@ -1143,7 +1155,8 @@ dal ciclo.
   e con un calendario settimanale. In un legacy, la prima esecuzione fa parte di N3.
 - **Input**: l'integrazione continua (4 e 15), la rilevazione degli ambienti, l'audit precedente,
   e il criterio del proprietario su cosa è urgente.
-- **Artefatto**: la scansione in quattro strati che gira nella catena e con un calendario;
+- **Artefatto**: la scansione che gira nella catena e con un calendario, con tutti i suoi strati
+  —la licenza di ogni dipendenza tra essi—;
   `docs/SECURITY_[data].md` con i rilievi e ciò che non è stato scansionato; `docs/SECURITY.md`
   con la politica; il cancello in `docs/GATES.md`; i P0 e i P1 sistemati con la loro voce in
   sospeso.
@@ -1151,6 +1164,8 @@ dal ciclo.
   sospeso da solo.
 - **Chi decide**: il proprietario definisce cosa è P0 e approva le soluzioni; l'agente monta ed
   esegue.
+  Il proprietario accetta anche o rifiuta la conseguenza di ogni licenza che cade fuori dalla sua
+  lista.
 - **Fallimento che evita**: la vulnerabilità nota comparsa nell'audit di qualità
   [Ref. 41](REFERENCIAS.md#ref-41); le porte di amministratore che ha visto solo un'altra sessione
   [Ref. 40](REFERENCIAS.md#ref-40); la sicurezza trattata come una lista che si spunta una volta
@@ -1408,7 +1423,7 @@ aneddoto: è la prossima riga di questa tabella. Questo documento è alla sua ve
 | 15 Integrazione e deployment | minimo: test da soli, configurazione fuori, rollback | obbligatorio, completo |
 | 16 Osservabilità e tracciabilità | minimo: registri strutturati con livello configurabile e un identificatore per azione | obbligatorio, completo, con audit immutabile |
 | 17 Persistenza | proporzionale: gli indici delle query reali e la fine dei cicli N+1 | obbligatorio, con budget per percorso |
-| 18 Vulnerabilità | obbligatorio: dipendenze e segreti nella catena | obbligatorio, i quattro strati e con un calendario |
+| 18 Vulnerabilità | obbligatorio: dipendenze e segreti nella catena | obbligatorio, tutti gli strati e con un calendario |
 | 19 Rendimento | proporzionale: un'esecuzione al volume atteso e una al "per dieci" | obbligatorio, con punto di rottura e soglie |
 | 20 Documentazione | minimo: ripristino | i tre manuali |
 | 21 Monitoraggio delle risorse | minimo: un rapporto mensile e due allerte (disco, database) | obbligatorio, con soglie per funzione e rapporto settimanale |
@@ -1628,7 +1643,7 @@ soglia superata, un errore nuovo). Regola del metodo: un'allerta che scatta e ne
 difetto dell'allerta, e si aggiusta o si elimina.
 
 **Analisi statica** — Leggere il codice a macchina, senza eseguirlo, cercando schemi pericolosi
-noti (un'injection, una chiave scritta nel codice). È uno dei quattro strati della scansione
+noti (un'injection, una chiave scritta nel codice). È uno degli strati della scansione
 delle vulnerabilità del gradino 18.
 
 **Allegato H** — L'allegato di euristiche del metodo
@@ -1932,6 +1947,13 @@ che si lamentano). Gradini 19 e 21.
 
 **Legacy (ereditato)** — Un sistema vecchio ancora in uso.
 
+**Licenza (permissiva, con attribuzione, contagiosa)** — Il permesso che viene con ogni pezzo di
+software di altri e dice cosa ci puoi fare. Le *permissive* lasciano usarlo, venderlo e metterlo
+dentro il tuo prodotto; quelle di *attribuzione* chiedono anche che tu dica di averlo usato; le
+*contagiose* chiedono che, se distribuisci il tuo programma, pubblichi tutto il tuo codice. Il
+gradino 18 le inventaria e ti avvisa quali cadono fuori dalla lista che hai dichiarato; accettare
+la conseguenza o sostituire il pezzo è decisione del proprietario.
+
 **Linea base** — Ciò che un numero dava normalmente (per esempio, la media degli ultimi
 quattordici giorni). "Fuori range" nel gradino 21 è sopra una soglia fissa o molto diverso dalla
 linea base.
@@ -1948,10 +1970,15 @@ fidarti di ciò che l'agente dice di aver fatto, guarda il registro.
 
 **MariaDB** — Il motore di database SQL che Kikan usa in produzione.
 
-**Matrice di funzionalità per profilo** — Una tabella con i profili nelle righe e le funzionalità
-nelle colonne, che dice chi può fare cosa. Il menu, le rotte e i permessi si **derivano** da essa
+**Matrice di funzionalità per profilo** — Una tabella con una riga per funzionalità, che dice quali
+profili la hanno, da dove si entra e quale test la copre. Le colonne le definisce l'Allegato H. Il menu, le rotte e i permessi si **derivano** da essa
 invece di essere scritti tre volte in tre posti, che è il punto da cui si desincronizzano da soli. È
 lo strumento dell'ancora 2 (gradino 8) dell'Allegato H.
+E da CQ-28 quella stessa tabella è la **tabella della specifica**: oltre alle funzionalità porta
+ogni altra affermazione di conformità del sistema — la volumetria, il tempo di risposta preteso,
+le condizioni di progetto, i casi limite, i pezzi da costruire —, ognuna con la sua categoria
+(funzionale o non funzionale), con la prova che la copre e con il rosso con cui la si è vista
+fallire; e il documento della specifica (`docs/SPEC.md`) si scrive a partire da essa.
 
 **Misuratore con guardia** — Uno script che misura qualcosa (quante query, quanti cicli) e che ha
 un test proprio che verifica che il misuratore misuri bene. "Con guardia" vuol dire "protetto da
@@ -2187,7 +2214,7 @@ Dieci secondi che trovano ciò che nessun test trova.
 
 **Vulnerabilità** — Un difetto che qualcuno può usare per entrare, rubare dati o far fare al
 sistema qualcosa che non dovrebbe. Quelle note in pezzi di software di altri si pubblicano con un
-numero CVE. Il gradino 18 le cerca a macchina in quattro strati e le tratta come voci in sospeso.
+numero CVE. Il gradino 18 le cerca a macchina, strato per strato, e le tratta come voci in sospeso.
 
 **Volumetria** — Quanti dati il sistema gestirà: righe all'anno, utenti, picchi.
 

@@ -16,38 +16,77 @@ import { cargarFuentes } from '../build/gates_lib.mjs';
 import {
   IDIOMAS, CLAUSULA_EN, TRADUCCIONES, CAMPO,
   CLAUSULA_DESCUBRIR_EN, TRADUCCIONES_DESCUBRIR, CLAUSULAS,
-  bloquesDeCita, clausulasQueFaltan, simetriaConElDato, simetriaConElCatalogo,
+  CLAUSULA_COBERTURA_EN, TRADUCCIONES_COBERTURA, CAMPO_COBERTURA,
+  bloquesDeCita, clausulasQueFaltan, simetriaConElDato, simetriaDeUnaClausula, simetriaConElCatalogo,
   leerArbol, contar,
 } from '../build/forma_de_la_pregunta.mjs';
 
 const arbol = leerArbol();
 const fuentes = cargarFuentes();
 
-test('A: las dos clausulas inglesas estan en todos los prompts de los ocho idiomas', () => {
+test('A: las tres clausulas inglesas estan en todos los prompts de los ocho idiomas', () => {
   const hallazgos = clausulasQueFaltan(arbol).filter((h) => h.includes('clausula inglesa'));
   assert.deepEqual(hallazgos, [], 'cada pieza inglesa es una sola y esta en todos');
   const { prompts } = contar(arbol);
-  assert.equal(prompts, 576, 'setenta y dos prompts por ocho idiomas');
-  assert.deepEqual(CLAUSULAS.map((c) => c.regla), ['UX-28', 'UX-29'],
-    'la que decide y la que descubre: dos reglas sobre la conversacion (D-096)');
+  assert.equal(prompts, 584, 'setenta y tres prompts por ocho idiomas');
+  assert.deepEqual(CLAUSULAS.map((c) => c.regla), ['UX-28', 'UX-29', 'UX-31'],
+    'la que decide, la que descubre y la que cubre: tres reglas sobre la conversacion (D-096, D-099)');
 });
 
-test('B: cada bloque de traduccion lleva las dos clausulas de su idioma', () => {
+test('B: cada bloque de traduccion lleva las tres clausulas de su idioma', () => {
   const hallazgos = clausulasQueFaltan(arbol).filter((h) => h.includes('la traduccion ['));
   assert.deepEqual(hallazgos, []);
   const { traducciones } = contar(arbol);
-  assert.equal(traducciones, 504, 'setenta y dos por los siete idiomas que traducen la pieza');
+  assert.equal(traducciones, 511, 'setenta y tres por los siete idiomas que traducen la pieza');
   for (const c of CLAUSULAS) {
     assert.deepEqual(Object.keys(c.traducciones).sort(), IDIOMAS.filter((i) => i !== 'en').sort(),
       'el ingles no traduce su propia pieza: el prompt ya esta en ingles (' + c.regla + ')');
   }
 });
 
-test('C: los tres niveles de la clausula son los que declara el dato', () => {
+test('C: los niveles de cada clausula son los que declara el dato, campo por campo', () => {
   assert.deepEqual(simetriaConElDato(fuentes.schema), []);
   assert.deepEqual(fuentes.schema.enums[CAMPO], ['beginner', 'decision_maker', 'technical']);
-  assert.ok(CAMPO in fuentes.schema.project_config.fields,
-    'el contrato de configuracion declara el campo: una herramienta no lo adivina');
+  assert.deepEqual(fuentes.schema.enums[CAMPO_COBERTURA], ['demo', 'production', 'enterprise']);
+  for (const campo of [CAMPO, CAMPO_COBERTURA]) {
+    assert.ok(campo in fuentes.schema.project_config.fields,
+      'el contrato de configuracion declara ' + campo + ': una herramienta no lo adivina');
+  }
+  // La de UX-29 no nombra ningun campo y no tiene que nombrarlo: la comprobacion C solo
+  // recorre las clausulas que declaran uno, que es lo que la vuelve generica y no una lista.
+  assert.deepEqual(CLAUSULAS.filter((c) => c.campo).map((c) => c.regla), ['UX-28', 'UX-31']);
+});
+
+test('la regla que cubre existe en el dato con sus ocho caras (D-099)', () => {
+  const r = fuentes.heuristics.rules.find((x) => x.id === 'UX-31');
+  assert.ok(r, 'UX-31 no esta en el dato');
+  assert.equal(r.family, 'B6', 'vive con la pregunta al dueno');
+  assert.equal(r.initial_severity, 'warns');
+  assert.equal(r.human_red, true);
+  assert.deepEqual(r.anchor.steps, [2], 'se engancha en la definicion, que es donde se propone');
+  assert.equal(r.faces.length, 8, 'las ocho obligaciones que el dueno dicto, una por cara');
+  assert.deepEqual(r.faces.map((c) => c.id), [
+    'UX-31.1', 'UX-31.2', 'UX-31.3', 'UX-31.4', 'UX-31.5', 'UX-31.6', 'UX-31.7', 'UX-31.8']);
+  assert.ok(fuentes.heuristics.scoreboard.human_outside_the_percentage.includes('UX-31'),
+    'queda fuera del porcentaje, como las otras dos de la conversacion');
+  for (const id of ['UX-28', 'UX-29']) {
+    assert.ok(fuentes.heuristics.scoreboard.human_outside_the_percentage.includes(id),
+      id + ' tambien: el anexo la declara afuera desde el dia que entro, y el dato no la nombraba (D-099)');
+  }
+});
+
+test('la clausula que cubre dice las ocho cosas que su regla exige', () => {
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('how deep the coverage has to go'), 'el nivel, primero');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('there is no default'), 'y sin valor por omision');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('research the matter in depth'), 'la investigacion');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('where you researched it'), 'con su fuente');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('the minor casuistics'), 'las clases de caso');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('one framework that resolves all of them'), 'el marco');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('what it costs'), 'la calificacion');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('a case I would add that you did not see'), 'el caso que no vio');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('I choose what stays in'), 'la eleccion es del dueno');
+  assert.ok(CLAUSULA_COBERTURA_EN.includes('professional product'), 'y la demostracion no lo es');
+  assert.deepEqual(Object.keys(TRADUCCIONES_COBERTURA).sort(), IDIOMAS.filter((i) => i !== 'en').sort());
 });
 
 test('la regla existe en el dato con la severidad y el instrumento que el anexo declara', () => {
@@ -156,8 +195,11 @@ test('rojo deliberado: una traduccion perdio la clausula', () => {
 // corre esta prueba contra un arbol anterior no tiene que explotar por un campo que ahi no
 // existia. Es el defecto que el rojo de la version fijada tuvo hasta hoy (herramienta PND-049).
 const ESQUEMA_MINIMO = {
-  enums: { [CAMPO]: ['beginner', 'decision_maker', 'technical'] },
-  project_config: { fields: { [CAMPO]: 'declarado' } },
+  enums: {
+    [CAMPO]: ['beginner', 'decision_maker', 'technical'],
+    [CAMPO_COBERTURA]: ['demo', 'production', 'enterprise'],
+  },
+  project_config: { fields: { [CAMPO]: 'declarado', [CAMPO_COBERTURA]: 'declarado' } },
 };
 
 test('rojo deliberado: el dato declara un nivel que la clausula no nombra', () => {
@@ -167,7 +209,7 @@ test('rojo deliberado: el dato declara un nivel que la clausula no nombra', () =
 });
 
 test('rojo deliberado: la clausula nombra un nivel que el dato no declara', () => {
-  const hallazgos = simetriaConElDato(ESQUEMA_MINIMO, CLAUSULA_EN.replace('`technical`', '`expert`'));
+  const hallazgos = simetriaDeUnaClausula(ESQUEMA_MINIMO, CAMPO, CLAUSULA_EN.replace('`technical`', '`expert`'));
   assert.ok(hallazgos.some((h) => h.includes('nombra "expert"')), JSON.stringify(hallazgos));
   assert.ok(hallazgos.some((h) => h.includes('no nombra el nivel "technical"')), 'y el que falta');
 });
@@ -179,10 +221,34 @@ test('rojo deliberado: el contrato de configuracion no declara el campo', () => 
 });
 
 test('rojo deliberado: el dato no declara el enum', () => {
-  const schema = { ...ESQUEMA_MINIMO, enums: {} };
-  const hallazgos = simetriaConElDato(schema);
+  const hallazgos = simetriaDeUnaClausula({ ...ESQUEMA_MINIMO, enums: {} }, CAMPO, CLAUSULA_EN);
   assert.ok(hallazgos.length === 1 && hallazgos[0].includes('no declara el enum'),
     'un solo hallazgo, y dice que el dato no tiene los niveles: ' + JSON.stringify(hallazgos));
+});
+
+test('rojo deliberado: el dato le cambia un nivel a la cobertura y la clausula se queda', () => {
+  const schema = {
+    ...ESQUEMA_MINIMO,
+    enums: { ...ESQUEMA_MINIMO.enums, [CAMPO_COBERTURA]: ['demo', 'production', 'corporate'] },
+  };
+  const hallazgos = simetriaConElDato(schema);
+  assert.ok(hallazgos.some((h) => h.includes('no nombra el nivel "corporate"')), JSON.stringify(hallazgos));
+  assert.ok(hallazgos.some((h) => h.includes('nombra "enterprise"')), 'y el que sobro');
+});
+
+test('rojo deliberado: a un prompt le falta la clausula que cubre', () => {
+  const roto = { en: [{ ...arbol.en[0] }] };
+  roto.en[0].texto = roto.en[0].texto.replace(CLAUSULA_COBERTURA_EN.slice(0, 40),
+    'Before you propose how something will be handled, go ahead');
+  const hallazgos = clausulasQueFaltan(roto);
+  assert.ok(hallazgos.some((h) => h.includes('no lleva la clausula inglesa de UX-31')), JSON.stringify(hallazgos));
+});
+
+test('rojo deliberado: una traduccion perdio la clausula que cubre', () => {
+  const roto = { it: [{ ...arbol.it[1] }] };
+  roto.it[0].texto = roto.it[0].texto.replace(TRADUCCIONES_COBERTURA.it, 'le esigenze della regola');
+  const hallazgos = clausulasQueFaltan(roto);
+  assert.ok(hallazgos.some((h) => h.includes('[it] no lleva la clausula de UX-31')), JSON.stringify(hallazgos));
 });
 
 test('rojo deliberado: un bloque con una etiqueta de idioma que nadie declaro', () => {

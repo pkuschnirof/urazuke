@@ -23,6 +23,27 @@
 // el consumidor igual recalcula la huella. De ahi que la verificacion de abajo contraste
 // HUELLAS contra el registro de versiones y no bytes contra git.
 //
+// QUE VERSIONES DEBEN SU COPIA, corregido el 2026-11-29 (D-103, PND-142). La primera version
+// de esta guarda le exigia copia a toda version DECLARADA en el registro, y eso pedia algo que
+// nadie puede entregar: una version que se declaro sobre un arbol de trabajo y que el cambio
+// siguiente piso antes de que nadie la sirviera no tiene contenido en ninguna parte, asi que su
+// copia no se puede escribir sin inventarla. Medido ese dia: once versiones de tres recursos en
+// ese estado, cinco lotes seguidos, y la guarda en rojo por algo que no era un defecto de lo
+// publicado. La norma dice ahora que la direccion inmutable se debe por cada version que se
+// SIRVIO, que el registro lleva una entrada por version publicada y que un cambio sobre una
+// version que todavia no se sirvio actualiza esa entrada en vez de declarar otra
+// (gates/schema.json#version_scheme.version_bump y #pinning.prior_version_content).
+//
+// Lo que esta guarda puede mirar sin red, y lo que NO. No sabe que sirve produccion: eso se le
+// pregunta a produccion por red y lo contesta build/sonda_publicado.mjs (D-094), que desde este
+// mismo lote le pide a la direccion inmutable de la version SERVIDA que devuelva su contenido.
+// Lo que se lee aca es la version que el ultimo commit publica, que es la ultima que pudo llegar
+// al lector y la ultima cuyo contenido quedo REGISTRADO: de ahi sale que una version anterior a
+// ella se puede recuperar, y que mas de una version sin publicar es el estado en el que el
+// contenido de todas menos la ultima se pierde para siempre. Eso es un hallazgo nuevo. Y cuando
+// no se pudo mirar la historia corre la regla ESTRICTA --toda version debe su copia--, porque no
+// haber podido mirar no da permisos (D-057).
+//
 // TRES MODOS, y la diferencia importa:
 //   node build/version_inmutable.mjs              verifica. No toca git y no escribe nada.
 //   node build/version_inmutable.mjs --vigente    escribe la copia de la version VIGENTE.
@@ -62,6 +83,42 @@ export function registroDe(recurso, base = raiz) {
   }));
 }
 
+/**
+ * La version que el ULTIMO COMMIT publica de un recurso. Es la ultima que pudo llegar al lector
+ * --la rama que se espeja es la que publica-- y, lo que importa aca, la ultima cuyo contenido
+ * quedo registrado. Devuelve null cuando no se pudo mirar la historia, y quien la llama corre
+ * entonces la regla estricta: no haber podido mirar no da permisos (D-057).
+ */
+export function versionEnLaHistoria(recurso, base = raiz) {
+  try {
+    const texto = execFileSync('git', ['show', 'HEAD:docs/html/api/' + recurso.name],
+      { cwd: base, encoding: 'utf8', maxBuffer: 1 << 28 });
+    const v = JSON.parse(texto)[recurso.version_field];
+    return typeof v === 'string' && v ? v : null;
+  } catch { return null; }
+}
+
+/**
+ * Las versiones del registro partidas en dos: las PUBLICADAS --hasta la que el ultimo commit
+ * publica, inclusive-- y las que todavia no lo estan. Sin historia, todas cuentan como
+ * publicadas, que es la regla estricta. Devuelve tambien la version leida de la historia para
+ * que el que informa pueda decir contra que midio.
+ *
+ * `leer` esta para los rojos deliberados: una guarda que nadie vio caer no demuestra que guarde
+ * nada, y la historia de un repositorio real no se puede mentir desde una prueba. Le pasan una
+ * historia inventada --incluido el caso de no haber podido mirar-- y exigen el hallazgo.
+ */
+export function partirPorPublicacion(recurso, registro, base = raiz, leer = null) {
+  const enLaHistoria = leer ? leer(recurso) : versionEnLaHistoria(recurso, base);
+  const i = enLaHistoria ? registro.findIndex((e) => e.version === enLaHistoria) : -1;
+  if (i < 0) return { enLaHistoria, publicadas: registro.map((e) => e.version), sinPublicar: [] };
+  return {
+    enLaHistoria,
+    publicadas: registro.slice(0, i + 1).map((e) => e.version),
+    sinPublicar: registro.slice(i + 1).map((e) => e.version),
+  };
+}
+
 /** El archivo vivo de un recurso, o null si no esta. */
 function vivo(recurso, dirApi = DIR_API) {
   const p = join(dirApi, recurso.name);
@@ -84,9 +141,12 @@ export function congeladasEnDisco(recurso, dirApi = DIR_API) {
  * ------------------------------------------------------------------ */
 
 /**
- * Devuelve la lista de hallazgos. Cuatro cosas, y ninguna necesita red ni historia de git:
+ * Devuelve la lista de hallazgos. Cinco cosas, y ninguna necesita red:
  *
- *   1. toda version del registro tiene su copia congelada;
+ *   1. toda version PUBLICADA del registro tiene su copia congelada, y la que se esta
+ *      preparando tambien, porque su copia sale del archivo que esta en disco. Una version
+ *      que nadie sirvio y que ya no es la vigente no debe copia: no existe de donde sacarla
+ *      (D-103, y es la correccion de PND-142);
  *   2. la huella RECALCULADA de cada copia es la que el registro anota para esa version
  *      -- que es, literalmente, el criterio de aceptacion de P5: citar una direccion que
  *      dentro de dos anios devuelva el mismo contenido y comprobarlo contra la huella que
@@ -94,12 +154,16 @@ export function congeladasEnDisco(recurso, dirApi = DIR_API) {
  *   3. cada copia declara la version que su nombre de archivo dice (una copia bien
  *      nombrada con otro contenido adentro es la peor de las dos mentiras posibles);
  *   4. la copia de la version VIGENTE coincide con el archivo vivo en el contenido que la
- *      huella cubre, y no sobra ninguna copia que el registro no anote.
+ *      huella cubre, y no sobra ninguna copia que el registro no anote;
+ *   5. no hay MAS DE UNA version sin publicar. Dos es el estado en el que el contenido de la
+ *      primera ya no existe en ninguna parte: la piso el cambio siguiente y nunca quedo
+ *      registrada. Es el hallazgo que habria avisado cinco lotes antes (D-103, PND-142).
  */
-export function verificar(dirApi = DIR_API, base = raiz) {
+export function verificar(dirApi = DIR_API, base = raiz, { enLaHistoria: leerHistoria = null } = {}) {
   const hallazgos = [];
   const h = (recurso, que, arreglo) => hallazgos.push({ recurso, que, arreglo });
   let revisadas = 0;
+  const sinHistoria = [];
 
   for (const recurso of RECURSOS) {
     const registro = registroDe(recurso, base);
@@ -111,11 +175,28 @@ export function verificar(dirApi = DIR_API, base = raiz) {
     }
     const versionViva = actual.json[recurso.version_field];
 
+    // Que versiones deben su copia (D-103): las publicadas y la que se esta preparando.
+    const { enLaHistoria, publicadas, sinPublicar } = partirPorPublicacion(recurso, registro, base, leerHistoria);
+    if (!enLaHistoria) sinHistoria.push(recurso.name);
+    if (enLaHistoria && !porRegistro.has(enLaHistoria)) {
+      h(recurso.name, 'el ultimo commit publica la version ' + enLaHistoria + ' y el registro no la anota',
+        'una version que se sirvio no se funde ni se borra del registro: la que se funde es la que nadie sirvio. Si la entrada falta, el consumidor que fijo esa version no tiene contra que contrastar su par (gates/schema.json#version_scheme.version_ledger, D-103)');
+    }
+    const debenCopia = new Set([...publicadas, versionViva]);
+    if (sinPublicar.length > 1) {
+      h(recurso.name, 'hay ' + sinPublicar.length + ' versiones declaradas que nadie publico (' + sinPublicar.join(', ') + ')',
+        'una entrada del registro corresponde a una version PUBLICADA: funde en la que este lote publique las que nunca se sirvieron, conservando el relato de cada una, y mientras una version no se sirva un cambio ACTUALIZA su entrada en vez de declarar otra. Declarar una por cambio pierde el contenido de cada version intermedia en cuanto el cambio siguiente la pisa, y entonces su copia no se puede escribir sin inventarla (gates/schema.json#version_scheme.version_bump, D-103, PND-142)');
+    }
+
     for (const { version, hash } of registro) {
       const p = rutaCongelada(recurso, version, dirApi);
       if (!existsSync(p)) {
-        h(recurso.name, 'la version ' + version + ' esta en el registro y no tiene copia en ' + CARPETA_INMUTABLE[recurso.name] + '/',
-          'corre node build/version_inmutable.mjs --congelar (necesita la historia de git)');
+        // Una version que nadie sirvio y que ya no es la vigente no debe copia: no hay de
+        // donde sacarla, y exigirla era pedir una copia inventada (D-103).
+        if (debenCopia.has(version)) {
+          h(recurso.name, 'la version ' + version + ' esta publicada y no tiene copia en ' + CARPETA_INMUTABLE[recurso.name] + '/',
+            'corre node build/version_inmutable.mjs --congelar (necesita la historia completa del repositorio)');
+        }
         continue;
       }
       revisadas++;
@@ -156,7 +237,7 @@ export function verificar(dirApi = DIR_API, base = raiz) {
     }
   }
 
-  return { revisadas, hallazgos };
+  return { revisadas, hallazgos, sinHistoria };
 }
 
 /* ------------------------------------------------------------------ *
@@ -197,7 +278,14 @@ export function congelar(dirApi = DIR_API, base = raiz, { soloVigente = false } 
       if (v && !porVersion.has(v)) porVersion.set(v, texto);   // el log viene del mas nuevo al mas viejo
     }
 
-    for (const { version } of soloVigente ? [] : registroDe(recurso, base)) {
+    // Solo se recuperan las versiones que deben copia (D-103): las publicadas. Pedirle a la
+    // historia una version que nadie publico es pedirle algo que no tiene, y el faltante que
+    // devolvia hacia fallar la recuperacion por una version que no se perdio: nunca existio.
+    const registro = soloVigente ? [] : registroDe(recurso, base);
+    const { publicadas } = soloVigente ? { publicadas: [] } : partirPorPublicacion(recurso, registro, base);
+    const debenCopia = new Set(publicadas);
+    for (const { version } of registro) {
+      if (!debenCopia.has(version) && version !== versionViva) continue;
       const destino = rutaCongelada(recurso, version, dirApi);
       if (existsSync(destino)) continue;
       const texto = version === versionViva ? actual.bytes.toString('utf8') : porVersion.get(version);
@@ -232,12 +320,19 @@ if (esLineaDeComandos(import.meta.url)) {
     for (const f of faltantes) console.error('NO se pudo congelar ' + f + ': la historia de git no tiene esa version del archivo publicado');
     if (faltantes.length) process.exit(1);
   }
-  const { revisadas, hallazgos } = verificar();
+  const { revisadas, hallazgos, sinHistoria } = verificar();
   if (hallazgos.length) {
     for (const x of hallazgos) console.error('[' + x.recurso + '] ' + x.que + '\n    arreglo: ' + x.arreglo);
     console.error('\nversiones inmutables: ' + hallazgos.length + ' hallazgo(s).');
     process.exit(1);
   }
   const detalle = RECURSOS.map((r) => CARPETA_INMUTABLE[r.name] + '/ ' + congeladasEnDisco(r).length).join(', ');
-  console.log('versiones inmutables: comprobado -- ' + revisadas + ' copias, cada una con la huella que su registro anota (' + detalle + '), 0 hallazgos');
+  const preparacion = RECURSOS.map((r) => {
+    const { sinPublicar } = partirPorPublicacion(r, registroDe(r));
+    return sinPublicar.length ? CARPETA_INMUTABLE[r.name] + '/ ' + sinPublicar.join(' ') : null;
+  }).filter(Boolean);
+  console.log('versiones inmutables: comprobado -- ' + revisadas + ' copias, cada una con la huella que su registro anota ('
+    + detalle + '), en preparacion ' + (preparacion.join(', ') || 'ninguna')
+    + (sinHistoria.length ? ', SIN HISTORIA para ' + sinHistoria.join(', ') + ' (corrio la regla estricta)' : '')
+    + ', 0 hallazgos');
 }

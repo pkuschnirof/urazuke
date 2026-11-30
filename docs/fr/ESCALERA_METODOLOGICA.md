@@ -740,6 +740,10 @@ qui les a, pas le modèle.
   par exemple « l'interface de persistance est asynchrone dès la première ligne même si le premier
   moteur est synchrone », parce que si vous vous trompez cela coûte peu et si vous ne le faites pas
   cela coûte une fortune.
+- **Second artefact** : la forme du système, choisie contre ces mêmes chiffres —
+  `docs/ARCHITECTURE.md`—, axe par axe, avec la grandeur qui force chaque choix, le coût de migrer
+  vers les autres et ce qui est propre au système qu'aucun axe ne couvre. La conception que le nom
+  de l'échelon annonce se contracte ici, dans son troisième prompt.
 - **Porte** : le dimensionnement est enregistré avant de monter le squelette.
 - **Qui décide** : le propriétaire choisit parmi les options fixes ; l'agent les présente avec des
   chiffres.
@@ -760,14 +764,15 @@ c'est pour cela qu'il est le plus long du démarrage.
   encore.
 - **Quand** : une fois, à la fin du démarrage, après le dimensionnement et avant toute
   fonctionnalité. C'est la clôture du tronçon de démarrage.
-- **Entrées** : le dimensionnement (échelon 3), le relevé des environnements, et les identifiants
-  de l'endroit où l'on va déployer.
+- **Entrées** : le dimensionnement et la forme du système (échelon 3), le relevé des
+  environnements, et les identifiants de l'endroit où l'on va déployer.
 - **Artefact** : le squelette avec l'intégration continue au vert, la structure de tests montée
   avec un test de fumée, un déploiement vers un environnement de test qui fonctionne et qui a été
   lancé deux fois, et les portes du flux déclarées par écrit.
 - **Porte** : le squelette est au vert, l'intégration continue tourne, et le déploiement vers
   l'environnement de test fonctionne avec zéro fonctionnalité. Le propriétaire a ouvert l'URL et vu
-  l'écran vide.
+  l'écran vide. Et le squelette correspond à la forme que l'échelon 3 a choisie, avec chaque
+  écart écrit, motivé et approuvé avant d'être construit.
 - **Qui décide** : l'agent exécute ; le propriétaire approuve visuellement.
 - **Échec évité** : découvrir le déploiement un mois après le démarrage et payer cinq éléments en
   attente d'affilée pour qu'il fonctionne, avec de la fonctionnalité en jeu
@@ -804,6 +809,12 @@ regarder au lieu de regarder le code.
   où se regroupe la fonctionnalité), les **profils** qui l'ont, et **un critère d'acceptation par
   profil**. Sans cette déclaration l'élément ne passe pas l'échelon, et ce n'est pas une
   recommandation : c'est ce que la barrière mesure.
+- **Le tableau de la spécification** : toute affirmation sur ce que le système doit respecter —
+  pas seulement les fonctionnalités — est une ligne avec sa catégorie, son test et le rouge avec
+  lequel on l'a vue échouer, et les cellules sont remplies par plusieurs étapes : l'affirmation
+  ici, le rouge à la 8, le mutant à la 9, le nombre mesuré à la 19. Le document de la
+  spécification s'écrit à partir de ce tableau et non à côté de lui (CQ-28 et CQ-29 de l'[annexe
+  H](ANEXO_HEURISTICAS.md)).
 - **Contrat** : `peldanos/peldano-05-pendientes.md`.
 
 ### Étape 6 — Les décisions s'écrivent à côté du code
@@ -891,7 +902,10 @@ bout, de l'écran jusqu'au backend, sont ceux qui remplacent votre lecture du co
   peut faire, duquel se dérivent le menu, les routes et les permissions au lieu de les écrire trois
   fois à trois endroits. Le test de bout en bout compare, pour chaque profil, ce qui est atteignable
   avec sa ligne de la matrice : ni moins ni plus. C'est la façon d'attraper celui qui voit un bouton
-  qui ne lui revient pas, et celui qui a la permission et ne trouve pas l'écran.
+  qui ne lui revient pas, et celui qui a la permission et ne trouve pas l'écran. Et c'est ici que la
+  ligne gagne sa dernière cellule : quel test couvre la fonctionnalité, noté quand le test existe,
+  pour que « combien de fonctionnalités sont couvertes » se dérive de la matrice au lieu de se
+  compter à la main.
 - **Contrat** : `peldanos/peldano-08-tests-en-rojo.md`.
 
 ### Étape 9 — Qualité du code vérifiée par machine, avec une porte
@@ -1193,7 +1207,8 @@ changement, et elle entre par la boucle.
   partie de N3.
 - **Entrées** : l'intégration continue (4 et 15), le relevé des environnements, l'audit précédent,
   et le critère du propriétaire sur ce qui est urgent.
-- **Artefact** : le scan en quatre couches qui tourne dans la chaîne et avec un calendrier ;
+- **Artefact** : le scan qui tourne dans la chaîne et avec un calendrier, avec toutes ses couches
+  —la licence de chaque dépendance parmi elles— ;
   `docs/SECURITY_[date].md` avec les constats et ce qui n'a pas été scanné ; `docs/SECURITY.md`
   avec la politique ; la porte dans `docs/GATES.md` ; les P0 et P1 corrigés avec leur élément en
   attente.
@@ -1201,6 +1216,8 @@ changement, et elle entre par la boucle.
   attente tout seul.
 - **Qui décide** : le propriétaire définit ce qu'est un P0 et approuve les corrections ; l'agent
   monte le dispositif et le lance.
+  Le propriétaire accepte aussi ou refuse la conséquence de chaque licence qui tombe hors de sa
+  liste.
 - **Échec évité** : la vulnérabilité connue qui est apparue dans l'audit de qualité
   [Ref. 41](REFERENCIAS.md#ref-41) ; les portes d'administrateur que seule une autre session a
   vues [Ref. 40](REFERENCIAS.md#ref-40) ; la sécurité traitée comme une liste que l'on coche une
@@ -1464,7 +1481,7 @@ version 4 pour cette raison.
 | 15 Intégration et déploiement | minimum : tests seuls, configuration dehors, retour arrière | obligatoire, complet |
 | 16 Observabilité et traçabilité | minimum : journaux structurés avec niveau configurable et un identifiant par action | obligatoire, complet, avec audit immuable |
 | 17 Persistance | proportionnel : les index des requêtes réelles et la fin des boucles N+1 | obligatoire, avec budgets par chemin |
-| 18 Vulnérabilités | obligatoire : dépendances et secrets dans la chaîne | obligatoire, les quatre couches et avec calendrier |
+| 18 Vulnérabilités | obligatoire : dépendances et secrets dans la chaîne | obligatoire, toutes les couches et avec calendrier |
 | 19 Performance | proportionnel : une passe au volume attendu et une au « fois dix » | obligatoire, avec point de rupture et seuils |
 | 20 Documentation | minimum : reprise | les trois manuels |
 | 21 Supervision des ressources | minimum : un rapport mensuel et deux alertes (disque, base) | obligatoire, avec seuils par fonction et rapport hebdomadaire |
@@ -1691,7 +1708,7 @@ dépassé, une erreur nouvelle). Règle de la méthode : une alerte qui se décl
 lit est un défaut de l'alerte, et on la corrige ou on la supprime.
 
 **Analyse statique** — Lire le code par machine, sans l'exécuter, en cherchant des motifs dangereux
-connus (une injection, une clé écrite en dur). C'est l'une des quatre couches du scan de
+connus (une injection, une clé écrite en dur). C'est l'une des couches du scan de
 vulnérabilités de l'échelon 18.
 
 **Ancrage (de l'Annexe H)** — Le point où une pièce de l'Annexe H devient condition d'un échelon :
@@ -2000,6 +2017,14 @@ qui se plaignent). Échelons 19 et 21.
 
 **Legacy (hérité)** — Un ancien système toujours en usage.
 
+**Licence (permissive, avec attribution, contagieuse)** — La permission qui vient avec chaque
+morceau de logiciel d'autrui et qui dit ce que vous pouvez en faire. Les *permissives* laissent
+l'utiliser, le vendre et le mettre dans votre produit ; celles d'*attribution* demandent en plus
+que vous disiez que vous l'avez utilisé ; les *contagieuses* demandent que, si vous distribuez
+votre programme, vous publiiez tout votre code. L'échelon 18 les inventorie et vous avertit
+lesquelles tombent hors de la liste que vous avez déclarée ; accepter la conséquence ou remplacer
+le morceau est la décision du propriétaire.
+
 **Ligne de base** — Ce qu'un chiffre donnait normalement (par exemple, la moyenne des quatorze
 derniers jours). « Hors plage » à l'échelon 21, c'est au-dessus d'un seuil fixe ou très différent
 de la ligne de base.
@@ -2021,10 +2046,17 @@ corrélation, acteur, message), pour qu'on puisse la chercher par machine. Éche
 
 **MariaDB** — Le moteur de base de données SQL qu'utilise Kikan en production.
 
-**Matrice de fonctionnalité par profil** — Un tableau avec les profils dans les lignes et les
-fonctionnalités dans les colonnes, qui dit qui peut faire quoi. Le menu, les routes et les
+**Matrice de fonctionnalité par profil** — Un tableau avec une ligne par fonctionnalité, qui dit
+quels profils l'ont, par où on y entre et quel test la couvre. Les colonnes sont définies par
+l'Annexe H. Le menu, les routes et les
 permissions s'en **dérivent** au lieu d'être écrits trois fois à trois endroits, qui est par où ils
 se désynchronisent tout seuls. C'est l'instrument de l'ancrage 2 (échelon 8) de l'Annexe H.
+Et depuis CQ-28 ce même tableau est le **tableau de la spécification** : outre les
+fonctionnalités, il porte toute autre affirmation de conformité du système — la volumétrie, le
+temps de réponse visé, les conditions de conception, les cas limites, les pièces à construire —,
+chacune avec sa catégorie (fonctionnelle ou non fonctionnelle), avec le test qui la couvre et
+avec le rouge avec lequel on l'a vue échouer ; et le document de la spécification
+(`docs/SPEC.md`) s'écrit à partir de lui.
 
 **Compteur gardé** — Un script qui mesure quelque chose (combien de requêtes, combien de boucles)
 et qui a son propre test qui vérifie que le compteur mesure bien. « Gardé » veut dire « protégé par
@@ -2268,8 +2300,8 @@ le touche. Dix secondes qui trouvent ce qu'aucun test ne trouve.
 
 **Vulnérabilité** — Un défaut que quelqu'un peut utiliser pour entrer, voler des données ou faire
 que le système fasse quelque chose qu'il ne devrait pas. Celles qui sont connues dans des morceaux
-de logiciel d'autres gens se publient avec un numéro CVE. L'échelon 18 les cherche par machine en
-quatre couches et les traite comme des éléments en attente.
+de logiciel d'autres gens se publient avec un numéro CVE. L'échelon 18 les cherche par machine,
+couche par couche, et les traite comme des éléments en attente.
 
 **Chien de garde (watchdog, veilleur de silence)** — Un processus qui vérifie si un autre continue
 de donner signe de vie, et le tue s'il reste silencieux trop longtemps.

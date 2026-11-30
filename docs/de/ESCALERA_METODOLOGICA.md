@@ -750,6 +750,10 @@ Primärzahlen hat das Geschäft, nicht das Modell.
   Beispiel „die Persistenzschnittstelle ist ab der ersten Zeile asynchron, auch wenn die erste
   Engine synchron ist“, denn wenn du dich irrst, kostet es wenig, und wenn du es nicht tust, kostet
   es ein Vermögen.
+- **Zweites Artefakt**: die Form des Systems, gegen dieselben Zahlen gewählt —
+  `docs/ARCHITECTURE.md`—, Achse für Achse, mit der Größe, die jede Wahl erzwingt, den Kosten der
+  Migration zu den anderen und dem, was dem System eigen ist und was keine Achse abdeckt. Der
+  Entwurf, den der Name des Schritts ankündigt, wird hier beauftragt, in seinem dritten Prompt.
 - **Tor**: die Dimensionierung ist festgehalten, bevor das Skelett gebaut wird.
 - **Wer entscheidet**: der Eigentümer wählt zwischen den festen Optionen; der Agent legt sie mit
   Zahlen vor.
@@ -770,14 +774,15 @@ wird, und deshalb ist er der längste des Starts.
   Funktionalität.
 - **Wann**: einmal, am Ende des Starts, nach der Dimensionierung und vor jeder
   Funktionalität. Es ist der Abschluss des Startabschnitts.
-- **Eingaben**: die Dimensionierung (Schritt 3), die Erhebung der Umgebungen, und die Zugangsdaten
-  des Ortes, an den deployt wird.
+- **Eingaben**: die Dimensionierung und die Form des Systems (Schritt 3), die Erhebung der
+  Umgebungen, und die Zugangsdaten des Ortes, an den deployt wird.
 - **Artefakt**: das Skelett mit grüner Continuous Integration, die Teststruktur aufgebaut mit
   einem Smoke-Test, ein Deployment in eine Testumgebung, das funktioniert und zweimal gelaufen ist,
   und die Tore des Arbeitsablaufs schriftlich deklariert.
 - **Tor**: das Skelett ist grün, die Continuous Integration läuft, und das Deployment in die
   Testumgebung funktioniert mit null Funktionalität. Der Eigentümer hat die URL geöffnet und den
-  leeren Bildschirm gesehen.
+  leeren Bildschirm gesehen. Und das Skelett entspricht der Form, die Schritt 3 gewählt hat, mit
+  jeder Abweichung aufgeschrieben, begründet und freigegeben, bevor sie gebaut wurde.
 - **Wer entscheidet**: der Agent führt aus; der Eigentümer gibt visuell frei.
 - **Fehler, den er verhindert**: das Deployment einen Monat nach dem Start zu entdecken und fünf
   offene Posten in Folge zu bezahlen, damit es funktioniert, mit Funktionalität auf dem Spiel
@@ -817,6 +822,12 @@ was du ansehen wirst, statt den Code anzusehen.
   Funktionalität gruppiert wird), die **Profile**, die ihn haben, und **ein Abnahmekriterium pro
   Profil**. Ohne diese Erklärung besteht der Posten den Schritt nicht, und das ist keine Empfehlung:
   es ist, was die Schranke misst.
+- **Die Tabelle der Spezifikation**: jede Aussage darüber, was das System erfüllen muss — nicht
+  nur die Funktionalitäten — ist eine Zeile mit ihrer Kategorie, ihrer Prüfung und dem Rot, mit
+  dem man sie scheitern gesehen hat, und die Zellen füllen mehrere Stufen: die Aussage hier, das
+  Rot in der 8, der Mutant in der 9, die gemessene Zahl in der 19. Das Dokument der Spezifikation
+  wird aus jener Tabelle geschrieben und nicht neben ihr (CQ-28 und CQ-29 von [Anhang
+  H](ANEXO_HEURISTICAS.md)).
 - **Vertrag**: `peldanos/peldano-05-pendientes.md`.
 
 ### Schritt 6 — Entscheidungen werden neben dem Code festgehalten
@@ -907,7 +918,10 @@ Ende-zu-Ende-Tests, vom Bildschirm bis zum Backend, sind die, die deine Lektüre
   aus der das Menü, die Routen und die Berechtigungen abgeleitet werden, statt sie dreimal an drei
   Stellen zu schreiben. Der Ende-zu-Ende-Test vergleicht für jedes Profil, was erreichbar ist, mit
   seiner Zeile der Matrix: nicht weniger und nicht mehr. So erwischt man den, der einen Knopf sieht,
-  der ihm nicht zusteht, und den, der die Berechtigung hat und den Bildschirm nicht findet.
+  der ihm nicht zusteht, und den, der die Berechtigung hat und den Bildschirm nicht findet. Und hier
+  bekommt die Zeile ihre letzte Zelle: welcher Test die Funktionalität abdeckt, eingetragen, sobald
+  der Test existiert, damit "wie viele Funktionalitäten abgedeckt sind" aus der Matrix abgeleitet
+  wird, statt von Hand gezählt zu werden.
 - **Vertrag**: `peldanos/peldano-08-tests-en-rojo.md`.
 
 ### Schritt 9 — Maschinell verifizierte Code-Qualität, mit Tor
@@ -1214,13 +1228,16 @@ Aktualisierung einer Abhängigkeit ist eine Änderung, und sie geht durch die Sc
   N3.
 - **Eingaben**: die Continuous Integration (4 und 15), die Erhebung der Umgebungen, das vorherige
   Audit, und das Kriterium des Eigentümers dazu, was dringend ist.
-- **Artefakt**: der Scan in vier Schichten, der in der Kette und mit Zeitplan läuft;
+- **Artefakt**: der Scan, der in der Kette und mit Zeitplan läuft, mit allen seinen Schichten
+  —die Lizenz jeder Abhängigkeit darunter—;
   `docs/SECURITY_[Datum].md` mit den Befunden und dem nicht Gescannten; `docs/SECURITY.md` mit
   der Richtlinie; das Tor in `docs/GATES.md`; die P0 und P1 mit ihrem offenen Posten repariert.
 - **Tor**: kein offenes P0 wird in die Produktion befördert; ein neues P1 eröffnet von allein
   einen offenen Posten.
 - **Wer entscheidet**: der Eigentümer definiert, was P0 ist, und gibt die Reparaturen frei; der
   Agent baut auf und lässt laufen.
+  Der Eigentümer nimmt auch die Folge jeder Lizenz an, die aus seiner Liste herausfällt, oder
+  lehnt sie ab.
 - **Fehler, den er verhindert**: die bekannte Schwachstelle, die im Qualitätsaudit auftauchte
   [Ref. 41](REFERENCIAS.md#ref-41); die Administratortüren, die nur eine andere Sitzung sah
   [Ref. 40](REFERENCIAS.md#ref-40); die Sicherheit, behandelt als eine Liste, die man einmal
@@ -1489,7 +1506,7 @@ deswegen in seiner Version 4.
 | 15 Integration und Deployment | Minimum: Tests allein, Konfiguration draußen, Rollback | verpflichtend, vollständig |
 | 16 Beobachtbarkeit und Nachverfolgbarkeit | Minimum: strukturierte Logs mit konfigurierbarem Level und eine Kennung pro Aktion | verpflichtend, vollständig, mit unveränderlichem Audit-Log |
 | 17 Persistenz | proportional: die Indizes der echten Abfragen und das Ende der N+1-Schleifen | verpflichtend, mit Budgets pro Pfad |
-| 18 Schwachstellen | verpflichtend: Abhängigkeiten und Geheimnisse in der Kette | verpflichtend, die vier Schichten und mit Zeitplan |
+| 18 Schwachstellen | verpflichtend: Abhängigkeiten und Geheimnisse in der Kette | verpflichtend, alle Schichten und mit Zeitplan |
 | 19 Leistung | proportional: ein Durchlauf im erwarteten Volumen und einer im „mal zehn“ | verpflichtend, mit Bruchpunkt und Schwellenwerten |
 | 20 Dokumentation | Minimum: Wiederherstellung | die drei Handbücher |
 | 21 Monitoring der Ressourcen | Minimum: ein monatlicher Bericht und zwei Alarme (Platte, Datenbank) | verpflichtend, mit Schwellenwerten pro Funktion und wöchentlichem Bericht |
@@ -2033,6 +2050,14 @@ restlichen 5 % sind die Nutzer, die sich beschweren). Schritte 19 und 21.
 schlecht geschrieben oder gefährlich ist, wie eine Rechtschreibprüfung; der Formatierer rückt
 ihn in einem einzigen Stil zurecht. Beide laufen in Schritt 9 bei jedem Commit.
 
+**Lizenz (permissiv, mit Namensnennung, ansteckend)** — Die Erlaubnis, die mit jedem Stück fremder
+Software kommt und sagt, was du damit tun darfst. Die *permissiven* erlauben, es zu benutzen, zu
+verkaufen und in dein Produkt zu stecken; die mit *Namensnennung* verlangen zusätzlich, dass du
+sagst, dass du es benutzt hast; die *ansteckenden* verlangen, dass du, wenn du dein Programm
+verteilst, deinen gesamten Code veröffentlichst. Stufe 18 inventarisiert sie und warnt dich,
+welche aus der Liste herausfallen, die du erklärt hast; die Folge anzunehmen oder das Stück zu
+ersetzen, entscheidet der Eigentümer.
+
 **Log** — Die Aufzeichnung dessen, was ein Programm nach und nach tut. „Prüf mit dem Log“
 bedeutet: vertraue nicht dem, was der Agent sagt, getan zu haben, schau in die Aufzeichnung.
 
@@ -2052,11 +2077,18 @@ Testdaten und die Ausführungstabelle. Der Agent schreibt ihn zusammen mit der F
 
 **MariaDB** — Die SQL-Datenbank-Engine, die Kikan in Produktion verwendet.
 
-**Matrix der Funktionalität pro Profil** — Eine Tabelle mit den Profilen in den Zeilen und den
-Funktionalitäten in den Spalten, die sagt, wer was tun kann. Das Menü, die Routen und die
+**Matrix der Funktionalität pro Profil** — Eine Tabelle mit einer Zeile pro Funktionalität, die
+sagt, welche Profile sie haben, wo man hineinkommt und welcher Test sie abdeckt. Die Spalten
+definiert Anhang H. Das Menü, die Routen und die
 Berechtigungen werden daraus **abgeleitet**, statt dreimal an drei Stellen geschrieben zu werden, was
 die Stelle ist, an der sie von selbst aus dem Takt geraten. Sie ist das Instrument von Anker 2
 (Schritt 8) von Anhang H.
+Und seit CQ-28 ist dieselbe Tabelle die **Tabelle der Spezifikation**: neben den Funktionalitäten
+trägt sie jede andere Aussage über die Erfüllung des Systems — die Volumetrie, die beabsichtigte
+Antwortzeit, die Entwurfsbedingungen, die Randfälle, die zu bauenden Teile —, jede mit ihrer
+Kategorie (funktional oder nicht funktional), mit der Prüfung, die sie abdeckt, und mit dem Rot,
+mit dem man sie scheitern gesehen hat; und das Dokument der Spezifikation (`docs/SPEC.md`) wird
+aus ihr geschrieben.
 
 **Menge (Volumetrie)** — Wie viele Daten das System handhaben wird: Zeilen pro Jahr, Nutzer,
 Spitzen.
@@ -2192,7 +2224,7 @@ kann zweimal laufen, ohne etwas zu brechen.
 
 **Schwachstelle** — Ein Defekt, den jemand nutzen kann, um einzudringen, Daten zu stehlen oder
 das System etwas tun zu lassen, was es nicht sollte. Die bekannten in Softwarebausteinen anderer
-werden mit einer CVE-Nummer veröffentlicht. Schritt 18 sucht sie maschinell in vier Schichten und
+werden mit einer CVE-Nummer veröffentlicht. Schritt 18 sucht sie maschinell, Schicht für Schicht, und
 behandelt sie als offene Posten.
 
 **Schwellenwert** — Eine Grenzzahl, ab der das Monitoring meldet. In der Methode wird er nicht
@@ -2244,7 +2276,7 @@ Starts (und die 11, die 13 und die 14) in anderer Reihenfolge und mit anderem Ei
 
 **Statische Analyse** — Den Code maschinell lesen, ohne ihn auszuführen, und dabei nach
 bekannten gefährlichen Mustern suchen (einer Injektion, einem im Code geschriebenen Schlüssel).
-Es ist eine der vier Schichten des Schwachstellen-Scans von Schritt 18.
+Es ist eine der Schichten des Schwachstellen-Scans von Schritt 18.
 
 **Strukturiertes Log** — Eine Zeile, die das System jedes Mal schreibt, wenn es etwas tut, immer
 mit denselben Teilen in derselben Reihenfolge (Datum und Uhrzeit, Level, Modul, Korrelations-ID,

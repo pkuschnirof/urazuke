@@ -96,7 +96,12 @@ faites, pas l'agent :
 > exactly its row in `docs/PROFILE_MATRIX.md`, neither less nor more, and
 > every route checks the permission on the server, because hiding the entry
 > point protects nothing (Annex H, UX-11, UX-12, UX-15). A matrix that
-> nothing exercises is a document nobody reads.
+> nothing exercises is a document nobody reads. And write in that same row
+> which test covers the functionality, with the exact name it shows when the
+> tests run: that cell is born empty at step 5 and is filled here, a pending
+> item does not close with that cell empty (Annex H, UX-16), and with the cell
+> filled how many functionalities are covered is derived from the matrix
+> instead of being counted by hand.
 >
 > And for every port you doubled for testing in this item, show me one run that crosses it to the
 > real other side -- the browser, the operating system, the database, the network -- and record it
@@ -105,6 +110,11 @@ faites, pas l'agent :
 > count: no quantity of faithful doubles replaces the other side (Annex H, CQ-21.1). If you cannot
 > run it, tell me which port is left with no crossing run and write `none` there, which is a
 > declared hole and not a green.
+>
+> And in the row of every affirmation this item covers, beside the test, write
+> the red you just saw: the receipt of that test failing. A green nobody saw in
+> red is not coverage, and that holds for the rows that are not functionalities
+> too -- the volumetry, the pretended response time (Annex H, CQ-28.3).
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -121,6 +131,19 @@ faites, pas l'agent :
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [fr]
 > Pour clore cet élément en attente, j'ai besoin d'une preuve, pas de ta parole. (1) Écris le test
@@ -147,7 +170,13 @@ faites, pas l'agent :
 > atteindre est exactement sa ligne dans `docs/PROFILE_MATRIX.md`, ni moins
 > ni plus, et chaque route vérifie la permission côté serveur, car masquer
 > le point d'entrée ne protège rien (Annexe H, UX-11, UX-12, UX-15). Une
-> matrice que rien n'exerce est un document que personne ne lit.
+> matrice que rien n'exerce est un document que personne ne lit. Et note dans
+> cette même ligne quel test couvre la fonctionnalité, avec le nom exact sous
+> lequel il apparaît quand les tests tournent : cette cellule naît vide à
+> l'étape 5 et se remplit ici, un élément en attente ne se ferme pas avec
+> cette cellule vide (Annexe H, UX-16), et avec la cellule remplie le compte
+> des fonctionnalités couvertes se dérive de la matrice au lieu de se compter
+> à la main.
 >
 > Et pour chaque port que tu as doublé pour tester dans cet élément, montre-moi une course qui le
 > traverse jusqu'au vrai autre côté —le navigateur, le système d'exploitation, la base, le réseau—
@@ -156,6 +185,11 @@ faites, pas l'agent :
 > pas voir l'événement, donc il ne compte pas : aucune quantité de doubles fidèles ne remplace
 > l'autre côté (Annexe H, CQ-21.1). Si tu ne peux pas la faire, dis-moi quel port reste sans course
 > qui le traverse et écris `none`, qui est un trou déclaré et non un vert.
+>
+> Et dans la ligne de chaque affirmation que cet élément couvre, à côté du test, note le rouge que
+> tu viens de voir : le reçu de ce test en train d'échouer. Un vert que personne n'a vu en rouge
+> n'est pas une couverture, et cela vaut aussi pour les lignes qui ne sont pas des fonctionnalités
+> — la volumétrie, le temps de réponse visé — (annexe H, CQ-28.3).
 >
 > Quand tu as besoin d'une décision de ma part, demande-la avec les quatre parties de l'UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) et dans cet ordre : les données qui rendent la question
@@ -173,6 +207,21 @@ faites, pas l'agent :
 > conception de bas niveau que la conception ne dit pas, dis-moi ce que tu vas inférer et d'où tu
 > le tires, et demande-moi si j'ai mes propres règles pour cela. Dans le doute entre décider et
 > apprendre, traite la question comme une de celles qui apprennent.
+>
+> Avant de proposer comment quelque chose va être traité, demande-moi jusqu'où la couverture doit
+> aller et écris-le dans `coverage_depth` — `demo`, `production` ou `enterprise` : c'est le projet
+> qui le déclare, il n'y a pas de valeur par défaut et, si ce n'est pas déclaré, n'en suppose
+> aucune. Dis-moi dans cette même question que ce qui se construit demande des connaissances
+> professionnelles et que la différence entre une démonstration et un produit professionnel, ce
+> sont justement les cas qu'on laisse de côté. Ensuite, étudie la question en profondeur et
+> apporte, avec les huit exigences de l'UX-31 (`docs/ANEXO_HEURISTICAS.md`) : le cas général, le
+> cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites
+> qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans
+> toutes leurs variantes ; un cadre qui les résout tous et non une rustine par cas ; pour chaque
+> cas, où tu l'as recherché, tes alternatives et ce qu'il coûte ; et la question de savoir s'il y
+> a un cas que j'ajouterais et que tu n'as pas vu. C'est toi qui qualifies l'effort ; ce qui reste
+> dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
+> laissé de côté.
 
 **Le rouge du premier bloc.** Dans le premier bloc d'un nouveau projet il n'y a pas de code précédent : le nouveau test échoue parce que le module n'existe pas, et cet échec ne prouve pas que le test distingue un comportement. C'est pourquoi, quand la version précédente n'a pas le module, le rouge se prouve **par mutation** : l'agent plante volontairement un défaut dans la fonction qu'il vient d'écrire, montre le test en rouge contre ce défaut (le reçu porte le diff du défaut, pour que vous voyiez qu'il n'était pas trivial), l'annule et montre le vert. Un seul mutant par élément en attente, exécuté et enregistré comme n'importe quel autre reçu ; les tests de mutation sur toute la base restent le renfort optionnel de l'échelon 9. (Décision D-037, issue de la pratique Turnera : six reçus de rouge qui disaient seulement « le fichier ne se charge pas ».)
 
@@ -219,6 +268,19 @@ code.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [fr]
 > Lance la batterie complète de bout en bout de tous les flux qui existent jusqu'ici, dans
@@ -243,6 +305,21 @@ code.
 > conception de bas niveau que la conception ne dit pas, dis-moi ce que tu vas inférer et d'où tu
 > le tires, et demande-moi si j'ai mes propres règles pour cela. Dans le doute entre décider et
 > apprendre, traite la question comme une de celles qui apprennent.
+>
+> Avant de proposer comment quelque chose va être traité, demande-moi jusqu'où la couverture doit
+> aller et écris-le dans `coverage_depth` — `demo`, `production` ou `enterprise` : c'est le projet
+> qui le déclare, il n'y a pas de valeur par défaut et, si ce n'est pas déclaré, n'en suppose
+> aucune. Dis-moi dans cette même question que ce qui se construit demande des connaissances
+> professionnelles et que la différence entre une démonstration et un produit professionnel, ce
+> sont justement les cas qu'on laisse de côté. Ensuite, étudie la question en profondeur et
+> apporte, avec les huit exigences de l'UX-31 (`docs/ANEXO_HEURISTICAS.md`) : le cas général, le
+> cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites
+> qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans
+> toutes leurs variantes ; un cadre qui les résout tous et non une rustine par cas ; pour chaque
+> cas, où tu l'as recherché, tes alternatives et ce qu'il coûte ; et la question de savoir s'il y
+> a un cas que j'ajouterais et que tu n'as pas vu. C'est toi qui qualifies l'effort ; ce qui reste
+> dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
+> laissé de côté.
 
 Ce que je lui demande : la deuxième et la troisième échelle des tests de bout en bout, avec la
 version exacte (pas « la dernière »), avec l'effet dans le backend par flux, et avec la clause de
@@ -278,6 +355,19 @@ pas passer pour couvert.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [fr]
 > Explique pourquoi on ne peut pas le tester, ce qu'il faudrait ajouter pour que ce soit
@@ -300,6 +390,21 @@ pas passer pour couvert.
 > conception de bas niveau que la conception ne dit pas, dis-moi ce que tu vas inférer et d'où tu
 > le tires, et demande-moi si j'ai mes propres règles pour cela. Dans le doute entre décider et
 > apprendre, traite la question comme une de celles qui apprennent.
+>
+> Avant de proposer comment quelque chose va être traité, demande-moi jusqu'où la couverture doit
+> aller et écris-le dans `coverage_depth` — `demo`, `production` ou `enterprise` : c'est le projet
+> qui le déclare, il n'y a pas de valeur par défaut et, si ce n'est pas déclaré, n'en suppose
+> aucune. Dis-moi dans cette même question que ce qui se construit demande des connaissances
+> professionnelles et que la différence entre une démonstration et un produit professionnel, ce
+> sont justement les cas qu'on laisse de côté. Ensuite, étudie la question en profondeur et
+> apporte, avec les huit exigences de l'UX-31 (`docs/ANEXO_HEURISTICAS.md`) : le cas général, le
+> cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites
+> qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans
+> toutes leurs variantes ; un cadre qui les résout tous et non une rustine par cas ; pour chaque
+> cas, où tu l'as recherché, tes alternatives et ce qu'il coûte ; et la question de savoir s'il y
+> a un cas que j'ajouterais et que tu n'as pas vu. C'est toi qui qualifies l'effort ; ce qui reste
+> dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
+> laissé de côté.
 
 Ce que je lui demande : que « on ne peut pas tester » ne soit pas la fin de la conversation mais
 le début d'un élément en attente. La non-testabilité est de la dette, et la dette s'enregistre.

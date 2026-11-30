@@ -33,6 +33,13 @@ il y a un `await` de trop ; s'il finit par être asynchrone et que vous ne l'ave
 tout réécrire. Ces décisions-là, prenez-les toujours quand elles sont bon marché, même si
 aujourd'hui elles ne sont pas nécessaires.
 
+Et il y a une seconde moitié que le nom de l'échelon annonce depuis le premier jour : **la
+conception**. Dimensionner n'est pas une fin ; c'est ce qui vous laisse choisir la forme grossière du
+système —un programme ou plusieurs qui se parlent, une base ou plusieurs, avec ou sans un tampon
+entre les parties— avec les chiffres à la vue. C'est pourquoi l'échelon a un troisième prompt,
+enchaîné au registre que le deuxième vient d'écrire : les mêmes chiffres, utilisés pour la décision
+la plus chère à changer ensuite.
+
 ## 1. Contexte requis
 
 Ce qui suit est la liste générique. Les fichiers concrets que vous devez avoir faits avant chaque
@@ -46,6 +53,13 @@ d'envoyer le prompt » qui précède chacun d'eux.
   lieu d'estimations.
 - `PROJECT.md` et l'arbre sémantique (échelon 2) : les entités de l'arbre sont celles qu'il faut
   dimensionner.
+
+- **Les grandeurs qui forcent la forme du système**, nommées de façon générique : utilisateurs,
+  données pertinentes, clients et données stockées, transactions par jour par client et par
+  utilisateur, interfaces avec d'autres systèmes et échanges par interface, fonctionnalités qui
+  utilisent l'intelligence artificielle et appels par jour, et tout ce qui est propre et particulier
+  au système que nulle de ces lignes ne nomme. Ce sont des données du métier : l'agent les demande,
+  il ne les estime pas.
 
 ## 2. Prompts
 
@@ -99,6 +113,19 @@ faites, pas l'agent :
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [fr]
@@ -131,6 +158,21 @@ faites, pas l'agent :
 > conception de bas niveau que la conception ne dit pas, dis-moi ce que tu vas inférer et d'où tu
 > le tires, et demande-moi si j'ai mes propres règles pour cela. Dans le doute entre décider et
 > apprendre, traite la question comme une de celles qui apprennent.
+>
+> Avant de proposer comment quelque chose va être traité, demande-moi jusqu'où la couverture doit
+> aller et écris-le dans `coverage_depth` — `demo`, `production` ou `enterprise` : c'est le projet
+> qui le déclare, il n'y a pas de valeur par défaut et, si ce n'est pas déclaré, n'en suppose
+> aucune. Dis-moi dans cette même question que ce qui se construit demande des connaissances
+> professionnelles et que la différence entre une démonstration et un produit professionnel, ce
+> sont justement les cas qu'on laisse de côté. Ensuite, étudie la question en profondeur et
+> apporte, avec les huit exigences de l'UX-31 (`docs/ANEXO_HEURISTICAS.md`) : le cas général, le
+> cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites
+> qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans
+> toutes leurs variantes ; un cadre qui les résout tous et non une rustine par cas ; pour chaque
+> cas, où tu l'as recherché, tes alternatives et ce qu'il coûte ; et la question de savoir s'il y
+> a un cas que j'ajouterais et que tu n'as pas vu. C'est toi qui qualifies l'effort ; ce qui reste
+> dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
+> laissé de côté.
 >
 > Réponds dans ma langue.
 
@@ -179,6 +221,19 @@ décision, pas de construction.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [fr]
 > Je choisis l'option [B]. Enregistre dans `docs/SIZING.md` : les données primaires avec leur
@@ -203,10 +258,175 @@ décision, pas de construction.
 > conception de bas niveau que la conception ne dit pas, dis-moi ce que tu vas inférer et d'où tu
 > le tires, et demande-moi si j'ai mes propres règles pour cela. Dans le doute entre décider et
 > apprendre, traite la question comme une de celles qui apprennent.
+>
+> Avant de proposer comment quelque chose va être traité, demande-moi jusqu'où la couverture doit
+> aller et écris-le dans `coverage_depth` — `demo`, `production` ou `enterprise` : c'est le projet
+> qui le déclare, il n'y a pas de valeur par défaut et, si ce n'est pas déclaré, n'en suppose
+> aucune. Dis-moi dans cette même question que ce qui se construit demande des connaissances
+> professionnelles et que la différence entre une démonstration et un produit professionnel, ce
+> sont justement les cas qu'on laisse de côté. Ensuite, étudie la question en profondeur et
+> apporte, avec les huit exigences de l'UX-31 (`docs/ANEXO_HEURISTICAS.md`) : le cas général, le
+> cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites
+> qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans
+> toutes leurs variantes ; un cadre qui les résout tous et non une rustine par cas ; pour chaque
+> cas, où tu l'as recherché, tes alternatives et ce qu'il coûte ; et la question de savoir s'il y
+> a un cas que j'ajouterais et que tu n'as pas vu. C'est toi qui qualifies l'effort ; ce qui reste
+> dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
+> laissé de côté.
 
 Ce que je lui demande : le registre complet, avec les sources et les calculs ; l'option choisie et
 la raison ; et les décisions asymétriques écrites, parce que si elles restent implicites, elles ne
 sont pas respectées.
+
+**D'architecture :**
+
+**Avant d'envoyer le prompt**, vous devez avoir ceci, et les grandeurs, c'est vous qui les écrivez,
+pas l'agent :
+
+- `docs/SIZING.md` clos par le prompt précédent : les données primaires avec leur source, les
+  dérivées avec leur calcul, l'option choisie et les décisions asymétriques. La forme du système se
+  choisit contre ces chiffres ; s'ils ne sont pas là, il n'y a rien contre quoi la choisir.
+- Les grandeurs du système, ajoutées au relevé (`docs/VOLUME_SURVEY.md`) avec la source de chacune :
+  combien d'utilisateurs ; combien de données pertinentes ; combien de clients et combien de données
+  stockées ; combien de transactions par jour, par client et par utilisateur ; combien d'interfaces
+  avec d'autres systèmes et combien d'échanges par interface et par jour ; combien de
+  fonctionnalités vont utiliser l'intelligence artificielle et combien d'appels par jour ; et tout
+  ce qui est propre et particulier à votre système que nulle de ces lignes ne nomme. Cette dernière
+  ligne n'est pas du remplissage : c'est elle qui évite que la forme du système soit choisie contre
+  la liste de quelqu'un d'autre.
+- La grandeur que vous ne savez pas, écrivez-la « je ne sais pas » et non avec un chiffre. L'agent va
+  vous la demander, et cette demande, c'est l'échelon qui fonctionne : un chiffre inventé ici se
+  paie dans la forme du système, qui est la décision la plus chère à changer ensuite.
+- État minimum acceptable : le dimensionnement clos, chaque grandeur avec une valeur et sa source ou
+  avec un « je ne sais pas » écrit, et vous avec du temps pour choisir, parce que ce choix ne se
+  délègue pas.
+
+> Now we are going to choose the shape of the system, against the numbers we have just measured
+> and not by taste. Read `docs/SIZING.md`, `PROJECT.md` and the volume survey in
+> `docs/VOLUME_SURVEY.md`. The magnitudes that force the shape are these, and they are facts of
+> my business, never yours to estimate: how many users; how much relevant data; how many clients
+> and how much stored data; how many transactions per day, per client and per user; how many
+> interfaces with other systems and how many exchanges per interface per day; how many features
+> will use artificial intelligence and how many calls to it per day; and whatever is particular
+> to this system that none of those lines names. Evaluate whether those magnitudes are complete;
+> if any one of them is missing, or is written as something I do not know, ask me for all the
+> missing ones before going on, and never estimate one. With them complete, present the shape of
+> the system along these axes, and for each axis give the option you recommend, the magnitude
+> that forces it, and what it would cost to migrate to the other options later: one program or
+> several that talk to each other; one persistence or a split one; which layers the system is
+> divided into and whether each one can be deployed on its own; with or without a buffer between
+> the parts that absorbs the peaks; and, when the magnitudes say the demand is high, what the
+> system does so as not to saturate its own stack -- if it does nothing, say so in those words
+> instead of leaving it out. Then, outside those axes, write what is particular to this system
+> and no axis covers: that space is part of the answer and not an extra. Do not choose: I
+> choose. Once I have chosen, record it in `docs/ARCHITECTURE.md`: the magnitudes with their
+> source, the shape chosen axis by axis with the magnitude that forces it and the cost of
+> migrating, what is particular to this system, what it does under high demand, and the
+> questions you asked me with my answers. Do not write code.
+>
+> When you need a decision from me, ask it with the four parts of UX-28
+> (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
+> listed; one paragraph of at most five lines that links that data and lets the question be seen;
+> the question itself with its possible answers numbered; and your recommendation. Say it at the
+> technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
+> `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
+> Reply in my language.
+
+> [fr]
+> Maintenant nous allons choisir la forme du système, contre les chiffres que nous venons de
+> mesurer et non par goût. Lis `docs/SIZING.md`, `PROJECT.md` et le relevé de volumétrie dans
+> `docs/VOLUME_SURVEY.md`. Les grandeurs qui forcent la forme sont celles-ci, et ce sont des
+> faits de mon métier, jamais à toi de les estimer : combien d'utilisateurs ; combien de données
+> pertinentes ; combien de clients et combien de données stockées ; combien de transactions par
+> jour, par client et par utilisateur ; combien d'interfaces avec d'autres systèmes et combien
+> d'échanges par interface et par jour ; combien de fonctionnalités vont utiliser l'intelligence
+> artificielle et combien d'appels par jour ; et tout ce qui est propre et particulier à ce
+> système que nulle de ces lignes ne nomme. Évalue si ces grandeurs sont complètes ; s'il en
+> manque une, ou si elle est écrite comme quelque chose que je ne sais pas, demande-moi toutes
+> celles qui manquent avant de continuer, et n'en estime aucune. Avec elles complètes, présente
+> la forme du système selon ces axes, et pour chaque axe donne-moi l'option que tu recommandes,
+> la grandeur qui la force et ce que coûterait de migrer vers les autres options plus tard : un
+> seul programme ou plusieurs qui se parlent ; une persistance ou une persistance découpée ; en
+> quelles couches le système se divise et si chacune peut être déployée seule ; avec ou sans un
+> tampon entre les parties qui absorbe les pics ; et, quand les grandeurs disent que la demande
+> est forte, ce que le système fait pour ne pas saturer sa propre pile —s'il ne fait rien,
+> dis-le avec ces mots au lieu de le laisser de côté—. Ensuite, en dehors de ces axes, écris ce
+> qui est propre et particulier à ce système et qu'aucun axe ne couvre : cet espace fait partie
+> de la réponse et n'est pas un ajout. Ne choisis pas : c'est moi qui choisis. Quand j'aurai
+> choisi, consigne-le dans `docs/ARCHITECTURE.md` : les grandeurs avec leur source, la forme
+> choisie axe par axe avec la grandeur qui la force et le coût de migrer, ce qui est propre à ce
+> système, ce qu'il fait sous forte demande, et les questions que tu m'as posées avec mes
+> réponses. N'écris pas de code.
+>
+> Quand tu as besoin d'une décision de ma part, demande-la avec les quatre parties de l'UX-28
+> (`docs/ANEXO_HEURISTICAS.md`) et dans cet ordre : les données qui rendent la question
+> nécessaire, énumérées ; un paragraphe de cinq lignes au plus qui les relie et laisse voir la
+> question ; la question avec ses réponses possibles numérotées ; et ta recommandation. Dis-le à
+> la profondeur technique que le projet a déclarée dans `communication_depth` —`beginner`,
+> `decision_maker` ou `technical`— ; si le projet n'en a déclaré aucune, utilise `decision_maker`.
+>
+> Quand ce dont tu as besoin n'est pas une décision mais d'apprendre quelque chose — ce qui sert
+> aux utilisateurs, ou quelle forme la conception doit prendre —, demande-le ouvert, comme une
+> conversation, avec les quatre exigences de l'UX-29 (`docs/ANEXO_HEURISTICAS.md`) : sans liste de
+> réponses numérotées, parce que la liste serait écrite par celui qui ne sait pas encore ; en
+> nommant ce que tu ne sais pas et pourquoi cela importe, une chose à la fois ; en laissant cet
+> espace ouvert aussi dans la conception, avant toute option ; et avant de compléter une règle de
+> conception de bas niveau que la conception ne dit pas, dis-moi ce que tu vas inférer et d'où tu
+> le tires, et demande-moi si j'ai mes propres règles pour cela. Dans le doute entre décider et
+> apprendre, traite la question comme une de celles qui apprennent.
+>
+> Avant de proposer comment quelque chose va être traité, demande-moi jusqu'où la couverture doit
+> aller et écris-le dans `coverage_depth` — `demo`, `production` ou `enterprise` : c'est le projet
+> qui le déclare, il n'y a pas de valeur par défaut et, si ce n'est pas déclaré, n'en suppose
+> aucune. Dis-moi dans cette même question que ce qui se construit demande des connaissances
+> professionnelles et que la différence entre une démonstration et un produit professionnel, ce
+> sont justement les cas qu'on laisse de côté. Ensuite, étudie la question en profondeur et
+> apporte, avec les huit exigences de l'UX-31 (`docs/ANEXO_HEURISTICAS.md`) : le cas général, le
+> cas le plus complexe, les casuistiques mineures qui enrichissent la solution et les cas limites
+> qui sortent de l'usage le plus complexe que le cadre fonctionnel rend prévisible, énumérés dans
+> toutes leurs variantes ; un cadre qui les résout tous et non une rustine par cas ; pour chaque
+> cas, où tu l'as recherché, tes alternatives et ce qu'il coûte ; et la question de savoir s'il y
+> a un cas que j'ajouterais et que tu n'as pas vu. C'est toi qui qualifies l'effort ; ce qui reste
+> dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
+> laissé de côté.
+>
+> Réponds dans ma langue.
+
+Ce que je lui demande, clause par clause : que la forme du système soit choisie **contre les
+chiffres** et non contre une habitude ; que les grandeurs soient les miennes et qu'il me les demande
+au lieu de les estimer, ce qui est la même exigence que le premier prompt appliquée à la décision la
+plus chère à défaire ; des axes fixes, parce qu'il y a des choses qui se décident dans tout système
+et qu'il vaut mieux les décider à la vue plutôt que par omission ; que chaque axe nomme **la
+grandeur qui le force**, qui est la seule chose qui distingue une architecture choisie d'une
+architecture héritée de l'habitude du modèle ; le coût de migrer, parce que la question n'est pas
+seulement « laquelle » mais « combien coûte une erreur » ; l'espace ouvert en dehors des axes, parce
+qu'aucune liste d'axes ne couvre ce qui est propre à un système et que l'UX-29 demande cet espace
+aussi dans la conception ; ce qu'il fait sous forte demande **déclaré même quand il ne fait rien**,
+parce que « il ne fait rien » est une réponse et le silence non ; et qu'il ne choisisse pas et
+n'écrive pas de code, parce que cet échelon est toujours de décision et non de construction.
 
 ## 3. Résultat attendu
 
@@ -222,6 +442,17 @@ Un fichier `docs/SIZING.md` avec :
 - Les décisions asymétriques, listées.
 - Les questions que l'agent a posées et les réponses.
 
+Et un fichier `docs/ARCHITECTURE.md` avec :
+
+- La date et qui a choisi.
+- Les grandeurs, avec leur valeur et leur source. Aucune avec la source « supposé ».
+- La forme choisie, axe par axe : l'option, la grandeur qui la force et le coût de migrer vers les
+  autres.
+- Ce qui est propre et particulier à ce système, en dehors des axes.
+- Ce que le système fait sous forte demande pour ne pas saturer sa propre pile, ou la phrase qui dit
+  qu'il ne fait rien.
+- Les questions que l'agent a posées et les réponses.
+
 ## 4. Vérification de complétude
 
 - Y a-t-il une donnée primaire avec la source « supposé » ou sans source ? S'il y en a une,
@@ -234,6 +465,14 @@ Un fichier `docs/SIZING.md` avec :
 - L'agent a-t-il posé des questions ? S'il a présenté des chiffres sans avoir posé une seule
   question, méfiez-vous.
 
+- `docs/ARCHITECTURE.md` existe-t-il, daté et disant qui a choisi ?
+- Chaque axe nomme-t-il la grandeur qui le force ? Un axe choisi sans chiffre à côté, c'est du goût
+  écrit avec un format.
+- Le coût de migrer vers les autres options est-il là, axe par axe ?
+- Y a-t-il quelque chose d'écrit en dehors des axes ? S'il n'y a rien de propre, la forme a été
+  choisie contre la liste de quelqu'un d'autre et non contre votre système.
+- Dit-il ce qu'il fait sous forte demande ? « Il ne fait rien » compte ; ne rien dire, non.
+
 ## 5. Signaux d'alarme
 
 - Les trois scénarios d'options mènent à la même conclusion. L'agent avait déjà choisi et a monté
@@ -242,3 +481,7 @@ Un fichier `docs/SIZING.md` avec :
   partir de « quelque 5 000 familles »). La précision est fausse.
 - Le scénario « fois dix » dit « il ne se passe rien ». Il se passe toujours quelque chose ; s'il
   ne l'a pas trouvé, il ne l'a pas cherché.
+- La forme choisie est celle que l'agent propose toujours, et les chiffres n'apparaissent sur aucune
+  ligne. Il a choisi avant de mesurer, puis a cherché de quoi le justifier.
+- Les grandeurs de l'architecture sont sorties complètes et rondes sans que l'agent ne demande rien.
+  Ou il les a estimées, ou il les a copiées du relevé sans regarder si elles y étaient.

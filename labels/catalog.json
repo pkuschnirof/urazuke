@@ -1,7 +1,7 @@
 {
   "what": "The header of the catalogue of texts by identifier: the version a project freezes. Declared BY HAND, for the same reason as the gate catalogue (gates/catalog.json) and the prompt corpus (prompts/catalog.json): a project starts and finishes with the same version of the method, so what it froze has to read back the same two years from now.",
-  "labels_version": "2026.10.7",
-  "declared_at": "2026-11-28",
+  "labels_version": "2026.10.8",
+  "declared_at": "2026-11-29",
   "published_as": "docs/html/api/labels.json",
   "extracted_from": {
     "note": "The texts are EXTRACTED from the prose of the method, not written here and not transcribed. This is the list of what each kind is read from, in every language the prose declares; if a text is not there, publication is refused.",
@@ -64,25 +64,32 @@
       "changed": "The statements of CQ-22, CQ-23 and CQ-24 come in, plus the ten new faces -- the four of CQ-22, the three of CQ-23, the two of CQ-24 and CQ-21.4, which is the first face a published rule gained after entering -- extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource (D-089)."
     },
     {
-        "labels_version": "2026.10.5",
-        "date": "2026-11-08",
-        "decision": "D-095",
-        "content_hash": "dd6d305d93fa71e310a8d7bad1d394659baa1ed865fe00851ff7e74608c7119b",
-        "changed": "The statement of CQ-25 comes in, plus its four faces, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The English dated note that the previous version left missing in the annex of that language was written in the same change, so the eight versions carry the same prose around the same rows (D-095)."
+      "labels_version": "2026.10.5",
+      "date": "2026-11-08",
+      "decision": "D-095",
+      "content_hash": "dd6d305d93fa71e310a8d7bad1d394659baa1ed865fe00851ff7e74608c7119b",
+      "changed": "The statement of CQ-25 comes in, plus its four faces, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The English dated note that the previous version left missing in the annex of that language was written in the same change, so the eight versions carry the same prose around the same rows (D-095)."
     },
     {
-        "labels_version": "2026.10.6",
-        "date": "2026-11-28",
-        "decision": "D-096",
-        "content_hash": "e26c4b983a69c1ed3d482e48daa872f1cc70e9a3b46cdf890a721f0dfbce6d24",
-        "changed": "The statement of UX-29 comes in, plus its five faces, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The rule is the question that LEARNS -- the one the agent asks when it does not yet know what serves the user or what shape the design has to take -- and it comes in next to the question that decides, whose text was not edited (D-096)."
+      "labels_version": "2026.10.6",
+      "date": "2026-11-28",
+      "decision": "D-096",
+      "content_hash": "e26c4b983a69c1ed3d482e48daa872f1cc70e9a3b46cdf890a721f0dfbce6d24",
+      "changed": "The statement of UX-29 comes in, plus its five faces, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The rule is the question that LEARNS -- the one the agent asks when it does not yet know what serves the user or what shape the design has to take -- and it comes in next to the question that decides, whose text was not edited (D-096)."
     },
     {
-        "labels_version": "2026.10.7",
-        "date": "2026-11-28",
-        "decision": "D-097",
-        "content_hash": "ba64123ff08f15500d3f39a08709100300aca0e2f32c645978f35cca88387b9b",
-        "changed": "The statements of CQ-26 and UX-30 come in, plus their eight faces -- four each --, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The two rules are the two halves of the same gap: the geometry of what was drawn, which is measured and blocks, and the look at the screen, which is declared and warns. And in the same change the sentence of the scoreboard section that leaves what only a person can judge out of the percentage was completed in Japanese and Chinese: it had never named the form of the question, so two of the eight versions were saying less than the other six (D-097)."
+      "labels_version": "2026.10.7",
+      "date": "2026-11-28",
+      "decision": "D-097",
+      "content_hash": "ba64123ff08f15500d3f39a08709100300aca0e2f32c645978f35cca88387b9b",
+      "changed": "The statements of CQ-26 and UX-30 come in, plus their eight faces -- four each --, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The two rules are the two halves of the same gap: the geometry of what was drawn, which is measured and blocks, and the look at the screen, which is declared and warns. And in the same change the sentence of the scoreboard section that leaves what only a person can judge out of the percentage was completed in Japanese and Chinese: it had never named the form of the question, so two of the eight versions were saying less than the other six (D-097)."
+    },
+    {
+      "labels_version": "2026.10.8",
+      "date": "2026-11-29",
+      "decision": "D-099, D-101, D-102, D-103",
+      "content_hash": "81ff8e2e3a082733074f61e9fa26eafd7b3dc7ffbc9943568bd6bf4cc9b5d3b5",
+      "changed": "COLLAPSED VERSION (D-103, PND-142). Three versions of this catalogue were declared on the working tree on 2026-11-29 -- 2026.10.8 to 2026.10.10 -- and none of them was ever served: the last publication handed out 2026.10.7, and every one of those lots raised the version over the working tree without the previous one being recorded in the version history, so the content of each intermediate version was overwritten by the next one and no address could ever return it. A version nobody was served is not a contract with anybody, so the three fold into this one, which is the single version this publication carries; the numbers 2026.10.9 and 2026.10.10 were never served and are free for the publications that come. What does NOT fold is the narrative: what each of them changed is kept below, one paragraph per decision. The norm that allowed this is corrected in the gate catalogue of this same publication, which declares the recipe this file follows (D-103): an entry of this ledger corresponds to a PUBLISHED version, and a change over a version that has not been served yet updates that entry instead of declaring a new one.\n\nD-099 (declared as 2026.10.8) -- The statement of UX-31 comes in, plus its eight faces -- the most of any rule of the annex --, extracted from the annex of the eight languages the prose declares, like every other string here. Nothing was written in this file and nothing was transcribed: a text that is missing in one language refuses the publication of the whole resource. The rule is the COVERAGE of what the agent puts on the table before it asks, which is the half that the question that learns was missing: UX-29 governs the form of that question and said nothing about whether the edge had been looked at (D-099).\n\nD-101 (declared as 2026.10.9) -- The statement of CQ-27 comes in, plus its five faces, extracted from the annex of the eight languages, like every other string here. The rule is the licence of everything the project drags in: the method inventories it, warns what each non-permissive licence obliges the day the product is distributed, and leaves the acceptance to the owner (D-101).\n\nD-102 (declared as 2026.10.10) -- The statements of CQ-28 and CQ-29 come in, plus their nine faces -- six and three --, extracted from the annex of the eight languages, like every other string here. The two are the halves of the same instrument: every affirmation of what the system has to meet is a row of the specification table, which is measured and blocks, and whether the table holds every affirmation, which only a person can judge and therefore warns (D-102)."
     }
   ]
 }

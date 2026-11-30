@@ -323,6 +323,21 @@ export function validar(fuentes = cargarFuentes(), anexo = extraerAnexo(), confi
   if (cq !== heuristics.counts.code_quality || ux !== heuristics.counts.usability || cq + ux !== heuristics.counts.total) {
     err('E_CUENTA', 'las cuentas declaradas (' + heuristics.counts.code_quality + ' + ' + heuristics.counts.usability + ' = ' + heuristics.counts.total + ') no son las reales (' + cq + ' + ' + ux + ' = ' + (cq + ux) + ')', 'gates/heuristics.json', 'corregi la cuenta: la declarada tiene que ser la real (D-048, D-070)');
   }
+  // El RANGO que cada grupo declara contra los ids que tiene. Entro el 2026-11-29 (D-102,
+  // PND-141): con CQ-27 ya en el archivo, el grupo de calidad seguia declarando CQ-01..CQ-26 y
+  // el de usabilidad si se habia movido. Es la misma familia que la cuenta de arriba --una cifra
+  // que el dato deja atras-- en el unico lugar donde no se puede sacar, porque el rango ES el
+  // dato: un consumidor lo lee para saber que ids esperar.
+  for (const g of heuristics.groups) {
+    const ids = heuristics.rules.filter((r) => r.group === g.id).map((r) => r.id).sort();
+    if (ids.length === 0) continue;
+    const esperado = ids[0] + '..' + ids[ids.length - 1];
+    if (g.range !== esperado) {
+      err('E_RANGO', 'el grupo ' + g.id + ' declara el rango ' + g.range + ' y sus ids van de ' + ids[0] + ' a ' + ids[ids.length - 1],
+        'gates/heuristics.json', 'corregi el rango: el declarado tiene que ser el real, y un consumidor lo lee para saber que ids esperar (D-102)');
+    }
+  }
+
   for (const r of heuristics.rules) {
     if (r.human_red && r.instrument.includes('auto_gate')) err('E_ROJO_HUMANO', 'la regla ' + r.id + ' bloquea con rojo humano y a la vez declara compuerta automatica', 'gates/heuristics.json', 'un rojo humano se verifica al cierre, no por commit');
     if (r.human_red && (!r.timing || r.timing.value !== 'pending_close')) err('E_ROJO_HUMANO', 'la regla ' + r.id + ' bloquea con rojo humano y su momento no es el cierre del pendiente', 'gates/heuristics.json', 'D-048: se verifica al cierre del pendiente, con el caso manual delante, nunca por commit');
@@ -434,7 +449,7 @@ export function validar(fuentes = cargarFuentes(), anexo = extraerAnexo(), confi
       try { calculada = huellaDeContenido(publicado, esquema.hash_covers); } catch { /* lo que falte ya salio en la seccion 9 */ }
       if (calculada && entrada.content_hash !== calculada) {
         err('E_VERSION', 'el contenido no es el que la version ' + entrada.catalog_version + ' tiene registrado: registrada ' + String(entrada.content_hash).slice(0, 12) + ', calculada ' + calculada.slice(0, 12), 'gates/catalog.json',
-          'cambio una clave cubierta por la huella. Subi catalog_version y agrega la entrada nueva con la huella ' + calculada + ', o volve atras el cambio. Dos contenidos distintos bajo una misma version declarada dejan ilegible lo que un proyecto congelo, que es justo lo que la version existe para evitar.');
+          'cambio una clave cubierta por la huella, y la calculada es ' + calculada + '. Si la version vigente ya se sirvio, subila y agrega la entrada nueva con la huella calculada; si todavia NO se sirvio, actualiza LA HUELLA DE SU ENTRADA en vez de declarar otra version, porque una version que nadie recibio no es un contrato con nadie y declarar una por cambio pierde el contenido de cada version intermedia (D-103). O volve atras el cambio. Dos contenidos distintos bajo una misma version declarada dejan ilegible lo que un proyecto congelo, que es justo lo que la version existe para evitar.');
       }
     }
   }
@@ -583,7 +598,7 @@ export function validar(fuentes = cargarFuentes(), anexo = extraerAnexo(), confi
     // decirle a un proyecto que congele una version y no darle de donde volver a leerla es
     // la mitad de una obligacion.
     const previa = fijacion.prior_version_content ?? {};
-    for (const clave of ['immutable_url_pattern', 'immutable_url_what', 'immutable_url_where', 'first_version_with_an_address', 'no_purge', 'what_is_promised', 'not_guaranteed', 'how']) {
+    for (const clave of ['immutable_url_pattern', 'immutable_url_what', 'immutable_url_where', 'first_version_with_an_address', 'no_purge', 'what_is_promised', 'not_guaranteed', 'how', 'which_versions_have_an_address']) {
       if (!previa[clave]) err('E_FIJACION', 'el contrato de la version anterior no declara ' + clave, 'gates/schema.json#pinning.prior_version_content',
         'completalo: la direccion inmutable es parte del contrato de fijacion, no un extra (PND-008)');
     }

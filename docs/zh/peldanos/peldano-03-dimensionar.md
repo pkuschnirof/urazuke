@@ -23,6 +23,11 @@
 `await`；如果最后是异步的而你没预见，就得全部重写。这类决定只要便宜就一律做，哪怕今天不需
 要。
 
+还有一半，是这个台阶的名字从第一天就宣告了的：**设计**。容量估算不是目的；它是让你能对着数字
+去选系统的粗形状——一个程序还是好几个互相对话的程序，一个库还是好几个，各部分之间放不放一个缓
+冲。所以这个台阶有第三个提示词，接在第二个刚写完的那份记录后面：同样的数字，用在日后最难改的
+那个决定上。
+
 ## 1. 所需上下文
 
 下面这份是通用清单。你在每条提示词之前必须已经做好的具体文件，连同它们的内容和最低状态，在第
@@ -33,6 +38,10 @@
   代理评估并索要。
 - 如果有旧系统：对其数据库的读访问权，用来取真实数字而不是估计值。
 - `PROJECT.md` 和语义树（第 2 级台阶）：树里的实体就是要估算容量的实体。
+
+- **迫使系统形状成形的那些量**，按通用说法命名：用户，相关数据，客户和存下的数据，每天每个客
+  户每个用户的交易，跟其他系统的接口和每个接口的交换，用到人工智能的功能和每天的调用，以及这
+  些行都没有点到的、系统自己特有的一切。它们是业务的数据：代理去索要，不去估。
 
 ## 2. 提示词
 
@@ -80,6 +89,19 @@
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
 >
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
 > Reply in my language.
 
 > [zh]
@@ -97,6 +119,8 @@
 > cision_maker` 或 `technical`——；项目没有声明就用 `decision_maker`。
 >
 > 当你需要的不是一个决定，而是弄清楚一件事——什么对用户有用，设计该取什么形状——时，请带着 UX-29（`docs/ANEXO_HEURISTICAS.md`）的四项要求，以开放的谈话方式来问：不要编号的答案清单，因为那份清单会由还不知道的那个人来写；点出你不知道什么、为什么要紧，一次只问一件事；在设计里也要留出这个开放的空间，在任何选项之前；并且在你补上设计没有说的低层设计规则之前，告诉我你准备推断什么、从哪里得来，并问我对此是否有自己的规则。在做决定跟弄清楚之间有疑问时，把这个问题当作弄清楚的那一类。
+>
+> 在你提出某件事要怎么处理之前，先问我覆盖要做到多深，并把它写进 `coverage_depth` ——`demo`、`production` 或 `enterprise`：由项目声明，没有默认值，没有声明就不要自己假定一个。在同一个问题里告诉我，所建的东西需要专业知识，而一个演示和一个专业产品的区别，正是那些被留在外面的情形。然后把这件事深入研究，带着 UX-31（`docs/ANEXO_HEURISTICAS.md`）的八项要求拿出来：一般情形、最复杂的情形、让方案更丰富的次要情形，以及由功能框架使其可预见的最复杂使用方式所产生的边界情形，把它们的所有变体都列出来；一个能解决全部情形的框架，而不是一个情形一块补丁；每个情形注明你在哪里研究到它、你的备选方案和它的代价；以及一个提问：是否有我会补上而你没有看到的情形。工作量由你评估；什么留在里面、什么留在外面由我选择，而留在外面的要写明是被留在外面的。
 >
 > 用我的语言回复。
 
@@ -138,6 +162,19 @@
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [zh]
 > 我选选项 [B]。记录到 `docs/SIZING.md`：原始数据及其来源、派生数据及其算式、三个选项、选
@@ -150,9 +187,104 @@
 > cision_maker` 或 `technical`——；项目没有声明就用 `decision_maker`。
 >
 > 当你需要的不是一个决定，而是弄清楚一件事——什么对用户有用，设计该取什么形状——时，请带着 UX-29（`docs/ANEXO_HEURISTICAS.md`）的四项要求，以开放的谈话方式来问：不要编号的答案清单，因为那份清单会由还不知道的那个人来写；点出你不知道什么、为什么要紧，一次只问一件事；在设计里也要留出这个开放的空间，在任何选项之前；并且在你补上设计没有说的低层设计规则之前，告诉我你准备推断什么、从哪里得来，并问我对此是否有自己的规则。在做决定跟弄清楚之间有疑问时，把这个问题当作弄清楚的那一类。
+>
+> 在你提出某件事要怎么处理之前，先问我覆盖要做到多深，并把它写进 `coverage_depth` ——`demo`、`production` 或 `enterprise`：由项目声明，没有默认值，没有声明就不要自己假定一个。在同一个问题里告诉我，所建的东西需要专业知识，而一个演示和一个专业产品的区别，正是那些被留在外面的情形。然后把这件事深入研究，带着 UX-31（`docs/ANEXO_HEURISTICAS.md`）的八项要求拿出来：一般情形、最复杂的情形、让方案更丰富的次要情形，以及由功能框架使其可预见的最复杂使用方式所产生的边界情形，把它们的所有变体都列出来；一个能解决全部情形的框架，而不是一个情形一块补丁；每个情形注明你在哪里研究到它、你的备选方案和它的代价；以及一个提问：是否有我会补上而你没有看到的情形。工作量由你评估；什么留在里面、什么留在外面由我选择，而留在外面的要写明是被留在外面的。
 
 我在要求什么：完整的记录，附来源和算式；选中的和理由；以及写下来的非对称决策，因为留在隐含
 状态它们就不会被遵守。
+
+**架构：**
+
+**发送提示词之前**，你手边必须有这些，而且这些量是你来写的，不是代理：
+
+- 上一个提示词收尾的 `docs/SIZING.md`：带来源的原始数据、带算式的派生数据、选中的选项，以及那
+  些非对称决策。系统的形状是对着那些数字选的；数字不在，就没有可对着选的东西。
+- 系统的各个量，连同每一个的来源，补进容量调研（`docs/VOLUME_SURVEY.md`）：多少用户；多少相关
+  数据；多少客户、存下多少数据；每天、每个客户、每个用户有多少笔交易；跟其他系统有多少个接
+  口，每个接口每天有多少次交换；有多少功能会用到人工智能，每天有多少次调用；以及这些行都没有
+  点到的、你的系统自己特有的一切。最后这一行不是填充：正是它挡住了"把系统的形状对着别人的清单
+  来选"。
+- 你不知道的量，就写"不知道"，不要写一个数字。代理会向你索要，而那次索要就是这个台阶在运转：
+  在这里编出来的数字，最后要在系统的形状上偿还，而那是日后最贵的一项改动。
+- 可接受的最低状态：容量估算已收尾，每个量都有值和来源，或者写着"不知道"，而你有时间来选，因为
+  这个选择不外包。
+
+> Now we are going to choose the shape of the system, against the numbers we have just measured
+> and not by taste. Read `docs/SIZING.md`, `PROJECT.md` and the volume survey in
+> `docs/VOLUME_SURVEY.md`. The magnitudes that force the shape are these, and they are facts of
+> my business, never yours to estimate: how many users; how much relevant data; how many clients
+> and how much stored data; how many transactions per day, per client and per user; how many
+> interfaces with other systems and how many exchanges per interface per day; how many features
+> will use artificial intelligence and how many calls to it per day; and whatever is particular
+> to this system that none of those lines names. Evaluate whether those magnitudes are complete;
+> if any one of them is missing, or is written as something I do not know, ask me for all the
+> missing ones before going on, and never estimate one. With them complete, present the shape of
+> the system along these axes, and for each axis give the option you recommend, the magnitude
+> that forces it, and what it would cost to migrate to the other options later: one program or
+> several that talk to each other; one persistence or a split one; which layers the system is
+> divided into and whether each one can be deployed on its own; with or without a buffer between
+> the parts that absorbs the peaks; and, when the magnitudes say the demand is high, what the
+> system does so as not to saturate its own stack -- if it does nothing, say so in those words
+> instead of leaving it out. Then, outside those axes, write what is particular to this system
+> and no axis covers: that space is part of the answer and not an extra. Do not choose: I
+> choose. Once I have chosen, record it in `docs/ARCHITECTURE.md`: the magnitudes with their
+> source, the shape chosen axis by axis with the magnitude that forces it and the cost of
+> migrating, what is particular to this system, what it does under high demand, and the
+> questions you asked me with my answers. Do not write code.
+>
+> When you need a decision from me, ask it with the four parts of UX-28
+> (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
+> listed; one paragraph of at most five lines that links that data and lets the question be seen;
+> the question itself with its possible answers numbered; and your recommendation. Say it at the
+> technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or
+> `technical`; if the project declared none, use `decision_maker`.
+>
+> When what you need is not a decision but to learn something -- what serves the users, or what
+> shape the design should take -- ask it open, as talk, with the four demands of UX-29
+> (`docs/ANEXO_HEURISTICAS.md`): no numbered list of answers, because the list would be written by
+> whoever does not know yet; name what you do not know and why it matters, one thing at a time;
+> leave that open space in the design too, before any option; and before you fill in a low-level
+> design rule the design does not state, say what you are about to infer and where you take it
+> from, and ask me whether I have my own rules for it. When in doubt between deciding and
+> learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
+>
+> Reply in my language.
+
+> [zh]
+> 现在我们来选择系统的形状，依据我们刚刚量出来的数字，而不是凭口味。请读 `docs/SIZING.md`、`PROJECT.md`，以及 `docs/VOLUME_SURVEY.md` 里的容量调研。迫使形状成形的量是这些，它们是我这门生意的事实，绝不该由你来估：多少用户；多少相关数据；多少客户、存下多少数据；每天、每个客户、每个用户有多少笔交易；跟其他系统有多少个接口，每个接口每天有多少次交换；有多少功能会用到人工智能，每天有多少次调用；以及这些行都没有点到的、这个系统自己特有的一切。请评估这些量是否齐全；如果缺了哪一个，或者写的是我也不知道，请在往下走之前把所有缺的都向我索要，并且一个都不要估。齐全之后，请按这些轴呈现系统的形状，并且在每条轴上给我你推荐的选项、迫使它的那个量，以及日后迁移到其他选项要付的代价：一个程序还是好几个互相对话的程序；一处持久化还是切开的持久化；系统分成哪些层，每一层能不能单独部署；各部分之间放不放一个吸收峰值的缓冲；以及，当这些量说需求很高时，系统做什么才不会把自己的技术栈压垮——如果它什么都不做，请就用这句话说出来，而不是把它漏掉。然后，在这些轴之外，写下这个系统自己特有、而没有任何一条轴覆盖的东西：那片空间是答案的一部分，不是附加。你不要选：由我来选。等我选定之后，请记录到 `docs/ARCHITECTURE.md`：带来源的各个量，逐轴选定的形状并附上迫使它的量和迁移的代价，这个系统特有的东西，需求高时它做什么，以及你问过我的问题和我的回答。不要写代码。
+>
+> 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个
+> 问题成为必要的数据，列举出来；不超过五行的一段话，把这些数据连起来并让问题显现；问题本身，可能的
+> 答案逐一编号；以及你的推荐。用项目在 `communication_depth` 中声明的技术深度来说——`beginner`、`de
+> cision_maker` 或 `technical`——；项目没有声明就用 `decision_maker`。
+>
+> 当你需要的不是一个决定，而是弄清楚一件事——什么对用户有用，设计该取什么形状——时，请带着 UX-29（`docs/ANEXO_HEURISTICAS.md`）的四项要求，以开放的谈话方式来问：不要编号的答案清单，因为那份清单会由还不知道的那个人来写；点出你不知道什么、为什么要紧，一次只问一件事；在设计里也要留出这个开放的空间，在任何选项之前；并且在你补上设计没有说的低层设计规则之前，告诉我你准备推断什么、从哪里得来，并问我对此是否有自己的规则。在做决定跟弄清楚之间有疑问时，把这个问题当作弄清楚的那一类。
+>
+> 在你提出某件事要怎么处理之前，先问我覆盖要做到多深，并把它写进 `coverage_depth` ——`demo`、`production` 或 `enterprise`：由项目声明，没有默认值，没有声明就不要自己假定一个。在同一个问题里告诉我，所建的东西需要专业知识，而一个演示和一个专业产品的区别，正是那些被留在外面的情形。然后把这件事深入研究，带着 UX-31（`docs/ANEXO_HEURISTICAS.md`）的八项要求拿出来：一般情形、最复杂的情形、让方案更丰富的次要情形，以及由功能框架使其可预见的最复杂使用方式所产生的边界情形，把它们的所有变体都列出来；一个能解决全部情形的框架，而不是一个情形一块补丁；每个情形注明你在哪里研究到它、你的备选方案和它的代价；以及一个提问：是否有我会补上而你没有看到的情形。工作量由你评估；什么留在里面、什么留在外面由我选择，而留在外面的要写明是被留在外面的。
+>
+> 用我的语言回复。
+
+我在要求什么，逐条：系统的形状要**对着数字**来选，而不是对着习惯；这些量是我的，它要向我索
+要而不是去估——这跟第一个提示词的要求是同一条，只是用在了最难反悔的那个决定上；固定的轴，因为
+有些事情在任何系统里都要定，而把它们摆在明处定，比靠漏掉来定要好；每条轴都要点出**迫使它的那
+个量**，这是把"选出来的架构"和"从模型习惯里继承来的架构"区分开的唯一东西；迁移的代价，因为问
+题不只是"选哪个"，还有"选错了要付多少"；轴之外的开放空间，因为任何一份轴的清单都覆盖不了一个
+系统自己特有的东西，而 UX-29 也要求在设计里留下这片空间；需求高时它做什么，**哪怕什么都不做也
+要声明**，因为"什么都不做"是一个答案，沉默不是；以及它不要选、也不要写代码，因为这个台阶仍然
+是决定的台阶，不是建造的台阶。
 
 ## 3. 预期结果
 
@@ -167,6 +299,15 @@
 - 列出的非对称决策。
 - 代理问过的问题和回答。
 
+以及一个 `docs/ARCHITECTURE.md` 文件，内含：
+
+- 日期，和由谁来选。
+- 各个量，带它们的值和来源。没有一个的来源是"假设"。
+- 选定的形状，逐轴：选项、迫使它的量，以及迁移到其他选项的代价。
+- 这个系统自己特有的东西，在各轴之外。
+- 系统在需求高时做什么才不会把自己的技术栈压垮，或者那句说它什么都不做的话。
+- 代理问过的问题和那些回答。
+
 ## 4. 完整性检验
 
 - 有没有原始数据的来源是"假设"或没有来源？有的话，台阶没登上：代理本该索要。
@@ -176,9 +317,19 @@
 - 非对称决策是写下来了，还是留在隐含状态？
 - 代理提问了吗？如果它一个问题没问就给出了数字，别信。
 
+- `docs/ARCHITECTURE.md` 存在吗？有日期、有由谁来选吗？
+- 每条轴都点出了迫使它的那个量吗？旁边没有数字的轴，是穿了格式外衣的口味。
+- 迁移到其他选项的代价在吗？逐轴都有吗？
+- 轴之外写了东西吗？如果没有任何特有的东西，那这个形状是对着别人的清单选的，不是对着你的系统
+  选的。
+- 它说了需求高时做什么吗？"什么都不做"算；什么都不说，不算。
+
 ## 5. 警报信号
 
 - 三个选项的场景都导向同一个结论。代理早已选好，另外两个是凑数的。
 - 某个派生数字的精度高于它来自的原始数据（从"大约 5.000 个家庭"得出"1.234.567 行"）。精
   度是假的。
 - "乘以十"的场景说"没事"。总会有事；它没找到，是因为没去找。
+- 选定的形状就是代理一向提的那一个，而数字在任何一行里都没出现。它先选了，再去找话来撑。
+- 架构的那些量，代理什么都没问就齐齐整整、整数漂亮地出来了。要么是它估的，要么是它从容量调研
+  里抄的，而且没看这些量在不在。

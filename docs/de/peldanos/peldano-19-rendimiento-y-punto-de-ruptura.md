@@ -101,6 +101,13 @@ machst es, nicht der Agent:
 > one: the same system passes at twenty people and fails at two hundred, so a threshold
 > without its condition cannot be contrasted against anything.
 >
+> And every number you measure goes into the cell of the row of the affirmation
+> it verifies, in `docs/PROFILE_MATRIX.md`: the pretended response time, the
+> volumetry the system holds. That cell is born empty when the affirmation is
+> written and is filled here, so that which non-functional affirmations are
+> covered is derived from the table and not read out of this report (Annex H,
+> CQ-28.4).
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -116,6 +123,19 @@ machst es, nicht der Agent:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -146,6 +166,12 @@ machst es, nicht der Agent:
 > frag mich danach, statt sie anzunehmen: dasselbe System besteht bei zwanzig Personen und fällt bei
 > zweihundert, also kann ein Schwellenwert ohne seine Bedingung gegen nichts kontrastiert werden.
 >
+> Und jede Zahl, die du misst, geht in die Zelle der Zeile der Aussage, die sie verifiziert, in
+> `docs/PROFILE_MATRIX.md`: die beabsichtigte Antwortzeit, die Volumetrie, die das System trägt.
+> Jene Zelle wird leer geboren, wenn die Aussage geschrieben wird, und wird hier gefüllt, damit
+> sich ableiten lässt, welche nicht funktionalen Aussagen abgedeckt sind, aus der Tabelle und
+> nicht aus diesem Bericht (Anhang H, CQ-28.4).
+>
 > Wenn du eine Entscheidung von mir brauchst, stelle die Frage mit den vier Teilen von UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) und in dieser Reihenfolge: die Daten, die die Frage nötig machen,
 > aufgelistet; ein Absatz von höchstens fünf Zeilen, der sie verbindet und die Frage sichtbar
@@ -162,6 +188,21 @@ machst es, nicht der Agent:
 > Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
 > schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
 > Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
+>
+> Bevor du vorschlägst, wie etwas behandelt wird, frag mich, wie weit die Abdeckung reichen muss,
+> und schreib es in `coverage_depth` — `demo`, `production` oder `enterprise`: das Projekt erklärt
+> es, es gibt keinen Vorgabewert, und wenn es nicht erklärt ist, nimm keinen an. Sag mir in
+> derselben Frage, dass das, was gebaut wird, professionelles Wissen verlangt, und dass der
+> Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind,
+> die draußen bleiben. Dann untersuche die Sache in der Tiefe und bring, mit den acht Forderungen
+> von UX-31 (`docs/ANEXO_HEURISTICAS.md`): den allgemeinen Fall, den komplexesten Fall, die
+> kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten
+> Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten
+> aufgezählt; einen Rahmen, der sie alle löst, und nicht einen Flicken pro Fall; zu jedem Fall, wo
+> du ihn recherchiert hast, deine Alternativen und was er kostet; und die Frage, ob es einen Fall
+> gibt, den ich hinzufügen würde und den du nicht gesehen hast. Den Aufwand bewertest du; was drin
+> bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
+> aufgeschrieben.
 >
 > Antworte in meiner Sprache.
 
@@ -207,6 +248,19 @@ gelesen zu haben, heißt das zu ändern, was es nicht war.
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [de]
 > Halt in `docs/PERFORMANCE.md` fest: das erwartete Volumen, das zehnfache Volumen, den Bruchpunkt
@@ -235,6 +289,21 @@ gelesen zu haben, heißt das zu ändern, was es nicht war.
 > Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
 > schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
 > Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
+>
+> Bevor du vorschlägst, wie etwas behandelt wird, frag mich, wie weit die Abdeckung reichen muss,
+> und schreib es in `coverage_depth` — `demo`, `production` oder `enterprise`: das Projekt erklärt
+> es, es gibt keinen Vorgabewert, und wenn es nicht erklärt ist, nimm keinen an. Sag mir in
+> derselben Frage, dass das, was gebaut wird, professionelles Wissen verlangt, und dass der
+> Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind,
+> die draußen bleiben. Dann untersuche die Sache in der Tiefe und bring, mit den acht Forderungen
+> von UX-31 (`docs/ANEXO_HEURISTICAS.md`): den allgemeinen Fall, den komplexesten Fall, die
+> kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten
+> Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten
+> aufgezählt; einen Rahmen, der sie alle löst, und nicht einen Flicken pro Fall; zu jedem Fall, wo
+> du ihn recherchiert hast, deine Alternativen und was er kostet; und die Frage, ob es einen Fall
+> gibt, den ich hinzufügen würde und den du nicht gesehen hast. Den Aufwand bewertest du; was drin
+> bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
+> aufgeschrieben.
 
 Was ich hier verlange: die Alarm-Schwellenwerte, abgeleitet aus dem Bruchpunkt, was die
 Verzahnung mit Schritt 21 ist; die Flaschenhälse als offene Posten mit der Zahl als Kriterium (so

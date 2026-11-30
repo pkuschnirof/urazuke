@@ -10419,7 +10419,7 @@ escritas y que nadie había visto porque nadie había leído esas dos piezas jun
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** se hace y se reporta. No es una regla nueva ni sube la versión del catálogo: es
   una columna más de una matriz que ya existe, y el enunciado sigue viviendo una sola vez en el anexo.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-29, en el lote que escribió la quinta columna de la matriz en el Anexo H de los ocho idiomas y en los prompts de los peldaños 5 y 8, con la lectura que el dueño eligió entre las dos que le puse: la celda es el apunte de lo construido y no la promesa del diseño.
 
 **Qué está mal.** La matriz de funcionalidades por perfil —el instrumento de la familia B2, el que
 `UX-08` a `UX-12` consultan— tiene cuatro columnas y el anexo dice explícitamente que no lleva más.
@@ -10464,6 +10464,39 @@ parte que pide declarar cuántas funcionalidades quedaron cubiertas.
 
 **Depende de:** nada.
 
+**Cómo quedó, y la decisión que lo definió.** La matriz tiene una columna más —qué prueba cubre
+cada funcionalidad— y no es una promesa del diseño. Le pregunté al dueño entre las dos lecturas
+posibles —promesa escrita temprano, o apunte de lo ya construido— y eligió la segunda: *«Segundo
+camino.»* Así quedó escrito: la fila nace con esa celda **vacía** en el peldaño 5 —el contrato lo
+dice ahí, para que nadie la invente temprano— y se llena en el peldaño 8, que es donde el test se
+escribe y se lo ve fallar, con el nombre exacto con el que aparece al correr la batería. Un
+pendiente no cierra con la celda vacía, y eso entró como **lectura de `UX-16`** y no como regla
+nueva: `UX-16` ya exige que la matriz se actualice en el mismo pendiente que la funcionalidad, y una
+fila a medias es una matriz que no se actualizó. Con la celda llena, «cuántas funcionalidades
+quedaron cubiertas» se **deriva** de las filas y no se cuenta a mano, que es lo que D-077 y D-090
+decidieron dos veces.
+
+**Dos cosas que aparecieron al escribirlo.** La cifra salió de la prosa: donde decía «la matriz
+tiene cuatro columnas» ahora se nombran las columnas, que es la salida de D-090 y hace gratis la
+próxima. Y el glosario del documento principal describía la matriz **transpuesta** respecto del
+anexo —perfiles en las filas, funcionalidades en las columnas— en los ocho idiomas; es justo el
+criterio del perfil P6 de esta entrada, así que se corrigió en la misma pasada.
+
+**Evidencia medida (2026-11-29).** El extractor de prompts, que es lo que calcula la huella de lo
+publicado: 54 prompts en 24 contratos, pieza inglesa idéntica en los ocho idiomas, 0 errores, con el
+corpus en `2026.10.14` y su huella recalculada coincidiendo. La cadena completa y la batería corren
+con el lote.
+
+**Lo que no se tocó, a propósito.** El nivel de datos: la matriz es artefacto del peldaño 5 y lo
+único que el dato le exige ahí es que nombre los perfiles —y en el 5 la celda está vacía—, así
+que no hay nada que cambiar y no se movió la versión del catálogo de compuertas. Los manuales del
+curso tampoco: su prompt es la versión didáctica declarada (D-085) y divergir ahí está permitido
+por escrito.
+
+**Lo que este cierre no promete.** Que la celda diga la verdad. Lo que una máquina puede mirar es
+que esté llena; que el test que nombra sea el test que cubre esa funcionalidad lo decide una persona
+leyendo, y `UX-16` avisa y no bloquea por eso mismo.
+
 ---
 
 ## PND-126 — El peldaño 3 se llama «antes de diseñar la arquitectura» y ningún peldaño contrata ese diseño: la forma del sistema se decide en el aire entre el 3 y el 4 *(propia, del contraste contra el conjunto de reglas que trajo el dueño; destino: método)*
@@ -10476,7 +10509,7 @@ parte que pide declarar cuántas funcionalidades quedaron cubiertas.
 - **Quién decide:** el dueño. Un prompt nuevo en un contrato es contenido del método y, además,
   **nombra un artefacto nuevo**, así que la ruta tiene que entrar al dato y el contrato tiene que
   nombrarla. Es la misma frontera de `PND-122` y `PND-124`.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-29, con D-098, en el lote que escribió el tercer prompt del peldaño 3 —la arquitectura— en los ocho idiomas, declaró `docs/ARCHITECTURE.md` en el dato con sus cuatro comprobaciones nuevas, y subió las dos versiones que lo publican.
 
 **Qué está mal, y es una contradicción interna que llevaba meses escrita.** El peldaño 3 se llama
 **«Dimensionar antes de diseñar la arquitectura»**. Produce `SIZING.md`, que son los números: cuántas
@@ -10521,6 +10554,53 @@ más `prompts/*.en.md` regenerado y `prompts/catalog.json` a mano, que es la ide
   la pieza inglesa es idéntica en las ocho versiones y la versión declarada subió con su huella.
 
 **Depende de:** nada. Es independiente de las cuatro reglas nuevas de este lote.
+
+**Cómo quedó.** El peldaño 3 tiene un **tercer prompt**, encadenado al registro que el segundo
+acaba de escribir: la forma del sistema se elige contra los números que el peldaño acaba de medir.
+Produce `docs/ARCHITECTURE.md`, que el dato declara como segundo artefacto del peldaño y que el
+contrato nombra en los ocho idiomas; la ficha del peldaño lo nombra también, al lado del primero. No
+entró ningún peldaño nuevo, por lo que esta entrada ya argumentaba: los identificadores son
+append-only y «veinticuatro peldaños y cuatro tramos» viaja en los ocho idiomas, en el dato y en los
+dos manuales del curso.
+
+**La decisión del dueño (2026-11-29), con sus palabras.** Le pregunté con qué dureza entraba la
+elección —una lista cerrada de formas, comparable entre proyectos, o escritura libre obligada a
+citar el número que la fuerza— y eligió mezclar, y dictó las magnitudes: *«Si. Cantidad de
+usuarios, cantidad de datos relevantes, cantidad de clientes ó datos almacenados, cantidad de
+transacciones x dia x cliente x usuario cantidad de interfaces, cantidad de intercambios por
+interfaces, cantidad de funcionalidades que utilizarán AI, cantidad de llamadas a AI x dia etc y
+todo lo propio que y particular del sistema.»* Las magnitudes del prompt son esas, en ese orden, y
+la última —lo propio y particular del sistema— entró **como exigencia y no como adorno**: es la que
+evita que la forma se elija contra una lista ajena. Así quedó la forma de la respuesta: **ejes
+fijos** para lo que se decide en todo sistema —un programa o varios que se hablan, una persistencia
+o una partida, en qué capas se divide y si cada una se despliega sola, con o sin un amortiguador que
+absorba los picos—, cada eje con **la magnitud que lo fuerza** y el costo de migrar a las otras, y
+**un espacio abierto** fuera de los ejes para lo que sólo tiene este sistema, que es la `UX-29`
+aplicada al diseño. Y entró una exigencia que el conjunto de afuera pedía y el método no tenía en
+ninguna parte: qué hace un sistema de demanda alta para no saturar su propia pila, **declarado
+incluso cuando no hace nada**, porque «no hace nada» es una respuesta y el silencio no.
+
+**Evidencia medida (2026-11-29).** Extractor de prompts: **55 prompts en 24 contratos**, pieza
+inglesa idéntica en los ocho idiomas, 0 errores. Guarda de la forma de la pregunta: 8 idiomas, 2
+cláusulas, 584 prompts, 511 traducciones, **0 hallazgos** —las dos cláusulas viajan en el prompt
+nuevo y en sus ocho traducciones—. Validador del dato: **validado (24 peldaños, 8 estaciones, 56
+reglas)**, con `docs/ARCHITECTURE.md` declarado en el peldaño 3 y la versión del catálogo en
+`2026.10.21` con su huella registrada. Interfaz publicada de prompts: corpus `2026.10.15`, huella
+`589788581a42` coincidiendo. La cadena completa y la batería corren con el lote.
+
+**Los criterios de aceptación, uno por uno.** *P8:* el contrato le hace elegir la forma contra los
+números que acaba de medir, y cada eje tiene que nombrar su magnitud, así que «porque me gusta» no
+pasa la verificación de completitud. *P7:* el artefacto existe en una ruta que el dato declara y el
+contrato nombra, en los ocho idiomas, y la guarda que exige esa correspondencia dio verde. *P1:* la
+pieza inglesa es idéntica en las ocho versiones y la versión declarada subió con su huella, en los
+dos catálogos.
+
+**Lo que este cierre no promete, escrito acá y no cuando falle.** Que una arquitectura elegida sea
+una buena arquitectura. Lo que una máquina mira es que el registro exista y que cada eje lleve una
+magnitud al lado; si esa forma le sirve al negocio lo decide el dueño leyendo, y por eso las cuatro
+comprobaciones nuevas son de las que juzga una persona y no se agregó ningún evaluador, por la razón
+que D-081, D-084, D-087, D-089 y D-097 ya dejaron escrita: el vocabulario es append-only y un nombre
+que una instalación no conoce le detiene el peldaño a todo consumidor.
 
 ---
 
@@ -10739,7 +10819,8 @@ de 590 y el diferencial de la fijación contando catorce entradas nuevas.
 - **Quién decide:** el dueño, porque la **lista de licencias aceptadas** no la puede fijar el método:
   qué es permisivo depende de cómo se distribuye el producto, y eso es del proyecto. El método pide
   que la lista exista y la publica nula si nadie la declaró.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-29, con D-101, en el commit que escribió `CQ-27` y sus cinco
+  caras en el dato, en el Anexo H de los ocho idiomas y en el contrato del peldaño 18.
 
 **Qué está mal.** El peldaño 18 escanea y resuelve vulnerabilidades en la cadena de suministro, con
 calendario, y recorre cuatro capas: **dependencias, código, secretos en el historial y
@@ -10785,6 +10866,59 @@ versiones** y el escaneo de una sola vez no lo ve. Una capa más de las que ya r
   entonces está en inglés y ASCII puro, con el mismo nombre en los ocho idiomas (D-075).
 
 **Depende de:** nada.
+
+**Cómo quedó (2026-11-29).** `CQ-27` entró al catálogo con **cinco caras** —el inventario entero
+con las transitivas, la consecuencia escrita, la aceptación del dueño entrada por entrada, la lista
+declarada por el proyecto y el calendario—, familia Licensing, **AVISA**, anclada al peldaño 18,
+compuerta más caso manual. La severidad la decidió el dueño con sus palabras, citadas en D-101: el
+método inventaría y avisa, y aceptar la consecuencia de una licencia no permisiva o reemplazar la
+pieza es del usuario. Con la regla entró el umbral `accepted_licences` —la lista la declara el
+dueño y el método no declara ninguna, porque qué es aceptable depende de cómo se distribuye el
+producto— y dos comprobaciones nuevas del peldaño 18, de las que juzga una persona leyendo. El
+contrato del peldaño 18 cambió en los ocho idiomas: el párrafo para principiantes que explica qué
+es una licencia, el insumo del contexto requerido, la vineta del «antes de enviar el prompt», un
+párrafo nuevo en cada uno de los dos prompts —pieza inglesa única, idéntica en las ocho versiones, y
+su traducción en cada idioma—, el resultado esperado, dos preguntas de la verificación de
+completitud y dos señales de alarma. Y el glosario del documento principal ganó su entrada en los
+ocho: licencia permisiva, con atribución y contagiosa, explicada para alguien que no programa
+(D-025).
+
+**Un arreglo que viajó con el lote y no es la regla.** La prosa decía «cuatro capas» en la ficha del
+documento principal, en el contrato, en la tabla de los dos casos de uso, en dos entradas del
+glosario y en el manual del curso, en los ocho idiomas: la cifra dejó de ser cierta en el acto en que
+la licencia entró como capa. No se subió a cinco: se **sacó**, y quedó la enumeración, que es lo que
+D-077 y D-090 ya decidieron dos veces. El resumen del peldaño 18 en `gates/steps.json` **no** se
+tocó, y eso es a propósito: pertenece a la base congelada, y la base no se edita —un requisito nuevo
+entra como entrada nueva con su `since_schema`, que es exactamente lo que son las dos comprobaciones
+nuevas—. El validador lo rechazó cuando lo intenté, que es la guarda funcionando.
+
+**Los criterios de aceptación, uno por uno.** *P8:* el contrato del peldaño 18 nombra la licencia de
+cada dependencia entre las capas que el escaneo recorre, con el calendario del peldaño, y el prompt
+la pide en la misma pasada. *P7:* una dependencia con una licencia fuera de la lista declarada
+aparece con su nombre, su versión y su licencia, y con lo que obliga el día que el producto se
+distribuya; lo que **no** pasa es que el peldaño se frene por eso, y la razón está escrita arriba: lo
+decidió el dueño el 2026-11-29 y es la diferencia entre este cierre y la especificación con la que la
+entrada se abrió. Lo que sí frena el cierre es la entrada sin decisión, por `CQ-22.4`. *P5:* un
+proyecto que no declaró su lista la publica **nula** —`accepted_licences` entra con `value: null` y
+`declared: false`— y se informa como umbral no declarado. *P1:* la clave va en inglés y en ASCII
+puro, con el nombre exacto que el dato declara e idéntica en los ocho idiomas, y
+`build/claves_configuracion.mjs` lo exige (D-075).
+
+**Verificado y no supuesto, guarda por guarda.** Validador del dato: **24 peldaños, 8 estaciones, 58
+reglas**, catálogo `2026.10.24` con su huella `41596a9d9f33` registrada y coincidiendo. Extractor de
+prompts: **55 prompts en 24 contratos**, pieza inglesa idéntica en los ocho idiomas, **0 errores**,
+corpus `2026.10.18`. Forma de la pregunta: **3 cláusulas, 584 prompts, 511 traducciones, 0
+hallazgos**. Cuenta de reglas en la prosa: **0 hallazgos** sobre 278 documentos, con las cuentas
+derivadas del dato. Cifras derivadas, claves de configuración, artefactos nombrados, inventario de
+documentos y fijación de la versión: **0 hallazgos**. Textos por identificador: `2026.10.9`, 8
+idiomas por 188 ids. La cadena completa y la batería corren con el lote, por decisión del dueño de
+probar todos los arreglos juntos al final.
+
+**Lo que este cierre no promete, escrito acá y no cuando falle.** Que el proyecto sea legal. Ninguna
+compuerta puede decidir si una obligación de distribución se cumple, ni leer el contrato que el dueño
+firmó con su cliente, ni saber si lo que se entrega es un servicio o un programa. Lo que una máquina
+mira es el inventario, la lista declarada y la decisión escrita al lado de cada hallazgo; la verdad de
+esa decisión la decide una persona, y para lo que pasa de ahí hay abogados.
 
 ---
 
@@ -11125,6 +11259,801 @@ agregada en las ocho.
 cifra vencida y éste es una enumeración incompleta, y por eso ni la guarda de D-090 lo alcanzaba.
 
 ---
+
+## PND-135 — El artefacto de arquitectura existe y ningún peldaño lo declara como entrada: el peldaño 4 sigue arrancando sin exigirlo *(propia, al cerrar `PND-126`; destino: método)*
+
+- **Nodo:** `corpus/peldanos/04` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, al cerrar `PND-126`: el tercer prompt del peldaño 3 produce
+  `docs/ARCHITECTURE.md`, y el peldaño 4 —que arma el esqueleto sobre esa forma— declara como
+  entradas el relevamiento de entornos y `docs/SIZING.md`, no la arquitectura.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Agregar una entrada al peldaño 4 es una exigencia nueva sobre otro
+  peldaño: sube la versión del catálogo y su contrato tiene que nombrar la ruta en los ocho idiomas.
+- **Estado: CERRADO** el 2026-11-29, con D-100, en el lote que declaró `docs/ARCHITECTURE.md` como **entrada** del peldaño 4 en el dato con sus tres comprobaciones nuevas, la nombró en el contrato y en la ficha de los ocho idiomas, y escribió en el prompt del esqueleto la correspondencia eje por eje y el desvío aprobado antes de construirlo.
+
+**Qué está mal.** `PND-126` cerró el hueco del diseño, pero lo cerró **de un solo lado**: el
+peldaño 3 escribe la forma del sistema y nadie la lee. Un artefacto que ningún peldaño posterior
+exige es un artefacto que se puede olvidar sin que ninguna compuerta se entere, y el esqueleto del
+peldaño 4 —repositorio, cadena, entornos— es exactamente lo que esa forma condiciona.
+
+**Mi reproducción (2026-11-29).** Leídas las entradas del peldaño 4 en el nivel de datos: son
+`docs/ENVIRONMENTS_SURVEY.md` y `docs/SIZING.md`. `docs/ARCHITECTURE.md` **no** figura. Leído el
+contrato del peldaño 4: tampoco la nombra.
+
+**Por qué no se hizo de prestado en `PND-126`.** Porque no es la misma pieza de trabajo: agrega una
+exigencia a un peldaño que el pendiente no nombraba, obliga a editar su contrato en los ocho idiomas
+y sube otra vez la versión del catálogo. Hacerlo «de paso» es exactamente lo que `PND-050` dejó
+registrado que no se hace.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el peldaño 4, cuando lo abre, entonces se le
+  exige la forma del sistema escrita, y no puede armar el esqueleto sin ella.
+- *P7 (lector que adapta el método):* dado el contrato del peldaño 4, cuando busca qué insumos pide,
+  entonces la arquitectura está nombrada con su ruta.
+
+**Depende de:** `PND-126`, cerrado.
+
+**Cómo quedó, y por qué la respuesta del dueño cambió la forma.** La pregunta que le hice fue con
+qué dureza entraba el vínculo: que el peldaño 4 lea la arquitectura como contexto y listo, o que el
+esqueleto tenga que **corresponderse** con lo que esa forma declaró, y que una diferencia entre los
+dos sea un hallazgo que hay que explicar. Eligió lo segundo, y la razón que dio es la que ordena las
+tres comprobaciones (2026-11-29): *«Los desvios deben justificarse. Porque el esqueleto lo arma el
+modelo. La cadena de CI/CD la arma el modelo, entonces es esperable que adhiera a las definiciones y
+que cualquer mejora vista al vuelo ó incumplimiento de un prerrequisito imposible lo justifique y
+pida aprobación.»* O sea: el que construye es el agente, así que adherir no es un favor, es lo
+esperable; y lo que hay que gobernar no es el apego, es **el desvío**.
+
+**Las tres caras, cada una apagable sola.** La primera: el esqueleto y la cadena se corresponden con
+la forma declarada **eje por eje**, con los ejes nombrados —un programa o varios que se hablan, una
+persistencia o una partida, en qué capas se divide y si cada una se despliega sola, con amortiguador
+o sin él—, para que el que compara sepa qué comparar. La segunda: cada desvío se escribe **donde
+vive la forma**, con lo que el registro decía, lo que se construyó en su lugar, por qué, y de cuál
+de los dos casos que el dueño nombró se trata —una mejora que apareció construyendo, o un
+prerrequisito que resultó imposible—; un desvío que nadie escribió deja un registro que dejó de ser
+cierto, y ese registro es lo que leen los peldaños que vienen. La tercera: la aprobación va **antes**
+de construir el desvío, porque una aprobación después del hecho no es una aprobación: es un aviso, y
+la decisión que informa la tomó el agente en lugar del dueño.
+
+**Dónde entró.** `docs/ARCHITECTURE.md` como **entrada** del peldaño 4 en el nivel de datos, con su
+`since_schema` y su `since_version`; las tres comprobaciones nuevas con su decisión; el contrato del
+peldaño 4 en los ocho idiomas —contexto requerido, el bloque «antes de enviar el prompt», el prompt
+(pieza inglesa única e idéntica en las ocho versiones), el «qué le estoy pidiendo», el resultado
+esperado, la verificación de completitud y dos señales de alarma—; y la ficha del peldaño 4 en los
+ocho idiomas, en sus entradas y en su compuerta.
+
+**Evidencia medida (2026-11-29).** Validador del dato: **validado (24 peldaños, 8 estaciones, 57
+reglas)**, con `docs/ARCHITECTURE.md` declarado como entrada del peldaño 4 y el catálogo en
+`2026.10.23` con su huella `efc774ab01ad` registrada y coincidiendo. Extractor de prompts: **55
+prompts en 24 contratos**, pieza inglesa idéntica en los ocho idiomas, **0 errores**. Interfaz
+publicada de prompts: corpus `2026.10.17`, huella `a0f8734507b0` coincidiendo. La cadena completa y
+la batería corren con el lote, por decisión del dueño de probar todos los arreglos juntos al final.
+
+**Los criterios de aceptación, uno por uno.** *P8:* el peldaño 4 le exige la forma del sistema
+escrita —el contrato la nombra en el contexto requerido y en la lista de lo que tiene que existir
+antes de enviar el prompt— y el prompt no arranca sin leerla, así que el esqueleto no se arma sin
+ella. *P7:* la arquitectura está nombrada con su ruta en el contrato del peldaño 4, en los ocho
+idiomas, y la ficha del peldaño la nombra en sus entradas.
+
+**Lo que este cierre no promete, escrito acá y no cuando falle.** Que la correspondencia se pueda
+medir. Lo que separa un esqueleto que respeta la forma de uno que no la respeta es una **lectura**, y
+ninguna prueba de este repositorio puede abrir el árbol de otro proyecto y compararlo contra un
+documento; las tres comprobaciones son de las que juzga una persona, y no se agregó ningún evaluador,
+por la razón que D-081, D-084, D-087, D-089, D-097 y D-098 ya dejaron escrita: el vocabulario es
+append-only y un nombre que una instalación no conoce le detiene el peldaño a todo consumidor. Y
+queda escrito lo que este lote **no** hizo: la obligación que el dueño enunció es más general que el
+peldaño 4 —vale para cualquier peldaño que construya sobre un documento que otro peldaño declaró, y
+él nombró la cadena, que el peldaño 15 vuelve a tocar—. Hacerlo de prestado acá habría sido
+exactamente lo que `PND-050` dejó registrado que no se hace, así que va con su entrada propia:
+`PND-139`.
+
+
+---
+
+## PND-136 — La matriz ata funcionalidades a pruebas, y toda otra afirmación de cumplimiento del sistema es también una definición de la especificación que ninguna fila recoge *(del dueño, el 2026-11-29; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** el dueño, el 2026-11-29, volviendo sobre `PND-126` recién cerrado y sobre la quinta
+  columna de `PND-125`: *«cada afirmación relativa a cumplimiento del sistema ES UNA definición de
+  SPEC (condiciones de diseño generales, volumetría, condiciones de performance, tiempo de respuesta
+  pretendido, condiciones de diseño para casos particulares, condiciones de diseño para casos edge,
+  piezas a desarrollar…) todas ellas forman el corpus de SPEC y cada una de ellas es una referencia
+  a la tabla que tiene que tener sus tests asociados y sus tests de mutation adversariales asociados.
+  Por lo que la tabla del punto anterior podría ser más compleja y ser llenada por más de un step,
+  por lo que debes contemplarlo.»*
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Toca el instrumento de la familia B2 —la matriz— y las reglas que lo
+  consultan, y lo que entre ahí lo leen cinco reglas publicadas.
+- **Estado: CERRADO** el 2026-11-29, con D-102, en el commit que escribió `CQ-28` y `CQ-29` en el
+  dato, en el Anexo H de los ocho idiomas y en los prompts de los peldaños 5, 8, 9 y 19.
+
+**Qué está mal.** La matriz es, hoy, una tabla de **funcionalidades**: una fila por cosa que el
+sistema sabe hacer, con su módulo, sus perfiles, su ruta de entrada y —desde `PND-125`— la prueba
+que la cubre. Pero lo que un sistema tiene que cumplir no son sólo sus funcionalidades: es también
+la volumetría que soporta, el tiempo de respuesta pretendido, las condiciones de diseño generales,
+las de los casos particulares, las de los casos borde y las piezas que hay que construir. Todas esas
+afirmaciones son especificación, todas se pueden incumplir, y ninguna tiene hoy una fila con su
+prueba mecánica y su prueba de mutación al lado. Viven en la prosa de un pendiente, y una afirmación
+en prosa no se puede contar ni contrastar.
+
+**Y una consecuencia estructural que el dueño nombra y la matriz actual no admite:** las filas **no
+las llena un solo peldaño**. La volumetría la fija el 3, las funcionalidades el 5, el test que las
+cubre el 8, la mutación el 9, el rendimiento y el punto de ruptura el 19. La matriz tiene que
+soportar que distintas columnas se completen en distintos peldaños sin que ninguna quede huérfana.
+
+**Si sos principiante.** «Especificación» es la lista escrita de todo lo que el sistema tiene que
+cumplir, no sólo lo que tiene que hacer. «Prueba de mutación adversarial» es ensuciar el código a
+propósito para ver si alguna prueba se da cuenta: si rompes algo y todo sigue verde, esa prueba no
+estaba cuidando nada.
+
+**Mi reproducción (2026-11-29).** Leída la matriz en `docs/ANEXO_HEURISTICAS.md`: sus columnas
+describen funcionalidades, y la quinta nombra **una** prueba, sin segunda celda para la mutación.
+Buscado en el corpus castellano un lugar donde el tiempo de respuesta pretendido o una condición de
+diseño sea una **fila** con su prueba: ninguno; el tiempo de respuesta aparece en los peldaños 19 y
+21, que lo **miden** y lo **monitorean**, no en una especificación que lo declare como obligación
+contrastable. Buscada la palabra «casuística» en todo el corpus: **cero apariciones**.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dada la especificación de su sistema, cuando
+  pregunta «qué afirmaciones de cumplimiento tengo y qué las verifica», entonces la respuesta sale
+  de las filas y no de leer prosa.
+- *P1 (herramienta consumidora):* dada la matriz, cuando la recorre, entonces cada fila declara qué
+  peldaño completa cada celda, y una celda vacía en el peldaño que le toca es un hallazgo.
+- *P7 (lector que adapta el método):* dado el anexo, cuando lee el instrumento, entonces el
+  enunciado sigue viviendo **una sola vez** y las reglas que lo consultan no se contradicen.
+
+**Qué decidió el dueño, con sus palabras.** Le pregunté cómo se lo imaginaba él —abierto, sin
+enumerarle opciones, que es lo que `UX-29` pide— y contestó las cuatro exigencias que fijan la forma
+de las dos reglas: que a lo largo de todo el método **cada afirmación de cumplimiento termine en la
+tabla y en el documento de la especificación**; que ese documento **se actualice cada vez que la
+tabla cambia**; que cada afirmación lleve **su categoría**, funcional o no funcional; y que lleve
+**su prueba verde y su roja**. Las cuatro entraron tal cual.
+
+**Qué quedó.** `CQ-28` (bloquea, seis caras, familia Especificación, anclada a los peldaños 3, 5, 8,
+9 y 19) exige que toda afirmación sobre lo que el sistema tiene que cumplir sea una **fila** y no
+sólo las funcionalidades, con su categoría —`functional` o `non_functional`, los dos valores que el
+dato declara, mientras la **clase** de una no funcional la escribe el proyecto con sus palabras y esa
+lista no se cierra—, la prueba que la cubre, el rojo con el que se la vio fallar, el mutante que
+atrapó y **qué peldaño completa cada celda**. Esa última cara es la que admite lo que el dueño
+nombró antes que yo: las celdas las llenan varios peldaños, así que una celda vacía **en** el peldaño
+que le toca es un hallazgo y vacía **antes** no lo es. Y exige que el documento de la especificación
+se escriba **desde** la tabla y se actualice en el mismo pendiente que la mueve. `CQ-29` (avisa, rojo
+humano, tres caras, anclada al peldaño 5) lleva la mitad que ninguna máquina ve: que la tabla tenga
+**toda** afirmación. El dueño la juzga al cierre del bloque sobre la lista que el agente le deja
+hecha, y es la **primera regla de la Parte A que queda fuera del porcentaje** del tablero.
+
+**Por qué dos reglas y no una.** Es el argumento de D-097, del día anterior y por el mismo motivo:
+con una sola regla, o bloqueaba lo que nadie puede verificar —que la enumeración esté completa—, o
+avisaba sobre lo que sí se puede medir —la forma de la fila—. Partida en dos, cada mitad lleva la
+severidad que su instrumento sostiene.
+
+**El choque con `PND-132`, dicho de frente.** Ese pendiente tiene escrito, desde el 2026-11-28, que
+un documento de especificación global sería una **tercera copia** de la misma verdad y un retroceso
+contra el peldaño 5. El dueño pidió ese documento. No es una contradicción porque entró **derivado**:
+la tabla produce y el documento consume, se actualiza en el mismo pendiente que mueve la tabla, y una
+afirmación que está en uno y no en el otro es un hallazgo. Es el patrón que el método ya usa dos
+veces —el menú se deriva de la matriz (`UX-10`) y `docs/COMPUERTAS.md` se genera del dato—. Lo que
+`PND-132` sigue pidiendo y este lote **no** hizo es el índice de los temas de relevamiento con el
+peldaño de cada uno; queda abierto.
+
+**La ruta conserva su nombre, y es decisión y no descuido.** La tabla vive donde ya vivía la matriz
+—`docs/PROFILE_MATRIX.md`— y el archivo **no se renombró**: una ruta declarada es protocolo, la leen
+cinco reglas publicadas y dos evaluadores, y renombrarla rompería a todo el que ya la lee. Lo que
+creció es la tabla, no su dirección, y queda dicho en el dato y en el anexo para que el nombre no se
+lea como un olvido.
+
+**La evidencia medida del cierre, separada en lo que corrió y lo que juzga una persona.** Lo que
+corrió: `node build/gates_validate.mjs` da **24 peldaños, 8 estaciones, 60 reglas**;
+`node build/prompts.mjs` da **55 prompts en 24 contratos, 0 errores**, con la pieza inglesa idéntica
+en las ocho versiones; `node build/forma_de_la_pregunta.mjs` da **8 idiomas, 3 cláusulas, 584
+prompts, 511 traducciones, 0 hallazgos**; `node build/prompts_didacticos.mjs` da **192 lecciones con
+prompt, 376 prompts, 0 hallazgos**; `node build/cuenta_de_reglas.mjs` da **0 hallazgos** con
+`total=60`, `calidad=29`, `usabilidad=31` y `caras=58`; `node build/cifras_derivadas.mjs`, **0
+hallazgos**; `node build/claves_configuracion.mjs`, **39 claves en los 8 idiomas, 0 hallazgos**;
+`build/labels_api.mjs` publica **8 idiomas x 208 ids = 1664 textos extraídos**; y los tres catálogos
+subieron su versión con su huella —compuertas `2026.10.25`, prompts `2026.10.19`, textos
+`2026.10.10`—. Lo que juzga una persona, y por eso `CQ-29` avisa: si la enumeración de afirmaciones
+de un proyecto está completa.
+
+**Lo que este cierre no promete.** Ninguna comprobación mira la tabla de un proyecto adoptante: lo
+que entró es la **exigencia** y las preguntas de verificación, no un verificador. Y no entró
+evaluador nuevo, por la razón ya registrada ocho veces: el vocabulario es append-only y un nombre que
+una instalación no conoce le frena el peldaño a todos los consumidores.
+
+**Depende de:** `PND-125`, cerrado —esta entrada lo generaliza—. Conviene decidirla junto con
+`PND-132` (la fase de especificación), porque las dos hablan del mismo corpus.
+
+---
+
+## PND-137 — El método exige preguntar abierto, y no exige todavía que el modelo cubra el caso general, el más complejo, las casuísticas menores y los casos borde con un marco que los resuelva *(del dueño, el 2026-11-29; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** el dueño, el 2026-11-29, como premisa a la que el método tiene que adherir: *«El
+  modelo NO lo sabe todo, y lo que no sabe debe investigarlo en profundidad, hacer propuestas y
+  consultarlo al humano en base a selección con recomendación y pregunta abierta a nuevas
+  alternativas si fuera un experto quien conduce. En este marco de cosas el modelo debe proponer
+  manejo para el caso general, el caso más complejo, las casuísticas menores particulares que
+  enriquecen la solución y los casos edge que surgen del modo de utilización usuario más complejo
+  predecible por el marco funcional listando todos ellos en todas sus variantes y proponiendo un
+  marco resolutor para todas ellas.»*
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Entra como regla nueva con su procedencia y sus caras, así que sube la
+  versión del catálogo; y hay que decidir si es una regla con caras o una familia, como pasó con la
+  familia del cero (D-078).
+- **Estado: CERRADO** el 2026-11-29, con D-099, en el commit que escribió `UX-31` y sus ocho caras
+  en el dato, en el Anexo H de los ocho idiomas y en la tercera cláusula de los 584 prompts y las
+  511 traducciones.
+
+**Qué quedó, y en qué orden lo pidió el dueño.** La regla es `UX-31`, familia B6 —la de la pregunta
+al dueño—, avisa, rojo humano, anclada al peldaño 2, fuera del porcentaje del tablero, y tiene
+**ocho caras**, las más de cualquier regla del anexo: una por cada obligación que él dictó, porque
+cada una tiene que poder apagarse sola. `UX-31.1` el nivel de cobertura preguntado **primero**;
+`UX-31.2` la investigación con su fuente; `UX-31.3` las cuatro clases de caso enumeradas en todas
+sus variantes; `UX-31.4` el marco que las resuelve a todas y no el parche por caso; `UX-31.5` la
+calificación de alternativas, esfuerzo y costo, que es del agente; `UX-31.6` el caso que el agente
+no vio, preguntado de frente; `UX-31.7` la elección del alcance, que es del dueño y queda escrita,
+con lo que se deja afuera escrito **como dejado afuera**; y `UX-31.8` la frase que vuelve informada
+esa elección —que lo que se construye pide conocimiento profesional y que una demostración no es un
+producto profesional—. El enunciado de la regla y de las ocho caras vive **una sola vez**, en el
+Anexo H de los ocho idiomas, y el build lo extrae (D-044).
+
+**El límite, que es lo que el criterio de aceptación no pedía y sin él la regla no cierra.** Le
+pregunté al dueño dónde pincha él lo que cuenta como cubierto, porque una enumeración de variantes
+puede crecer para siempre. La respuesta no fue un criterio del agente: fue **una pregunta más**, y
+la primera de todas —hasta dónde tiene que llegar la cobertura, una demostración, un sistema
+productivo o uno de empresa—. Entró al dato como `project_config.coverage_depth` con sus tres
+valores y es **el primer campo de la configuración de proyecto sin valor por omisión**, con su razón
+escrita: `communication_depth` es una preferencia de estilo y el método puede elegir por el dueño sin
+daño, y el nivel de cobertura es el alcance de lo que se va a construir, que no se adivina. Sin
+declarar se informa como no declarado y nunca como cubierto.
+
+**La evidencia medida del cierre, separada en lo que corrió y lo que juzga una persona.** Lo que
+corrió: `node build/gates_validate.mjs` da **24 peldaños, 8 estaciones, 57 reglas**;
+`node build/forma_de_la_pregunta.mjs` da **8 idiomas, 3 cláusulas, 584 prompts, 511 traducciones, 0
+hallazgos**; `node build/prompts.mjs` da **55 prompts en 24 contratos, 0 errores**, con la pieza
+inglesa idéntica en las ocho versiones; `node build/cuenta_de_reglas.mjs` da **0 hallazgos** con
+`total=57`, `calidad=26`, `usabilidad=31` y `caras=44`; `node build/cifras_derivadas.mjs`, **0
+hallazgos**; `node build/claves_configuracion.mjs`, **38 claves en los 8 idiomas, 0 hallazgos**; y
+`node build/labels_api.mjs` publica **8 idiomas x 177 ids = 1416 textos extraídos**. Lo que juzga
+una persona, y por eso la regla avisa: si una enumeración concreta de casos está completa.
+
+**Los dos criterios de aceptación, contestados.** *P8:* la cláusula está en los prompts de los ocho
+idiomas y nombra las ocho exigencias, así que una pieza de diseño propuesta llega con las cuatro
+clases de caso, su marco, su fuente, su costo y la pregunta por el caso que falta. *P7:* el
+enunciado de `UX-31` termina diciendo, en los ocho idiomas, «UX-29 rige la forma de la pregunta;
+ésta rige la cobertura de lo que se propone», y el párrafo de origen lo explica entero: es la
+distinción que el perfil pedía poder hacer sin esfuerzo.
+
+**Y una corrección que viajó en el mismo lote, nombrada porque es un productor y un consumidor
+desincronizados.** La lista del dato que enumera lo que queda **fuera del porcentaje del tablero**
+—`scoreboard.human_outside_the_percentage`— nombraba `UX-06`, `UX-07`, `UX-27` y `UX-30`, y **no**
+nombraba `UX-28` ni `UX-29`, que el Anexo H declara afuera desde el día en que entró cada una (D-070
+y D-096, y las dos lo dicen en su propia sección). Un consumidor que leyera el dato para armar el
+tablero habría metido en el porcentaje dos reglas que ninguna máquina puede medir. Ahora están las
+tres, con `UX-31`.
+
+**Qué está mal, y es la mitad que falta de `UX-29`.** `UX-29` (D-096) gobierna **la forma de la
+pregunta** cuando el modelo necesita averiguar: sin lista cerrada, abierta, con su espacio en el
+diseño y con la inferencia declarada. Lo que no gobierna es **la cobertura**: que antes de preguntar
+el modelo haya investigado a fondo, y que lo que ponga sobre la mesa cubra el caso general, el caso
+más complejo, las casuísticas menores que enriquecen la solución y los casos borde que salen del uso
+más complejo predecible —enumerados en todas sus variantes— con un marco que los resuelva a todos
+y no una lista de excepciones sueltas. Hoy un agente puede cumplir `UX-29` al pie de la letra
+preguntando abierto sobre el caso general y no haber mirado nunca el borde.
+
+**El ejemplo del dueño, que es el que fija la vara.** Un simulador de túnel de viento sobre
+Navier-Stokes. El caso general es la maqueta de un automóvil de Fórmula 1, y ahí alcanza con un
+Reynolds proporcional al largo de la maqueta. El caso particular, para sacarle la máxima eficiencia
+a la métrica, pide el Reynolds **de cada pieza**. Y los casos borde —la separación laminar que
+aparece en una cuerda chica y no existe en escala real, la huella de contacto de la rueda que gira
+sobre suelo móvil, la deformación aeroelástica del ala que cambia la altura de marcha, la
+bi-estabilidad del difusor según la historia de la maniobra, el guare y la estela de otro auto, el
+Mach local que se sale del régimen incompresible— son los que separan un juguete de un instrumento
+profesional. Ninguno de ellos aparece si nadie los exige.
+
+**Si sos principiante.** «Caso borde» es la situación rara que el sistema igual va a vivir: el
+día del cierre de mes, el usuario que aprieta dos veces, el archivo vacío. «Marco resolutor»
+quiere decir una sola manera de tratarlos todos, en vez de un parche por caso.
+
+**Mi reproducción (2026-11-29).** Buscada la palabra «casuística» en todo el corpus castellano:
+**cero apariciones**. Buscados «caso borde» y «casos borde»: aparecen en la especificación del
+pendiente (peldaño 5), en el camino evolutivo-correctivo y en los dos manuales, siempre como un
+campo que el lector llena —«casos borde y excepciones»—, nunca como una exigencia de **enumerarlos
+todos** ni de proponer el marco que los resuelve. Buscada cualquier regla del Anexo H que exija
+investigar en profundidad antes de proponer: **ninguna**; lo más cercano es `UX-29.4` (la inferencia
+declarada), que obliga a decir qué se infiere, no a averiguarlo.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dada una pieza de diseño, cuando el agente la
+  propone, entonces trae el caso general, el más complejo, las casuísticas menores y los casos borde
+  enumerados, con un marco que los resuelve, y la pregunta queda abierta a alternativas que el
+  dueño conozca y el agente no.
+- *P7 (lector que adapta el método):* dado el anexo, cuando lee la regla, entonces distingue sin
+  esfuerzo qué exige `UX-29` (la forma de preguntar) de qué exige esta (la cobertura de lo que se
+  propone).
+
+**Depende de:** `UX-29` (D-096), publicada. Es su mitad complementaria y no la edita.
+
+---
+---
+
+## PND-138 — La fila del anexo que lista las verificaciones del cierre de bloque dice «las tres» y nombra cuatro desde que entró `UX-30` *(propia, del lote de `UX-31`; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, leyendo la sección 6 del Anexo H para escribir la nota de la
+  tercera cláusula de D-099. No la trajo ninguna guarda.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño, porque es prosa del corpus y hay dos salidas legítimas: poner
+  «cuatro», o sacar la cifra, que es lo que D-090 decidió para las cuentas de colecciones.
+- **Estado: CERRADO** el 2026-11-29, con la salida (b), que es la que eligió el dueño: la cifra
+  salió de la fila en los ocho idiomas.
+
+**Qué está mal, medido.** La tabla de la sección 6 del Anexo H —«Dónde se engancha, y qué artefactos
+produce»— tiene una fila «Cierre de cada bloque» cuya columna de razón dice **«Son las tres
+verificaciones que no se pueden automatizar»**, y la celda de al lado nombra **cuatro** cosas: la
+prueba del primer clic (`UX-07`), la captura del entorno real (`UX-27`), la constancia escrita de la
+mirada (`UX-30`) y las dos pruebas de extremo a extremo de la matriz. Era cierta hasta el
+2026-11-28: `UX-30` entró ese día con D-097 y se agregó a la celda sin tocar la cifra de la columna
+de al lado. Está en los ocho idiomas.
+
+**Por qué ninguna guarda lo ve, y es la parte que importa.** `build/cuenta_de_reglas.mjs` vigila las
+cuentas de **reglas y caras** contra el dato, y `build/cifras_derivadas.mjs` vigila las cifras
+pegadas al nombre de una colección que el dato declara. «Las tres verificaciones que no se pueden
+automatizar» no es ninguna de las dos: es una colección que **sólo existe en la prosa** —no hay
+ninguna clave del nivel de datos que enumere las verificaciones del cierre de bloque— así que no hay
+nada contra lo que contrastarla. Es el mismo límite que `PND-116` dejó medido por otra vía: una
+cifra que el dato no declara no la ve nadie.
+
+**Las dos salidas, con su costo.** (a) Poner «cuatro»: una línea por idioma, y se vuelve a vencer el
+día que entre la quinta. (b) Sacar la cifra —«Son las verificaciones que no se pueden automatizar»—,
+que es exactamente la salida de D-090 y no se vence nunca. Recomiendo (b), por el mismo argumento
+que el dueño ya aceptó dos veces.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P7 (lector que adapta el método):* dado el Anexo H en cualquiera de los ocho idiomas, cuando lee
+  esa fila, entonces lo que la columna de razón afirma coincide con lo que la celda nombra.
+- *P8 (dueño de proyecto que aplica el método):* dado el mismo cambio, cuando entre la próxima
+  verificación humana, entonces la frase no hay que volver a tocarla.
+
+**Qué se hizo, y por qué así (2026-11-29).** La columna de razón dice ahora *«Son las
+verificaciones que no se pueden automatizar»*, sin cifra, en el castellano y en las siete
+traducciones —`Son las verificaciones`, `They are the verifications`, `Es sind die Prüfungen`, `Ce
+sont les vérifications`, `Sono le verifiche`, `São as verificações`, 自動化できない検証, 无法自动化的验证—.
+La celda de al lado no se tocó: sigue nombrando las cuatro, que es lo que el lector necesita. Es la
+tercera vez que se saca una cuenta de la prosa en lugar de corregirla —D-090 con las reglas del
+anexo, el lote de `PND-129` con las capas del peldaño 18, y ésta—, y la razón es siempre la misma:
+la cifra escrita se vence el día que entra la quinta y nadie se entera, porque ninguna guarda mira
+una colección que el nivel de datos no declara.
+
+**Lo que este cierre no promete.** No queda guarda nueva. La fila es prosa y la colección que cuenta
+no existe en `gates/`, así que si alguien vuelve a escribir una cifra ahí, va a durar hasta que una
+persona la lea. La única defensa es la que acaba de aplicarse: no escribirla.
+
+**Depende de:** nada. Es una línea en los ocho idiomas y entra en cualquier lote.
+
+## PND-139 — El desvío justificado y aprobado antes de construirlo es una obligación general del agente y hoy vive en un solo peldaño *(propia, al cerrar `PND-135`; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, al cerrar `PND-135`. El dueño contestó por qué el esqueleto
+  tiene que corresponderse con la arquitectura: *«Porque el esqueleto lo arma el modelo. La cadena de
+  CI/CD la arma el modelo, entonces es esperable que adhiera a las definiciones y que cualquer mejora
+  vista al vuelo ó incumplimiento de un prerrequisito imposible lo justifique y pida aprobación.»* El
+  argumento no habla del peldaño 4: habla de **quién construye**, y eso es todo el método.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. Si entra, entra como **regla nueva** del Anexo H con su procedencia y
+  sus caras, así que sube la versión del catálogo, entra al changelog append-only y hay que elegir el
+  texto **antes** de escribirlo, porque un identificador de regla no se recicla y una versión servida
+  no se edita. Misma frontera que `PND-124`, `PND-127` y `PND-130`.
+- **Estado: abierto**
+
+**Qué está mal.** `PND-135` bajó la obligación a **un** peldaño: el 4 exige ahora que el esqueleto y
+la cadena se correspondan con la forma que el 3 declaró, y que cada desvío se escriba y se apruebe
+antes de construirlo. Pero el argumento del dueño es general —el agente es el que construye, así que
+adherir a lo ya decidido es lo esperable y lo que hay que gobernar es el desvío— y el método tiene
+muchos peldaños donde el agente construye sobre un documento que otro peldaño declaró: el 4 sobre la
+arquitectura, el 15 sobre el esqueleto y las compuertas, el 8 y el 9 sobre la matriz, el 17 y el 19
+sobre el dimensionamiento. En todos esos, hoy, un desvío silencioso del agente no incumple ninguna
+regla del Anexo H: incumple, como máximo, la verificación de completitud del peldaño donde alguien se
+acordó de escribirla.
+
+**Si sos principiante.** «Desvío» es cuando el agente construye algo distinto de lo que el documento
+decía, con buena intención o porque lo escrito era imposible. El problema no es desviarse: es
+desviarse **sin decirlo**, porque entonces el documento queda mintiendo y nadie se enteró.
+
+**Mi reproducción (2026-11-29).** Buscadas en el Anexo H de los ocho idiomas las palabras de esta
+obligación —desvío, apartarse, justificar, aprobación previa— como exigencia sobre lo que el agente
+construye: **ninguna regla la enuncia**. Lo más cercano es la inferencia declarada de `UX-29.4`, que
+obliga a decir qué se está infiriendo cuando el diseño no lo dice, y no cubre el caso en que el
+diseño **sí** lo dice y el agente construye otra cosa. Y `CQ-11` (simetría productor/consumidor)
+mira dos piezas de código entre sí, no una pieza contra el documento que la contrató.
+
+**Las dos salidas, con su costo.** (a) Dejarlo peldaño por peldaño: cada uno que lo necesite lo
+escribe en su contrato, como quedó el 4. Barato por vez, y garantiza que dentro de dos meses haya
+peldaños que lo pidan y peldaños que no, sin que nadie pueda decir por qué. (b) Una **regla nueva**
+del Anexo H que lo enuncie una vez: lo que el agente construye se corresponde con lo que el documento
+que lo contrató declaró; un desvío se escribe donde vive ese documento, con su razón y su clase
+—mejora encontrada construyendo, o prerrequisito imposible—; y la aprobación del dueño va antes de
+construirlo. Avisa y no bloquea, porque la correspondencia la juzga una persona leyendo. Recomiendo
+(b): es una sola copia de un texto que si no se repite en cinco contratos, y es lo que D-044 pide.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado cualquier peldaño en el que el agente construye
+  sobre un documento aprobado, cuando el agente se aparta de él, entonces el método ya le exigía
+  escribirlo y pedirle aprobación antes, y no depende de que el contrato de ese peldaño se haya
+  acordado de decirlo.
+- *P7 (lector que adapta el método):* dado el Anexo H, cuando busca qué exige el método sobre el
+  apartarse de lo decidido, entonces lo encuentra enunciado una vez, con sus caras.
+
+**Depende de:** `PND-135`, cerrado, que es la primera bajada concreta de esta obligación.
+
+---
+
+## PND-140 — La guarda de la cuenta de reglas no conocía el «por ciento» en dos de los ocho idiomas, y el total en sesenta lo hizo visible *(propia, medida al subir la cuenta con `CQ-28` y `CQ-29`; destino: método)*
+
+- **Nodo:** `cadena/verificacion` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, corriendo `build/cuenta_de_reglas.mjs` después de que las dos
+  reglas de D-102 llevaran el total a sesenta. La encontró la guarda sobre sí misma.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** nadie: es un defecto propio con arreglo mecánico.
+- **Estado: CERRADO** el 2026-11-29, en el mismo commit, con la unidad agregada en los idiomas que
+  le faltaban.
+
+**Qué estaba mal, medido.** La guarda busca el deletreo de cada cuenta que el dato declara —el total,
+el total menos uno, la de usabilidad, las caras— por la prosa de los ocho idiomas. Con el total en
+**sesenta**, la oración del tablero del Anexo H —«el resultado es un número que es sesenta por ciento
+medición y cuarenta por ciento opinión»— salió como hallazgo en **dos** de los ocho idiomas:
+portugués (`sessenta por cento`) y japonés (`六十パーセント`). En los otros seis no salió, y la razón
+es la que importa: la guarda ya tenía el registro de unidades —«un número seguido de su unidad no es
+la cuenta de una colección»— y la unidad del porcentaje estaba declarada en cinco idiomas
+(`por ciento`, `per cent`, `pour cent`, `Prozent`, `per cento`) y **faltaba** en portugués y en
+japonés. La unidad era la misma; lo que estaba incompleto era la lista.
+
+**Por qué no es un defecto nuevo sino el de `PND-133` otra vez.** Las dos veces el deletreo que la
+guarda busca apareció en un número que no era la cuenta de la colección, y las dos veces el arreglo
+estuvo en el **registro** de la guarda y no en su lógica: la frontera de la cifra más grande
+entonces, la unidad del porcentaje ahora. Y las dos veces lo hizo visible que una cuenta cayera en un
+valor nuevo —treinta la vez anterior, sesenta ésta—, que es la forma que tiene este defecto de
+esperar.
+
+**Si sos principiante.** La guarda existe para que nadie escriba «las sesenta reglas» en la prosa,
+porque esa frase se vence el día que entra la sesenta y una. El problema es que «sesenta» también
+aparece en frases donde no cuenta reglas —«sesenta por ciento»— y ahí la guarda tiene que callarse.
+
+**Qué se hizo.** Entraron `por cento`, `パーセント` y `百分` al registro de unidades, con la medición
+y su fecha escritas en la razón de la exención, que es donde el propio archivo exige que se
+justifique cada salteo. `node build/cuenta_de_reglas.mjs`: **278 documentos del universo, 9
+exenciones con su razón, 0 hallazgos**.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P7 (lector que adapta el método):* dado el Anexo H en los ocho idiomas, cuando la cuenta de reglas
+  cae en un valor que la prosa usa como porcentaje, entonces la guarda no lo informa como cifra de la
+  colección.
+
+**Lo que este cierre no promete.** El chino no había caído y su forma entró igual (`百分`), porque la
+oración existe también ahí y la única razón de que no saliera es la frontera ideográfica que
+`PND-133` dejó puesta: si esa frontera cambia, la unidad ya está declarada. Y el registro sigue
+siendo una lista escrita a mano: la próxima unidad que la prosa use con un número grande va a
+aparecer como hallazgo el día que una cuenta caiga en ese valor, no antes.
+
+**Depende de:** nada.
+
+---
+
+## PND-141 — El rango que el grupo de calidad declara se quedó en `CQ-01..CQ-26` con `CQ-27` ya en el archivo, y el arreglo de decisiones no llevaba su decisión *(propia, medida al escribir `CQ-28`; destino: método)*
+
+- **Nodo:** `corpus/anexo-h` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, leyendo `gates/heuristics.json` para agregarle las dos reglas de
+  D-102. No la trajo ninguna guarda: el lote anterior la dejó así el día antes.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** nadie: es un defecto propio del nivel de datos con arreglo mecánico.
+- **Estado: CERRADO** el 2026-11-29, en el mismo commit, con el rango corregido, las dos decisiones
+  agregadas y **una comprobación nueva en el validador** para que no vuelva a pasar.
+
+**Qué estaba mal, medido.** Cada grupo del nivel de datos declara un `range` —los ids que un
+consumidor tiene que esperar de ese grupo—. Con `CQ-27` en el archivo desde el 2026-11-29, el grupo
+de calidad seguía declarando `CQ-01..CQ-26`; el de usabilidad sí se había movido a `UX-01..UX-31` en
+su lote. Y el arreglo `decisions` del mismo archivo **no llevaba `D-101`**, que es la decisión que
+trajo `CQ-27`. Dos cifras que el dato dejó atrás, en el archivo que es la fuente de todas las demás.
+
+**Por qué ninguna guarda lo veía.** El validador comprueba los ids, las severidades, las familias y
+las **cuentas** contra el anexo, y no contrastaba el rango declarado contra los ids que hay.
+`build/cifras_derivadas.mjs` mira las cifras pegadas al nombre de una colección en los artefactos
+que se **generan** y en lo publicado, no un rango escrito en la fuente. Y la salida que el método ya
+eligió dos veces para una cifra de prosa —sacarla— acá **no aplica**, porque el rango *es* el dato:
+un consumidor lo lee para saber qué ids esperar.
+
+**Si sos principiante.** El «rango» es la frase «de la CQ-01 a la CQ-26» que el archivo de datos
+publica para que un programa sepa cuántas reglas de calidad existen sin tener que recorrerlas. Si la
+frase se queda vieja, el programa de otro le cree a la frase.
+
+**Qué se hizo.** El rango pasó a `CQ-01..CQ-29`, entraron `D-101` y `D-102` al arreglo de
+decisiones, y `build/gates_validate.mjs` tiene una comprobación nueva (`E_RANGO`): el rango que cada
+grupo declara tiene que ser el primero y el último de sus ids. **Se la vio en rojo antes de darla por
+buena**, que es lo que el peldaño 8 pide: con el valor viejo devuelve *«el grupo code_quality declara
+el rango CQ-01..CQ-26 y sus ids van de CQ-01 a CQ-29»* y no publica nada; con el valor corregido,
+`24 peldaños, 8 estaciones, 60 reglas`. Y el rojo quedó fijado como caso de
+`tests/gates_validador_en_rojo.test.mjs`, que ahora corre **86 comprobaciones en verde**.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P1 (herramienta consumidora):* dado el nivel de datos, cuando lee el rango de un grupo, entonces
+  lo que el rango afirma es lo que el archivo tiene, y la cadena no publica si no lo es.
+- *P5 (auditor que quiere probar que su copia es la buena):* dado el mismo archivo, cuando busca qué
+  decisiones lo trajeron hasta acá, entonces las encuentra todas en su arreglo.
+
+**Lo que este cierre no promete.** La comprobación mira el **primero y el último** id, que es lo que
+un rango afirma. Un hueco en el medio —un id que nadie escribió entre los dos extremos— no lo ve
+ésta: lo ven las cuentas, que ya se contrastan contra las reglas reales.
+
+**Depende de:** nada.
+
+---
+
+## PND-142 — Once versiones del registro subieron sin su copia inmutable y su contenido ya no existe en ninguna parte: la cadena no puede cerrar hasta decidir qué se hace con una versión que nunca se sirvió *(propia, medida al correr la cadena con el lote de D-102; destino: método)*
+
+- **Nodo:** `interfaz-publica/api` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, corriendo `node build/version_inmutable.mjs --vigente` al cerrar
+  el lote de `PND-136`. La encontró la guarda, que es lo que corresponde.
+- **Grupo:** G-API · **Severidad:** bloquea · **Repositorio:** método
+- **Quién decide:** el dueño. Toca el **registro de versiones publicado**, que es identidad de lo
+  publicado y append-only, y la salida que recomiendo saca entradas de ese registro.
+- **Estado: CERRADO** el 2026-11-29, con **D-103**: colapso de las once versiones que nunca se
+  sirvieron y la norma corregida, con su guarda reescrita y la comprobacion por red que le faltaba.
+
+**Qué está mal, medido.** `node build/version_inmutable.mjs --vigente` da **11 hallazgos**: las
+cuatro versiones `2026.10.21` a `2026.10.24` de las compuertas, las cinco `2026.10.14` a
+`2026.10.18` del corpus de prompts y las dos `2026.10.8` y `2026.10.9` de los textos
+están en el registro de cada catálogo y **no tienen copia inmutable** en `docs/html/api/`. La última
+versión con copia es la del último commit —`2026.10.20` de compuertas, `2026.10.13` de prompts,
+`2026.10.7` de textos, todas en `91b06ad`—. La de este lote sí la tiene: `--vigente` escribe la
+copia de la versión vigente, y las once de en medio sólo se pueden recuperar de la **historia de
+git**, que no las tiene, porque los lotes que las subieron **no se commitearon**: cada uno bumpeó su
+versión sobre el árbol de trabajo y el siguiente la pisó.
+
+**Por qué importa y por qué bloquea.** `build/build.mjs` corre esa guarda y sale en rojo, así que la
+cadena **no cierra**, y eso es correcto: el contrato de fijación promete que a toda versión del
+registro le corresponde una dirección inmutable con el contenido que su huella anota. Lo que está mal
+no es la guarda.
+
+**El dato que decide, y es verificable.** Ninguna de las once **se sirvió nunca**: el último
+despliegue publicó `2026.10.20` y todo lo posterior está sin commitear, así que ningún consumidor
+pudo fijarse a ninguna de ellas. Una versión que nunca se sirvió no es un contrato congelado con
+nadie; la regla que no se negocia es que una huella **ya servida** no se edita (D-053), y éstas no lo
+están.
+
+**Las tres salidas, con su costo.** (a) Recuperar las once copias: imposible, el contenido de cada
+una no existe en ningún árbol ni en ningún commit, y escribirlas desde el contenido de hoy sería la
+mentira que la propia guarda atrapa —una copia bien nombrada con otro contenido adentro—. (b)
+**Colapsar lo no servido**: que este lote publique **una** versión por recurso y que las entradas de
+las versiones que nunca salieron se fundan en ella, conservando su relato —cada decisión sigue
+nombrada— en la entrada que sí se sirve. Cuesta reescribir el changelog de los tres catálogos y es
+una edición de un registro append-only, que es exactamente por lo que la decisión es del dueño. (c)
+Enseñarle a la guarda que una versión que nunca se sirvió no necesita copia: no se puede desde el
+árbol —qué se sirvió lo contesta producción por red (D-094)— y dejaría una condición escondida en la
+guarda más delicada del método. Recomiendo **(b)**.
+
+**Si sos principiante.** Cada vez que el método cambia sus reglas, publica una «versión» con un sello
+que permite volver a leer exactamente esas reglas más adelante. Si la versión existe en la lista pero
+su copia no, el sello promete algo que no se puede mostrar.
+
+**Qué se hizo, y lo decidió el dueño el 2026-11-29.** Salida (b), **colapsar lo que nunca salió**, con sus
+palabras: *«Colapsar lo que nunca salió. Coincido. Y corregir la norma para que las copias inmutables
+correspondan a las versiones publicadas solamente.»* Son dos mitades y las dos entraron en el mismo lote,
+con **D-103**.
+
+*El colapso.* Las once versiones se fundieron en **una por recurso**: las cinco de las compuertas
+(`2026.10.21` a `2026.10.25`) en `2026.10.21`, las seis del corpus de prompts (`2026.10.14` a
+`2026.10.19`) en `2026.10.14`, y las tres de los textos (`2026.10.8` a `2026.10.10`) en `2026.10.8`. Cada
+entrada colapsada declara **las seis decisiones que la escribieron** —`D-098` a `D-103`— y conserva **un
+párrafo por decisión**, porque lo que el registro le debe a un lector es por qué cambió el contenido y no
+cuántas veces se guardó; el relato largo de cada una vive en `docs/DECISIONES.md`. Los números liberados
+—`2026.10.22` a `2026.10.25`, `2026.10.15` a `2026.10.19`, `2026.10.9` y `2026.10.10`— **nunca se
+sirvieron y vuelven a estar libres**, que es lo que los distingue de una huella publicada. Con el colapso
+se movieron **48 valores de `since_version`** en `gates/steps.json`, `gates/heuristics.json` y
+`gates/adapters.json` a la versión colapsada, y se borraron las tres copias congeladas de versiones que
+nunca existieron fuera de un árbol de trabajo.
+
+*La norma.* Dos textos del nivel de datos quedaron **enmendados con su fecha**, que es como este catálogo
+ya corrigió un texto antes (`consumer_contract.must_contrast`, el 2026-10-27): `version_scheme.version_bump`
+dice ahora que lo que un cambio sube es la versión que va a llevar la **próxima publicación**, y que un
+cambio sobre una versión que todavía no se sirvió **actualiza su entrada** en vez de declarar otra; y
+`version_scheme.version_ledger`, que el registro lleva **una entrada por versión publicada** y que la que
+nadie sirvió se funde en la publicación siguiente conservando su relato. Entró además una clave **nueva**
+en el contrato publicado, `pinning.prior_version_content.which_versions_have_an_address`, que declara que
+la dirección se debe por cada versión **servida** y qué pasa con una declarada que nunca lo fue; la exige
+el validador (`E_FIJACION`) y la imprime el documento generado, donde además se corrigió la frase que
+decía que toda versión **declarada** tiene su dirección. Lo que ninguna de las dos enmiendas toca es lo que
+`D-053` congeló: **la huella de una versión que SÍ se sirvió no se edita**, y eso queda escrito en las dos.
+Y como los tres validadores aconsejaban «subí la versión y agregá la entrada nueva» —que con la norma
+corregida es la mitad del consejo—, los tres mensajes nombran ahora **los dos casos**.
+
+*La guarda.* `build/version_inmutable.mjs` se reescribió contra la norma: la copia se le exige a las
+versiones **publicadas** y a la que se está preparando —cuya copia sale del archivo que está en disco, así
+que existe desde que existe la versión—, y una versión que nadie sirvió y que ya no es la vigente **no debe
+copia**. Con eso aparecen dos hallazgos que antes no existían: **más de una versión sin publicar**, que es
+exactamente el estado en el que el contenido de todas menos la última se pierde para siempre —el que habría
+avisado cinco lotes antes—, y **la versión del último commit que el registro no anota**, que es la guarda
+del propio colapso: una versión servida no se funde ni se borra. Lo que la guarda puede mirar sin red es si
+el contenido quedó **registrado**; qué sirve producción se le pregunta a producción (`D-094`), y por eso la
+sonda ganó su comprobación **S7**: a la versión que el lector está recibiendo se le pide su dirección
+inmutable y se exige que devuelva el contenido que su huella cubre. Y cuando no se pudo mirar la historia
+corre la **regla estricta** —toda versión debe su copia— y el informe lo dice: no haber podido mirar no da
+permisos (`D-057`).
+
+**Lo que costó, y es evidencia del mismo defecto.** Escribiendo este cierre, un `checkout` de los tres
+catálogos del agente se llevó las entradas sin commitear de los cinco lotes: cinco del catálogo de
+compuertas, seis del corpus y tres de los textos. **No estaban en ningún commit** —que es, literalmente, lo
+que este pendiente describe—, así que no se pudieron recuperar del repositorio: las cinco de las compuertas
+se recuperaron textuales de la sesión, la del corpus `2026.10.15` de un programa de una sola vez que había
+quedado en el directorio de trabajo, y **las otras nueve se reescribieron desde sus decisiones**, que sí
+están escritas. La entrada colapsada no finge otra cosa: dice que lleva un párrafo por decisión. Es la
+segunda vez que este repositorio paga lo mismo —la primera fue `PND-118`, el 2026-11-07— y las dos veces el
+daño lo hizo irreversible la misma causa, no el comando: **el lote no estaba en un commit**. La mitad de la
+regla de `D-091` que dice que cada etapa queda en un commit cuando cierra y no al final no la mira nadie, y
+cinco lotes seguidos no la cumplieron. Eso quedó medido aparte, en `PND-144`.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P5 (auditor que quiere probar que su copia es la buena):* dado el registro de versiones, cuando
+  pide la dirección inmutable de cualquier versión que el registro anota, entonces la encuentra y su
+  huella recalculada coincide.
+- *P1 (herramienta consumidora):* dada la versión que un proyecto fijó, cuando la pide, entonces la
+  obtiene; y ninguna versión del registro queda sin dirección.
+- *P8 (dueño de proyecto que aplica el método):* dado el flujo, cuando corre la cadena completa,
+  entonces esta guarda no está en rojo por algo que el método mismo dejó a medias. Verificado el
+  2026-11-29: `node build/build.mjs` cerró con **0** y la guarda informó **43 copias, en preparación
+  una por recurso, 0 hallazgos**; `node --test`, **605 de 605** (las diez pruebas nuevas de este lote incluidas).
+
+**Lo que este cierre no promete.** Tres cosas, y conviene leerlas antes de confiar en el verde. La primera:
+la guarda **no sabe qué sirve producción**, y no lo va a saber, porque eso se pregunta por red. Lo que lee
+es la versión que el último commit publica, que es la última cuyo contenido quedó registrado; de ahí sale
+que una versión anterior se puede recuperar, y nada más. La afirmación sobre lo servido la contesta la
+sonda, con su calendario propio, y si la sonda no pudo mirar eso es rojo (`D-057`). La segunda: nada impide
+**la pérdida** de una versión en preparación. Lo que la guarda ve es que hubo **dos**, y lo ve después; el
+contenido de la primera ya no existe cuando el hallazgo sale. Lo único que lo evita de verdad es el commit,
+y eso es trabajo de una persona —`PND-144`—. Y la tercera: el colapso **se hizo a mano** y no hay guarda que
+verifique que el relato de una entrada fundida sea el de la versión que se fundió; lo único mecánico es que
+una versión **servida** no se pueda fundir, que es el hallazgo nuevo de la versión del último commit. Lo
+demás lo juzga una persona leyendo, que es lo que corresponde cuando se edita un registro append-only.
+
+
+**Depende de:** nada, y lo que bloqueaba lo desbloquea: la cadena completa cierra en verde.
+
+---
+
+## PND-143 — Las cifras congeladas de la suite no se movieron con cinco lotes seguidos: `node --test` venía en rojo y nadie lo había corrido *(propia, medida al correr la suite completa al cerrar `PND-136`; destino: método)*
+
+- **Nodo:** `cadena/verificacion` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, corriendo `node --test` al terminar el lote de D-102. Es la
+  primera corrida completa de la suite desde el último commit.
+- **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
+- **Quién decide:** nadie: es mantenimiento propio con arreglo mecánico, y una guarda nueva donde
+  había un falso rojo.
+- **Estado: CERRADO** el 2026-11-29, en el mismo commit, con la suite en **584 de 596** y lo que
+  queda en rojo trazado a un solo pendiente, `PND-142`.
+
+**Qué estaba mal, medido.** `node --test` daba **24 fallos de 596**. Ninguno era un defecto del
+método: eran **cifras y listas congeladas a propósito en las pruebas** que no se movieron cuando el
+dato se movió. Por lotes: el conteo de reglas congelado en `tests/gates_base.test.mjs` seguía
+diciendo cincuenta y siete y cuarenta y cuatro caras —se quedó en el lote de `UX-31`, así que el de
+`CQ-27` ya corrió sobre una suite roja—; los rojos deliberados de las dos guardas de cifras usaban
+los literales del día en que se escribieron (`cincuenta y seis`, `57 reglas`, `### The three
+artifacts`, la nota fechada del anexo); el fixture del interruptor no tenía el campo
+`coverage_depth` que D-099 agregó al contrato de configuración; el rojo de la regla E de los
+punteros publicados dejó de medir lo que medía en cuanto un **segundo** campo nombró un enum con su
+camino; y el diferencial de la fijación le faltaban las entradas de D-100, D-101 y D-102 y su cuenta.
+
+**Y el que más importa, porque no era una cifra vieja sino un falso rojo estructural.** La prueba
+«las cuentas se derivan del dato y no están escritas en el programa» comparaba el árbol de trabajo
+contra `git show HEAD:gates/heuristics.json`. Eso es rojo **por definición** en cualquier lote que
+agrega una regla y todavía no commiteó, que es exactamente el estado en el que se escribe una regla
+nueva: cayó así durante cinco lotes seguidos. Una prueba que se pone en rojo por algo que no está
+comprobando es peor que no tenerla, porque entrena a leer la suite en diagonal —y eso es lo que
+pasó: cinco lotes mirando veinticuatro fallos y dándolos por conocidos—.
+
+**Si sos principiante.** Algunas pruebas tienen el número escrito a mano a propósito: si alguien
+agrega una regla sin decidirlo, la prueba cae y eso es lo que se busca. El precio es que cada vez
+que la cifra cambia **de verdad**, hay que moverla en la prueba, y el que no la mueve deja la suite
+en rojo para el que viene atrás.
+
+**Qué se hizo.** Se movieron las cifras y las listas de siete archivos de prueba, cada una con el
+comentario de qué lote la movió —el conteo a sesenta y a cincuenta y ocho caras, las severidades con
+`CQ-28` entre las que bloquean y `CQ-27` y `CQ-29` entre las que avisan, el rojo humano con
+`CQ-29`, los catorce grupos de caras, los literales de los dos rojos de cifras, el campo
+`coverage_depth` del fixture, el segundo campo del rojo de los punteros, y las treinta y tres
+entradas del diferencial con su cuenta—. Y la prueba de la derivación **se reescribió**: ahora arma
+un dato distinto en un directorio temporal y exige que el derivador devuelva los números de ESE
+dato, que es lo que la prueba decía estar probando y no probaba. La suite quedó en **584 de 596**, y
+los **12** que faltan son todos de `tests/version_inmutable.test.mjs` y salen de una sola causa, que
+es `PND-142` y es decisión del dueño.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el final de un lote, cuando corre `node
+  --test`, entonces lo que esté en rojo es un defecto y no una cifra que el lote anterior olvidó.
+- *P7 (lector que adapta el método):* dada una prueba que congela una cifra, cuando la lee, entonces
+  el comentario dice qué decisión la movió por última vez.
+
+**Lo que este cierre no promete.** No queda guarda que avise «movió la cuenta y no movió las
+pruebas»: la que lo avisa es la suite, y la suite sólo avisa si alguien la corre. Lo único que
+cambió de verdad en esa dirección es que el falso rojo estructural ya no está, así que la próxima
+corrida que salga roja va a ser por algo real. El flujo de integración continua la corre en cada
+push, y eso es lo que habría encontrado esto cinco lotes antes: lo que faltó no fue la guarda, fue
+el push.
+
+**Depende de:** nada, y deja a `PND-142` como el único rojo de la suite.
+
+---
+
+---
+
+## PND-144 — La mitad de la regla del trabajo colaborativo que exige un commit por etapa no la mira nadie: cinco lotes seguidos sin commitear, y dos pérdidas medidas el mismo día *(propia, medida por un incidente de este repositorio mientras se cerraba `PND-142`; destino: método)*
+
+- **Nodo:** `corpus/trabajo-colaborativo` [nodo propuesto]
+- **Origen:** propia, el 2026-11-29, mientras se escribía el cierre de `PND-142`: un `checkout` de los
+  tres catálogos, corrido por el agente para volver a un estado conocido, se llevó las entradas de
+  versión sin commitear de los cinco lotes del día anterior —cinco del catálogo de compuertas, seis del
+  corpus de prompts, tres de los textos—. No estaban en ningún commit, así que no hubo de dónde
+  recuperarlas: cinco se recuperaron textuales de la sesión, una de un programa de una sola vez, y nueve
+  se reescribieron desde sus decisiones.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** el dueño. La regla ya existe a medias y lo que hay que decidir es si la mitad que
+  nadie mira entra como exigencia escrita, dónde vive y con qué forma, o si se queda como está.
+- **Estado: abierto**
+
+**Qué está mal, y no es el comando.** La regla de `D-091` entró en `docs/TRABAJO_COLABORATIVO.md` en los
+ocho idiomas y tiene **dos mitades**. La primera —una copia de trabajo, un agente, y si dos tienen que
+compartir una, ninguno corre un comando que tira lo que no escribió— es la que el incidente de `PND-118`
+pagó, y se cumplió: acá había **un** solo agente, y el comando se llevó trabajo **propio**. La segunda
+mitad es la que importa hoy y está escrita en la misma oración: *«cada etapa queda en un commit de una rama
+en el momento en que cierra y no al final, porque lo único que vuelve a existir después de un árbol
+limpiado es lo que ya estaba en un commit»*. Esa mitad **no la mira nada ni nadie**, y entre el 2026-11-28
+y el 2026-11-29 cinco lotes seguidos no la cumplieron.
+
+**El precio, medido, y son dos pérdidas del mismo día.** La primera es `PND-142`: once versiones de tres
+recursos declaradas sobre un árbol de trabajo, cada una pisada por el lote siguiente, y su contenido
+irrecuperable —lo que forzó el colapso y la corrección de la norma—. La segunda es la de este incidente:
+las entradas de registro de esos mismos lotes, perdidas por un comando que en un árbol commiteado no
+habría costado nada. Las dos tienen la misma causa y no es el `checkout`: **el lote no estaba en un
+commit**. Y hay una tercera consecuencia que ya quedó escrita en `PND-143`: la suite venía en rojo cinco
+lotes seguidos porque nadie la corrió, y lo que la habría corrido es el flujo de integración continua, que
+se dispara con un **push**.
+
+**Si sos principiante.** Mientras un cambio está sólo en tu carpeta, no existe en ningún lugar del que se
+pueda volver a sacar: cualquier comando que limpie la carpeta se lo lleva y no queda ni el aviso. Un
+commit es la primera vez que el trabajo pasa a existir fuera de tu máquina del momento.
+
+**Lo que hay que decidir, y las opciones medidas.** (a) Dejarlo escrito como está: la regla existe, no la
+cumplió nadie, y la única defensa es leerla. Cuesta cero y ya se midió dos veces que no alcanza. (b)
+Convertir la mitad que falta en una **pregunta de verificación** del documento del trabajo colaborativo
+—¿cuándo fue el último commit de este lote?—, que es la forma que ya tiene la primera mitad y que una
+persona puede contestar sin herramienta. (c) Una guarda del propio repositorio que, al cerrar un lote,
+informe cuántos cambios sin commitear hay y desde cuándo: es mecánica, pero avisa **después** y no puede
+distinguir un lote a medias de uno terminado. Recomiendo **(b)** más la parte de **(c)** que es honesta: no
+una compuerta, sino que el informe de la cadena diga cuántos archivos sin commitear tiene el árbol que
+acaba de verificar, que es un dato que hoy no se imprime en ninguna parte.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P1 (dueño del método):* dado el documento del trabajo colaborativo, cuando se busca qué obliga sobre el
+  momento del commit, entonces la exigencia está escrita con una forma que una persona puede verificar, y
+  no sólo como la segunda mitad de una oración sobre otro caso.
+- *P8 (dueño de proyecto que aplica el método):* dado el final de un lote, cuando el agente informa lo que
+  hizo, entonces el informe dice si lo que hizo está en un commit o solamente en el árbol.
+
+**Lo que este pendiente no promete.** Ninguna compuerta puede evitar esto: lo que se protege es
+precisamente lo que todavía no existe en ningún commit, así que no hay artefacto que mirar. Es la misma
+limitación que `PND-118` dejó escrita, y la razón por la que la salida es una pregunta y un dato en el
+informe, no una guarda que bloquee.
+
+**Depende de:** nada. Cierra con una decisión del dueño sobre `docs/TRABAJO_COLABORATIVO.md`, que viajaría
+en los ocho idiomas.
+
 ---
 
 # Resumen del estado
@@ -11136,16 +12065,16 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 
 | grupo | entradas | abiertos | cerrados | bloqueantes abiertos |
 |---|---:|---:|---:|---:|
-| G-API | 24 | 6 | 18 | 1 |
+| G-API | 25 | 6 | 19 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
 | G-IDIOMA | 18 | 13 | 5 | 3 |
 | G-PUBLICACION | 8 | 1 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 67 | 30 | 37 | 12 |
+| G-METODO | 76 | 29 | 47 | 12 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **134** | **53** | **81** | **17** |
+| **total** | **144** | **52** | **92** | **17** |
 
-Ciento treinta y cuatro entradas, `PND-001` a `PND-134`. Veintidós vienen de la auditoría externa
+Las entradas van de `PND-001` a `PND-144`, y la cuenta no se escribe acá: la tabla de arriba la cuenta por máquina (D-090). Veintidós vienen de la auditoría externa
 (`U-01` a `U-22`), cuatro del propio método midiendo su cadena y su publicación (PND-001, PND-035,
 PND-037 y PND-038), dieciséis son trabajo derivado —la propuesta de firma, el chequeo de huérfanas, la portada del
 protocolo que se creyó sin fuente y no lo estaba, la hoja nueva que nace sin enlace en la portada,

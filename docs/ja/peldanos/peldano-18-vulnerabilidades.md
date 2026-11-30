@@ -34,6 +34,8 @@
 かった開いたポート、既定のパスワード、欠けている*セキュリティヘッダ*（サーバーがブラウザを守
 るために送る指示）。
 
+**そして、脆弱性ではないが同じ一巡で運ばれるもの、ライセンス。** あなたのシステムが使う他人のソフトウェアの部品はどれも、それで何をしてよいかを言う許可を伴って届く。広いものもある——使え、売れ、こちらに請求するな——。使ったことを言うよう求めるものもある。そしてもっとも厳しいものは、あなたが自分のプログラムを配布するなら、自分のコード全体を公開するよう求める。その部品は赤い札を付けて来ない。たいていは依存関係の木の三段下にあり、別の部品が連れてきたものであり、誰も選んでいない。方法はそれを**棚卸しして警告する**——許容的でないどのライセンスを内側に抱えているか、配布する日に何を義務づけられるかを告げる——。そして、その帰結を受け入れるのか部品を取り替えるのかは**あなたが決める**。受け入れるライセンスの一覧を宣言するのはあなたである。何が受け入れられるかは製品の引き渡し方に依存するからだ。自分のサーバーで走る体系と、顧客が自分の場所に設置する体系は、同じ一覧を持たない。
+
 ## 1. 必要な文脈
 
 ここに続くのは一般的なリストです。各プロンプトの前にあなたが作り終えていなければならない具体
@@ -45,6 +47,7 @@
 - 以前の監査（13、またはN3）。既知のものを報告させないために。
 - 何がP0かについてのあなたの基準：侵入を許すもの、個人データを露出するもの、統制なしに請求や
   送信を許すもの。
+- 受け入れるライセンスの一覧と、製品の配布のしかた。ライセンスの棚卸しはその一覧に対して対照され、方法はそれを作り出さないからである。
 
 ## 2. プロンプト
 
@@ -62,6 +65,7 @@
   侵入を許すもの、個人データを露出するもの、統制なしに請求、送信、削除を許すもの。
 - 設定の基準線のための、サーバーへのエージェントの読み取りアクセス。与えないなら、その部分は
   未走査のままになり、エージェントはそう言わなければなりません。
+- 受け入れるライセンスの一覧を、三行でもよいので書いたもの。まだ決めていないならそう言うこと。報告はそれを宣言されていないものとして——つまり「誰もライセンスを見なかった」として——印をつけ、勝手に作り出すことはしない。
 - 最低限受け入れられる状態：継続的インテグレーションが走り、クォータを知っていて、何がP0かを
   書いたこと。
 
@@ -79,6 +83,16 @@
 > clean. Then propose the fixes for every P0 and P1, one pending item each. Do not apply any
 > upgrade yet: an upgrade is a change and goes through the full routine.
 >
+> And in the same pass, inventory the LICENCE of everything this project drags in: every
+> dependency, the transitive ones included, with its name, its version and its licence,
+> contrasted against the list of licences I accept: [accepted licences]. For every licence
+> outside that list, say what it obliges the day I distribute the product -- what would have to
+> be published, what would have to be credited, what could not be done -- and not its name
+> alone; a licence you could not determine is reported as undetermined and never as permissive.
+> If I have not declared the list, report it as not declared instead of assuming one. The
+> licences do not block: you inventory and warn, I accept the consequence or replace the piece,
+> and whichever I choose gets written down beside its entry with the date.
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -94,6 +108,19 @@
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -111,6 +138,8 @@
 > の修正を、一つにつき一つの保留項目として提案してください。まだどの更新も適用しないでくださ
 > い：更新は変更であり、完全なルーチンを通ります。
 >
+> そして同じ一巡で、このプロジェクトが引きずっているすべてのもののライセンスを棚卸ししてほしい。各依存関係、別の依存関係が連れてきたものも含めて、その名前、そのバージョン、そのライセンスとともに、私が受け入れるライセンスの一覧——[受け入れるライセンス]——に対して対照して。その一覧から外れる各ライセンスについては、製品を配布する日に私が何を義務づけられるのか——何を公開しなければならないか、何を帰属表示しなければならないか、何ができなくなるか——を、その名前だけでなく教えてほしい。あなたが決定できなかったライセンスは、不定として報告し、けっして許容的としては報告しないこと。私が一覧を宣言していなければ、勝手に想定せず、宣言されていないものとして報告してほしい。ライセンスはブロックしない。あなたが棚卸しして警告し、私が帰結を受け入れるか部品を取り替える。そして私が選んだことは、その項目の隣に日付とともに書かれて残る。
+>
 > 私の決定が必要になったら、UX-28（`docs/ANEXO_HEURISTICAS.md`）の四つの部分を、この順で示して聞い
 > てください。その問いを必要にしているデータを箇条書きで、それらをつないで問いが見えるようにする五
 > 行以内の段落、取りうる答えに番号を振った問いそのもの、そしてあなたの推奨。プロジェクトが `commun
@@ -119,9 +148,11 @@
 >
 > 必要なのが決定ではなく何かを知ること——利用者に何が役立つのか、設計がどんな形を取るべきか——であるときは、UX-29（`docs/ANEXO_HEURISTICAS.md`）の四つの要求を伴って、会話として開いて届けてほしい。番号を振った答えの一覧は要らない。その一覧を書くのはまだ分かっていない者だからである。何が分かっていないのか、なぜそれが大事なのかを名指し、一度に一つだけ。その開いた場を、どんな選択肢よりも先に、設計にも残してほしい。そして、設計が言っていない低水準の設計規則を埋める前に、何を推論しようとしているのか、それをどこから取っているのかを言い、私にそれについて自分の規則があるかを訊いてほしい。決めるのか知るのか迷ったときは、その問いを知る側のものとして扱ってほしい。
 >
+> 何かをどう扱うかを提案する前に、カバー範囲がどこまで必要かを私に訊き、それを `coverage_depth` ——`demo`、`production`、`enterprise` ——に書いてほしい。宣言するのはプロジェクトであり、既定値はなく、宣言がなければ勝手に仮定しないでほしい。その同じ問いの中で、作るものには専門的な知識が要ることと、デモと専門的な製品の違いはまさに外に置く事例だということを言ってほしい。そのうえで、その事柄を深く調べ、UX-31（`docs/ANEXO_HEURISTICAS.md`）の八つの要求を伴って持ってきてほしい。一般的な事例、最も複雑な事例、解を豊かにする小さな事例群、そして機能の枠組みが予測可能にする最も複雑な使い方から出てくる境界事例を、すべての変種を列挙して。それらすべてを解く一つの枠組みを、事例ごとの継ぎ当てではなく。各事例について、どこで調べたのか、あなたの代替案と、それにかかる費用を。そして、私なら加えるのにあなたが見ていない事例があるかという問いを。労力を評価するのはあなたであり、何を中に残し何を外に出すかを選ぶのは私である。外に出したものは、外に置いたものとして書き残される。
+>
 > 私の言語で答えてください。
 
-何を求めているか：四つの層の走査（依存関係、コード、履歴の中の秘密、設定）を、連鎖の中で**そ
+何を求めているか：走査の各層（依存関係、コード、履歴の中の秘密、設定、そして各依存関係のライセンス）を、連鎖の中で**そ
 して暦とともに**。新しい脆弱性はあなたの次のプッシュを待たないからだ。第13段の形をした報告、
 「きれい」の代わりに「未走査」の条項付きで。私が与えるP0の基準。そしてループを通さずに更新す
 ることの禁止。それが壊れた金曜日を避けるものだ。
@@ -143,6 +174,11 @@
 > promoted to production with an open P0, and a new P1 opens a pending item automatically. Record
 > the policy, the schedule and what is not covered in `docs/SECURITY.md`.
 >
+> And write the licence inventory in that same `docs/SECURITY.md`, with my decision beside every
+> entry outside my list -- accepted with its consequence, or to be replaced -- with who decided
+> and when, and with the schedule on which it is refreshed, because the licence of a dependency
+> can change between two versions and an upgrade brings the new one in without anybody looking.
+>
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
 > listed; one paragraph of at most five lines that links that data and lets the question be seen;
@@ -158,6 +194,19 @@
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [ja]
 > [リスト]を直してください。それぞれを独自の保留項目として、テストが当てはまるところではその
@@ -167,6 +216,8 @@
 > い：開いたP0があるものは本番に昇格せず、新しいP1は自動で保留項目を開きます。方針、暦、そし
 > て覆われていないものを `docs/SECURITY.md` に記録してください。
 >
+> そして、その同じ `docs/SECURITY.md` にライセンスの棚卸しを書いてほしい。私の一覧から外れる各項目の隣に私の決定——帰結込みで受け入れたのか、取り替えるのか——を、誰が決めたのかといつ決めたのかとともに、そしてそれを見直す暦とともに。依存関係のライセンスは二つのバージョンの間で変わりうるし、更新は誰も見ないまま新しいものを連れてくるからである。
+>
 > 私の決定が必要になったら、UX-28（`docs/ANEXO_HEURISTICAS.md`）の四つの部分を、この順で示して聞い
 > てください。その問いを必要にしているデータを箇条書きで、それらをつないで問いが見えるようにする五
 > 行以内の段落、取りうる答えに番号を振った問いそのもの、そしてあなたの推奨。プロジェクトが `commun
@@ -174,6 +225,8 @@
 > れば `decision_maker` を使ってください。
 >
 > 必要なのが決定ではなく何かを知ること——利用者に何が役立つのか、設計がどんな形を取るべきか——であるときは、UX-29（`docs/ANEXO_HEURISTICAS.md`）の四つの要求を伴って、会話として開いて届けてほしい。番号を振った答えの一覧は要らない。その一覧を書くのはまだ分かっていない者だからである。何が分かっていないのか、なぜそれが大事なのかを名指し、一度に一つだけ。その開いた場を、どんな選択肢よりも先に、設計にも残してほしい。そして、設計が言っていない低水準の設計規則を埋める前に、何を推論しようとしているのか、それをどこから取っているのかを言い、私にそれについて自分の規則があるかを訊いてほしい。決めるのか知るのか迷ったときは、その問いを知る側のものとして扱ってほしい。
+>
+> 何かをどう扱うかを提案する前に、カバー範囲がどこまで必要かを私に訊き、それを `coverage_depth` ——`demo`、`production`、`enterprise` ——に書いてほしい。宣言するのはプロジェクトであり、既定値はなく、宣言がなければ勝手に仮定しないでほしい。その同じ問いの中で、作るものには専門的な知識が要ることと、デモと専門的な製品の違いはまさに外に置く事例だということを言ってほしい。そのうえで、その事柄を深く調べ、UX-31（`docs/ANEXO_HEURISTICAS.md`）の八つの要求を伴って持ってきてほしい。一般的な事例、最も複雑な事例、解を豊かにする小さな事例群、そして機能の枠組みが予測可能にする最も複雑な使い方から出てくる境界事例を、すべての変種を列挙して。それらすべてを解く一つの枠組みを、事例ごとの継ぎ当てではなく。各事例について、どこで調べたのか、あなたの代替案と、それにかかる費用を。そして、私なら加えるのにあなたが見ていない事例があるかという問いを。労力を評価するのはあなたであり、何を中に残し何を外に出すかを選ぶのは私である。外に出したものは、外に置いたものとして書き残される。
 
 何を求めているか：修正ごとに一つの保留項目、可能なところでは第8段の赤とともに（テストなしに
 直された脆弱性は次のリファクタとともに戻る）。証拠としての繰り返された走査。そしてゲートへの
@@ -181,7 +234,8 @@
 
 ## 3. 期待される成果物
 
-- 四つの層の走査が、各プッシュで、そして週次で走っていること。
+- 走査が、そのすべての層とともに、各プッシュで、そして週次で走っていること。
+- ライセンスの棚卸しが、あなたの一覧から外れる各ライセンスの義務と、その隣に書かれたあなたの決定とともにあること。
 - `docs/SECURITY_[日付].md`、発見と未走査のものとともに。`docs/SECURITY.md`、方針、暦、ゲー
   ト、覆われている範囲とともに。
 - P0とP1が直されていること。それぞれ保留項目と、当てはまるところではテストとともに。
@@ -194,6 +248,8 @@
 - 各P0に、証拠とともに閉じられた保留項目があるか、日付とともに開いた保留項目がありますか？
 - 既知の脆弱性を持つ依存関係を、ブランチにわざと入れるよう求めること：連鎖は赤になりますか？
 - 次の予定された走査がいつ走るか知っていますか？
+- 棚卸しは各依存関係のライセンスを携えているか。別の依存関係が連れてきたものも含めて。そして、決定できなかったものは、許容的としてではなく不定として現れているか。
+- あなたの一覧から外れる各ライセンスは、配布する日に何を義務づけるかとともに、そしてあなたの決定——帰結込みで受け入れたのか、取り替えるのか——を、誰がいつ決めたかとともに、隣に携えて現れているか。
 
 ## 5. 警告サイン
 
@@ -203,3 +259,5 @@
   い。壊れた金曜日が待っている。
 - 走査はあるがゲートではない。誰も読まない報告を生み出す。
 - 保留項目も日付も署名もなしに「受け入れられた」P0がある。
+- 報告がすべてのライセンスは許容的だと言い、ひとつも名指していない。実際の木でそれが本当であることはほとんどない。推移的なものを巡回していないか、不定のものをきれいなものとして数えたかである。
+- あなたの一覧の外のライセンスが「受け入れ済み」と印されているのに、あなたは書面で受け入れていない。

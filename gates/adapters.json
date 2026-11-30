@@ -164,6 +164,16 @@
       "note": "The criterion the look of a screen is judged against: the golden ratio in the distribution of the elements, with the magnitude of each element following its visual importance. It is the one value in this list the annex SUGGESTS instead of asking the owner for, and the suggestion is published AS a suggestion, which is what the owner decided the day UX-30 entered: a screen that departs from it is not a finding, and the project may declare another proportion or none. What UX-30 asks for is that the look be written down with its author, its measures and its date -- not that a screen match a number, because no verification can tell whether a judgement was right.",
       "since_schema": 2,
       "since_version": "2026.10.20"
+    },
+    {
+      "id": "accepted_licences",
+      "rule": "CQ-27",
+      "value": null,
+      "declared": false,
+      "declared_by": "the owner",
+      "note": "The list of licences the project accepts for what it drags in, which is what CQ-27 contrasts the inventory against. The method declares NO list, and the reason is not caution: what counts as acceptable depends on how the product is distributed -- a system that runs on its owner server and one handed over for the client to install do not have the same list -- and how it is distributed is the project. Undeclared is reported as an undeclared threshold, which says nobody looked at the licences and is not the same state as having dragged in nothing outside the list. The method inventories and warns; accepting the consequence of a licence outside the list, or replacing the piece, is the owner decision and gets written down beside the entry.",
+      "since_schema": 2,
+      "since_version": "2026.10.21"
     }
   ],
   "undeclared_threshold": "it is reported as an undeclared threshold. No approximating, no silent inheriting and no inventing: the same rule as the sizing of the architecture step.",

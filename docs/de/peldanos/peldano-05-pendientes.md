@@ -40,6 +40,19 @@ gebaut wurde, warum, wann und wie es getestet wurde. Daraus entstehen das Änder
 neuen Abschnitte des Handbuchs und die Antwort auf „warum tut das System das?“ sechs Monate
 später.
 
+Und seit dem 2026-11-29 schreibt diese Stufe ein Stück mehr, und zwar das, welches alles
+Vorhergehende zählbar macht: **die Tabelle der Spezifikation**. Sie ist keine Liste von
+Funktionalitäten. Jede Aussage darüber, was das System erfüllen muss — die Volumetrie, die es
+trägt, die beabsichtigte Antwortzeit, die Entwurfsbedingungen des allgemeinen Falls, die der
+besonderen Fälle, die der Randfälle, die Teile, die gebaut werden müssen — kommt als Zeile herein,
+mit ihrer Kategorie, funktional oder nicht funktional, mit der Prüfung, die sie abdeckt, und mit
+dem Rot, mit dem man sie scheitern gesehen hat. Sie lebt in `docs/PROFILE_MATRIX.md`, der
+groß gewordenen Matrix von Anhang H, und das Dokument der Spezifikation — `docs/SPEC.md` — **wird
+AUS dieser Tabelle geschrieben und niemals neben ihr**: so gibt es keine dritte Kopie derselben
+Wahrheit, was genau das ist, wofür diese Stufe existiert. Die Zellen füllt nicht eine einzige
+Stufe, und jede sagt, wem sie gehört: die Aussage und ihre Kategorie hier, das Rot in der 8, der
+Mutant in der 9, die gemessene Zahl in der 19 (Anhang H, CQ-28 und CQ-29).
+
 ## 1. Benötigter Kontext
 
 Was folgt, ist die generische Liste. Die konkreten Dateien, die du vor jedem Prompt fertig haben
@@ -52,6 +65,9 @@ den Prompt schickst“, der jedem einzelnen vorangeht.
 - Der semantische Baum (Schritt 2), um jeden offenen Posten an seinen Knoten zu hängen.
 - Die Audits und die Befunde der menschlichen Tests, falls es schon welche gab.
 - `PROJECT.md` und `docs/STATUS.md`.
+- Die Aussagen, die du in Stufe 3 schon erklärt hast — die Volumetrie, die Hardware-Hülle, die
+  beabsichtigte Antwortzeit —, denn sie kommen als Zeilen der Tabelle der Spezifikation herein,
+  sobald die Tabelle hier geboren wird.
 
 ## 2. Prompts
 
@@ -74,6 +90,8 @@ machst es, nicht der Agent:
 - Wenn es Audits (Schritt 13) oder menschliche Tests gab (der menschliche Blick beim Abschluss des
   vorigen Blocks): ihre Befunde, in `docs/AUDIT_[Datum].md` oder im lebendigen Stand notiert, denn
   sie sind Kandidaten für offene Posten dieses Blocks.
+- Wenn Stufe 3 schon gelaufen ist: `docs/SIZING.md` und `docs/ARCHITECTURE.md` zur Hand, denn was
+  sie erklären, wird zu Zeilen der Tabelle der Spezifikation und wird nicht zweimal gefragt.
 - Akzeptabler Mindestzustand: die Anfrage des Blocks ist mit den Worten des Kunden geschrieben,
   und der Baum hat die Knoten dieses Blocks, oder die Anfrage lässt erkennen, welche fehlen.
 
@@ -97,10 +115,28 @@ machst es, nicht der Agent:
 > criterion per affected profile, written as "given profile X, this person
 > can do Y and cannot do Z". It also adds or updates its row in
 > `docs/PROFILE_MATRIX.md`: the functionality, its group, its profiles and
-> its entry route. A pending item that touches a screen without that row is
-> not planned: the row is written here, not invented later in the code. The
+> its entry route. The column that says which test covers it stays empty here
+> and is filled at step 8, when the test exists. A pending item that touches a
+> screen without that row is not planned: the row is written here, not invented
+> later in the code. The
 > catalogue lives in `docs/ANEXO_HEURISTICAS.md`: cite it, do not restate
 > it.
+>
+> And `docs/PROFILE_MATRIX.md` carries more than the functionalities. Every
+> affirmation of what the system has to MEET gets its row there, with its
+> category -- `functional` or `non_functional`: the volumetry it holds, the
+> pretended response time, the design conditions of the general case, of the
+> particular cases and of the edge cases, and the pieces to be built. The ones
+> I declared at step 3 come in here, because the table did not exist before.
+> Every row says which test covers it, how that test was seen failing, and
+> which step fills each cell: the affirmation and its category here, the red at
+> step 8, the mutant at step 9, the measured number at step 19. A cell empty at
+> the step that fills it does not close the pending item; empty before that
+> step, it is fine. Write `docs/SPEC.md` FROM that table and never beside it,
+> updated in the same pending item that moves the table, and do not write how
+> many affirmations there are: derive it from the rows. And before the block
+> closes, tell me, affirmation by affirmation, which ones reached the table and
+> which stayed in prose (Annex H, CQ-28, CQ-29).
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -117,6 +153,19 @@ machst es, nicht der Agent:
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 >
 > Reply in my language.
 
@@ -144,10 +193,26 @@ machst es, nicht der Agent:
 > „gegeben Profil X, diese Person kann Y tun und kann Z nicht tun“. Außerdem
 > fügt er seine Zeile in `docs/PROFILE_MATRIX.md` hinzu oder aktualisiert
 > sie: die Funktionalität, ihre Gruppe, ihre Profile und ihren
-> Einstiegspfad. Ein offener Posten, der einen Bildschirm berührt und diese
+> Einstiegspfad. Die Spalte, die sagt, welcher Test sie abdeckt, bleibt hier
+> leer und wird in Stufe 8 gefüllt, wenn der Test existiert. Ein offener Posten,
+> der einen Bildschirm berührt und diese
 > Zeile nicht hat, ist nicht geplant: die Zeile wird hier geschrieben und
 > nicht später im Code erfunden. Der Katalog steht in
 > `docs/ANEXO_HEURISTICAS.md`: zitiere ihn, wiederhole ihn nicht.
+>
+> Und `docs/PROFILE_MATRIX.md` trägt mehr als die Funktionalitäten. Jede Aussage darüber, was das
+> System ERFÜLLEN muss, bekommt dort ihre Zeile, mit ihrer Kategorie — `functional` oder
+> `non_functional` —: die Volumetrie, die es trägt, die beabsichtigte Antwortzeit, die
+> Entwurfsbedingungen des allgemeinen Falls, die der besonderen Fälle und die der Randfälle, und
+> die Teile, die gebaut werden müssen. Die, die ich in Stufe 3 erklärt habe, kommen hier herein,
+> denn vorher gab es die Tabelle nicht. Jede Zeile sagt, welche Prüfung sie abdeckt, wie man diese
+> Prüfung scheitern gesehen hat und welche Stufe jede Zelle füllt: die Aussage und ihre Kategorie
+> hier, das Rot in der 8, der Mutant in der 9, die gemessene Zahl in der 19. Eine Zelle, die in
+> der Stufe leer ist, die sie füllt, schließt den offenen Punkt nicht; vor jener Stufe leer, ist
+> sie in Ordnung. Schreibe `docs/SPEC.md` AUS jener Tabelle und niemals neben ihr, aktualisiert in
+> demselben offenen Punkt, der die Tabelle bewegt, und schreibe nicht, wie viele Aussagen es gibt:
+> leite es aus den Zeilen ab. Und bevor der Block schließt, sage mir, Aussage für Aussage, welche
+> in der Tabelle angekommen sind und welche in der Prosa geblieben sind (Anhang H, CQ-28, CQ-29).
 >
 > Wenn du eine Entscheidung von mir brauchst, stelle die Frage mit den vier Teilen von UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) und in dieser Reihenfolge: die Daten, die die Frage nötig machen,
@@ -165,6 +230,21 @@ machst es, nicht der Agent:
 > Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
 > schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
 > Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
+>
+> Bevor du vorschlägst, wie etwas behandelt wird, frag mich, wie weit die Abdeckung reichen muss,
+> und schreib es in `coverage_depth` — `demo`, `production` oder `enterprise`: das Projekt erklärt
+> es, es gibt keinen Vorgabewert, und wenn es nicht erklärt ist, nimm keinen an. Sag mir in
+> derselben Frage, dass das, was gebaut wird, professionelles Wissen verlangt, und dass der
+> Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind,
+> die draußen bleiben. Dann untersuche die Sache in der Tiefe und bring, mit den acht Forderungen
+> von UX-31 (`docs/ANEXO_HEURISTICAS.md`): den allgemeinen Fall, den komplexesten Fall, die
+> kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten
+> Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten
+> aufgezählt; einen Rahmen, der sie alle löst, und nicht einen Flicken pro Fall; zu jedem Fall, wo
+> du ihn recherchiert hast, deine Alternativen und was er kostet; und die Frage, ob es einen Fall
+> gibt, den ich hinzufügen würde und den du nicht gesehen hast. Den Aufwand bewertest du; was drin
+> bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
+> aufgeschrieben.
 >
 > Antworte in meiner Sprache.
 
@@ -212,6 +292,19 @@ Schritt 8 sind; und eine vorgeschlagene Reihenfolge mit ihrem Grund, damit du si
 > design rule the design does not state, say what you are about to infer and where you take it
 > from, and ask me whether I have my own rules for it. When in doubt between deciding and
 > learning, treat the question as one that learns.
+>
+> Before you propose how something will be handled, ask me how deep the coverage has to go and
+> write it in `coverage_depth` -- `demo`, `production` or `enterprise`; the project declares it,
+> there is no default, and if it is not declared do not assume one. Say in that same question that
+> what gets built asks for professional knowledge and that the difference between a demonstration
+> and a professional product is exactly which cases are left out. Then research the matter in
+> depth and bring, with the eight demands of UX-31 (`docs/ANEXO_HEURISTICAS.md`): the general
+> case, the most complex case, the minor casuistics that enrich the solution, and the edge cases
+> that come out of the most complex use the functional frame makes predictable, enumerated in all
+> their variants; one framework that resolves all of them and not a patch per case; for each case,
+> where you researched it, your alternatives and what it costs; and the question of whether there
+> is a case I would add that you did not see. You rate the effort; I choose what stays in and what
+> stays out, and what stays out gets written down as left out.
 
 > [de]
 > Bevor du Code anfasst, öffne `docs/PENDING.md`, sag mir, welchen Posten du nimmst und warum,
@@ -239,6 +332,21 @@ Schritt 8 sind; und eine vorgeschlagene Reihenfolge mit ihrem Grund, damit du si
 > Entwurfsregel auf niedriger Ebene auffüllst, die der Entwurf nicht ausspricht, sag mir, was du
 > schließen willst und woher du es nimmst, und frag mich, ob ich dafür eigene Regeln habe. Im
 > Zweifel zwischen Entscheiden und Herausfinden behandle die Frage als eine, die herausfindet.
+>
+> Bevor du vorschlägst, wie etwas behandelt wird, frag mich, wie weit die Abdeckung reichen muss,
+> und schreib es in `coverage_depth` — `demo`, `production` oder `enterprise`: das Projekt erklärt
+> es, es gibt keinen Vorgabewert, und wenn es nicht erklärt ist, nimm keinen an. Sag mir in
+> derselben Frage, dass das, was gebaut wird, professionelles Wissen verlangt, und dass der
+> Unterschied zwischen einer Demonstration und einem professionellen Produkt genau die Fälle sind,
+> die draußen bleiben. Dann untersuche die Sache in der Tiefe und bring, mit den acht Forderungen
+> von UX-31 (`docs/ANEXO_HEURISTICAS.md`): den allgemeinen Fall, den komplexesten Fall, die
+> kleineren Fallgruppen, die die Lösung bereichern, und die Randfälle, die aus der komplexesten
+> Nutzung kommen, die der funktionale Rahmen vorhersehbar macht, in allen ihren Varianten
+> aufgezählt; einen Rahmen, der sie alle löst, und nicht einen Flicken pro Fall; zu jedem Fall, wo
+> du ihn recherchiert hast, deine Alternativen und was er kostet; und die Frage, ob es einen Fall
+> gibt, den ich hinzufügen würde und den du nicht gesehen hast. Den Aufwand bewertest du; was drin
+> bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
+> aufgeschrieben.
 
 Was ich hier verlange: die Disziplin jeder Sitzung: ankündigen, was genommen wird, und die
 Spezifikation noch einmal lesen (der Agent startet ohne Gedächtnis, und die Spezifikation ist sein
@@ -257,6 +365,10 @@ der Liste auftaucht. Diese letzte Klausel ist die, die den exakten Umfang schüt
 - Der detaillierten Spezifikation: Beschreibung, Geschäftsregeln mit Entscheidung und Datum,
   Daten, Bildschirme, Randfälle, Abnahmekriterien, wie geprüft wird.
 - Beim Schließen: der Beleg, der Commit, das Datum, die unterwegs getroffenen Entscheidungen.
+- `docs/PROFILE_MATRIX.md`: eine Zeile pro Aussage über die Erfüllung, mit ihrer Kategorie, der
+  Prüfung, die sie abdeckt, wie man sie scheitern gesehen hat und welche Stufe jede Zelle füllt.
+- `docs/SPEC.md`: das Dokument der Spezifikation, aus jener Tabelle geschrieben und in demselben
+  offenen Punkt aktualisiert, der sie bewegt.
 
 Und die Routine in der Arbeitsvereinbarung.
 
@@ -277,6 +389,12 @@ Und die Routine in der Arbeitsvereinbarung.
 - Nimm drei Commits nach Zufall: zitieren sie ihren Posten?
 - Ist im Code etwas aufgetaucht, das keinen offenen Posten hat? Dort hat der Agent den Umfang
   verlassen.
+- Nimm eine Aussage, die keine Funktionalität ist — die Antwortzeit, die Volumetrie: hat sie ihre
+  Zeile, mit ihrer Kategorie? Wenn sie in der Prosa eines offenen Punktes lebt und nicht in der
+  Tabelle, lässt sie sich weder zählen noch kontrastieren.
+- Sagt `docs/SPEC.md` dasselbe wie die Tabelle? Eine Aussage, die in einem steht und im anderen
+  nicht, ist ein Befund, und die Zählung, wie viele es sind, wird nicht geschrieben: sie wird aus
+  den Zeilen abgeleitet.
 
 ## 5. Warnsignale
 

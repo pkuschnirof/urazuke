@@ -700,6 +700,10 @@ model.
   one; and the "asymmetric" decisions declared explicitly, for example "the persistence interface
   is asynchronous from line one even if the first engine is synchronous", because if you are wrong
   it costs little and if you do not do it it costs a fortune.
+- **Second artifact**: the shape of the system, chosen against those same numbers --
+  `docs/ARCHITECTURE.md` --, axis by axis, with the magnitude that forces each choice, the cost of
+  migrating to the others and what is particular to the system that no axis covers. The design the
+  name of the step announces is contracted here, in its third prompt.
 - **Gate**: the sizing is recorded before building the skeleton.
 - **Who decides**: the owner chooses among the fixed options; the agent presents them with numbers.
 - **Failure it prevents**: starting with a storage that cannot take the volume and discovering it
@@ -718,13 +722,15 @@ longest of the start-up stretch.
 - **Intention**: have a system that starts, is tested and is deployed with no functionality yet.
 - **When**: once, at the end of start-up, after the sizing and before any functionality. It
   is the close of the start-up stretch.
-- **Inputs**: the sizing (step 3), the environments survey, and the credentials of the place where
-  it is going to be deployed.
+- **Inputs**: the sizing and the shape of the system (step 3), the environments survey, and the
+  credentials of the place where it is going to be deployed.
 - **Artefact**: the skeleton with continuous integration green, the test structure set up with one
   smoke test, a deployment to a test environment that works and was run twice, and the gates of the
   workflow declared in writing.
 - **Gate**: the skeleton is green, continuous integration runs, and the deployment to the test
   environment works with zero functionality. The owner opened the URL and saw the empty screen.
+  And the skeleton corresponds to the shape step 3 chose, with every deviation written,
+  reasoned and approved before it was built.
 - **Who decides**: the agent executes; the owner approves visually.
 - **Failure it prevents**: discovering the deployment a month after start-up and paying five pending
   items in a row to make it work, with functionality at stake
@@ -760,6 +766,11 @@ how it is verified, because that is what you are going to look at instead of loo
   **profiles** that have it, and **one acceptance criterion per profile**. Without that
   declaration the pending item does not pass the step, and this is not a recommendation: it is
   what the gate measures.
+- **The table of the specification**: every affirmation about what the system has to meet -- not
+  only the functionalities -- is a row with its category, its test and the red with which it was
+  seen failing, and the cells are filled by several steps: the affirmation here, the red at step
+  8, the mutant at step 9, the measured number at step 19. The specification document is written
+  from that table and not beside it (CQ-28 and CQ-29 of [Annex H](ANEXO_HEURISTICAS.md)).
 - **Contract**: `peldanos/peldano-05-pendientes.md`.
 
 ### Step 6 — Decisions are written next to the code
@@ -843,7 +854,9 @@ are what replace your reading of the code.
   which the menu, the routes and the permissions are derived instead of being written three times
   in three places. The end-to-end test compares, for each profile, what is reachable against its
   row of the matrix: neither less nor more. It is how you catch the person who sees a button that
-  is not theirs, and the person who has the permission and cannot find the screen.
+  is not theirs, and the person who has the permission and cannot find the screen. And here the row
+  gains its last cell: which test covers the functionality, written down once the test exists, so
+  that "how many functionalities are covered" is derived from the matrix instead of counted by hand.
 - **Contract**: `peldanos/peldano-08-tests-en-rojo.md`.
 
 ### Step 9 — Code quality verified by machine, with a gate
@@ -1126,12 +1139,14 @@ through the loop.
   every push and with a weekly schedule. In a legacy system, the first run is part of N3.
 - **Inputs**: continuous integration (4 and 13), the survey of environments, the previous audit,
   and the owner's criteria about what is urgent.
-- **Artefact**: the four-layer scan running in the chain and on a schedule;
+- **Artefact**: the scan running in the chain and on a schedule, with all of its layers -- the
+  licence of every dependency among them;
   `docs/SECURITY_[date].md` with the findings and what was not scanned; `docs/SECURITY.md` with the
   policy; the gate in `docs/GATES.md`; the P0s and P1s fixed with their pending item.
 - **Gate**: no open P0 is promoted to production; a new P1 opens a pending item on its own.
 - **Who decides**: the owner defines what a P0 is and approves the fixes; the agent sets it up and
   runs it.
+  The owner also accepts or refuses the consequence of every licence that falls outside his list.
 - **Failure it prevents**: the known vulnerability that showed up in the quality audit
   [Ref. 41](REFERENCIAS.md#ref-41); the administrator doors that only another session saw
   [Ref. 40](REFERENCIAS.md#ref-40); security treated as a list you tick once
@@ -1389,7 +1404,7 @@ your anecdote: it is the next row of this table. This document is on its version
 | 15 Integration and deployment | minimum: tests on their own, configuration outside, rollback | mandatory, complete |
 | 16 Observability and traceability | minimum: structured log records with a configurable level and one identifier per action | mandatory, complete, with an immutable audit trail |
 | 17 Persistence | proportional: the indexes of the real queries and the end of the N+1 loops | mandatory, with budgets per path |
-| 18 Vulnerabilities | mandatory: dependencies and secrets in the chain | mandatory, the four layers and on a schedule |
+| 18 Vulnerabilities | mandatory: dependencies and secrets in the chain | mandatory, all the layers and on a schedule |
 | 19 Performance | proportional: one run at the expected volume and one at "times ten" | mandatory, with a breaking point and thresholds |
 | 20 Documentation | minimum: recovery | the three manuals |
 | 21 Monitoring of resources | minimum: one monthly report and two alerts (disk, database) | mandatory, with thresholds per function and a weekly report |
@@ -1863,6 +1878,13 @@ Steps 19 and 21.
 
 **Legacy** — An old system that is still in use.
 
+**Licence (permissive, attribution, contagious)** — The permission that comes with every piece of
+other people's software and says what you can do with it. The *permissive* ones let you use it,
+sell it and put it inside your product; the *attribution* ones also ask you to say that you used
+it; the *contagious* ones ask that, if you distribute your program, you publish your entire code.
+Step 18 inventories them and warns you which ones fall outside the list you declared; accepting
+the consequence or replacing the piece is the decision of the owner.
+
 **Lie (a meter)** — When an instrument returns a wrong number because it does not see part of what
 it has to measure. It happened to us twice.
 
@@ -1892,10 +1914,17 @@ pending item.
 
 **MariaDB** — The SQL database engine Kikan uses in production.
 
-**Matrix of functionality by profile** — A table with the profiles in the rows and the
-functionalities in the columns, saying who can do what. The menu, the routes and the permissions
+**Matrix of functionality by profile** — A table with one row per functionality, saying which
+profiles have it, where it is entered from and which test covers it. The columns are defined by
+Annex H. The menu, the routes and the permissions
 are **derived** from it instead of being written three times in three places, which is where they
 go out of sync on their own. It is the instrument of anchor 2 (step 8) of Annex H.
+And since CQ-28 that same table is the **table of the specification**: besides the
+functionalities it carries every other affirmation of compliance of the system -- the volumetry,
+the pretended response time, the design conditions, the edge cases, the pieces to be built --
+each one with its category (functional or non functional), with the test that covers it and with
+the red with which it was seen failing; and the specification document (`docs/SPEC.md`) is
+written from it.
 
 **Measurement window** — The first and the last record a row count spans, read from the database or the log. Without a verifiable window a correct number can raise a false alarm (step 21).
 
@@ -2077,7 +2106,7 @@ has empty tests, it is deployed.
 **SQL** — The language of relational databases.
 
 **Static analysis** — Reading the code by machine, without running it, looking for known
-dangerous patterns (an injection, a key written into the code). It is one of the four layers of
+dangerous patterns (an injection, a key written into the code). It is one of the layers of
 the vulnerability scan of step 18.
 
 **Station (N0 to N7)** — Each of the eight moves of the normalization stretch of the
@@ -2147,7 +2176,7 @@ peaks.
 
 **Vulnerability** — A defect somebody can use to get in, steal data or make the system do
 something it should not. The known ones in other people's software pieces are published with a CVE
-number. Step 18 looks for them by machine in four layers and treats them as pending items.
+number. Step 18 looks for them by machine, layer by layer, and treats them as pending items.
 
 **Watchdog (silence watchdog)** — A process that checks whether another is still giving signs of
 life, and kills it if it stays silent too long.
