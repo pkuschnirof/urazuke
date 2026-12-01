@@ -320,8 +320,8 @@ in one afternoon for a system nobody understands. The agent answered instead of 
   are the ones an inherited system needs so that the agent does not "improve" it on its own.
 - **When**: after N0, before reading anything.
 - **Inputs**: your working preferences, as in step 1.
-- **Artefact**: `docs/WORKING_AGREEMENT.md` with the eight rules of the method and the five of the
-  legacy system.
+- **Artefact**: `docs/WORKING_AGREEMENT.md` with the minimum rules of the method and the five of
+  the legacy system.
 - **Gate**: the agreement has a date and a version, and the project file (once it exists, in N2)
   orders it to be read.
 - **Who decides**: the owner.
@@ -334,28 +334,35 @@ in one afternoon for a system nobody understands. The agent answered instead of 
   whether the agent may or may not deploy to the test environment on its own (to production,
   never, until N4 is closed and step 15 climbed).
 - `docs/ELIGIBILITY.md` (N0), closed.
+- The step 1 contract (`peldano-01-contrato-de-convivencia.md`), where the agent can read it:
+  that is where the minimum rules come from, because the prompt deliberately stopped copying them
+  so as not to fall behind every time a new rule enters the method. Minimum acceptable state: the
+  agent can open that file and tell you how many rules it read.
 - Minimum acceptable state: you know how to answer the questions of step 1 and the one about
   risk.
 
 **Opening:**
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -386,15 +393,20 @@ in one afternoon for a system nobody understands. The agent answered instead of 
 > is a case I would add that you did not see. You rate the effort; I choose what stays in and what
 > stays out, and what stays out gets written down as left out.
 
-What I am asking for: the usual eight rules, and five that exist because a model faced with
-somebody else's code does three things by reflex: it reorders it, it "fixes" it wherever it looks
-wrong, and it assumes that what the code does is a mistake when it differs from what it would
-expect. Rules 7, 9 and 10 block exactly those three reflexes. Rule 8 turns the reading into a
-map, so that what the agent learns about a module is not lost when the session closes. Rule 11 is
-the safety belt written as a rule, so that it exists before the suite exists.
+What I am asking for: the usual minimum rules -- which the prompt no longer copies, so that it
+cannot be missing the ones that entered after it was written -- and five that exist because a
+model faced with somebody else's code does three things by reflex: it reorders it, it "fixes" it
+wherever it looks wrong, and it assumes that what the code does is a mistake when it differs from
+what it would expect. Rules (L1), (L3) and (L4) block exactly those three reflexes. (L2) turns the
+reading into a map, so that what the agent learns about a module is not lost when the session
+closes. (L5) is the safety belt written as a rule, so that it exists before the suite exists. They
+are named with a letter and not with a number because the number each one gets is the one that
+follows the last rule of the method, and that is said by the step 1 contract and not by this file.
 
-**Closing:** the closing prompt of step 1, unchanged: you accept and reject the proposals with a
-reason, and the agreement is left with a date and a version.
+**Closing:** the closing prompt of step 1, with one change of yours: the range of rules you accept
+covers the ones of the method **and** the five of the legacy, which in your file ended up numbered
+right after them. You accept and reject the proposals with a reason, and the agreement is left
+with a date and a version.
 
 Warning sign: the agent proposes as a rule "modernize the code as it is touched". That rule is
 the rewrite in disguise; reject it with a written reason.

@@ -318,7 +318,7 @@
   为了不让代理自作主张地"改进"它所需要的。
 - **时机**：在 N0 之后，在读任何东西之前。
 - **输入**：你的工作偏好，和第 1 级台阶一样。
-- **产出物**：`docs/WORKING_AGREEMENT.md`，含方法的八条规则和遗留系统的五条规则。
+- **产出物**：`docs/WORKING_AGREEMENT.md`，含方法的最低规则和遗留系统的五条规则。
 - **闸门**：契约有日期和版本，而且项目文件（等它在 N2 存在以后）会命令读它。
 - **谁决定**：所有者。
 
@@ -329,27 +329,33 @@
 - 你自己对规范化期间可接受风险水平的一个决定：代理能不能自己部署到测试环境（部署到生产环境永
   远不行，直到 N4 关闭且第 15 级台阶登上去）。
 - `docs/ELIGIBILITY.md`（N0），已关闭。
+- 第 1 级台阶的契约（`peldano-01-contrato-de-convivencia.md`），放在代理读得到的地方：最低规则
+  是从那里来的，因为提示词故意不再抄录它们，以免方法每进一条新规则它就落后一次。最低可接受
+  状态：代理能打开那个文件，并告诉你它读到了多少条规则。
 - 最低可接受状态：你答得上第 1 级台阶的那些问题，再加上风险那一条。
 
 **初始：**
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -382,16 +388,18 @@
 
 > [zh]
 > 在我们动任何东西之前，要为一个已经存在、而且有用户的系统，定下你和我之间的协作契约。写
-> `docs/WORKING_AGREEMENT.md`，包含方法的八条规则（我的时间是神圣的；零技术债务；精确的范围；
-> 文档在同一次提交里；绝不把没验证过的东西报告为已完成；说我的语言；每一个数字都带着它的凭据——数了什么、预期
-> 要数多少，以及看不到的时候报告什么——；验证以最小特权运行，而它没能造成损害这件事是量出来
-> 的，不是承诺出来的），每条附一行说明它避免了什
-> 么，再加上这五条针对继承来的系统的规则：（9）不重构任何没被要求的东西，不重写任何模块。（10）
-> 你不理解的代码，先读再动，而你学到的东西要进系统地图。（11）你发现的任何怪事（代码里的一个密
-> 钥、一条死路径、一条重复的规则、一个没有索引的查询）都作为带证据的待办项记下来，绝不顺手修掉。
-> （12）当前行为就是规格，直到所有者另有说法为止：代码做的事和业务说的事之间的差异，是一条由我
-> 来决定的不一致，不是一个由你悄悄修掉的 bug。（13）表征测试套件不绿，任何改动都不许进测试环境。
-> 你认为这个系统还需要什么规则，就加上，标为提案。如果你需要知道我是怎么工作的才能写出这份契约，
+> `docs/WORKING_AGREEMENT.md`，包含方法的最低规则——这里故意没有抄录它们：请从第 1 级台阶的
+> 契约（`peldano-01-contrato-de-convivencia.md`）里取，全部，按它的顺序和它的编号，每条附一行
+> 说明它避免了什么。如果你读不到那个文件，就告诉我并向我要；不要凭记忆写你以为方法有的规则，
+> 因为这份契约里缺掉的规则，是没有人会再向你要的规则。然后，接在最后一条之后、延续同一套编号，
+> 再加上这五条针对继承来的系统的规则；这里我用字母来称呼它们，因为它们的号就是接下来的那几个，
+> 而不是固定的：（L1）不重构任何没被要求的东西，不重写任何模块。（L2）你不理解的代码，先读再动，
+> 而你学到的东西要进系统地图。（L3）你发现的任何怪事（代码里的一个密钥、一条死路径、一条重复的
+> 规则、一个没有索引的查询）都作为带证据的待办项记下来，绝不顺手修掉。（L4）当前行为就是规格，
+> 直到所有者另有说法为止：代码做的事和业务说的事之间的差异，是一条由我来决定的不一致，不是一个
+> 由你悄悄修掉的 bug。（L5）表征测试套件不绿，任何改动都不许进测试环境。在文件里它们按号写、
+> 不用字母；在你的回答里告诉我这五条各自拿到了哪个号，以及这份契约最后有多少条规则。你认为
+> 这个系统还需要什么规则，就加上，标为提案。如果你需要知道我是怎么工作的才能写出这份契约，
 > 就问我。
 >
 > 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个
@@ -403,12 +411,17 @@
 >
 > 在你提出某件事要怎么处理之前，先问我覆盖要做到多深，并把它写进 `coverage_depth` ——`demo`、`production` 或 `enterprise`：由项目声明，没有默认值，没有声明就不要自己假定一个。在同一个问题里告诉我，所建的东西需要专业知识，而一个演示和一个专业产品的区别，正是那些被留在外面的情形。然后把这件事深入研究，带着 UX-31（`docs/ANEXO_HEURISTICAS.md`）的八项要求拿出来：一般情形、最复杂的情形、让方案更丰富的次要情形，以及由功能框架使其可预见的最复杂使用方式所产生的边界情形，把它们的所有变体都列出来；一个能解决全部情形的框架，而不是一个情形一块补丁；每个情形注明你在哪里研究到它、你的备选方案和它的代价；以及一个提问：是否有我会补上而你没有看到的情形。工作量由你评估；什么留在里面、什么留在外面由我选择，而留在外面的要写明是被留在外面的。
 
-我在要求的东西：一贯的八条规则，再加五条，它们之所以存在，是因为一个模型面对别人的代码会条件
-反射地做三件事：重排它，在它觉得不对的地方"修"它，以及当代码的行为和它预期的不一样时就认定那
-是个错误。规则 7、9 和 10 恰好挡住这三个反射。规则 8 把阅读变成地图，这样代理从某个模块里学
-到的东西不会在会话关闭时丢掉。规则 11 是把安全带写成规则，好让它在测试套件存在之前就先存在。
+我在要求的东西：一贯的最低规则——提示词已经不再抄录它们，以免它缺掉写成之后才进来的那些——再加
+五条，它们之所以存在，是因为一个模型面对别人的代码会条件反射地做三件事：重排它，在它觉得不对
+的地方"修"它，以及当代码的行为和它预期的不一样时就认定那是个错误。规则（L1）、（L3）和（L4）
+恰好挡住这三个反射。（L2）把阅读变成地图，这样代理从某个模块里学到的东西不会在会话关闭时丢
+掉。（L5）是把安全带写成规则，好让它在测试套件存在之前就先存在。我用字母而不用号码来称呼它
+们，因为落到它们头上的号码是接在方法最后一条规则之后的那几个，而说这件事的是第 1 级台阶的
+契约，不是这个文件。
 
-**收尾：** 第 1 级台阶的收尾提示词，不变：你带着理由接受或拒绝那些提案，契约留下日期和版本。
+**收尾：** 第 1 级台阶的收尾提示词，只带你的一处改动：你接受的规则范围覆盖方法的那些规则**和**
+遗留系统的五条——它们在你的文件里就接在后面编号。你带着理由接受或拒绝那些提案，契约留下日期和
+版本。
 
 警报信号：代理提出一条规则叫"随着触及逐步把代码现代化"。那条规则就是伪装起来的重写；带着写下
 来的理由拒绝它。

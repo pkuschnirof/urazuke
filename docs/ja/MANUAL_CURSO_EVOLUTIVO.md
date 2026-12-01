@@ -157,7 +157,7 @@
 
 **この駅の契約：** `EVOLUTIVO_CORRECTIVO.md`、駅 N1。下のプロンプトはコース版で、より短いものです。
 
-**理解すべきこと。** レッスン1の八つのルールに五つが加わる。それが存在するのは、他人の
+**理解すべきこと。** 方法の最低限のルールに五つが加わる。それが存在するのは、他人の
 コードを前にしたモデルが反射的に三つのことをするからだ：並べ替える、悪いと思ったところを
 「直す」、そして自分の期待と違うことをコードがしていたらそれは誤りだと決めてかかる。レガシー
 のルールはその反射を塞ぐ：頼まれていないリファクタリングはしない、触れる前に読む、変なものは
@@ -170,43 +170,52 @@
   のリスクを受け入れるか。コースでは：エージェントは自分でテスト環境にデプロイしてよい。
   本番へは、レッスン15まで決して。
 - `docs/ELIGIBILITY.md` が締め済みであること。
+- 第1段の契約（`peldano-01-contrato-de-convivencia.md`）を、エージェントが読める場所に。
+  最低限のルールはそこから来ます。プロンプトは意図的にそれを写すのをやめました。
 
 1. これを貼ること：
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 
 > [ja]
 > 何にも触れる前に、既に存在してユーザーがいるシステムのための、あなたと私の共働の約束を
-> 定めます。`docs/WORKING_AGREEMENT.md` を書いてください。方法の八つのルール（私の時間は
-> 神聖。技術的負債ゼロ。範囲は正確に。文書は同じコミットで。検証していないことを決して
-> やったと報告しない。私の言語で話す。すべての数字はレシートを伴う——何を数えたか、いくつ
-> 数える予定だったか、そして見ることができなかったときに何を報告するか——。検証は最小の特権で
-> 走り、害を与えられなかったことは測るのであり約束するのではない）を、それぞれ何を防ぐかを説明する一行とともに。そして
-> 受け継いだシステムのためのこの五つのルールを：(9) 頼まれていないものは何もリファクタ
-> リングせず、どのモジュールも書き直さない。(10) 理解していないコードは触れる前に読み、
-> 学んだことはシステムの地図に入れる。(11) 見つけた変なもの（コードの中の秘密、死んだ経路、
-> 重複したルール、インデックスのないクエリ）はすべて、証拠とともに保留項目として記録し、
-> 決してついでに直さない。(12) オーナーが別のことを言うまで、現在の挙動が仕様である：
-> コードがすることと業務が言うことの違いは、私が決める食い違いであって、あなたが黙って直す
-> バグではない。(13) 特性化テスト群が緑でなければ、どんな変更もテスト環境に届かない。この
-> システムに必要だと思うルールがあれば、提案と印して加えてください。これを書くために私の
-> 働き方について知る必要があることがあれば、聞いてください。
+> 定めます。`docs/WORKING_AGREEMENT.md` を書いてください。方法の最低限のルールを入れますが、
+> ここには意図的に写していません。第1段の契約（`peldano-01-contrato-de-convivencia.md`）から
+> 取ってきてください。すべてを、その順序とその番号のままで、それぞれ何を防ぐかを説明する一行と
+> ともに。そのファイルを読めないなら、そう言って私に求めてください。方法が持っていると思う
+> ルールを記憶から書かないこと。この契約に欠けたルールは、誰も二度とあなたに求めないルール
+> だからです。そして最後のルールの次に、その同じ番号づけを続けて、受け継いだシステムのための
+> この五つのルールを加えてください。ここでは文字で名づけます。その番号は後に続くものであって、
+> 固定されたものではないからです：(L1) 頼まれていないものは何もリファクタリングせず、どの
+> モジュールも書き直さない。(L2) 理解していないコードは触れる前に読み、学んだことはシステムの
+> 地図に入れる。(L3) 見つけた変なもの（コードの中の秘密、死んだ経路、重複したルール、
+> インデックスのないクエリ）はすべて、証拠とともに保留項目として記録し、決してついでに
+> 直さない。(L4) オーナーが別のことを言うまで、現在の挙動が仕様である：コードがすることと
+> 業務が言うことの違いは、私が決める食い違いであって、あなたが黙って直すバグではない。
+> (L5) 特性化テスト群が緑でなければ、どんな変更もテスト環境に届かない。ファイルの中では文字
+> ではなく番号で書き、五つのそれぞれにどの番号が当たったか、そして契約がいくつのルールに
+> なったかを、返答で教えてください。このシステムに必要だと思うルールがあれば、提案と印して
+> 加えてください。これを書くために私の働き方について知る必要があることがあれば、聞いて
+> ください。
 
 2. 提案を読むこと。「触れるにつれてコードを現代化する」と言うものがあれば、理由とともに
    却下すること：それは変装した書き直しだ。
@@ -214,10 +223,11 @@
 **プロンプトを送る前に**（締めのプロンプト）：各提案についてのあなたの判定、一行の理由付き
 で。プロンプトの穴のためです。
 
-3. レッスン1の締めのプロンプトで、変更なしで締めること。
+3. レッスン1の締めのプロンプトで締めること。変更は一つ：あなたが受け入れるルールの範囲は、
+   方法のルールとレガシーの五つを覆う。
 
-**完全性の検証。** 十三のルールが、それぞれ防ぐ失敗とともに揃っているか？ リファクタリング
-や書き直しを許す提案はないか？
+**完全性の検証。** 方法のすべてのルールとレガシーの五つが、それぞれ防ぐ失敗とともにあるか？
+リファクタリングや書き直しを許す提案はないか？
 
 **提出物。** 日付と版の付いた `docs/WORKING_AGREEMENT.md`。
 

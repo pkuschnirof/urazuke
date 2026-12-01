@@ -28,6 +28,11 @@ execFileSync(process.execPath, [join(raiz, 'build', 'forma_de_la_pregunta.mjs')]
 // prompts en las mismas lecciones. Lo que NO exige es que la leccion diga lo mismo que el
 // contrato: no tiene que decirlo, tiene que declarar que es mas corta.
 execFileSync(process.execPath, [join(raiz, 'build', 'prompts_didacticos.mjs')], { stdio: 'inherit' });
+// El nombre de un contrato que un texto nombra tiene que RESOLVER (D-069, D-108, PND-149). Va
+// DESPUES de prompts_didacticos, que mira los punteros de las lecciones: esta mira los nombres de
+// contrato de TODO el universo .md, que es lo que hace falta desde que el prompt del camino
+// heredado dejo de copiar las reglas minimas y manda al contrato del peldano 1 por su nombre.
+execFileSync(process.execPath, [join(raiz, 'build', 'punteros_de_contrato.mjs')], { stdio: 'inherit' });
 // La API estatica de prompts (docs/html/api/prompts.json), para Forge y cualquier herramienta.
 execFileSync(process.execPath, [join(raiz, 'build', 'prompts_api.mjs')], { stdio: 'inherit' });
 // Las compuertas como datos (docs/html/api/gates.json): valida gates/ contra su esquema

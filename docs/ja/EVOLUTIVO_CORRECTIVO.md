@@ -351,7 +351,7 @@ N7を終えてこれらのファイルのどれかが欠けていたら、区間
   システムが、エージェントが勝手に「改善」しないために必要とするものだ。
 - **いつ**：N0の後、何かを読む前に。
 - **入力**：あなたの働き方の好み、第1段と同じ。
-- **成果物**：方法の八つのルールとレガシーの五つを記した `docs/WORKING_AGREEMENT.md`。
+- **成果物**：方法の最低限のルールとレガシーの五つを記した `docs/WORKING_AGREEMENT.md`。
 - **ゲート**：約束に日付と版があり、プロジェクトファイル（N2で存在するようになったら）が
   それを読むよう命じている。
 - **誰が決めるか**：オーナー。
@@ -363,27 +363,34 @@ N7を終えてこれらのファイルのどれかが欠けていたら、区間
 - 正常化のあいだに受け入れるリスクの水準についてのあなたの決定：エージェントが自分で
   テスト環境にデプロイしてよいかどうか（本番へは、N4が閉じて第15段を登るまで、決して）。
 - `docs/ELIGIBILITY.md`（N0）、締め済み。
+- 第1段の契約（`peldano-01-contrato-de-convivencia.md`）を、エージェントが読める場所に。
+  最低限のルールはそこから来ます。プロンプトは意図的にそれを写すのをやめました。方法に新しい
+  ルールが入るたびに遅れを取らないためです。受け入れられる最低限の状態：エージェントがその
+  ファイルを開けて、いくつのルールを読んだかをあなたに言える。
 - 受け入れられる最低限の状態：第1段の質問とリスクの質問に答えられます。
 
 **最初の：**
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -416,20 +423,24 @@ N7を終えてこれらのファイルのどれかが欠けていたら、区間
 
 > [ja]
 > 何にも触れる前に、既に存在してユーザーがいるシステムのための、あなたと私の共働の約束を
-> 定めます。`docs/WORKING_AGREEMENT.md` を書いてください。方法の八つのルール（私の時間は
-> 神聖。技術的負債ゼロ。範囲は正確に。文書は同じコミットで。検証していないことを決して
-> やったと報告しない。私の言語で話す。すべての数字はレシートを伴う——何を数えたか、いくつ
-> 数える予定だったか、そして見ることができなかったときに何を報告するか——。検証は最小の特権で
-> 走り、害を与えられなかったことは測るのであり約束するのではない）を、それぞれ何を防ぐかを説明する一行とともに。そして
-> 受け継いだシステムのためのこの五つのルールを：(9) 頼まれていないものは何もリファクタ
-> リングせず、どのモジュールも書き直さない。(10) 理解していないコードは触れる前に読み、
-> 学んだことはシステムの地図に入れる。(11) 見つけた変なもの（コードの中の秘密、死んだ経路、
-> 重複したルール、インデックスのないクエリ）はすべて、証拠とともに保留項目として記録し、
-> 決してついでに直さない。(12) オーナーが別のことを言うまで、現在の挙動が仕様である：
-> コードがすることと業務が言うことの違いは、私が決める食い違いであって、あなたが黙って直す
-> バグではない。(13) 特性化テスト群が緑でなければ、どんな変更もテスト環境に届かない。この
-> システムに必要だと思うルールがあれば、提案と印して加えてください。これを書くために私の
-> 働き方について知る必要があることがあれば、聞いてください。
+> 定めます。`docs/WORKING_AGREEMENT.md` を書いてください。方法の最低限のルールを入れますが、
+> ここには意図的に写していません。第1段の契約（`peldano-01-contrato-de-convivencia.md`）から
+> 取ってきてください。すべてを、その順序とその番号のままで、それぞれ何を防ぐかを説明する一行と
+> ともに。そのファイルを読めないなら、そう言って私に求めてください。方法が持っていると思う
+> ルールを記憶から書かないこと。この契約に欠けたルールは、誰も二度とあなたに求めないルール
+> だからです。そして最後のルールの次に、その同じ番号づけを続けて、受け継いだシステムのための
+> この五つのルールを加えてください。ここでは文字で名づけます。その番号は後に続くものであって、
+> 固定されたものではないからです：(L1) 頼まれていないものは何もリファクタリングせず、どの
+> モジュールも書き直さない。(L2) 理解していないコードは触れる前に読み、学んだことはシステムの
+> 地図に入れる。(L3) 見つけた変なもの（コードの中の秘密、死んだ経路、重複したルール、
+> インデックスのないクエリ）はすべて、証拠とともに保留項目として記録し、決してついでに
+> 直さない。(L4) オーナーが別のことを言うまで、現在の挙動が仕様である：コードがすることと
+> 業務が言うことの違いは、私が決める食い違いであって、あなたが黙って直すバグではない。
+> (L5) 特性化テスト群が緑でなければ、どんな変更もテスト環境に届かない。ファイルの中では文字
+> ではなく番号で書き、五つのそれぞれにどの番号が当たったか、そして契約がいくつのルールに
+> なったかを、返答で教えてください。このシステムに必要だと思うルールがあれば、提案と印して
+> 加えてください。これを書くために私の働き方について知る必要があることがあれば、聞いて
+> ください。
 >
 > 私の決定が必要になったら、UX-28（`docs/ANEXO_HEURISTICAS.md`）の四つの部分を、この順で示して聞い
 > てください。その問いを必要にしているデータを箇条書きで、それらをつないで問いが見えるようにする五
@@ -441,15 +452,18 @@ N7を終えてこれらのファイルのどれかが欠けていたら、区間
 >
 > 何かをどう扱うかを提案する前に、カバー範囲がどこまで必要かを私に訊き、それを `coverage_depth` ——`demo`、`production`、`enterprise` ——に書いてほしい。宣言するのはプロジェクトであり、既定値はなく、宣言がなければ勝手に仮定しないでほしい。その同じ問いの中で、作るものには専門的な知識が要ることと、デモと専門的な製品の違いはまさに外に置く事例だということを言ってほしい。そのうえで、その事柄を深く調べ、UX-31（`docs/ANEXO_HEURISTICAS.md`）の八つの要求を伴って持ってきてほしい。一般的な事例、最も複雑な事例、解を豊かにする小さな事例群、そして機能の枠組みが予測可能にする最も複雑な使い方から出てくる境界事例を、すべての変種を列挙して。それらすべてを解く一つの枠組みを、事例ごとの継ぎ当てではなく。各事例について、どこで調べたのか、あなたの代替案と、それにかかる費用を。そして、私なら加えるのにあなたが見ていない事例があるかという問いを。労力を評価するのはあなたであり、何を中に残し何を外に出すかを選ぶのは私である。外に出したものは、外に置いたものとして書き残される。
 
-求めているのは、いつもの八つのルールと、他人のコードを前にしたモデルが反射的に三つのことを
-するから存在する五つだ：並べ替える。悪いと思ったところを「直す」。そして、コードがすること
-が自分の期待と違えばそれは誤りだと決めてかかる。ルール7、9、10はまさにその三つの反射を
-塞ぐ。ルール8は読むことを地図に変える。エージェントがあるモジュールについて学んだことが
-セッションを閉じたときに失われないように。ルール11は安全ベルトをルールとして書いたもので、
-テスト群が存在する前にルールが存在するようにするためだ。
+求めているのは、いつもの最低限のルール——プロンプトはもう写さない。書かれた後に入った
+ルールが欠けないためだ——と、他人のコードを前にしたモデルが反射的に三つのことをするから存在
+する五つだ：並べ替える。悪いと思ったところを「直す」。そして、コードがすることが自分の期待と
+違えばそれは誤りだと決めてかかる。ルール(L1)、(L3)、(L4)はまさにその三つの反射を塞ぐ。(L2)は
+読むことを地図に変える。エージェントがあるモジュールについて学んだことがセッションを閉じた
+ときに失われないように。(L5)は安全ベルトをルールとして書いたもので、テスト群が存在する前に
+ルールが存在するようにするためだ。番号ではなく文字で名づけるのは、それぞれに当たる番号が
+方法の最後のルールに続くものであり、それを言うのは第1段の契約でこのファイルではないからだ。
 
-**締めの：** 第1段の締めのプロンプトを変更なしで。提案を理由付きで受け入れたり却下したり
-して、約束は日付と版とともに残る。
+**締めの：** 第1段の締めのプロンプトを、あなたの変更を一つだけ加えて。あなたが受け入れる
+ルールの範囲は、方法のルールと、あなたのファイルでその後に番号がついたレガシーの五つを
+覆う。提案を理由付きで受け入れたり却下したりして、約束は日付と版とともに残る。
 
 警告サイン：エージェントが「触れるにつれてコードを現代化する」をルールとして提案する。その
 ルールは変装した書き直しだ。書かれた理由とともに却下すること。

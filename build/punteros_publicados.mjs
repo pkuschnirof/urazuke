@@ -58,6 +58,7 @@ export const RE_CAMINO = /\b[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+\b/g;
 export const SUFIJOS_NO_CLAVE = [
   { sufijo: 'com', razon: 'un nombre de alojamiento (github.com): la direccion del repositorio de origen, no una clave' },
   { sufijo: 'json', razon: 'un nombre de archivo (baseline.json, adapters.json, index.json): el dato nombra sus propias fuentes y su propio directorio' },
+  { sufijo: 'md', razon: 'un nombre de archivo de la prosa del metodo (peldano-01-contrato-de-convivencia.md): desde PND-149 el prompt del camino heredado manda al contrato del peldano 1 por su nombre en vez de copiar las reglas minimas, y por D-108 ese nombre es protocolo. No es una clave del recurso publicado y aca no se puede comprobar: que ESE nombre resuelva en el arbol de cada idioma lo exige build/punteros_de_contrato.mjs, que es la contraparte de esta entrada.' },
 ];
 
 // Punteros que a proposito apuntan a OTRO recurso publicado. Son legitimos y hay que

@@ -426,8 +426,8 @@ a répondu au lieu de faire.
   l'« améliore » pas de son propre chef.
 - **Quand** : après N0, avant de rien lire.
 - **Entrées** : vos préférences de travail, comme à l'échelon 1.
-- **Artefact** : `docs/WORKING_AGREEMENT.md` avec les huit règles de la méthode et les cinq du
-  legacy.
+- **Artefact** : `docs/WORKING_AGREEMENT.md` avec les règles minimales de la méthode et les cinq
+  du legacy.
 - **Porte** : le contrat a une date et une version, et le fichier de projet (quand il existera, en
   N2) ordonne de le lire.
 - **Qui décide** : le propriétaire.
@@ -440,27 +440,35 @@ a répondu au lieu de faire.
   si l'agent peut ou non déployer tout seul vers l'environnement de test (vers la production,
   jamais, tant que N4 n'est pas clos et l'échelon 15 gravi).
 - `docs/ELIGIBILITY.md` (N0), clos.
+- Le contrat de l'échelon 1 (`peldano-01-contrato-de-convivencia.md`), là où l'agent peut le
+  lire : c'est de là que viennent les règles minimales, parce que le prompt a cessé de les
+  recopier à dessein, pour ne pas rester en arrière chaque fois qu'une règle nouvelle entre dans
+  la méthode. État minimal acceptable : l'agent peut ouvrir ce fichier et vous dire combien de
+  règles il a lues.
 - État minimal acceptable : vous savez répondre aux questions de l'échelon 1 et à celle du risque.
 
 **Initial :**
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -494,23 +502,26 @@ a répondu au lieu de faire.
 > [fr]
 > Avant de toucher à quoi que ce soit, nous allons fixer le contrat de collaboration entre toi et
 > moi pour un système qui existe déjà et qui a des utilisateurs. Écris `docs/WORKING_AGREEMENT.md`
-> avec les huit règles de la méthode (mon temps est sacré ; zéro dette technique ; périmètre
-> exact ; documentation dans le même commit ; ne jamais rapporter comme fait ce que tu n'as pas
-> vérifié ; parle ma langue ; tout chiffre vient avec son reçu — ce qu'il a compté, combien il
-> s'attendait à compter et ce qu'il rapporte quand il n'a pas pu regarder — ; une vérification
-> tourne avec le privilège minimum et le fait qu'elle n'a pas pu faire de dégât se mesure, ne se
-> promet pas), chacune avec une ligne expliquant ce qu'elle évite, et ces cinq
-> règles pour un système hérité : (9) On ne refactorise rien qui n'ait été demandé, et on ne
-> réécrit aucun module. (10) Le code que tu ne comprends pas se lit avant qu'on y touche, et ce que
-> tu apprends va dans la carte du système. (11) Toute chose étrange que tu trouves (un secret dans
-> le code, un chemin mort, une règle dupliquée, une requête sans index) se note comme élément en
-> attente avec sa preuve, ne se répare jamais en passant. (12) Le comportement actuel est la
+> avec les règles minimales de la méthode, qui ne sont pas recopiées ici à dessein : prends-les
+> dans le contrat de l'échelon 1 (`peldano-01-contrato-de-convivencia.md`), toutes, dans son ordre
+> et avec sa numérotation, chacune avec une ligne expliquant ce qu'elle évite. Si tu ne peux pas
+> lire ce fichier, dis-le-moi et demande-le-moi ; n'écris pas de mémoire les règles que tu crois
+> que la méthode a, parce qu'une règle qui manque dans ce contrat est une règle que personne ne te
+> redemandera. Et ensuite, à la suite de la dernière et en continuant cette même numérotation, ces
+> cinq règles pour un système hérité, que je nomme ici avec une lettre parce que leur numéro est
+> celui qui suit et non un numéro fixe : (L1) On ne refactorise rien qui n'ait été demandé, et on
+> ne réécrit aucun module. (L2) Le code que tu ne comprends pas se lit avant qu'on y touche, et ce
+> que tu apprends va dans la carte du système. (L3) Toute chose étrange que tu trouves (un secret
+> dans le code, un chemin mort, une règle dupliquée, une requête sans index) se note comme élément
+> en attente avec sa preuve, ne se répare jamais en passant. (L4) Le comportement actuel est la
 > spécification jusqu'à ce que le propriétaire dise autre chose : une différence entre ce que le
-> code fait et ce que le métier dit est une divergence que je décide, pas un bug que tu corriges
-> en silence. (13) Aucun changement n'atteint l'environnement de test sans la batterie de
-> caractérisation au vert. Ajoute les règles dont tu penses que ce système a besoin, marquées
-> comme propositions. Si tu as besoin de savoir quelque chose sur ma façon de travailler pour
-> écrire cela, demande-le-moi.
+> code fait et ce que le métier dit est une divergence que je décide, pas un bug que tu corriges en
+> silence. (L5) Aucun changement n'atteint l'environnement de test sans la batterie de
+> caractérisation au vert. Dans le fichier elles vont numérotées et non avec une lettre ; dis-moi
+> dans ta réponse quel numéro chacune des cinq a reçu et avec combien de règles le contrat s'est
+> terminé. Ajoute les règles dont tu penses que ce système a besoin, marquées comme propositions.
+> Si tu as besoin de savoir quelque chose sur ma façon de travailler pour écrire cela,
+> demande-le-moi.
 >
 > Quand tu as besoin d'une décision de ma part, demande-la avec les quatre parties de l'UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) et dans cet ordre : les données qui rendent la question
@@ -544,16 +555,21 @@ a répondu au lieu de faire.
 > dedans et ce qui reste dehors, c'est moi qui le choisis, et ce qui reste dehors est écrit comme
 > laissé de côté.
 
-Ce que je lui demande : les huit règles habituelles, et cinq qui existent parce qu'un modèle face à
-du code d'autrui fait trois choses par réflexe : il le réordonne, il le « répare » là où il lui
-semble mauvais, et il suppose que ce que le code fait est une erreur quand cela diffère de ce
-qu'il attendrait. Les règles 7, 9 et 10 bloquent exactement ces trois réflexes. La règle 8
-convertit la lecture en carte, pour que ce que l'agent apprend d'un module ne se perde pas à la
-fermeture de la session. La 11 est la ceinture de sécurité écrite comme règle, pour qu'elle existe
-avant que la batterie n'existe.
+Ce que je lui demande : les règles minimales habituelles —que le prompt ne recopie plus, pour qu'il
+ne lui manque pas celles qui sont entrées après son écriture—, et cinq qui existent parce qu'un
+modèle face à du code d'autrui fait trois choses par réflexe : il le réordonne, il le « répare » là
+où il lui semble mauvais, et il suppose que ce que le code fait est une erreur quand cela diffère
+de ce qu'il attendrait. Les règles (L1), (L3) et (L4) bloquent exactement ces trois réflexes. La
+(L2) convertit la lecture en carte, pour que ce que l'agent apprend d'un module ne se perde pas à
+la fermeture de la session. La (L5) est la ceinture de sécurité écrite comme règle, pour qu'elle
+existe avant que la batterie n'existe. Je les nomme avec une lettre et non avec un numéro parce
+que le numéro qui leur revient est celui qui suit la dernière règle de la méthode, et cela, c'est
+le contrat de l'échelon 1 qui le dit, pas ce fichier.
 
-**De clôture :** le prompt de clôture de l'échelon 1, sans changement : vous acceptez et rejetez
-les propositions avec une raison, et le contrat reste avec sa date et sa version.
+**De clôture :** le prompt de clôture de l'échelon 1, avec un seul changement de votre part : la
+plage de règles que vous acceptez couvre celles de la méthode **et** les cinq du legacy, qui dans
+votre fichier se sont retrouvées numérotées à la suite. Vous acceptez et rejetez les propositions
+avec une raison, et le contrat reste avec sa date et sa version.
 
 Signal d'alarme : l'agent propose comme règle « moderniser le code au fur et à mesure qu'on y
 touche ». Cette règle est la réécriture déguisée ; rejetez-la avec une raison écrite.

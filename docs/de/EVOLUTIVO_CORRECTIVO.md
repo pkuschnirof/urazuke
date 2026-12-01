@@ -435,7 +435,7 @@ versteht. Der Agent hat geantwortet, statt zu tun.
   Faust „verbessert“.
 - **Wann**: nach N0, bevor irgendetwas gelesen wird.
 - **Eingaben**: deine Arbeitsvorlieben, wie in Schritt 1.
-- **Artefakt**: `docs/WORKING_AGREEMENT.md` mit den acht Regeln der Methode und den fünf des
+- **Artefakt**: `docs/WORKING_AGREEMENT.md` mit den Mindestregeln der Methode und den fünf des
   Altsystems.
 - **Tor**: die Vereinbarung hat Datum und Version, und die Projektdatei (wenn sie in N2 existiert)
   ordnet an, sie zu lesen.
@@ -449,27 +449,35 @@ versteht. Der Agent hat geantwortet, statt zu tun.
   ob der Agent auf eigene Faust in die Testumgebung deployen darf oder nicht (in die Produktion
   niemals, bis N4 abgeschlossen und Schritt 15 erklommen ist).
 - `docs/ELIGIBILITY.md` (N0), abgeschlossen.
+- Der Vertrag von Schritt 1 (`peldano-01-contrato-de-convivencia.md`), dort, wo der Agent ihn
+  lesen kann: daher kommen die Mindestregeln, denn der Prompt hat absichtlich aufgehört, sie
+  abzuschreiben, um nicht jedes Mal zurückzufallen, wenn eine neue Regel in die Methode kommt.
+  Akzeptabler Mindestzustand: der Agent kann diese Datei öffnen und dir sagen, wie viele Regeln er
+  gelesen hat.
 - Akzeptabler Mindestzustand: du kannst die Fragen von Schritt 1 und die zum Risiko beantworten.
 
 **Anfangs:**
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -503,23 +511,26 @@ versteht. Der Agent hat geantwortet, statt zu tun.
 > [de]
 > Bevor wir irgendetwas anfassen, werden wir die Arbeitsvereinbarung zwischen dir und mir für ein
 > System festlegen, das schon existiert und Nutzer hat. Schreibe `docs/WORKING_AGREEMENT.md` mit
-> den acht Regeln der Methode (meine Zeit ist heilig; null technische Schuld; exakter Umfang;
-> Dokumentation im selben Commit; nie als erledigt melden, was du nicht verifiziert hast; sprich
-> meine Sprache; jede Zahl kommt mit ihrem Beleg -- was sie gezählt hat, wie viele sie zu zählen
-> erwartete und was sie meldet, wenn sie nicht hinsehen konnte --; eine Überprüfung läuft mit dem
-> geringsten Privileg und dass sie keinen Schaden anrichten konnte, wird gemessen und nicht
-> versprochen), jede mit einer Zeile, die erklärt, was sie verhindert, und diesen fünf Regeln
-> für ein geerbtes System: (9) Es wird nichts refaktoriert, was nicht verlangt wurde, und kein
-> Modul wird neu geschrieben. (10) Code, den du nicht verstehst, wird gelesen, bevor er angefasst
-> wird, und was du lernst, kommt in die Karte des Systems. (11) Alles Seltsame, was du findest (ein
-> Geheimnis im Code, ein toter Pfad, eine doppelte Regel, eine Abfrage ohne Index), wird als
-> offener Posten mit seinem Beleg notiert, nie nebenbei repariert. (12) Das aktuelle Verhalten ist
-> die Spezifikation, bis der Eigentümer etwas anderes sagt: ein Unterschied zwischen dem, was der
-> Code tut, und dem, was das Geschäft sagt, ist eine Diskrepanz, die ich entscheide, kein Bug, den
-> du still reparierst. (13) Keine Änderung erreicht die Testumgebung ohne grüne
-> Charakterisierungsbatterie. Füg die Regeln hinzu, die dieses System deiner Meinung nach braucht,
-> als Vorschläge markiert. Wenn du etwas darüber wissen musst, wie ich arbeite, um das zu
-> schreiben, frag mich.
+> den Mindestregeln der Methode, die hier absichtlich nicht abgeschrieben sind: hol sie aus dem
+> Vertrag von Schritt 1 (`peldano-01-contrato-de-convivencia.md`), alle, in seiner Reihenfolge und
+> mit seiner Nummerierung, jede mit einer Zeile, die erklärt, was sie verhindert. Wenn du diese
+> Datei nicht lesen kannst, sag es und frag mich danach; schreibe nicht aus dem Gedächtnis die
+> Regeln, die die Methode deiner Meinung nach hat, denn eine Regel, die in dieser Vereinbarung
+> fehlt, ist eine Regel, nach der dich niemand noch einmal fragen wird. Und danach, nach der
+> letzten und derselben Nummerierung folgend, diese fünf Regeln für ein geerbtes System, die ich
+> hier mit einem Buchstaben benenne, weil ihre Nummer die ist, die folgt, und keine feste: (L1) Es
+> wird nichts refaktoriert, was nicht verlangt wurde, und kein Modul wird neu geschrieben. (L2)
+> Code, den du nicht verstehst, wird gelesen, bevor er angefasst wird, und was du lernst, kommt in
+> die Karte des Systems. (L3) Alles Seltsame, was du findest (ein Geheimnis im Code, ein toter
+> Pfad, eine doppelte Regel, eine Abfrage ohne Index), wird als offener Posten mit seinem Beleg
+> notiert, nie nebenbei repariert. (L4) Das aktuelle Verhalten ist die Spezifikation, bis der
+> Eigentümer etwas anderes sagt: ein Unterschied zwischen dem, was der Code tut, und dem, was das
+> Geschäft sagt, ist eine Diskrepanz, die ich entscheide, kein Bug, den du still reparierst. (L5)
+> Keine Änderung erreicht die Testumgebung ohne grüne Charakterisierungsbatterie. In der Datei
+> stehen sie mit Nummer und nicht mit Buchstaben; sag mir in deiner Antwort, welche Nummer jede der
+> fünf bekommen hat und mit wie vielen Regeln die Vereinbarung endete. Füg die Regeln hinzu, die
+> dieses System deiner Meinung nach braucht, als Vorschläge markiert. Wenn du etwas darüber wissen
+> musst, wie ich arbeite, um das zu schreiben, frag mich.
 >
 > Wenn du eine Entscheidung von mir brauchst, stelle die Frage mit den vier Teilen von UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) und in dieser Reihenfolge: die Daten, die die Frage nötig machen,
@@ -553,16 +564,21 @@ versteht. Der Agent hat geantwortet, statt zu tun.
 > bleibt und was draußen bleibt, wähle ich, und was draußen bleibt, wird als ausgelassen
 > aufgeschrieben.
 
-Was ich hier verlange: die acht Regeln wie immer, und fünf, die es gibt, weil ein Modell vor
+Was ich hier verlange: die Mindestregeln wie immer —die der Prompt nicht mehr abschreibt, damit ihm
+nicht die fehlen, die nach seinem Schreiben dazukamen—, und fünf, die es gibt, weil ein Modell vor
 fremdem Code drei Dinge reflexhaft tut: es ordnet ihn um, es „repariert“ ihn dort, wo er ihm
 falsch erscheint, und es nimmt an, dass das, was der Code tut, ein Fehler ist, wenn es von dem
-abweicht, was es selbst erwarten würde. Die Regeln 7, 9 und 10 blockieren genau diese drei
-Reflexe. Die Regel 8 verwandelt das Lesen in Karte, damit das, was der Agent über ein Modul lernt,
-beim Schließen der Sitzung nicht verloren geht. Die 11 ist der Sicherheitsgurt als Regel
-geschrieben, damit er existiert, bevor die Batterie existiert.
+abweicht, was es selbst erwarten würde. Die Regeln (L1), (L3) und (L4) blockieren genau diese drei
+Reflexe. Die (L2) verwandelt das Lesen in Karte, damit das, was der Agent über ein Modul lernt,
+beim Schließen der Sitzung nicht verloren geht. Die (L5) ist der Sicherheitsgurt als Regel
+geschrieben, damit er existiert, bevor die Batterie existiert. Ich benenne sie mit einem
+Buchstaben und nicht mit einer Nummer, weil die Nummer, die ihnen zufällt, die ist, die auf die
+letzte Regel der Methode folgt, und das sagt der Vertrag von Schritt 1 und nicht diese Datei.
 
-**Zum Abschluss:** der Abschluss-Prompt von Schritt 1, unverändert: du nimmst die Vorschläge an
-oder lehnst sie mit Begründung ab, und die Vereinbarung bekommt Datum und Version.
+**Zum Abschluss:** der Abschluss-Prompt von Schritt 1, mit einer einzigen Änderung von dir: der
+Bereich der Regeln, die du annimmst, deckt die der Methode **und** die fünf des Altsystems ab,
+die in deiner Datei danach nummeriert dastehen. Du nimmst die Vorschläge an oder lehnst sie mit
+Begründung ab, und die Vereinbarung bekommt Datum und Version.
 
 Warnsignal: der Agent schlägt als Regel „den Code modernisieren, während er angefasst wird“ vor.
 Diese Regel ist die verkleidete Neuschreibung; lehn sie mit schriftlicher Begründung ab.

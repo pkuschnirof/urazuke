@@ -411,7 +411,7 @@ verde in un pomeriggio per un sistema che nessuno capisce. L'agente ha risposto 
   non lo "migliori" per conto suo.
 - **Quando**: dopo N0, prima di leggere qualunque cosa.
 - **Input**: le tue preferenze di lavoro, come nel gradino 1.
-- **Artefatto**: `docs/WORKING_AGREEMENT.md` con le otto regole del metodo e le cinque del legacy.
+- **Artefatto**: `docs/WORKING_AGREEMENT.md` con le regole minime del metodo e le cinque del legacy.
 - **Cancello**: il patto ha data e versione, e il file di progetto (quando esisterà, in N2) ordina
   di leggerlo.
 - **Chi decide**: il proprietario.
@@ -424,27 +424,34 @@ verde in un pomeriggio per un sistema che nessuno capisce. L'agente ha risposto 
   distribuire all'ambiente di test per conto suo (in produzione, mai, fino a N4 chiusa e al
   gradino 15 salito).
 - `docs/ELIGIBILITY.md` (N0), chiuso.
+- Il contratto del gradino 1 (`peldano-01-contrato-de-convivencia.md`), dove l'agente possa
+  leggerlo: è da lì che escono le regole minime, perché il prompt ha smesso di copiarle di
+  proposito, per non restare indietro ogni volta che entra una regola nuova nel metodo. Stato
+  minimo accettabile: l'agente riesce ad aprire quel file e a dirti quante regole ha letto.
 - Stato minimo accettabile: sai rispondere alle domande del gradino 1 e a quella del rischio.
 
 **Iniziale:**
 
 > Before we touch anything, we are going to set the working agreement between you and me for a
-> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the eight
-> rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the
-> same commit; never report as done what you have not verified; speak my language; every figure
-> comes with its receipt -- what it counted, how many it expected to count and what it reports
-> when you could not look; a verification runs with the least privilege it needs and that it
-> could do no harm is measured, not promised), each with one line explaining what it prevents,
-> and these five rules for an inherited system: (9) Nothing is
-> refactored that was not asked for, and no module is rewritten. (10) Code you do not understand
-> is read before it is touched, and what you learn goes into the system map. (11) Anything strange
-> you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is
-> logged as a pending item with its evidence, never fixed in passing. (12) Current behaviour is
-> the specification until the owner says otherwise: a difference between what the code does and
-> what the business says is a discrepancy for me to decide, not a bug for you to fix silently.
-> (13) No change reaches the test environment without the characterization suite green. Add any
-> rules you think this system needs, marked as proposals. If you need to know something about how
-> I work in order to write this, ask me.
+> system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the minimum
+> rules of the method, which are deliberately not copied here: take them from the step 1 contract
+> (`peldano-01-contrato-de-convivencia.md`), every one of them, in its order and with its
+> numbering, each with one line explaining what it prevents. If you cannot read that file, say so
+> and ask me for it; do not write from memory the rules you believe the method has, because a rule
+> that is missing from this agreement is a rule nobody is going to ask you for again. Then, after
+> the last of them and continuing that same numbering, these five rules for an inherited system,
+> which I name here with a letter because their number is the one that follows and not a fixed
+> one: (L1) Nothing is refactored that was not asked for, and no module is rewritten. (L2) Code
+> you do not understand is read before it is touched, and what you learn goes into the system map.
+> (L3) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query
+> without an index) is logged as a pending item with its evidence, never fixed in passing. (L4)
+> Current behaviour is the specification until the owner says otherwise: a difference between what
+> the code does and what the business says is a discrepancy for me to decide, not a bug for you to
+> fix silently. (L5) No change reaches the test environment without the characterization suite
+> green. In the file they are numbered and not lettered; tell me in your answer which number each
+> of the five got and how many rules the agreement ended up with. Add any rules you think this
+> system needs, marked as proposals. If you need to know something about how I work in order to
+> write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary,
@@ -477,22 +484,26 @@ verde in un pomeriggio per un sistema che nessuno capisce. L'agente ha risposto 
 
 > [it]
 > Prima di toccare qualunque cosa, fisseremo il patto di convivenza fra te e me per un sistema che
-> esiste già e ha utenti. Scrivi `docs/WORKING_AGREEMENT.md` con le otto regole del metodo (il mio
-> tempo è sacro; zero debito tecnico; ambito esatto; documentazione nello stesso commit; non
-> riportare mai come fatto ciò che non hai verificato; parla la mia lingua; ogni cifra viene
-> con la sua ricevuta -- cosa ha contato, quanti si aspettava di contare e cosa informa quando non
-> ha potuto guardare --; una verifica corre con il privilegio minimo e che non abbia potuto fare
-> danno si misura, non si promette), ciascuna con una riga
-> che spieghi cosa evita, e queste cinque regole per un sistema ereditato: (9) Non si rifattorizza
-> nulla che non sia stato chiesto, e non si riscrive nessun modulo. (10) Il codice che non capisci
-> si legge prima di toccarlo, e ciò che impari va nella mappa del sistema. (11) Qualunque cosa
-> strana tu trovi (un segreto nel codice, un percorso morto, una regola duplicata, una query senza
-> indice) si annota come voce in sospeso con la sua prova, non si sistema mai di sfuggita. (12) Il
-> comportamento attuale è la specifica finché il proprietario non dice altro: una differenza fra
-> ciò che il codice fa e ciò che il business dice è una discrepanza che decido io, non un bug che
-> tu sistemi in silenzio. (13) Nessuna modifica arriva all'ambiente di test senza la batteria di
-> caratterizzazione in verde. Aggiungi le regole che credi servano a questo sistema, marcate come
-> proposte. Se ti serve sapere qualcosa su come lavoro per scrivere questo, chiedimelo.
+> esiste già e ha utenti. Scrivi `docs/WORKING_AGREEMENT.md` con le regole minime del metodo, che
+> qui non sono copiate di proposito: prendile dal contratto del gradino 1
+> (`peldano-01-contrato-de-convivencia.md`), tutte, nel suo ordine e con la sua numerazione,
+> ciascuna con una riga che spieghi cosa evita. Se non puoi leggere quel file, dimmelo e
+> chiedimelo; non scrivere a memoria le regole che credi abbia il metodo, perché una regola che
+> manca in questo patto è una regola che nessuno ti chiederà di nuovo. E poi, di seguito
+> all'ultima e continuando quella stessa numerazione, queste cinque regole per un sistema
+> ereditato, che qui nomino con una lettera perché il loro numero è quello che segue e non uno
+> fisso: (L1) Non si rifattorizza nulla che non sia stato chiesto, e non si riscrive nessun
+> modulo. (L2) Il codice che non capisci si legge prima di toccarlo, e ciò che impari va nella
+> mappa del sistema. (L3) Qualunque cosa strana tu trovi (un segreto nel codice, un percorso
+> morto, una regola duplicata, una query senza indice) si annota come voce in sospeso con la sua
+> prova, non si sistema mai di sfuggita. (L4) Il comportamento attuale è la specifica finché il
+> proprietario non dice altro: una differenza fra ciò che il codice fa e ciò che il business dice
+> è una discrepanza che decido io, non un bug che tu sistemi in silenzio. (L5) Nessuna modifica
+> arriva all'ambiente di test senza la batteria di caratterizzazione in verde. Nel file vanno
+> numerate e non con la lettera; dimmi nella tua risposta che numero ha preso ciascuna delle
+> cinque e con quante regole è rimasto il patto. Aggiungi le regole che credi servano a questo
+> sistema, marcate come proposte. Se ti serve sapere qualcosa su come lavoro per scrivere questo,
+> chiedimelo.
 >
 > Quando hai bisogno di una decisione da parte mia, chiedila con le quattro parti della UX-28
 > (`docs/ANEXO_HEURISTICAS.md`) e in questo ordine: i dati che rendono necessaria la domanda,
@@ -524,16 +535,21 @@ verde in un pomeriggio per un sistema che nessuno capisce. L'agente ha risposto 
 > che io aggiungerei e che tu non hai visto. Lo sforzo lo valuti tu; cosa resta dentro e cosa
 > resta fuori lo scelgo io, e quello che resta fuori resta scritto come lasciato fuori.
 
-Cosa gli sto chiedendo: le otto regole di sempre, e cinque che esistono perché un modello di fronte
-a codice altrui fa tre cose per riflesso: lo riordina, lo "sistema" dove gli sembra sbagliato, e
-dà per scontato che ciò che il codice fa sia un errore quando differisce da ciò che lui si
-aspetterebbe. Le regole 7, 9 e 10 bloccano esattamente questi tre riflessi. La regola 8 trasforma
-la lettura in mappa, perché ciò che l'agente impara di un modulo non si perda alla chiusura della
-sessione. L'11 è la cintura di sicurezza scritta come regola, perché esista prima che esista la
-batteria.
+Cosa gli sto chiedendo: le regole minime di sempre —che il prompt non copia più, perché non gli
+manchino quelle entrate dopo che è stato scritto—, e cinque che esistono perché un modello di
+fronte a codice altrui fa tre cose per riflesso: lo riordina, lo "sistema" dove gli sembra
+sbagliato, e dà per scontato che ciò che il codice fa sia un errore quando differisce da ciò che
+lui si aspetterebbe. Le regole (L1), (L3) e (L4) bloccano esattamente questi tre riflessi. La (L2)
+trasforma la lettura in mappa, perché ciò che l'agente impara di un modulo non si perda alla
+chiusura della sessione. La (L5) è la cintura di sicurezza scritta come regola, perché esista
+prima che esista la batteria. Le nomino con una lettera e non con un numero perché il numero che
+spetta a ciascuna è quello che segue l'ultima regola del metodo, e questo lo dice il contratto del
+gradino 1 e non questo file.
 
-**Di chiusura:** il prompt di chiusura del gradino 1, senza modifiche: accetti e rifiuti le
-proposte con una motivazione, e il patto resta con data e versione.
+**Di chiusura:** il prompt di chiusura del gradino 1, con una sola tua modifica: l'intervallo di
+regole che accetti copre quelle del metodo **e** le cinque del legacy, che nel tuo file sono
+rimaste numerate di seguito. Accetti e rifiuti le proposte con una motivazione, e il patto resta
+con data e versione.
 
 Segnale d'allarme: l'agente propone come regola "modernizzare il codice man mano che si tocca".
 Quella regola è la riscrittura travestita; rifiutala con una motivazione scritta.

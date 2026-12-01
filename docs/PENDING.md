@@ -12810,7 +12810,9 @@ momento; conviene hacerlo junto con `PND-146`, que es el mismo defecto en el ter
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** **el dueño**, porque la corrección es un cambio de prompt y los prompts son
   corpus. Lo mecánico está medido y las dos salidas, con mi recomendación, al final.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-11-30, **con la salida (2) y no la (1)**: el prompt del camino
+  heredado ya no lleva la cifra ni la numeración, en los dieciséis archivos que lo traían, y
+  entró la guarda que exige que su puntero resuelva, con cinco rojos deliberados vistos caer.
 
 **Qué está mal, medido.** El contrato de convivencia pasó de ocho reglas mínimas a **diez** el
 2026-11-30: D-107 agregó la de releer del disco y D-108 la del nombre de archivo como protocolo, y
@@ -12882,8 +12884,182 @@ falta y ninguna reemplaza a la otra.
   1, cuando nadie toca el camino heredado, entonces ninguna cifra y ninguna numeración del camino
   heredado queda vencida.
 
+**Cómo cerró, y por qué la (1) no se hizo: no se puede escribir.** Antes de tocar nada hice el
+arreglo mecánico que esta entrada proponía primero —cambiar la cifra por su valor correcto— y corrí
+la guarda de D-090. **Dos hallazgos, código de salida 1.** La forma A rechaza cualquier cifra de
+diez o más pegada al sustantivo de regla, así que el arreglo mecánico queda prohibido por la misma
+decisión que lo volvería necesario. Es D-090 aplicada a sí misma, y el recibo es éste:
+
+```
+$ node build/cuenta_de_reglas.mjs        # con "las diez reglas del método" escrito a mano
+  [A] docs/EVOLUTIVO_CORRECTIVO.md: "diez reglas"
+        ...- **Artefacto**: `docs/WORKING_AGREEMENT.md` con las diez reglas del método y las cinco del legado...
+  [A] docs/EVOLUTIVO_CORRECTIVO.md: "diez reglas"
+        ...Escribí `docs/WORKING_AGREEMENT.md` con las diez reglas del método > (mi tiempo es sagrado...
+cuenta de reglas en la prosa: comprobado -- 278 documentos del universo, 2 hallazgos
+código de salida: 1
+```
+
+**Lo que entró.** El prompt ya no copia las reglas mínimas ni las cuenta: manda al contrato del
+peldaño 1 **por su nombre de archivo** —protocolo, y no se traduce, que es la regla que entró el
+mismo día con D-108—, pide **todas**, en su orden y con su numeración, y **prohíbe escribirlas de
+memoria**: «si no podés leer ese archivo, decímelo y pedímelo… una regla que falta en este contrato
+es una regla que nadie te va a volver a pedir». El daño que esta entrada describe quedó escrito como
+instrucción. Las cinco del sistema heredado pasaron a `(L1)`…`(L5)`, con la razón adentro del propio
+prompt: su número es el que sigue a la última del método y no uno fijo. Y el prompt pide de vuelta
+**qué número le tocó a cada una y con cuántas reglas quedó el contrato**, que es la regla del recibo
+aplicada a su propia respuesta. El bloque «Antes de enviar el prompt» nombra el contrato como
+insumo, con su estado mínimo aceptable (D-022), y la prosa que citaba reglas por número las cita
+ahora por su letra.
+
+**El universo, recontado al arreglarlo, y era el doble del que midió esta entrada.** Ocho
+`EVOLUTIVO_CORRECTIVO.md` **y ocho `MANUAL_CURSO_EVOLUTIVO.md`**: la lección N1 del curso lleva su
+copia didáctica declarada de la misma pieza (D-085) y traía el mismo defecto, con la misma cifra y
+la misma numeración. **Dieciséis** archivos, y la pieza inglesa era byte a byte la misma en los
+dieciséis —lo verificó el programa que la reemplazó, que falla si alguna difiere—. Es `CQ-19.3` otra
+vez, y en el barrido de esta entrada: la primera medición buscó en **un documento** en vez de en una
+**clase** de documento.
+
+**Lo que NO se tocó, y es deliberado.** Los dos manuales de práctica siguen diciendo «las ocho
+reglas del método» y **se quedan así**: son el relato fechado de lo que pasó el 19 de octubre de
+2026, cuando el contrato tenía ocho, y están exentos de la guarda de cifras por esa misma razón.
+Reescribirlos sería cambiar lo que pasó ese día. Y el prompt de la **lección 1** del curso sigue
+trayendo ocho: es la divergencia didáctica que D-085 **declara**, no un desfase, y queda preguntada
+aparte en `PND-151`.
+
+**La guarda que la salida (2) hizo necesaria, y el rojo que la pidió sin que yo la propusiera.** Un
+puntero no se vence, pero se rompe: el día que el contrato se renombre, el prompt de los ocho
+idiomas manda a un archivo que no está y el lector se queda sin las reglas, que es peor que la cifra
+vieja. El camino lo mostró solo: **`punteros_publicados` —la guarda de D-069— puso la suite en rojo
+en cuanto el nombre entró al corpus publicado**, porque lo leyó como un camino de clave colgante.
+Quedó registrado como sufijo que no es una clave, con su razón, y **esa entrada nombra a su
+contraparte**: `build/punteros_de_contrato.mjs`, nueva, con su paso en la cadena y su línea medida
+—**576 punteros en 334 documentos del universo**, los ocho del camino heredado con su puntero
+exigido—, cinco rojos deliberados vistos caer de a uno y una prueba verde que fija su límite por
+escrito: **no mira lo que el contrato dice**, sólo que el archivo esté. Y su comprobación C me
+corrigió mientras la escribía: declaré una exención para el HTML generado y la guarda la rechazó por
+**no saltear nada** —bajo `docs/html` hay diecisiete `.md` y ninguno nombra un contrato—. La exención
+se fue y la medición quedó en la cabecera, que es el único modo honesto de saber que una exención
+sobra.
+
+**Y una exención ajena quedó al día.** La razón de `cuenta-del-contrato-de-convivencia` decía «ocho
+mínimas, trece en el camino heredado»: era falsa desde el 2026-11-30 y ahora dice que el camino
+heredado ya no lleva ninguna cuenta.
+
+**Reproducción propia (2026-11-30).** `node build/build.mjs` cerró en verde con su línea medida
+nueva, y `node --test` en **627 de 627** —eran 617: entran los cinco verdes y los cinco rojos de la
+guarda nueva—. La versión del corpus de prompts **no subió**: `2026.10.15` estaba declarada y
+**nunca servida** —producción sirve `2026.10.14`, preguntado por red y no al árbol—, así que se
+actualizó **la huella de su entrada** y este cambio se apiló en su `changed`, que es lo que D-103
+manda.
+
 **Depende de:** nada, y `PND-081` queda abierta al lado: su criterio de aceptación —la guarda— sigue
 sin existir, y esta entrada es la prueba medida de que esa guarda, sola, no alcanza.
+
+---
+
+## PND-150 — La guarda de cifras no ve un número partido por el salto de línea de un bloque de cita, ni una cifra inglesa adentro de un archivo de otro idioma *(propia, medida el 2026-11-30 arreglando `PND-149`)*
+
+- **Nodo:** `tests/cuenta-de-reglas` [nodo propuesto]
+- **Origen:** propia, el 2026-11-30, probando el arreglo mecánico de `PND-149` antes de descartarlo.
+  La guarda lo atrapó, y al mirar **dónde** lo atrapó aparecieron dos lugares donde no mira.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** **el dueño** para la segunda mitad, porque cambia qué idiomas se buscan en qué
+  archivos y eso puede traer falsos positivos en los ocho. La primera mitad es un defecto de
+  lectura y la arreglo yo.
+- **Estado: abierto**
+
+**Lo medido, en tres pasos, todos sobre el árbol real.**
+
+1. Con «las **diez** reglas del método» escrito en **una** línea del castellano:
+   `node build/cuenta_de_reglas.mjs` devolvió **2 hallazgos** y código de salida 1. La vio.
+2. Con la **misma** cifra partida por el prefijo del bloque de cita, que es como viaja dentro de un
+   prompt (`with the ten` / `> rules of the method`): **0 hallazgos**. El aplanado de la guarda no
+   saca el `>` de la cita, así que entre el número y el sustantivo queda un `>` y la adyacencia que
+   la forma A busca no existe.
+3. Con «the ten rules of the method» en una sola línea: en `docs/en/EVOLUTIVO_CORRECTIVO.md`,
+   **1 hallazgo**; en `docs/ja/EVOLUTIVO_CORRECTIVO.md`, **0**. La forma A busca el deletreo **del
+   idioma del archivo**, y la pieza inglesa de cada prompt viaja adentro de los ocho archivos: en
+   seis de los ocho, nadie la mira.
+
+**Qué deja.** Una cifra escrita adentro de un prompt es visible, como máximo, en **dos** de los ocho
+archivos que la llevan —el castellano por su bloque `> [es]` y el inglés por su idioma—, y si el
+salto de línea del bloque cae en el medio, en **cero de ocho**. Eso explica, medido, por qué «las
+ocho reglas del método» vivió un mes en ocho idiomas con la guarda verde: la guarda estaba haciendo
+exactamente lo que dice, y lo que dice no alcanza para una cifra que vive adentro de una cita.
+
+**Las dos salidas.**
+
+1. **La lectura.** Sacar el prefijo `> ` antes de aplanar, para que una cifra partida por el bloque
+   de cita se vea igual que una de la prosa. No es una decisión: es un defecto de lectura.
+2. **El idioma.** Buscar además los deletreos **ingleses** en los ocho archivos, porque la pieza
+   inglesa es una sola y viaja en todos. Cuesta falsos positivos y hay que **medirlos antes** de
+   prometer nada: el registro de formas de esa guarda tiene nueve exenciones y cada una nació de un
+   acierto falso.
+
+**Mi recomendación:** la (1) ya, sin discusión; la (2) medida primero y decidida después, con el
+número de aciertos falsos sobre la mesa. Hoy no urge: el barrido de `PND-149` dejó el árbol sin
+ninguna cifra de ésas, así que esto protege lo que **venga**, no lo que hay.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P7 (lector que adapta el método):* dado un prompt con una cifra pegada al sustantivo de regla y
+  partida por el salto de línea del bloque de cita, cuando corre la cadena, entonces la guarda la
+  informa, en el idioma del archivo.
+- *P1 (dueño):* dado que la segunda salida no se implemente, entonces la cabecera de la guarda dice
+  que una cifra inglesa adentro de un archivo de otro idioma no la ve, en vez de que se descubra
+  cuando falle.
+
+**Depende de:** nada. Es la contraparte de `PND-148`, que mide el otro agujero de la misma guarda
+—el puntero a una regla por su número, invisible de nueve para abajo—, y las dos son la misma
+lección: lo que esa guarda no mira hay que **escribirlo**, no suponerlo.
+
+---
+
+## PND-151 — El prompt de la lección 1 del curso enseña ocho reglas y el contrato ya tiene diez: la divergencia está declarada, pero la parte 2 ahora manda al contrato completo *(propia, medida el 2026-11-30 al cerrar `PND-149`)*
+
+- **Nodo:** `corpus/curso` [nodo propuesto]
+- **Origen:** propia, el 2026-11-30, recontando el universo de `PND-149`. El manual del curso
+  apareció en el barrido y, al mirarlo, su lección 1 **no** estaba vencida: trae ocho reglas porque
+  su prompt es la versión del curso, y D-085 declara esa divergencia. Lo que cambió es el lado de
+  enfrente.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** **el dueño**: es un prompt y los prompts son corpus.
+- **Estado: abierto**
+
+**Qué pasa, y no es un defecto: es una decisión que quedó pendiente.** La lección 1 enseña ocho
+reglas y cierra con «acepto las reglas 1 a 8»; el contrato del peldaño 1 tiene diez desde el
+2026-11-30. Eso era coherente mientras la parte 2 también enumeraba las suyas. Desde el cierre de
+`PND-149` **ya no**: la lección N1 manda al contrato del peldaño 1 y pide **todas**, así que un
+alumno escribe un contrato de ocho reglas en la parte 1 y uno de quince en la parte 2 del mismo
+curso, sin que nada le explique el salto.
+
+**Y las dos reglas que le faltan a la lección 1 son, justamente, de principiante.** La (9) es releer
+del disco lo que se escribió —el defecto que la trajo partió cuatro archivos en un día— y la (10) es
+que el nombre de un archivo no se traduce —el defecto que la trajo dejó un peldaño en rojo con todo
+el trabajo hecho—. Las dos le pasan a alguien que recién empieza antes que ninguna de las otras.
+
+**Las tres salidas.**
+
+1. **Dejarlo.** La divergencia está declarada y el manual dice dónde vive el prompt completo.
+2. **Agregar las dos reglas** al prompt de la lección 1 y correr su rango de cierre.
+3. **Que la lección 1 también mande al contrato**, como ahora hace N1, y pierda la enseñanza de
+   tener las reglas a la vista.
+
+**Mi recomendación: la (2).** La (3) le saca al principiante lo único que la lección hace bien —leer
+las reglas una por una con el fallo que cada una evita— y la (1) deja el salto sin explicar en el
+único documento pensado para alguien que no programa. La (2) cuesta dos párrafos en los ocho
+idiomas y deja el curso coherente de punta a punta.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P2 (principiante que hace el curso):* dado que termina la lección 1 y empieza la N1, cuando
+  compara los dos contratos que escribió, entonces ninguna regla aparece y desaparece sin que el
+  manual lo explique.
+- *P7 (lector que adapta el método):* dado el manual, cuando lee la declaración de divergencia,
+  entonces lo que la lección omite está dicho y no inferido.
+
+**Depende de:** `PND-149`, cerrada: es la que cambió el lado de enfrente.
 
 ---
 ---
@@ -12902,11 +13078,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 78 | 17 | 61 | 7 |
+| G-METODO | 80 | 18 | 62 | 6 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **149** | **43** | **106** | **12** |
+| **total** | **151** | **44** | **107** | **11** |
 
-Las entradas van de `PND-001` a `PND-149`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-151`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.
