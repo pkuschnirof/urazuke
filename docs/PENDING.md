@@ -5259,13 +5259,12 @@ la entrada de la familia.
 - **Quién decide:** **el dueño**. Es una regla nueva y, además, la que decide cómo se redactan las
   otras cinco de su familia: hay que resolver primero si es **una regla con seis caras** o **seis
   reglas hermanas**. La recomendación, con su motivo, está al final de la entrada.
-- **Estado: abierto, escrito y verde en la cadena** — el dueño resolvió la forma el 2026-11-01
-  (D-078): **una regla con cuatro caras**, `CQ-19` «Recibo del instrumento», casa en el peldaño 9
-  (`Ancla 3`), y esta entrada es su **primera cara**, `CQ-19.1` «El denominador». Escrita en el
-  dato (`gates/heuristics.json`, publicado en `2026.10.12`), en el Anexo H de los ocho idiomas, en
-  el catálogo de textos (`2026.10.2`) y en la pregunta de verificación del contrato del peldaño 9.
-  Cadena local en verde: 458 pruebas, cero fallos. **Cierra cuando la fusión a `main` la deje
-  servida en producción**, que es el criterio de D-057: un arreglo en la máquina no es un efecto.
+- **Estado: CERRADO** el 2026-11-30, y cerrado por el **efecto** y no por el arreglo, que es la
+  condición que esta entrada se puso a sí misma. El dueño resolvió la forma el 2026-11-01 (D-078):
+  **una regla con cuatro caras**, `CQ-19` «Recibo del instrumento», casa en el peldaño 9
+  (`Ancla 3`), y esta entrada es su **primera cara**, `CQ-19.1` «El denominador». Lo que faltaba
+  para cerrar era que la fusión la dejara **servida en producción**, por D-057: un arreglo en la
+  máquina no es un efecto. Está servida, y se le preguntó por red.
 
 **Qué falta, completo.** El método exige medir antes de construir y exige que el instrumento se
 verifique: el peldaño 7 lo lleva en el título. Lo que **no** exige es que el instrumento declare
@@ -5378,9 +5377,10 @@ trabajo de la herramienta.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**, y depende de cómo resuelva la forma en `PND-065`: si es una regla
   con caras, ésta es una cara y no una entrada del corpus por su cuenta.
-- **Estado: abierto, escrito y verde en la cadena** — entró como la segunda cara de `CQ-19`,
-  `CQ-19.2` «La independencia» (D-078), con el enunciado que vive una sola vez en el Anexo H y se
-  extrae al publicado. **Cierra con la fusión**, por D-057.
+- **Estado: CERRADO** el 2026-11-30, por el efecto: `CQ-19.2` «La independencia», segunda cara de
+  `CQ-19` (D-078), está **servida en producción** —en el dato y en el Anexo H de los ocho
+  idiomas—, que es la condición que esta entrada puso. La medición por red, con su universo, vive
+  una sola vez en la cabeza de la familia, `PND-065`.
 - **Depende de** `PND-065` (la forma).
 
 **Qué falta, completo.** El peldaño 7 ya exige que el medidor tenga su test contra un caso conocido.
@@ -5445,11 +5445,12 @@ universal acá sería gold plating en un proyecto chico.
   mismo, en el turno 18.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** **el dueño**, y depende de cómo resuelva la forma en `PND-065`.
-- **Estado: abierto, escrito y verde en la cadena** — entró como la tercera cara de `CQ-19`,
-  `CQ-19.3` «El universo, en las dos direcciones» (D-078). La séptima vía que el experimento trajo
-  al final —un filtro que devolvió **de más**— entró acá, como la segunda dirección de esta cara, y
-  por eso **no se abrió el octavo grupo de convergencia**: el disparador quedó evaluado y no
-  disparado, con su razón. **Cierra con la fusión**, por D-057.
+- **Estado: CERRADO** el 2026-11-30, por el efecto: `CQ-19.3` «El universo, en las dos
+  direcciones», tercera cara de `CQ-19` (D-078), está **servida en producción**, en el dato y en
+  el Anexo H de los ocho idiomas. La medición por red está en `PND-065`. La séptima vía que el
+  experimento trajo al final —un filtro que devolvió **de más**— entró como la segunda dirección de
+  esta cara, y por eso **no se abrió el octavo grupo de convergencia**: el disparador quedó
+  evaluado y no disparado, con su razón.
 - **Depende de** `PND-065` (la forma).
 
 **Qué falta, completo.** Entre una compuerta y la decisión que se toma con su resultado casi siempre
@@ -5513,8 +5514,9 @@ proyecto que lee compuertas a mano no tiene que construir nada.
 - **Origen:** el experimento de medición del método, hallazgo `M+11`, turno 19 del brazo.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**, y depende de cómo resuelva la forma en `PND-065`.
-- **Estado: abierto, escrito y verde en la cadena** — entró como la cuarta cara de `CQ-19`,
-  `CQ-19.4` «El hermano laxo» (D-078). **Cierra con la fusión**, por D-057.
+- **Estado: CERRADO** el 2026-11-30, por el efecto: `CQ-19.4` «El hermano laxo», cuarta cara de
+  `CQ-19` (D-078), está **servida en producción**, en el dato y en el Anexo H de los ocho idiomas.
+  La medición por red está en `PND-065`.
 - **Depende de** `PND-065` (la forma).
 
 **Qué falta, completo.** Un proyecto con integración continua tiene casi siempre **dos** copias de
@@ -5573,13 +5575,14 @@ más rápido y más flojo en la máquina para no esperar.
   letra.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** **el dueño**, y depende de cómo resuelva la forma en `PND-065`.
-- **Estado: abierto, escrito y verde en la cadena** — **no** quedó como cara de `CQ-19`: el dueño
-  aplicó su propio criterio en su contra el 2026-11-01 y la separó, porque no es sobre lo que un
-  instrumento **informa** sino sobre el **privilegio** con el que corre. Entró como `CQ-20.2` «La
-  sonda que sólo es inofensiva cuando falla», segunda cara de la regla nueva `CQ-20` «El privilegio
-  de una verificación», con casa en el peldaño 14 —fail-closed—, que es la pareja de la rutina del
-  rojo del peldaño 8: el rojo exige que una prueba **pueda** detectar, y ésta que al detectar **no
-  rompa**. **Cierra con la fusión**, por D-057.
+- **Estado: CERRADO** el 2026-11-30, por el efecto: `CQ-20.2` «La sonda que sólo es inofensiva
+  cuando falla» está **servida en producción**, en el dato y en el Anexo H de los ocho idiomas. La
+  medición por red está en `PND-065`. No quedó como cara de `CQ-19`: el dueño aplicó su propio
+  criterio en su contra el 2026-11-01 y la separó, porque no es sobre lo que un instrumento
+  **informa** sino sobre el **privilegio** con el que corre. Es la segunda cara de la regla nueva
+  `CQ-20` «El privilegio de una verificación», con casa en el peldaño 14 —fail-closed—, que es la
+  pareja de la rutina del rojo del peldaño 8: el rojo exige que una prueba **pueda** detectar, y
+  ésta que al detectar **no rompa**.
 - **Depende de** `PND-065` (la forma).
 
 **Qué falta, completo.** El método exige el rojo antes del verde, y en el peldaño 14 exige probar
@@ -5647,10 +5650,11 @@ es la única forma de ver algunos rechazos. Propone el envoltorio y la cuenta de
   **probando otra cosa**.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**, y hay además una pregunta de clasificación que le dejo abajo.
-- **Estado: abierto, escrito y verde en la cadena** — la duda de clasificación que esta entrada
-  dejaba planteada se resolvió a su favor: **no** es de la familia del recibo. Entró como `CQ-20.1`
-  «El efecto no declarado», primera cara de `CQ-20` (D-078), en el peldaño 14. **Cierra con la
-  fusión**, por D-057.
+- **Estado: CERRADO** el 2026-11-30, por el efecto: `CQ-20.1` «El efecto no declarado», primera
+  cara de `CQ-20` (D-078), está **servida en producción**, en el dato y en el Anexo H de los ocho
+  idiomas. La medición por red está en `PND-065`. Y la duda de clasificación que esta entrada
+  dejaba planteada —si era de la familia del recibo— se resolvió a su favor: **no** lo era, y por
+  eso `CQ-20` nació como regla propia en el peldaño 14 en vez de como sexta cara.
 
 **Qué falta, completo.** Un comando declarado de sólo lectura que necesita que algo exista tiene dos
 caminos, y el fácil —crearlo— lo convierte en un comando de **escritura** sin que su nombre, su
@@ -6647,6 +6651,58 @@ toca: ahí el número es la identidad de la regla y el prompt de cierre la usa p
 
 # Abiertos — G-TRAZABILIDAD: reconstruir, desde el registro, qué cambió y por qué
 
+**Cómo se verificó este cierre, preguntándole a producción por red y no al árbol (D-094).** Es la
+medición de la familia entera y vive **una sola vez**, acá, en la cabeza: las otras cinco entradas
+la citan y nombran su cara. Medida el 2026-11-30, con su universo:
+
+1. **El dato.** Una consulta directa a `https://yujin.app/urazuke/docs/api/gates.json` —226.990
+   bytes servidos el 2026-11-30— trae `CQ-19` con sus cuatro caras (`CQ-19.1`, `CQ-19.2`,
+   `CQ-19.3`, `CQ-19.4`) y `CQ-20` con sus dos (`CQ-20.1`, `CQ-20.2`). Las seis caras de la
+   familia están publicadas.
+2. **La prosa, que es donde el enunciado vive una sola vez y de donde el dato lo extrae.** Las ocho
+   copias de `ANEXO_HEURISTICAS.html` pedidas por red contestaron **200** —del chino con 83.716
+   bytes al alemán con 187.770— y las seis caras aparecen en **las ocho**. Ninguna quedó servida a
+   medias, que es el modo en que esto suele fallar.
+3. **La publicación completa, para no mirar sólo lo que me convenía.**
+   `node build/sonda_publicado.mjs` el 2026-11-30: **84 páginas pedidas por red** a
+   `https://yujin.app/urazuke/docs`, 84 legibles, 17.243.127 bytes leídos.
+
+**Lo que este cierre no promete.** Que una máquina verifique la regla: `CQ-19` se informa por
+**declaración**, y la verdad de la declaración la juzga una persona leyendo. Eso lo decidió D-078 y
+está escrito en el anexo y en el contrato del peldaño 9, en vez de simulado. Tampoco promete que la
+cuenta parcial se vigile sola en los proyectos que adopten el método: el instrumento es de cada
+proyecto y la regla sólo lo exige. Lo que acá queda cerrado es que **la exigencia existe y está
+servida**, que es exactamente lo que esta entrada pidió.
+
+**Lo que este cierre no promete.** Que alguien mida la saturación. La cara exige que un medidor que
+**comparte recurso** con lo que mide lo declare, y la condición quedó escrita con ese alcance a
+propósito: no se pide un control de saturación para todo medidor, porque en un proyecto chico sería
+gold plating. Que la declaración sea verdadera lo juzga una persona leyendo, como en las demás caras
+de esta familia.
+
+**Lo que este cierre no promete, y hay un caso medido que lo muestra.** Que la cara se cumpla en
+este mismo repositorio. `PND-081` es su primer caso medido en el corpus del propio método —una
+compuerta cuyo universo declarado y universo citado se separaron— y **sigue abierta**: la guarda que
+compare la secuencia de números de un prompt traducido contra la del inglés todavía no existe, y el
+2026-11-30 la numeración volvió a quedar mal por una causa nueva (`PND-149`). La regla está
+servida; el caso que la regla nombra, no está resuelto. Cerrar esta entrada afirma lo primero y no
+lo segundo.
+
+**Lo que este cierre no promete.** Que los dos controles se unifiquen. La cara pide **declarar** la
+diferencia o unificarla, que son las dos salidas que esta entrada dejó planteadas y ninguna se
+impuso por decreto: hay controles que a propósito corren más rápido y más flojo en la máquina para
+no hacer esperar a nadie. Cuál de las dos se toma es de cada proyecto.
+
+**Lo que este cierre no promete.** Que nadie provoque un rojo con un rol privilegiado: la cara no lo
+prohíbe —es la única forma de ver algunos rechazos— y lo que exige es el envoltorio y la cuenta de
+cero rastro. Que el rastro sea de verdad cero lo mide el proyecto que corre la sonda; el método
+exige que lo mida y que lo informe, no lo mide por él.
+
+**Lo que este cierre no promete.** Que un comando declarado de sólo lectura lo sea. La cara exige
+que el efecto que el comando necesita quede **declarado** y que exista el caso que lo corre sin
+permiso de escribir. Si el caso está escrito pero nunca se corrió sin privilegio, la regla no lo ve:
+eso lo ve una persona leyendo el caso, que es cómo se informa esta cara y lo que D-078 decidió.
+
 ## PND-050 — Un commit llevó ocho documentos que su mensaje no nombra
 
 - **Nodo:** `proyecto/registro` [nodo propuesto]
@@ -7573,8 +7629,13 @@ porque una exclusión declarada sin el daño que ya ocurrió se lee como una com
   nadie: apareció al leer el bloque que había que reescribir.
 - **Grupo:** G-IDIOMA · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** nadie: es un defecto medido y su arreglo es mecánico.
-- **Estado: abierto, arreglado en el árbol** — el bloque chino quedó con `9` a `13` en orden, igual
-  que los otros siete idiomas. **Cierra con la fusión**, por D-057.
+- **Estado: abierto** — el defecto que esta entrada midió está **arreglado y servido**: el bloque
+  chino quedó con `9` a `13` en orden, igual que los otros siete idiomas, y las ocho copias están
+  en producción. Pero la entrada **no cierra**, por dos razones medidas el 2026-11-30 al intentar
+  cerrarla y escritas al final: su criterio de aceptación es una **guarda que todavía no existe**, y
+  la numeración que este arreglo dejó derecha **se volvió a vencer** veintinueve días después sin
+  que ningún instrumento lo viera. Esta vez el desorden no lo trajo una traducción sino un cambio
+  del método, y quedó como `PND-149`.
 
 **Qué estaba mal.** El prompt inicial de la estación del contrato de convivencia heredado enumera
 las cinco reglas que existen porque un modelo frente a código ajeno reescribe: en inglés y en seis
@@ -7618,6 +7679,34 @@ escribe, que es el movimiento por el que `M+06` quedó afuera de la familia.
 candada byte a byte, así que lo único que falta es exigir que la traducción lleve los mismos números
 en el mismo orden. Con su rojo deliberado: el bloque chino tal como estaba commiteado el
 2026-11-01, que tiene que volver a caer si alguien lo reintroduce.
+
+**Lo que se midió el 2026-11-30 al intentar cerrar esta entrada, y es la razón de que siga abierta.**
+Antes de escribir el cierre fui a mirar si la numeración seguía derecha, y **ya no lo está**. El
+causante es el método mismo: el contrato de convivencia pasó de ocho reglas mínimas a diez el
+2026-11-30 —D-107 agregó la de releer del disco y D-108 la del nombre de archivo como protocolo— y
+el prompt de la estación del contrato heredado quedó donde estaba. Hoy, en los ocho idiomas, ese
+prompt pide escribir el contrato «con las ocho reglas del método», las enumera en prosa y numera sus
+cinco reglas del sistema heredado `(9)` a `(13)`. O sea: al lector del camino heredado le faltan
+dos reglas del método, y sus reglas `(9)` y `(10)` significan una cosa en el contrato del peldaño
+1 y otra distinta en su propio archivo. La cuenta, con la cita aplanada para que el salto de línea
+del bloque no la esconda: **ocho de ocho** dicen «las ocho reglas del método» y **ocho de ocho**
+numeran `(9)` a `(13)`.
+
+**Por qué eso deja esta entrada abierta y no sólo abre una nueva.** El arreglo de acá se hizo «por
+orden de aparición y no por valor» para no arrastrar el desorden chino, y funcionó. Lo que falló es
+lo que esta entrada ya tenía escrito como criterio de aceptación: **ninguna guarda mira la secuencia
+de números de un bloque de prompt**. Veintinueve días después la secuencia volvió a quedar mal, por
+una causa distinta, y la encontró una persona leyendo —que es justo lo que el criterio decía que iba
+a seguir pasando—. Cerrar esta entrada hoy sería afirmar que el problema se resolvió, y lo medido es
+lo contrario. La corrección de la numeración es un cambio de prompt y por lo tanto del dueño, y vive
+en `PND-149`; lo que queda acá es la guarda.
+
+**Y la medición nueva corrige el criterio de aceptación de esta entrada.** La guarda que esta entrada
+pedía —comparar la secuencia de números de la traducción contra la del inglés— **no** habría visto
+lo del 2026-11-30, porque la pieza inglesa es una sola, está candada byte a byte y el desfase es
+idéntico en las ocho versiones. Así que el criterio sigue siendo necesario y ya está medido que no
+es suficiente: hace falta además que la numeración del camino heredado no se escriba por valor. Las
+dos salidas están en `PND-149`.
 
 ## PND-082 — Las cinco comprobaciones de CQ-18 no tienen identificador, así que no se puede apagar una sola *(propia, consecuencia declarada de D-078)*
 
@@ -8246,7 +8335,13 @@ severidad es una línea.
 - **Grupo:** G-API · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** se hace y se reporta —es una cláusula en un campo que la huella no cubre—; el
   dueño decide sólo si prefiere la segunda salida, que es dejar de emitir el campo.
-- **Estado: abierto**
+- **Estado: abierto, y la medición se rehizo el 2026-11-30** — el universo se encogió de **25**
+  archivos a **4** cuando D-103 colapsó las copias inmutables que nunca se sirvieron (`PND-142`).
+  En ese universo nuevo quedan **2** recursos con identificador de commit —`gates.json` y
+  `labels.json`, los dos con `560eef5`— y los dos son inalcanzables desde el remoto, pero por una
+  causa distinta a la que esta entrada midió: `560eef5` **sí** está en `main` local, y es
+  inalcanzable sólo porque el lote todavía no se empujó. **Cierra con el empuje**, que lo vuelve
+  alcanzable, y la medición de cierre se hace **después** de empujar y no antes.
 
 **Qué está mal.** Los recursos publicados llevan el sha de git del cambio **anterior** al que los
 contiene, y lo declaran: *«Informative. It is the sha of the change BEFORE the one that contains this
@@ -8288,6 +8383,31 @@ toca ninguna huella**. Lo mismo vale para el `version_note` del corpus de prompt
 Y en las dos salidas, lo que desde acá **no** se puede verificar, dicho de frente: se puede exigir
 que la cláusula esté, no que el sha resuelva —eso depende del remoto y de qué ramas existan el día
 que alguien mire—.
+
+**La medición nueva, y corrige algo que informé mal.** El 2026-11-29 reporté que esta entrada «ya no
+reproduce» y que quedaba **un** recurso nombrando un commit alcanzable. Las dos cosas estaban mal:
+son **dos** recursos y hoy los dos son inalcanzables desde `refs/remotes/origin/*`. El universo y
+el comando, para que se pueda rehacer: los archivos `.json` de `docs/html/api/`, con
+`git merge-base --is-ancestor <sha> <ref>` contra cada `refs/remotes/origin/*`. De los **4** que
+hay, `index.json` y `prompts.json` no llevan sha; `gates.json` y `labels.json` sí.
+
+**Y la medición se venció dentro de la misma sesión, que es la demostración más corta que podía
+pedir.** Cuando la medí, los dos llevaban `560eef5`. Correr la cadena un rato después —sin tocar
+ninguno de los dos archivos a propósito— los dejó en `3e0e8ea`, porque el campo se calcula contra
+`HEAD` en cada construcción. O sea: la cifra que acababa de escribir en esta entrada quedó vieja
+antes de commitearla. Es `CQ-32` —la cifra que depende del estado del repositorio nace
+envejecida, D-110— medida **sobre el campo del que habla esta entrada**, y es la razón por la que
+acá el comando vale más que el valor. Los dos shas son ancestros de `main` local y ninguno de los
+dos es ancestro de un ref del remoto el 2026-11-30.
+
+**Lo que sí cambió, y vale más que la cuenta: la causa.** El defecto original era un commit que un
+**rebase** dejó huérfano —un objeto que ningún clon nuevo va a tener nunca—. Lo de hoy es un commit
+que existe, está en la rama y se vuelve alcanzable en cuanto se empuje. La norma de fusionar por
+**avance rápido** —la que este proyecto usa desde que se midió que un aplanado colapsa los commits
+de cada lote— le quita al campo la forma que lo hacía nombrar huérfanos: con avance rápido, el
+commit anterior al que contiene el archivo queda en la rama publicada. Así que lo que esta entrada
+describe como defecto estructural se disolvió por una decisión que no se tomó por él, y lo que queda
+por hacer es la cláusula del campo y la medición después del empuje.
 
 ## PND-092 — La preferencia por auditar con otro modelo no tenía piso: el informe salió incompleto y el auditor lo había elegido un vencimiento *(del experimento A/B del método; el dueño pidió el lote)*
 
@@ -12679,6 +12799,93 @@ que lo haga.
 **Depende de:** nada. Toca `pkuschnirof/rpaforce`, no este árbol, así que se puede hacer en cualquier
 momento; conviene hacerlo junto con `PND-146`, que es el mismo defecto en el tercer consumidor.
 
+
+## PND-149 — El prompt del camino heredado sigue diciendo «las ocho reglas del método» y numerando las suyas de la (9) a la (13), con el contrato ya en diez: dos reglas que el lector heredado no recibe y dos números que significan dos cosas *(propia, medida el 2026-11-30 al intentar cerrar `PND-081`; destino: método)*
+
+- **Nodo:** `corpus/evolutivo` [nodo propuesto]
+- **Origen:** propia, el 2026-11-30, revisando si la numeración que `PND-081` dejó derecha seguía
+  derecha antes de escribir su cierre. No la encontró ninguna guarda: la encontró una persona
+  leyendo, que es exactamente lo que el criterio de aceptación de `PND-081` dice que va a seguir
+  pasando mientras esa guarda no exista.
+- **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
+- **Quién decide:** **el dueño**, porque la corrección es un cambio de prompt y los prompts son
+  corpus. Lo mecánico está medido y las dos salidas, con mi recomendación, al final.
+- **Estado: abierto**
+
+**Qué está mal, medido.** El contrato de convivencia pasó de ocho reglas mínimas a **diez** el
+2026-11-30: D-107 agregó la de releer del disco y D-108 la del nombre de archivo como protocolo, y
+el prompt del peldaño 1 ya pide aceptar «las reglas 1 a 10». El prompt inicial de la estación del
+contrato de convivencia heredado (`docs/EVOLUTIVO_CORRECTIVO.md`) quedó atrás en dos lugares a la
+vez, y son dos defectos distintos:
+
+1. **La cuenta y la enumeración.** Pide escribir el contrato «con las ocho reglas del método» y las
+   enumera en prosa, las ocho. Las dos nuevas no están, así que el lector del camino heredado
+   escribe un contrato al que le faltan la de releer del disco y la del nombre como protocolo. Y la
+   primera duele más que la otra: por D-107 es el **mecanismo** de la quinta regla, que sí está
+   —así que el contrato heredado pide verificar y no dice cómo—.
+2. **Los números.** Numera sus cinco reglas del sistema heredado `(9)` a `(13)`, que era correcto
+   cuando el método tenía ocho. Ahora `(9)` y `(10)` existen dos veces con contenidos distintos:
+   en el contrato del peldaño 1 son releer del disco y el nombre como protocolo, y en el archivo del
+   lector heredado son «no se refactoriza nada que no se haya pedido» y «el código que no entendés
+   se lee antes de tocarse».
+
+**El universo de la medición, enumerado.** Los ocho `EVOLUTIVO_CORRECTIVO.md` —el castellano en
+`docs/` y las siete traducciones en `docs/<idioma>/`—, con la cita aplanada, porque el bloque del
+prompt corta la frase en dos líneas y una búsqueda de una sola línea no la ve, que es parte de por
+qué esto no salió antes. Resultado: **ocho de ocho** dicen «las ocho reglas del método» y **ocho de
+ocho** numeran `(9)` a `(13)`. Está también en `prompts/evolutivo-correctivo.en.md`, que se
+genera del castellano, así que viaja al corpus publicado de prompts.
+
+**Y no es un defecto de traducción, que es lo que lo hace peor.** La pieza es inglesa, está candada
+byte a byte por `build/prompts.mjs` y por eso el desfase es **idéntico** en las ocho versiones. La
+compuerta hace exactamente lo que dice —la pieza es una sola— y estuvo verde con razón: lo que quedó
+viejo no es algo que ella mire. Es `CQ-19.3` en el corpus del propio método por segunda vez.
+
+**Qué deja, y es el daño de D-075 otra vez.** Le pasa al lector que **obedece**. Un dueño que entra
+por el camino heredado cierra su peldaño de convivencia convencido de tener el contrato del método,
+y le faltan dos reglas; si después lee el contrato del peldaño 1 o el Anexo H y pregunta por la
+regla (9), la que su archivo tiene no es la que el método nombra. Es daño silencioso, que es lo que
+este proyecto prohíbe desde su primera regla de calidad, y por eso va marcada *bloquea*, igual que
+`PND-081` por la misma clase.
+
+**Por qué no es `PND-081` otra vez sino su consecuencia.** `PND-081` era un desorden que trajo una
+**traducción**. Esto es un desfase que trajo un **cambio del método**: cada vez que entra una regla
+mínima nueva, los cinco números del camino heredado se corren y la cuenta en prosa se vence. La
+causa es estructural y no un descuido, y es la misma que D-090 ya decidió para el Anexo H: «las ocho
+reglas» es una cifra pegada a su sustantivo, nace envejecida, y acá vive adentro de un prompt que
+viaja en ocho idiomas.
+
+**Las dos salidas, y la segunda es la que no se vence.**
+
+1. **La mecánica.** Renumerar las cinco de `(9)..(13)` a `(11)..(15)`, agregar las dos reglas
+   nuevas a la enumeración en prosa y cambiar «las ocho reglas» por «las diez». Arregla hoy y se
+   vence la próxima vez que entre una regla mínima.
+2. **La que D-090 ya midió.** Sacar la cifra: que el prompt diga «con **las** reglas mínimas del
+   método, que están en el contrato del peldaño 1», nombre ese archivo —que es protocolo y no se
+   traduce, por D-108— y pida las cinco del sistema heredado **a continuación de las del método**,
+   sin numerarlas por valor. Deja de vencerse y de paso usa la regla que acaba de entrar.
+
+**Mi recomendación: las dos, en este orden.** La (1) porque el desfase está en el árbol y, si se
+empuja el lote, queda servido; la (2) porque es la única que no vuelve, y porque este proyecto ya
+decidió dos veces —D-077 y D-090— que una cifra pegada a un sustantivo que el dato declara se
+deriva y no se escribe. Lo que **no** recomiendo es la guarda sola: la guarda que `PND-081` pide
+—comparar la secuencia de números de la traducción contra la del inglés— habría atrapado un desorden
+de traducción y **no** habría visto esto, porque la pieza inglesa es una sola. Las dos cosas hacen
+falta y ninguna reemplaza a la otra.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P1 (dueño que entra por el camino heredado):* dado el prompt de la estación del contrato de
+  convivencia heredado, cuando esa persona lo pega tal cual, entonces el contrato que recibe tiene
+  **todas** las reglas mínimas del método y ningún número repetido con otro contenido.
+- *P7 (lector que adapta el método):* dado que entra una regla mínima nueva al contrato del peldaño
+  1, cuando nadie toca el camino heredado, entonces ninguna cifra y ninguna numeración del camino
+  heredado queda vencida.
+
+**Depende de:** nada, y `PND-081` queda abierta al lado: su criterio de aceptación —la guarda— sigue
+sin existir, y esta entrada es la prueba medida de que esa guarda, sola, no alcanza.
+
+---
 ---
 
 # Resumen del estado
@@ -12695,11 +12902,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 77 | 22 | 55 | 9 |
+| G-METODO | 78 | 17 | 61 | 7 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **148** | **48** | **100** | **14** |
+| **total** | **149** | **43** | **106** | **12** |
 
-Las entradas van de `PND-001` a `PND-148`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-149`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.
