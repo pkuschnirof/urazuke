@@ -234,7 +234,8 @@ WhatsApp 或邮件自动发提醒；对某些预约可以通过支付链接收�
 
 最低规则背后各有一个故障："我的时间是神圣的"避免它每个细节都来问你；"零债务"避免"以后
 再修"；"范围精确"避免它"顺便"给你加东西；"文档在同一次提交中"避免过时的手册；"绝不把未验证
-的报告为已完成"避免那个不是真的"搞定"；"说我的语言"避免它因为提示词是英文就用英文回答你。
+的报告为已完成"避免那个不是真的"搞定"；"说我的语言"避免它因为提示词是英文就用英文回答你；"把写下的从磁盘读回来"避免那个并没有
+写成的"我已经写了"；"文件的名字不翻译"避免活都干完了这级台阶还是红的。
 
 **任务。**
 
@@ -261,6 +262,14 @@ WhatsApp 或邮件自动发提醒；对某些预约可以通过支付链接收�
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 
@@ -274,11 +283,17 @@ WhatsApp 或邮件自动发提醒；对某些预约可以通过支付链接收�
 > 预期要数多少、依赖了什么，以及你看不到的时候报告什么；如果在你看不到的时候读起来一样，
 > 它就不是数字。(8) 你自称只读
 > 的命令要在没有写权限的情况下运行，而去执行破坏性操作的检查要跑在它的语句落不下来的地方：什么
-> 都没变这件事是量出来的，不是承诺出来的。加上你认为这个项目需要的规则，标为提
+> 都没变这件事是量出来的，不是承诺出来的。(9) 写完一个文件之后，从磁盘把它读回来，报告你读到的
+> 而不是你写下的：它存在，大小和你预期的一样，开头和结尾在该在的地方，没有谁都没放进去的字节。
+> 这是规则(5)的机制，而不是它旁边的另一条规则：写入的那一层不是磁盘，它的回答不是一次读取。
+> (10) 方法或闸门向你要的文件的名字是协议，不翻译：名字按数据声明的语言出行，被翻译的是里面的
+> 内容。如果我用我的语言要文档，那说的是内容：一个改成我的语言的文件名，会让这级台阶在活已经
+> 干完的情况下还是红的，而且谁也看不出为什么。
+> 加上你认为这个项目需要的规则，标为提
 > 案。如果为了写这个你需要了解我怎么工作，问我。
 
-   你在要求它写八条规则，每条附上它避免的故障；项目专属的规则标为提案，好让你接受或拒绝；
-   以及让它问你关于你的事。
+   你在要求它写提示词里的每一条规则，每条附上它避免的故障；项目专属的规则标为提案，好让你
+   接受或拒绝；以及让它问你关于你的事。
 
 2. 回答它的问题。读它的提案：接受对你有用的，拒绝没用的，总是附一行理由。
 
@@ -287,23 +302,23 @@ WhatsApp 或邮件自动发提醒；对某些预约可以通过支付链接收�
 
 3. 用这个收尾：
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
-> agreement with today's date and a version number. Then add to the project file the
-> instruction to read this agreement at the start of every session.
+> I accept all the rules of this agreement and your proposals [X, Y]; I reject [Z] because
+> [reason]. Finalize the agreement with today's date and a version number. Then add to the
+> project file the instruction to read this agreement at the start of every session.
 
 > [zh]
-> 我接受规则 1 到 6 和你的提案 [X, Y]；我拒绝 [Z]，因为 [理由]。用今天的日期和一个版本号
-> 定稿契约。然后在项目文件里加上每次会话开始时读这份契约的指令。
+> 我接受这份契约的所有规则和你的提案 [X, Y]；我拒绝 [Z]，因为 [理由]。用今天的日期和一个
+> 版本号定稿契约。然后在项目文件里加上每次会话开始时读这份契约的指令。
 
    如果还没有项目文件（你在第 2 课做它），它会创建一个只带这条指令的最小文件；没问题。
 
-**完整性检验。** 八条规则都在吗，每条都附有它避免的故障？有没有哪条写成了愿望（"尽量……"）？
+**完整性检验。** 提示词里的每一条规则都在吗，每条都附有它避免的故障？有没有哪条写成了愿望（"尽量……"）？
 项目文件是否命令在每次会话开始时读它？它是否至少问了你一个关于你怎么工作的问题？
 
 **交付物。** 带日期和版本的 `docs/WORKING_AGREEMENT.md`，挂接到项目文件。
 
-**常见错误。** 因为听起来都不错而接受二十条规则：没人遵守二十条；六到八条才会被遵守。留下一
-条说代理可以修改契约的规则：不行。还有最安静的一个：从不检验它是否在读。第 2 课你会看到怎么
+**常见错误。** 因为听起来都不错而接受二十条规则：没人遵守二十条；会被遵守的，是背后有具体
+故障的那几条。留下一条说代理可以修改契约的规则：不行。还有最安静的一个：从不检验它是否在读。第 2 课你会看到怎么
 检验。
 
 **在引导项目中。** 代理通常会为 Turnera 提出的一条专属规则，值得接受："绝不从非生产环境向患

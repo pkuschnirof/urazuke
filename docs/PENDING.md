@@ -13025,7 +13025,9 @@ lección: lo que esa guarda no mira hay que **escribirlo**, no suponerlo.
   enfrente.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**: es un prompt y los prompts son corpus.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-12-01, **con la salida (2) y una vuelta más**: las dos reglas
+  entraron al prompt de la lección 1 y la lección **dejó de llevar la cuenta**, que no estaba en
+  ninguna de las tres salidas que esta entrada escribió y es lo que el dueño eligió.
 
 **Qué pasa, y no es un defecto: es una decisión que quedó pendiente.** La lección 1 enseña ocho
 reglas y cierra con «acepto las reglas 1 a 8»; el contrato del peldaño 1 tiene diez desde el
@@ -13061,6 +13063,49 @@ idiomas y deja el curso coherente de punta a punta.
 
 **Depende de:** `PND-149`, cerrada: es la que cambió el lado de enfrente.
 
+**Cómo se cerró, y la salida fue la (2) con una vuelta más.** Las dos reglas entraron al prompt de
+la lección 1 **verbatim del contrato**: el programa que las insertó las extrae del contrato del
+peldaño 1 **de cada idioma**, así que no hay una segunda redacción que se pueda desincronizar, y la
+pieza inglesa es la del contrato castellano en las ocho versiones. Y la lección **dejó de llevar la
+cuenta**: donde decía «las ocho reglas» dice «las reglas del prompt», y el prompt de cierre pasó de
+«acepto las reglas 1 a 8» a «acepto **todas** las reglas de este contrato». Eso no estaba en ninguna
+de las tres salidas de arriba: es la razón de D-090 —una cifra pegada al nombre de una colección
+nace envejecida— aplicada por primera vez a una cuenta que el **dato no declara**, así que no hay
+guarda que la pueda vigilar y la única salida que no se vence es que no esté escrita. La próxima
+regla mínima que entre al contrato ya no vence el curso.
+
+**Lo que se tocó en los ocho manuales, enumerado.** El prompt inglés de la lección 1 —con las reglas
+(9) y (10) insertadas—, su traducción `> [xx]`, el prompt de cierre en inglés y su traducción, el
+párrafo de «qué tenés que entender» —que ahora glosa las dos reglas nuevas con el fallo que cada una
+evita, que es lo único que la lección hace bien y lo que la salida (3) le habría quitado—, la
+verificación de completitud, y la señal de los errores típicos, que decía «seis u ocho se respetan»
+y habría quedado contradiciéndose sola. Cuarenta y siete reemplazos, cada uno exigido único antes de
+escribirse.
+
+**Y apareció un desfase que esta entrada no había medido.** El prompt de cierre en **japonés y en
+chino** decía «acepto las reglas 1 a **6**». Quedó atrás el 2026-11-01, cuando D-078 llevó el
+contrato de seis reglas mínimas a ocho, y nadie lo vio en **un mes exacto**. Lo arregló el mismo acto
+que sacó la cuenta, y es el argumento más corto a favor de la salida elegida: una cifra escrita en
+una traducción no la mira ninguna guarda, porque la pieza que `build/prompts.mjs` canda byte a byte
+es la inglesa.
+
+**Lo que NO se tocó, y es deliberado.** El contrato del peldaño 1 **conserva** su cuenta —«las reglas
+1 a 10»—, porque es la única copia y la fuente de la que todo lo demás sale; los dos manuales de
+práctica siguen diciendo «las ocho reglas del método», porque son el relato fechado del 19 de octubre
+de 2026; y la divergencia que D-085 declara **sigue siendo cierta y ahora es más chica**: lo que la
+lección se ahorra son las tres cláusulas de la conversación (`UX-28`, `UX-29`, `UX-31`), que es
+exactamente lo que su propia declaración dice que se ahorra.
+
+**Una exención ajena quedó al día, medida.** La razón de `cuenta-del-contrato-de-convivencia` —el
+registro de formas de `build/cuenta_de_reglas.mjs`— decía que lo que saltea vive «en el contrato y en
+el manual del curso»; del manual del curso ya sólo saltea el umbral de su señal de alarma («más de
+veinte reglas»). Y `MANUAL_CURSO_EVOLUTIVO.md` **salió del patrón**: apuntándolo sólo a ese archivo,
+la comprobación C lo denuncia como exención que ya no saltea nada, que es el defecto de D-086.
+
+**Reproducción propia (2026-12-01).** `node build/build.mjs` cerró en verde con sus líneas medidas
+—`prompts didacticos` en 376 prompts y 192 punteros al contrato, `punteros de contrato` en 576
+punteros, `cuenta de reglas` en 0 hallazgos con nueve exenciones— y `node --test` en **627 de 627**.
+
 ---
 ---
 
@@ -13078,9 +13123,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 80 | 18 | 62 | 6 |
+| G-METODO | 80 | 17 | 63 | 6 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **151** | **44** | **107** | **11** |
+| **total** | **151** | **43** | **108** | **11** |
 
 Las entradas van de `PND-001` a `PND-151`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

@@ -314,7 +314,9 @@ dass er dich zu jedem Detail befragt; „null Schulden“ verhindert das „das 
 „exakter Umfang“ verhindert, dass er dir „wo er schon dabei ist“ Dinge hinzufügt; „Dokumentation
 im selben Commit“ verhindert die alten Handbücher; „nie als erledigt melden, was nicht verifiziert
 ist“ verhindert das „erledigt“, das keines war; „sprich meine Sprache“ verhindert, dass er dir auf
-Englisch antwortet, weil der Prompt auf Englisch war.
+Englisch antwortet, weil der Prompt auf Englisch war; „von der Platte zurücklesen, was du
+geschrieben hast“ verhindert das „ich habe es schon geschrieben“, das nie ankam; „der Name einer
+Datei wird nicht übersetzt“ verhindert den Schritt, der rot bleibt, obwohl die Arbeit getan ist.
 
 **Die Aufgabe.**
 
@@ -343,6 +345,14 @@ Englisch antwortet, weil der Prompt auf Englisch war.
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 
@@ -361,12 +371,22 @@ Englisch antwortet, weil der Prompt auf Englisch war.
 > konntest; liest sie sich gleich, wenn du nicht hinsehen konntest, ist sie keine Zahl. (8) Ein
 > Befehl, den du als nur lesend ausgibst, läuft ohne Schreibrecht, und eine Prüfung, die einen
 > zerstörenden Vorgang ausführt, läuft dort, wo ihre Anweisung nicht landen kann: dass sich nichts
-> geändert hat, wird gemessen und nicht versprochen. Füge die Regeln hinzu, die dieses Projekt
-> deiner Meinung nach braucht, als Vorschläge markiert. Wenn du etwas darüber wissen musst, wie
-> ich arbeite, um das zu schreiben, frag mich.
+> geändert hat, wird gemessen und nicht versprochen. (9) Nachdem du eine Datei geschrieben hast,
+> lies sie von der Platte zurück und berichte, was du gelesen hast, und nicht, was du geschrieben
+> hast: dass sie existiert, dass sie die erwartete Größe hat, dass sie dort beginnt und endet, wo
+> sie soll, und dass keine Bytes darin stehen, die niemand hineingeschrieben hat. Das ist der
+> Mechanismus von Regel (5) und keine Regel daneben: die Schicht, die schreibt, ist nicht die
+> Platte, und ihre Antwort ist keine Lesung. (10) Der Name einer Datei, die die Methode oder ein Tor
+> von dir verlangt, ist Protokoll und wird nicht übersetzt: er reist in der Sprache, die die Daten
+> erklären, und übersetzt wird, was darin steht. Wenn ich die Dokumentation in meiner Sprache
+> verlange, geht es um den Inhalt: eine in meine Sprache umbenannte Datei lässt den Schritt rot
+> stehen, mit der Arbeit getan und ohne dass jemand sehen kann, warum. Füge die Regeln hinzu, die
+> dieses Projekt deiner Meinung nach braucht, als Vorschläge markiert. Wenn du etwas darüber wissen
+> musst, wie ich arbeite, um das zu schreiben, frag mich.
 
-   Du verlangst von ihm die acht Regeln mit dem Fehler, den jede verhindert, eigene Regeln als
-   Vorschläge markiert, damit du sie annimmst oder ablehnst, und dass er dich über dich befragt.
+   Du verlangst von ihm die Regeln des Prompts, jede mit dem Fehler, den sie verhindert, eigene
+   Regeln als Vorschläge markiert, damit du sie annimmst oder ablehnst, und dass er dich über dich
+   befragt.
 
 2. Beantworte seine Fragen. Lies die Vorschläge: nimm die an, die dir nützen, lehn die ab, die
    nicht, immer mit einem einzeiligen Grund.
@@ -377,28 +397,28 @@ in die Lücken des Prompts, und die füllst du.
 
 3. Schließ ab mit:
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
-> agreement with today's date and a version number. Then add to the project file the
-> instruction to read this agreement at the start of every session.
+> I accept all the rules of this agreement and your proposals [X, Y]; I reject [Z] because
+> [reason]. Finalize the agreement with today's date and a version number. Then add to the
+> project file the instruction to read this agreement at the start of every session.
 
 > [de]
-> Ich akzeptiere die Regeln 1 bis 8 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
-> Schließe die Vereinbarung mit dem heutigen Datum und einer Versionsnummer ab. Füge dann der
-> Projektdatei die Anweisung hinzu, diese Vereinbarung zu Beginn jeder Sitzung zu lesen.
+> Ich akzeptiere alle Regeln dieser Vereinbarung und deine Vorschläge [X, Y]; ich lehne [Z] ab,
+> weil [Grund]. Schließe die Vereinbarung mit dem heutigen Datum und einer Versionsnummer ab. Füge
+> dann der Projektdatei die Anweisung hinzu, diese Vereinbarung zu Beginn jeder Sitzung zu lesen.
 
    Wenn es noch keine Projektdatei gibt (die machst du in Lektion 2), wird er eine minimale mit
    dieser Anweisung anlegen; das ist in Ordnung.
 
-**Vollständigkeitsprüfung.** Sind die acht Regeln da, jede mit dem Fehler, den sie verhindert?
+**Vollständigkeitsprüfung.** Ist jede Regel des Prompts da, mit dem Fehler, den sie verhindert?
 Ist eine als Absichtserklärung geschrieben („versuchen, …“)? Ordnet die Projektdatei an, sie zu
 Beginn jeder Sitzung zu lesen? Hat er dir mindestens eine Frage dazu gestellt, wie du arbeitest?
 
 **Ergebnis.** `docs/WORKING_AGREEMENT.md` mit Datum und Version, eingehängt in die Projektdatei.
 
 **Typische Fehler.** Zwanzig Regeln annehmen, weil alle gut klingen: niemand hält zwanzig ein;
-sechs oder acht werden eingehalten. Eine Regel stehen lassen, die sagt, dass der Agent die
-Vereinbarung ändern darf: nein. Und der leiseste: nie prüfen, ob er sie liest. In Lektion 2 wirst
-du sehen, wie.
+eingehalten werden die wenigen, hinter denen ein konkreter Fehler steht. Eine Regel stehen lassen,
+die sagt, dass der Agent die Vereinbarung ändern darf: nein. Und der leiseste: nie prüfen, ob er
+sie liest. In Lektion 2 wirst du sehen, wie.
 
 **Im Leitprojekt.** Eine eigene Regel, die der Agent für Turnera meist vorschlägt und die es wert
 ist, angenommen zu werden: „ich sende nie eine echte Nachricht an einen Patienten aus einer
