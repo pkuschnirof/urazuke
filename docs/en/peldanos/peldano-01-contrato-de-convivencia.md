@@ -58,7 +58,11 @@ the agent:
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -72,7 +76,11 @@ the agent:
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -122,7 +130,10 @@ it is going to work with.
 - Minimum acceptable state: no proposed rule is left without a verdict. A rule you neither
   accepted nor rejected stays in the agreement as if you had accepted it.
 
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -182,6 +193,13 @@ of every session.
   written" there is a disk nobody read. And (10) is the only one that is not about conduct but about
   **addresses**: the name of the file is the address another piece looks it up by, so asking for the
   documentation in your language is asking for the content and never for the name.
+- Does (5) have its three boxes, and does whatever sits in the middle one name the gate that
+  would turn it green and say who measured it and when? Without those two, "verified without a
+  gate" is a belief with a better name and the box becomes an escape hatch. Whether a given
+  claim is in the right box is yours to judge: no check can see that.
+- Is the count of rules in force given by a gate, or by a line written by hand? Ask for the
+  counter and not for the number: the only real agreement the method measured stated one figure
+  and had another, until a gate counted them.
 - Is any rule written as an aspiration ("try to…", "whenever possible…")? If there is one, it is
   useless: rules are either followed or not.
 - Does the project file order it to be read in every session?
@@ -190,8 +208,11 @@ of every session.
 
 ## 5. Warning signs
 
-- The agreement has more than twenty rules. Nobody, neither human nor model, follows twenty
-  rules; six or eight get followed.
+- The agreement has a rule without the measured failure that made it necessary. **That** is the
+  signal, and not the quantity: what makes an agreement unrespectable is not how many rules it
+  has but having one nobody can justify. A figure set as a ceiling would leave the project that
+  applied the method most carefully in breach, for having done what the method asked of it, and
+  the legacy path would be born red on day one. The total is counted by a gate.
 - A rule says "the agent may modify this agreement when it considers it necessary". No.
 - Two weeks later, the agent does something the agreement forbids and nobody notices. The
   agreement is not being read: check the hook in the project file.

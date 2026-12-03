@@ -61,7 +61,11 @@ machst es, nicht der Agent:
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -75,7 +79,11 @@ machst es, nicht der Agent:
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -115,8 +123,12 @@ machst es, nicht der Agent:
 > an der Wurzel behoben, mit seinem Regressionstest, in derselben Sitzung. (3) Exakter Umfang:
 > nicht mehr und nicht weniger als verlangt; wenn du etwas anderes siehst, trag es als offenen
 > Posten ein, tu es nicht. (4) Die Dokumentation wird im selben Commit wie die Änderung
-> aktualisiert. (5) Melde nie als erledigt, was du nicht verifiziert hast; trenne immer, was du
-> verifiziert hast, von dem, was du glaubst. (6) Sprich meine Sprache. (7) Jede Zahl, die du mir
+> aktualisiert. (5) Melde nie als erledigt, was du nicht verifiziert hast, und trenne, was du
+> verifiziert hast, von dem, was du glaubst, in drei Fächer und nicht in zwei: von einer
+> Maschine verifiziert; ohne Wächter verifiziert, also eine menschliche Messung, die jeder
+> wiederholen kann und die keine Schranke hütet; und geglaubt. Was in das mittlere Fach fällt,
+> nennt die Schranke, die es grün machen würde, und sagt, wer es gemessen hat und wann; ohne
+> diese zwei Dinge ist es ein Glaube mit besserem Namen. (6) Sprich meine Sprache. (7) Jede Zahl, die du mir
 > gibst und von der eine Entscheidung abhängt, kommt mit ihrem Beleg: was sie gezählt hat, wie
 > viele sie zu zählen erwartete, wovon sie abhing und was sie meldet, wenn du nicht hinsehen
 > konntest; liest sie sich gleich, wenn du nicht hinsehen konntest, ist sie keine Zahl. (8) Ein
@@ -132,7 +144,11 @@ machst es, nicht der Agent:
 > erklären, und übersetzt wird, was darin steht. Wenn ich die Dokumentation in meiner Sprache
 > verlange, geht es um den Inhalt: eine in meine Sprache umbenannte Datei lässt den Schritt rot
 > stehen, mit der Arbeit getan und ohne dass jemand sehen kann, warum. Füge die Regeln hinzu, die dieses Projekt
-> deiner Meinung nach braucht, als Vorschläge markiert. Wenn du etwas darüber wissen musst, wie
+> deiner Meinung nach braucht, als Vorschläge markiert, und bring jede mit dem gemessenen
+> Fehler, der sie notwendig gemacht hat: eine Regel ohne ihren Fehler kommt nicht hinein. Es
+> gibt kein Regelbudget — was eine geschriebene Begründung braucht, ist eine Regel mit nichts
+> dahinter, nicht die neunte — und die geltende Gesamtzahl zählt eine Schranke und niemals eine
+> von Hand geschriebene Zeile. Wenn du etwas darüber wissen musst, wie
 > ich arbeite, um das zu schreiben, frag mich.
 >
 > Wenn du eine Entscheidung von mir brauchst, stelle die Frage mit den vier Teilen von UX-28
@@ -186,7 +202,10 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 - Akzeptabler Mindestzustand: keine vorgeschlagene Regel bleibt ohne Urteil. Eine Regel, die du
   weder angenommen noch abgelehnt hast, bleibt in der Vereinbarung, als hättest du sie angenommen.
 
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -221,6 +240,9 @@ verdächtig: der Agent kennt die Person nicht, mit der er arbeiten wird.
 
 > [de]
 > Ich akzeptiere die Regeln 1 bis 10 und deine Vorschläge [X, Y]; ich lehne [Z] ab, weil [Grund].
+> Jeder Vorschlag, der bleibt, kommt mit dem gemessenen Fehler, der ihn notwendig gemacht hat,
+> in seiner Zeile: eine Regel ohne ihren Fehler bleibt nicht, wie hoch die Zahl auch ist, und
+> die geltende Gesamtzahl zählt eine Schranke und nicht eine von Hand geschriebene Zeile.
 > Schließe die Vereinbarung mit dem heutigen Datum und einer Versionsnummer ab. Füge dann der
 > Projektdatei die Anweisung hinzu, diese Vereinbarung zu Beginn jeder Sitzung zu lesen.
 >
@@ -284,6 +306,14 @@ jeder Sitzung zu lesen.
   hat. Und die (10) ist die einzige, die nicht vom Verhalten spricht, sondern von **Adressen**: der
   Name der Datei ist die Adresse, unter der ein anderes Stück sie sucht, also heißt die
   Dokumentation in deiner Sprache zu verlangen, den Inhalt zu verlangen und niemals den Namen.
+- Hat die (5) ihre drei Fächer, und nennt das, was im mittleren liegt, die Schranke, die es grün
+  machen würde, und sagt es, wer es gemessen hat und wann? Ohne diese zwei Dinge ist „ohne
+  Wächter verifiziert“ ein Glaube mit besserem Namen und das Fach wird zur Notausgangstür. Ob
+  eine konkrete Aussage im richtigen Fach liegt, beurteilst du: das kann keine Prüfung sehen.
+- Wird die Zahl der geltenden Regeln von einer Schranke genannt oder von einer von Hand
+  geschriebenen Zeile? Frag nach dem Zähler und nicht nach der Zahl: die einzige reale
+  Vereinbarung, die die Methode gemessen hat, nannte eine Zahl und hatte eine andere, bis eine
+  Schranke sie zählte.
 - Ist irgendeine Regel als Absichtserklärung geschrieben („versuchen, …“, „nach Möglichkeit …“)?
   Wenn ja, taugt sie nichts: Regeln werden eingehalten oder nicht.
 - Ordnet die Projektdatei an, sie in jeder Sitzung zu lesen?
@@ -292,8 +322,12 @@ jeder Sitzung zu lesen.
 
 ## 5. Warnsignale
 
-- Die Vereinbarung hat mehr als zwanzig Regeln. Niemand, weder Mensch noch Modell, hält zwanzig
-  Regeln ein; sechs oder acht werden eingehalten.
+- Die Vereinbarung hat eine Regel ohne den gemessenen Fehler, der sie notwendig gemacht hat.
+  **Das** ist das Signal, und nicht die Menge: was eine Vereinbarung unbefolgbar macht, ist
+  nicht, wie viele Regeln sie hat, sondern eine zu haben, die niemand begründen kann. Eine als
+  Decke gesetzte Zahl würde das Projekt, das die Methode am sorgfältigsten angewandt hat, in
+  Verstoß setzen, dafür, dass es tat, was die Methode von ihm verlangte, und der Weg eines
+  Altsystems käme am ersten Tag rot zur Welt. Die Gesamtzahl zählt eine Schranke.
 - Eine Regel sagt „der Agent darf diese Vereinbarung ändern, wenn er es für nötig hält“. Nein.
 - Zwei Wochen später tut der Agent etwas, das die Vereinbarung verbietet, und niemand merkt es. Die
   Vereinbarung wird nicht gelesen: prüf das Einhängen in der Projektdatei.

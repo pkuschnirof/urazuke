@@ -57,7 +57,11 @@ l'agente:
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -71,7 +75,11 @@ l'agente:
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -111,8 +119,12 @@ l'agente:
 > corregge alla radice, con il suo test di regressione, nella stessa sessione. (3) Perimetro
 > esatto: né più né meno di ciò che è stato chiesto; se vedi qualcos'altro, annotalo come voce in
 > sospeso, non farlo. (4) La documentazione si aggiorna nello stesso commit della modifica. (5)
-> Non riportare mai come fatto qualcosa che non hai verificato; separa sempre ciò che hai
-> verificato da ciò che credi. (6) Parla la mia lingua. (7) Ogni cifra che mi consegni e da cui
+> Non riportare mai come fatto qualcosa che non hai verificato, e separa ciò che hai verificato
+> da ciò che credi in tre caselle e non in due: verificato da una macchina; verificato senza
+> guardia, cioè una misurazione umana che chiunque può ripetere e che nessun cancello
+> custodisce; e creduto. Quello che cade nella casella di mezzo nomina il cancello che lo
+> renderebbe verde e dice chi l'ha misurato e quando; senza queste due cose è una credenza con
+> un nome migliore. (6) Parla la mia lingua. (7) Ogni cifra che mi consegni e da cui
 > dipende una decisione viene con la sua ricevuta: cosa ha contato, quanti si aspettava di
 > contare, da che cosa è dipesa e cosa informa quando non hai potuto guardare; se si legge uguale
 > quando non hai potuto guardare, non è una cifra. (8) Un comando che presenti come di sola
@@ -126,7 +138,11 @@ l'agente:
 > lingua che il dato dichiara, e quello che si traduce è ciò che sta dentro. Se ti chiedo la
 > documentazione nella mia lingua, è sul contenuto: un file rinominato nella mia lingua lascia il
 > gradino in rosso con il lavoro fatto e senza che nessuno possa vedere perché.
-> Aggiungi le regole che ritieni che questo progetto richieda, marcate come proposte. Se
+> Aggiungi le regole che ritieni che questo progetto richieda, marcate come proposte, e porta
+> ognuna con il guasto misurato che l'ha resa necessaria: una regola senza il suo guasto non
+> entra. Non c'è un budget di regole —quello che ha bisogno di un motivo scritto è una regola
+> senza niente dietro, non la nona— e il totale in vigore lo conta un cancello e mai una riga
+> scritta a mano. Se
 > hai bisogno di sapere qualcosa su come lavoro per scrivere questo, chiedimelo.
 >
 > Quando hai bisogno di una decisione da parte mia, chiedila con le quattro parti della UX-28
@@ -175,7 +191,10 @@ patto redatto senza una sola domanda è sospetto: l'agente non conosce la person
 - Stato minimo accettabile: non resta nessuna regola proposta senza verdetto. Una regola che non
   hai né accettato né rifiutato resta nel patto come se l'avessi accettata.
 
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -209,7 +228,10 @@ patto redatto senza una sola domanda è sospetto: l'agente non conosce la person
 > stays out, and what stays out gets written down as left out.
 
 > [it]
-> Accetto le regole da 1 a 10 e le tue proposte [X, Y]; rifiuto [Z] perché [ragione]. Chiudi il
+> Accetto le regole da 1 a 10 e le tue proposte [X, Y]; rifiuto [Z] perché [ragione]. Ogni
+> proposta che resta viene con il guasto misurato che l'ha resa necessaria, nella sua riga: una
+> regola senza il suo guasto non resta, qualunque sia il conto, e il totale in vigore lo conta
+> un cancello e non una riga scritta a mano. Chiudi il
 > patto con la data di oggi e un numero di versione. Poi aggiungi al file di progetto l'istruzione
 > di leggere questo patto all'inizio di ogni sessione.
 >
@@ -268,6 +290,14 @@ ogni sessione.
   scritto» c'è un disco che nessuno ha letto. E la (10) è la sola che non parla di condotta ma di
   **indirizzi**: il nome del file è l'indirizzo con cui un'altra parte lo cerca, quindi chiedere la
   documentazione nella tua lingua è chiedere il contenuto e mai il nome.
+- La (5) ha le sue tre caselle, e quello che sta in quella di mezzo nomina il cancello che lo
+  renderebbe verde e dice chi l'ha misurato e quando? Senza queste due cose, «verificato senza
+  guardia» è una credenza con un nome migliore e la casella diventa una porta di fuga. Se una
+  affermazione concreta sta nella casella giusta lo giudichi tu: questo non lo può vedere
+  nessuna verifica.
+- Il conto delle regole in vigore lo dice un cancello, o una riga scritta a mano? Chiedi il
+  contatore e non il numero: l'unico patto reale che il metodo ha misurato diceva una cifra e ne
+  aveva un'altra, finché un cancello non le ha contate.
 - C'è qualche regola scritta come aspirazione ("cercare di…", "per quanto possibile…")? Se c'è,
   non serve: le regole si rispettano o no.
 - Il file di progetto ordina di leggerlo in ogni sessione?
@@ -276,8 +306,12 @@ ogni sessione.
 
 ## 5. Segnali d'allarme
 
-- Il patto ha più di venti regole. Nessuno, né umano né modello, rispetta venti regole; se ne
-  rispettano sei o otto.
+- Il patto ha una regola senza il guasto misurato che l'ha resa necessaria. **Quello** è il
+  segnale, e non la quantità: ciò che rende irrispettabile un patto non è quante regole ha ma
+  averne una che nessuno può giustificare. Una cifra messa come tetto metterebbe in infrazione
+  il progetto che ha applicato il metodo con più cura, per aver fatto quello che il metodo gli
+  ha chiesto, e il cammino di un sistema ereditato nascerebbe rosso il primo giorno. Il totale
+  lo conta un cancello.
 - Una regola dice "l'agente può modificare questo patto quando lo ritiene necessario". No.
 - Due settimane dopo, l'agente fa qualcosa che il patto vieta e nessuno se ne accorge. Il patto
   non viene letto: controlla l'aggancio nel file di progetto.

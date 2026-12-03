@@ -47,7 +47,11 @@
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -61,7 +65,11 @@
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -98,8 +106,8 @@
 > 这些规则，每条附一行说明它避免什么：(1) 我的时间是神圣的：别问我你自己能解决的事，要问
 > 的时候，用散文问，附你的建议。(2) 零技术债务：坏了的东西从根上修，附回归测试，在同一次
 > 会话中。(3) 范围精确：不多不少，只做要求的；如果你看到别的，记为待办项，不要做。(4) 文
-> 档在变更的同一次提交中更新。(5) 绝不把你没验证的事报告为已完成；永远把你验证过的和你相
-> 信的分开。(6) 说我的语言。(7) 你交给我的数字里，凡是有决定依赖于它的，都带着它的凭据：数了什么、
+> 档在变更的同一次提交中更新。(5) 绝不把你没验证的事报告为已完成；并且把你验证过的和你相
+> 信的分到三个格子里而不是两个：由机器验证的；无守卫验证的——也就是任何人都能重复、而没有任何闸门看守的人工测量；以及相信的。落在中间那个格子里的东西，要点出能让它变绿的那道闸门，并说出是谁测的、什么时候测的；没有这两样，它就是一个名字更好听的信念。(6) 说我的语言。(7) 你交给我的数字里，凡是有决定依赖于它的，都带着它的凭据：数了什么、
 > 预期要数多少、依赖了什么，以及你看不到的时候报告什么；如果在你看不到的时候读起来一样，
 > 它就不是数字。(8) 你自称只读
 > 的命令要在没有写权限的情况下运行，而去执行破坏性操作的检查要跑在它的语句落不下来的地方：什么
@@ -109,7 +117,7 @@
 > (10) 方法或闸门向你要的文件的名字是协议，不翻译：名字按数据声明的语言出行，被翻译的是里面的
 > 内容。如果我用我的语言要文档，那说的是内容：一个改成我的语言的文件名，会让这级台阶在活已经
 > 干完的情况下还是红的，而且谁也看不出为什么。
-> 加上你认为这个项目需要的规则，标为提案。如果为了写这个你需要
+> 加上你认为这个项目需要的规则，标为提案，并且每一条都带着使它成为必要的那个被测量过的故障：没有自己故障的规则不进来。没有规则预算——需要写下理由的是背后什么都没有的规则，而不是第九条——而且生效的总数由闸门来数，绝不由一行手写的字来数。如果为了写这个你需要
 > 了解我怎么工作，问我。
 >
 > 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个
@@ -136,7 +144,10 @@
 - 最低可接受状态：没有一条提议的规则留着没有裁决。一条你既没接受也没拒绝的规则，会像你接受了
   一样留在契约里。
 
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -170,7 +181,7 @@
 > stays out, and what stays out gets written down as left out.
 
 > [zh]
-> 我接受规则 1 到 10 和你的提案 [X, Y]；我拒绝 [Z]，因为 [原因]。用今天的日期和一个版本号
+> 我接受规则 1 到 10 和你的提案 [X, Y]；我拒绝 [Z]，因为 [原因]。留下来的每一条提案，都带着使它成为必要的那个被测量过的故障，写在它那一行里：没有自己故障的规则留不下来，不管总数是多少；而生效的总数由闸门来数，不由一行手写的字来数。用今天的日期和一个版本号
 > 定稿契约。然后在项目文件中加上每次会话开始时读这份契约的指令。
 >
 > 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个
@@ -204,6 +215,8 @@
   **机制**，因为在「我写了」和「它写在那里」之间，有一块谁都没读过的磁盘。而(10)是唯一一条
   不讲行为而讲**地址**的：文件的名字就是另一个部件去找它用的地址，所以用你的语言要文档，是在要
   内容，从来不是在要名字。
+- (5) 有它那三个格子吗？落在中间那个格子里的东西，有没有点出能让它变绿的那道闸门，有没有说出是谁测的、什么时候测的？没有这两样，"无守卫验证的"就是一个名字更好听的信念，而那个格子会变成一道逃生门。某个具体的论断是否落在正确的格子里，由你来判断：这是任何检查都看不见的。
+- 生效规则的总数，是由一道闸门说出来的，还是由一行手写的字？要问计数器，不要问那个数字：方法测量过的唯一一份真实契约，自己说着一个数字，手上却是另一个数，直到一道闸门把它们数清。
 - 有没有哪条规则写成了愿望（"尽量……"、"尽可能……"）？有的话，它没用：规则要么遵守要么
   不遵守。
 - 项目文件是否命令每次会话都读它？
@@ -212,6 +225,6 @@
 
 ## 5. 警报信号
 
-- 契约超过二十条规则。没有人，无论人类还是模型，遵守二十条规则；遵守的是六到八条。
+- 契约里有一条规则，没有使它成为必要的那个被测量过的故障。**那** 才是信号，而不是数量：让一份契约变得无法被遵守的，不是它有多少条规则，而是其中有一条谁也无法为之辩护。把一个数字当作上限，会让那个最认真应用了方法的项目——因为做了方法要求它做的事——处于违规之中，而继承系统的那条路会在第一天就以红色出生。总数由闸门来数。
 - 有一条规则说"代理可以在认为必要时修改本契约"。不行。
 - 两周后，代理做了契约禁止的事，没人注意到。契约没被读：检查项目文件里的挂钩。

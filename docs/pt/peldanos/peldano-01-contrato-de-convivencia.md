@@ -57,7 +57,11 @@ o agente:
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -71,7 +75,11 @@ o agente:
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -110,8 +118,12 @@ o agente:
 > perguntar, pergunte em prosa, com a sua recomendação. (2) Zero dívida técnica: o que quebra se
 > conserta na raiz, com seu teste de regressão, na mesma sessão. (3) Escopo exato: nem mais nem
 > menos do que o pedido; se vir outra coisa, anote como pendência, não faça. (4) A documentação se
-> atualiza no mesmo commit que a mudança. (5) Nunca relate como feito algo que você não verificou;
-> separe sempre o que verificou do que acredita. (6) Fale o meu idioma. (7) Todo número que você
+> atualiza no mesmo commit que a mudança. (5) Nunca relate como feito algo que você não verificou, e
+> separe o que verificou do que acredita em três gavetas e não em duas: verificado por uma
+> máquina; verificado sem guarda, que é uma medição humana que qualquer um pode repetir e que
+> nenhuma comporta cuida; e acreditado. O que cair na gaveta do meio nomeia a comporta que o
+> deixaria verde e diz quem o mediu e quando; sem essas duas coisas é uma crença com um nome
+> melhor. (6) Fale o meu idioma. (7) Todo número que você
 > me entrega e do qual depende uma decisão vem com o seu recibo: o que contou, quantos esperava
 > contar, de que dependeu e o que informa quando você não pôde olhar; se é lido igual quando você
 > não pôde olhar, não é um número. (8) Um comando que você apresenta como de somente leitura corre
@@ -125,7 +137,10 @@ o agente:
 > que está dentro. Se eu lhe pedir a documentação no meu idioma, isso é sobre o conteúdo: um
 > arquivo renomeado para o meu idioma deixa o degrau em vermelho com o trabalho feito e sem que
 > ninguém possa ver por quê. Acrescente as regras que
-> achar que este projeto precisa, marcadas como propostas. Se precisar saber algo sobre como eu
+> achar que este projeto precisa, marcadas como propostas, e traga cada uma com a falha medida
+> que a tornou necessária: uma regra sem a sua falha não entra. Não há orçamento de regras —o
+> que precisa de motivo escrito é uma regra sem nada atrás, não a nona— e o total em vigência
+> quem o conta é uma comporta e nunca uma linha escrita à mão. Se precisar saber algo sobre como eu
 > trabalho para escrever isto, pergunte-me.
 >
 > Quando você precisar de uma decisão minha, peça-a com as quatro partes da UX-28
@@ -175,7 +190,10 @@ vai trabalhar.
 - Estado mínimo aceitável: não fica nenhuma regra proposta sem veredicto. Uma regra que você não
   aceitou nem rejeitou fica no contrato como se você a tivesse aceitado.
 
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -209,7 +227,10 @@ vai trabalhar.
 > stays out, and what stays out gets written down as left out.
 
 > [pt]
-> Aceito as regras 1 a 10 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
+> Aceito as regras 1 a 10 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Cada proposta
+> que fica vem com a falha medida que a tornou necessária, na sua linha: uma regra sem a sua
+> falha não fica, seja qual for a conta, e o total em vigência quem o conta é uma comporta e não
+> uma linha escrita à mão. Feche o contrato
 > com a data de hoje e um número de versão. Depois acrescente ao arquivo de projeto a instrução
 > de ler este contrato ao começar cada sessão.
 >
@@ -268,6 +289,13 @@ sessão.
   (10) é a única que não fala de conduta mas de **endereços**: o nome do arquivo é o endereço pelo
   qual outra peça o procura, então pedir a documentação no seu idioma é pedir o conteúdo e nunca o
   nome.
+- A (5) tem as suas três gavetas, e o que está na do meio nomeia a comporta que o deixaria verde
+  e diz quem o mediu e quando? Sem essas duas coisas, «verificado sem guarda» é uma crença com
+  um nome melhor e a gaveta vira uma porta de saída. Se uma afirmação concreta está na gaveta
+  certa, isso você julga: nenhuma verificação pode vê-lo.
+- A conta das regras em vigência quem a diz é uma comporta, ou uma linha escrita à mão? Pergunte
+  pelo contador e não pelo número: o único contrato real que o método mediu dizia uma cifra e
+  tinha outra, até que uma comporta as contou.
 - Há alguma regra escrita como aspiração ("tentar…", "na medida do possível…")? Se há, não serve:
   as regras se cumprem ou não.
 - O arquivo de projeto ordena lê-lo em cada sessão?
@@ -276,8 +304,11 @@ sessão.
 
 ## 5. Sinais de alerta
 
-- O contrato tem mais de vinte regras. Ninguém, nem humano nem modelo, respeita vinte regras;
-  respeitam-se seis ou oito.
+- O contrato tem uma regra sem a falha medida que a tornou necessária. **Esse** é o sinal, e não
+  a quantidade: o que torna um contrato irrespeitável não é quantas regras tem, mas ter alguma
+  que ninguém consegue justificar. Uma cifra posta como teto deixaria em infração o projeto que
+  aplicou o método com mais cuidado, por ter feito o que o método lhe pediu, e o caminho de um
+  sistema herdado nasceria vermelho no dia um. O total quem o conta é uma comporta.
 - Uma regra diz "o agente pode modificar este contrato quando considerar necessário". Não.
 - Duas semanas depois, o agente faz algo que o contrato proíbe e ninguém nota. O contrato não
   está sendo lido: revise o engate no arquivo de projeto.

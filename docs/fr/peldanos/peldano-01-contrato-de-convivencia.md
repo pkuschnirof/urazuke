@@ -60,7 +60,11 @@ faites, pas l'agent :
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -74,7 +78,11 @@ faites, pas l'agent :
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -114,8 +122,12 @@ faites, pas l'agent :
 > casse se répare à la racine, avec son test de régression, dans la même session. (3) Périmètre
 > exact : ni plus ni moins que ce qui a été demandé ; si tu vois autre chose, note-le comme
 > élément en attente, ne le fais pas. (4) La documentation se met à jour dans le même commit que
-> le changement. (5) Ne rapporte jamais comme fait quelque chose que tu n'as pas vérifié ; sépare
-> toujours ce que tu as vérifié de ce que tu crois. (6) Parle ma langue. (7) Tout chiffre que tu
+> le changement. (5) Ne rapporte jamais comme fait quelque chose que tu n'as pas vérifié, et sépare
+> ce que tu as vérifié de ce que tu crois en trois cases et non en deux : vérifié par une
+> machine ; vérifié sans garde, c'est-à-dire une mesure humaine que n'importe qui peut répéter
+> et qu'aucune barrière ne surveille ; et cru. Ce qui tombe dans la case du milieu nomme la
+> barrière qui le rendrait vert et dit qui l'a mesuré et quand ; sans ces deux choses c'est une
+> croyance avec un meilleur nom. (6) Parle ma langue. (7) Tout chiffre que tu
 > me remets et dont dépend une décision vient avec son reçu : ce qu'il a compté, combien il
 > s'attendait à compter, de quoi il a dépendu et ce qu'il rapporte quand tu n'as pas pu regarder ;
 > s'il se lit pareil quand tu n'as pas pu regarder, ce n'est pas un chiffre. (8) Une commande que
@@ -130,7 +142,11 @@ faites, pas l'agent :
 > déclare, et ce qui se traduit, c'est ce qu'il y a dedans. Si je te demande la documentation dans ma
 > langue, c'est au sujet du contenu : un fichier renommé dans ma langue laisse l'échelon au rouge
 > avec le travail fait et sans que personne puisse voir pourquoi. Ajoute les règles dont tu penses que ce projet a besoin,
-> marquées comme propositions. Si tu as besoin de savoir quelque chose sur ma façon de travailler
+> marquées comme propositions, et apporte chacune avec la défaillance mesurée qui l'a rendue
+> nécessaire : une règle sans sa défaillance n'entre pas. Il n'y a pas de budget de règles — ce
+> qui a besoin d'un motif écrit, c'est une règle sans rien derrière, pas la neuvième — et le
+> total en vigueur est compté par une barrière et jamais par une ligne écrite à la main. Si tu
+> as besoin de savoir quelque chose sur ma façon de travailler
 > pour écrire ceci, demande-le-moi.
 >
 > Quand tu as besoin d'une décision de ma part, demande-la avec les quatre parties de l'UX-28
@@ -182,7 +198,10 @@ connaît pas la personne avec qui il va travailler.
 - Les réponses à ce qu'il vous a demandé sur votre façon de travailler, déjà données dans le chat.
 - État minimum acceptable : aucune règle proposée ne reste sans verdict. Une règle que vous n'avez
   ni acceptée ni rejetée reste dans le contrat comme si vous l'aviez acceptée.
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -217,6 +236,9 @@ connaît pas la personne avec qui il va travailler.
 
 > [fr]
 > J'accepte les règles 1 à 10 et tes propositions [X, Y] ; je refuse [Z] parce que [raison].
+> Chaque proposition qui reste vient avec la défaillance mesurée qui l'a rendue nécessaire, dans
+> sa ligne : une règle sans sa défaillance ne reste pas, quel que soit le compte, et le total en
+> vigueur est compté par une barrière et non par une ligne écrite à la main.
 > Finalise le contrat avec la date d'aujourd'hui et un numéro de version. Ensuite ajoute au
 > fichier de projet l'instruction de lire ce contrat au début de chaque session.
 >
@@ -280,6 +302,14 @@ début de chaque session.
   de conduite mais d'**adresses** : le nom du fichier est l'adresse par laquelle une autre pièce le
   cherche, donc demander la documentation dans ta langue, c'est demander le contenu et jamais le
   nom.
+- La (5) a-t-elle ses trois cases, et ce qui est dans celle du milieu nomme-t-il la barrière qui
+  le rendrait vert et dit-il qui l'a mesuré et quand ? Sans ces deux choses, « vérifié sans
+  garde » est une croyance avec un meilleur nom et la case devient une porte de sortie. Si une
+  affirmation concrète est dans la bonne case, c'est à toi de juger : aucune vérification ne
+  peut le voir.
+- Le compte des règles en vigueur est-il donné par une barrière, ou par une ligne écrite à la
+  main ? Demande le compteur et non le nombre : le seul contrat réel que la méthode a mesuré
+  annonçait un chiffre et en avait un autre, jusqu'à ce qu'une barrière les compte.
 - Y a-t-il une règle écrite comme une aspiration (« essayer de… », « dans la mesure du
   possible… ») ? S'il y en a une, elle ne sert à rien : les règles se respectent ou ne se
   respectent pas.
@@ -289,8 +319,12 @@ début de chaque session.
 
 ## 5. Signaux d'alarme
 
-- Le contrat a plus de vingt règles. Personne, ni humain ni modèle, ne respecte vingt règles ; on
-  en respecte six ou huit.
+- Le contrat a une règle sans la défaillance mesurée qui l'a rendue nécessaire. **C'est ça** le
+  signal, et non la quantité : ce qui rend un contrat irrespectable, ce n'est pas combien de
+  règles il a mais d'en avoir une que personne ne peut justifier. Un chiffre posé comme plafond
+  mettrait en infraction le projet qui a appliqué la méthode avec le plus de soin, pour avoir
+  fait ce que la méthode lui demandait, et le chemin d'un système hérité naîtrait rouge le
+  premier jour. Le total est compté par une barrière.
 - Une règle dit « l'agent peut modifier ce contrat quand il le juge nécessaire ». Non.
 - Deux semaines plus tard, l'agent fait quelque chose que le contrat interdit et personne ne s'en
   aperçoit. Le contrat n'est pas lu : vérifiez l'accrochage dans le fichier de projet.

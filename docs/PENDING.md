@@ -7984,7 +7984,8 @@ del lado de la decisión y no del lado del descuido.
   el contador de ese proyecto.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño, y ya decidió: **no se busca el número**. Lo que falta es escribirlo.
-- **Estado: abierto.** Nada tocado: la señal de alarma del peldaño 1 sigue diciendo lo que decía.
+- **Estado: CERRADO** el 2026-12-03, con las cuatro piezas escritas en los ocho idiomas, que es
+  D-115. La señal de alarma ya no da una cifra: da la propiedad.
 
 **La medición que volteó la pregunta.** El contrato de convivencia de ese proyecto tiene
 **veintidós reglas en vigencia** —quince obligatorias, ocho propuestas y una de ellas rechazada—, y
@@ -8020,6 +8021,37 @@ una regla sin su fallo**, no la novena regla. (3) La invitación dice *«una reg
 fallo que la hizo necesaria, y el total lo cuenta una compuerta»* y no *«el presupuesto está
 gastado»*. (4) La verificación de completitud del peldaño 1 pregunta por el contador y no por el
 número.
+
+**Cómo se cerró, pieza por pieza, en los ocho idiomas.** Las cuatro, y entró como D-115.
+
+1. **La señal de alarma** dejó de decir «el contrato tiene más de veinte reglas» y dice *«el contrato
+   tiene una regla sin el fallo medido que la hizo necesaria»*. Con la razón adentro: lo que vuelve
+   irrespetable a un contrato no es cuántas reglas tiene sino tener alguna que nadie puede
+   justificar; una cifra puesta como techo dejaría en infracción al proyecto que aplicó el método con
+   más cuidado, **por haber hecho lo que el método le pidió**; y el camino de un sistema heredado
+   nacería en rojo el día uno. Y cierra con la mitad mecánica: el total lo cuenta una compuerta.
+2. **El prompt de cierre** —la pieza inglesa, idéntica en las ocho versiones— pide ahora que cada
+   propuesta que queda venga con el fallo medido que la hizo necesaria, en su línea, y dice que una
+   regla sin su fallo **no queda, sea la que sea la cuenta**.
+3. **La invitación** del prompt de escritura dice que cada regla propia entra con el fallo medido que
+   la hizo necesaria y que **no hay presupuesto de reglas**: lo que necesita motivo escrito es una
+   regla sin nada detrás, no la novena.
+4. **La verificación de completitud** pregunta por el **contador** y no por el número, y la pregunta
+   lleva la medición que la justifica: el único contrato real que el método midió decía una cifra y
+   tenía otra, hasta que una compuerta las contó.
+
+**Lo que NO se tocó, y es deliberado.** La cifra no se reemplazó por otra cifra en ninguna de las
+cuatro piezas: ninguna dice cuántas reglas aguanta un contrato, porque la decisión del dueño fue que
+**esa pregunta no tiene respuesta numérica**. Y el umbral viejo sigue en los dos manuales del curso,
+donde D-085 declara que el prompt es la versión del curso: la lección enseña el peldaño, y lo que
+cambió acá es el contrato, que es el que se usa para un sistema de verdad.
+
+**Reproducción propia (2026-12-03).** `node build/prompts.mjs` → *55 prompts en 24 contratos,
+traducciones verificadas en los siete idiomas, 0 errores*: las dos piezas inglesas que cambiaron
+—la invitación y el prompt de cierre— siguen siendo idénticas en las ocho versiones.
+`node build/cuenta_de_reglas.mjs` → 0 hallazgos, ocho exenciones.
+`node build/prompts_didacticos.mjs` → *192 lecciones con prompt, 376 prompts, 192 punteros al
+contrato, 0 hallazgos*. La cadena y la suite, en el recibo del lote.
 
 ## PND-086 — Los tres tipos de recibo no tienen la misma cardinalidad, así que un lote en tres pendientes paga tres veces la misma regresión o deja dos sin ninguna *(lo trajo la herramienta sobre su propio trabajo; `M+19`)*
 
@@ -8107,7 +8139,9 @@ La cadena y la suite, en el recibo del lote.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** el dueño, **y ya decidió**: el nombre, la forma y las dos obligaciones. Lo que
   falta es escribirlo.
-- **Estado: abierto.** Nada tocado: la regla (5) sigue diciendo lo que decía.
+- **Estado: CERRADO** el 2026-12-03, con los tres valores y las dos obligaciones adentro de la regla
+  (5) en los ocho idiomas, que es D-116. No entró ninguna regla nueva: creció el vocabulario de una
+  que ya existía.
 
 **El binario, y las dos salidas malas.** La regla (5) del contrato de convivencia pide *«nunca
 reportes como hecho algo que no verificaste; separá siempre lo que verificaste de lo que creés»*.
@@ -8171,6 +8205,37 @@ acá puede verificar, dicho de frente: **si una afirmación concreta está en el
 juzga el dueño**. Lo que sí se puede exigir por máquina es que los tres valores estén en el prompt
 del peldaño 1 en los ocho idiomas y que la pieza inglesa siga siendo idéntica, que es lo que
 `build/prompts.mjs` ya hace.
+
+**Cómo se cerró, y es D-116.** La regla (5) del prompt del peldaño 1 ya no parte en dos: parte en
+**tres casilleros y no en dos**, y cada uno nombra lo que tiene o lo que le falta —*verificado por
+una máquina*; *verificado sin guarda*, que es una medición humana que cualquiera puede repetir y que
+ninguna compuerta cuida; y *creído*—. Las **dos obligaciones están adentro del enunciado** y no en
+una nota al pie, que era la pieza (2) del criterio: lo que caiga en el casillero del medio **nombra
+la compuerta que lo volvería verde** y **dice quién lo midió y cuándo**, y la frase termina diciendo
+qué pasa si faltan —*sin esas dos cosas es una creencia con mejor nombre*—, que es lo que impide que
+el casillero nuevo se use como puerta de escape.
+
+La pieza (3): la verificación de completitud del peldaño 1 pregunta por los tres casilleros y por las
+dos obligaciones, en los ocho idiomas. Y la (4) está escrita **ahí mismo**, donde la lee quien
+verifica: *si una afirmación concreta está en el casillero correcto lo juzgás vos; eso no lo puede
+ver ninguna comprobación*. Es la forma que D-095 y D-096 ya le dieron a las reglas de la
+conversación: lo que una máquina mira es la **declaración**, y la verdad de la declaración la decide
+una persona leyendo.
+
+**Y no movió la cuenta de reglas, que era la tensión con `PND-085`.** Entró como tercer valor de una
+regla que ya existía desde el primer día, así que el contrato sigue teniendo las mismas reglas
+mínimas. Los dos cerraron en el mismo lote a propósito: uno saca la cifra y el otro agrega
+vocabulario sin agregar reglas, que es el mismo movimiento visto de los dos lados.
+
+**Lo que este cierre no promete.** Que una afirmación concreta esté bien clasificada. Ninguna
+comprobación de este árbol lo puede ver, y está dicho en el contrato en vez de simulado. Lo que sí
+se exige por máquina es que los tres valores viajen en el prompt de los ocho idiomas y que la pieza
+inglesa siga siendo una sola.
+
+**Reproducción propia (2026-12-03).** `node build/prompts.mjs` → *55 prompts en 24 contratos,
+traducciones verificadas en los siete idiomas, 0 errores*, con la regla (5) nueva adentro de la
+pieza inglesa candada. `node build/forma_de_la_pregunta.mjs` → *8 idiomas, 3 cláusulas, 584 prompts,
+511 traducciones, 0 hallazgos*. La cadena y la suite, en el recibo del lote.
 
 ## PND-088 — Un instrumento informó «anotada» las dos veces que corrió, y la segunda duplicó: no miró el estado que iba a cambiar *(la herramienta sobre su propio trabajo; el dueño pidió las dos lecturas sin desempate)*
 
@@ -13314,9 +13379,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 81 | 15 | 66 | 6 |
+| G-METODO | 81 | 13 | 68 | 5 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **152** | **41** | **111** | **11** |
+| **total** | **152** | **39** | **113** | **10** |
 
 Las entradas van de `PND-001` a `PND-152`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
