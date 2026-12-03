@@ -12911,7 +12911,9 @@ arreglar la cifra sin la guarda es volver a empezar: el defecto no es el número
 - **Quién decide:** nadie: es trabajo y se hace. Lo único que hay que acordar es **cuándo**, porque
   el arreglo vive en el repositorio del portal y éste es el árbol donde ninguna guarda del método
   mira.
-- **Estado: abierto.**
+- **Estado: CERRADO** el 2026-12-03: la cifra se **deriva** en el generador del portal, el mapa
+  quedó en una sola copia que leen el generador y el verificador, y está servido en producción,
+  medido por red.
 
 **Qué está mal.** La celda de la tabla de material que enlaza el Anexo H dice la cuenta de reglas
 **escrita a mano**, en los ocho vocabularios de la portada castellana, y las nueve portadas
@@ -13133,6 +13135,57 @@ manda.
 **Depende de:** nada, y `PND-081` queda abierta al lado: su criterio de aceptación —la guarda— sigue
 sin existir, y esta entrada es la prueba medida de que esa guarda, sola, no alcanza.
 
+
+**Cómo se cerró, y la cifra ya no se escribe.** `build/prerender-urazuke.mjs` del portal deriva ahora
+la cifra de `counts` del catálogo espejado, en las **diez** portadas, y el que decide a qué colección
+pertenece cada cifra es **el documento que el enlace nombra** —no una lista de palabras en diez
+idiomas—. Dos cosas más, y son las que vuelven esto un arreglo y no un parche:
+
+1. **El mapa quedó en una sola copia.** Vivía adentro de `build/verify-urazuke-homes.mjs` y ahora
+   está en `build/urazuke-cifras.mjs`, que leen **los dos**: el generador para derivar y el
+   verificador para comprobar. Una segunda copia del mapa habría sido el mismo defecto un nivel más
+   arriba.
+2. **No poder mirar es rojo** (D-057). Sin catálogo espejado, o con uno sin `counts`, el generador
+   **aborta con código 1** en vez de hornear diez portadas que copian lo que la fuente dijera.
+
+Y el verificador **no cambió**, que es lo que la entrada pedía: su rojo deja de significar «alguien
+se olvidó» y pasa a significar «el espejo del dato se rompió», que es para lo que sirve.
+
+**El recibo, con el rojo primero (D-033).** Mutando las ocho celdas del Anexo a **11** en
+`index.html` —las ocho, incluidas la japonesa y la china, que no comparten ni una palabra con las
+otras seis—, `node build/verify-urazuke-homes.mjs` cayó con **8 hallazgos**, uno por celda. Después
+`node build/prerender-urazuke.mjs` informó *figures derived from api/gates.json: 80 (counts:
+rules=63 steps=24)* —ocho celdas por diez portadas— y dejó la fuente en 63 **sola**; y el
+verificador volvió a *PASS -- every page is baked, linked, canonical and reciprocal*. Sacando
+`api/gates.json` del árbol, el generador salió con **código 1** y el mensaje de que no poder mirar es
+rojo; con el dato, **0**.
+
+**Y apareció un defecto propio en el mismo acto, arreglado en el mismo lote.** Mudar el mapa dejó
+vieja una de las dieciséis mutaciones de la prueba en rojo de las portadas: la que agrega una entrada
+al registro de exenciones apuntaba al archivo donde el registro ya no estaba. **Lo dijo la propia
+prueba** —*«el ancla quedó vieja»*, que es exactamente la comprobación que tiene para eso— y cayó
+en 15 de 16. Apuntada al archivo nuevo, `node build/redproof-urazuke-homes.mjs` cerró en **16 de 16:
+PRUEBA EN ROJO OK**. Es la misma lección que la comprobación C de la guarda de cifras de este
+repositorio: una mutación que no muta nada da verde para siempre.
+
+**La cadena del despliegue del portal, completa y local, antes de empujar.** `verify-deploy-htaccess`
+0, `verify-nac-spec-indexable` 0, `verify-urazuke-homes` 0, `redproof-urazuke-homes` 16 de 16,
+`redproof-arbol-propio` 0, `redproof-sitemap-eol` 0.
+
+**Servido no es publicado, así que se le preguntó a producción por red (D-094).** El despliegue del
+portal cerró en verde con `565f3be`, y después la medición: `https://yujin.app/urazuke/api/gates.json`
+contestó 200 con `counts.rules = 63` y `counts.steps = 24`, y las **diez** portadas —las ocho del
+método más el hindi y el árabe— contestaron 200 con sus **ocho** celdas del Anexo cada una y la
+cifra **63** en las ochenta, sin una sola desfasada. Eso es el criterio de P3 y de P5 cumplido donde
+una persona lo lee: la cuenta que el dato declara el día que entra, y recomputable contra la interfaz
+publicada en la misma visita.
+
+**Lo que esta entrada no promete, y sigue sin prometer.** Que el defecto sea del portal y no del
+método. El método publica el dato con su cuenta y anuncia por escrito que una cifra que se mueve pone
+en rojo el despliegue del portal; lo que no tiene es ninguna forma de verificar que un consumidor la
+**derive**, y éste era el tercero medido que no lo hacía. Lo que cambió hoy es que el consumidor más
+visible ya la deriva; la pregunta de si el método tendría que publicar la cifra de manera que
+copiarla sea más caro que derivarla **queda sin responder**, y no la responde este cierre.
 ---
 
 ## PND-150 — La guarda de cifras no ve un número partido por el salto de línea de un bloque de cita, ni una cifra inglesa adentro de un archivo de otro idioma *(propia, medida el 2026-11-30 arreglando `PND-149`)*
@@ -13377,11 +13430,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-API | 26 | 7 | 19 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
 | G-IDIOMA | 19 | 14 | 5 | 3 |
-| G-PUBLICACION | 9 | 2 | 7 | 1 |
+| G-PUBLICACION | 9 | 1 | 8 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
 | G-METODO | 81 | 13 | 68 | 5 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **152** | **39** | **113** | **10** |
+| **total** | **152** | **38** | **114** | **10** |
 
 Las entradas van de `PND-001` a `PND-152`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
