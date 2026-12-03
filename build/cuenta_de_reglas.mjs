@@ -16,8 +16,20 @@
 //
 // Lo que exige, y el orden importa porque es el que el dueno decidio (PND-115, salida (b) primero
 // y el registro de formas sobre lo que quede):
-//   A. LA FORMA CON SUSTANTIVO. Ninguna cifra de diez o mas -- deletreada en el idioma del archivo
-//      o en digitos -- esta pegada al sustantivo de regla o de cara, en todo el universo de abajo.
+//   A. LA FORMA CON SUSTANTIVO. Ninguna cifra de diez o mas -- deletreada en el idioma del archivo,
+//      en ingles (A bis) o en digitos -- esta pegada al sustantivo de regla o de cara, en todo el universo de abajo.
+//   A bis. EL DELETREO INGLES EN LOS OCHO ARCHIVOS (D-117, PND-153, decidido por el dueno el
+//      2026-12-03 con el costo medido). La comprobacion A busca el deletreo del IDIOMA DEL
+//      ARCHIVO, y eso alcanza para la prosa, que esta traducida; no alcanza para los prompts, que
+//      son UNA pieza en ingles identica en las ocho versiones (build/prompts.mjs lo exige). Una
+//      cifra escrita adentro de un prompt se veia, como maximo, en DOS de los ocho archivos que la
+//      llevan: el castellano por su bloque de cita y el ingles por su idioma. Desde ahora cada
+//      archivo se mira con DOS juegos de formas, el de su idioma y el ingles. Lo que costo, medido
+//      ANTES de decidirlo y no prometido: pasando los 244 archivos no ingleses del universo por el
+//      deletreo ingles salieron CERO hallazgos nuevos y ninguna exencion nueva. Lo que NO se busca
+//      es el deletreo de los otros seis idiomas afuera de su carpeta, y la razon es que no hay
+//      ninguna pieza en portugues, frances, aleman, italiano, japones ni chino que viaje adentro
+//      del archivo de otro idioma: la unica que viaja es la inglesa.
 //   B. LA FORMA SIN SUSTANTIVO, que es la que fallo. Ninguna cifra DELETREADA que sea una cuenta
 //      que el dato declara -- el total, el total menos uno, la cuenta de usabilidad, las caras --
 //      aparece en la prosa, con sustantivo o sin el. El conjunto de valores se DERIVA de
@@ -41,17 +53,10 @@
 //     N-1", que es la que midio PND-115). Una copia que el dato dejo atras por mas de uno y que no
 //     lleva el sustantivo no la ve ninguna de las dos comprobaciones: por eso la salida elegida
 //     fue (b) -- que la prosa no lleve la cifra -- y no (a) sola.
-//   - No mira la cifra INGLESA adentro de un archivo de otro idioma (PND-150, medido el
-//     2026-11-30). La forma A busca el deletreo del IDIOMA DEL ARCHIVO, y la pieza inglesa de
-//     cada prompt es una sola y viaja adentro de los ocho archivos: 'the ten rules of the method'
-//     en docs/en/EVOLUTIVO_CORRECTIVO.md dio un hallazgo y en docs/ja/EVOLUTIVO_CORRECTIVO.md,
-//     cero. Asi que una cifra escrita adentro de un prompt se ve, como maximo, en DOS de los ocho
-//     archivos que la llevan: el castellano por su bloque de cita y el ingles por su idioma. Esta
-//     escrito aca, y no se descubre cuando falle. El 2026-12-03 se midio lo que costaria cerrarlo
-//     --buscar los deletreos ingleses en los ocho-- simulando los 244 archivos no ingleses del
-//     universo como si fueran ingleses: CERO hallazgos nuevos y ninguna exencion nueva (tres de
-//     las nueve absorbieron lo que salio). El numero esta sobre la mesa y la decision es del
-//     dueno, porque cambia que idiomas se buscan en que archivos.
+//   - No mira el deletreo de los otros seis idiomas afuera de su carpeta, por la razon de A bis:
+//     la unica pieza que viaja adentro de los ocho archivos es la inglesa, y esa SI se busca en
+//     los ocho desde D-117. El dia que el metodo publique una pieza fija en otro idioma -- una
+//     etiqueta, un nombre de clave, un termino que no se traduce -- esto hay que volver a mirarlo.
 //   - No mira las cuentas de otras colecciones del metodo (veinticuatro peldanos, ocho estaciones,
 //     ocho idiomas). El valor veinticuatro es hoy, a la vez, la cuenta de reglas de calidad y la
 //     de peldanos, asi que buscarlo suelto por la prosa devolveria decenas de aciertos de la otra
@@ -248,31 +253,51 @@ export function leerArbol(ruta = raiz) {
   return { arbol, cuentas: cuentasDeclaradas(ruta) };
 }
 
+/**
+ * Las formas de UN deletreo, que no es necesariamente el del archivo donde se buscan. Existe
+ * aparte de `comprobar` porque desde D-117 (PND-153) cada archivo se mira con DOS juegos -- el de
+ * su idioma y el ingles -- por la razon que la cabecera mide: la pieza inglesa de cada prompt es
+ * UNA y viaja adentro de los ocho archivos, asi que buscar su deletreo solo en el ingles la deja
+ * invisible en los otros siete. Las expresiones se arman una vez por deletreo y no una por
+ * archivo, que es lo que hace que mirar el doble no cueste el doble.
+ */
+export function formasDe(idioma, cuentas) {
+  const ideo = esIdeografico(idioma);
+  const ventana = ideo ? VENTANA.ideografico : VENTANA.latino;
+  const num = ideo ? IDEOGRAMAS : '(?<![' + LETRA + '])(?:' + GRANDE[idioma] + '|(?<![\\d\\-./])' + DIGITOS + ')(?![' + LETRA + '])';
+  const sus = ideo ? SUSTANTIVO[idioma] : '(?<![' + LETRA + '])' + SUSTANTIVO[idioma] + '(?![' + LETRA + '])';
+  // El medio de la ventana no cruza un fin de oracion: en ideografico eso incluye su propia
+  // puntuacion, porque "veinticuatro peldanos. Hay tres reglas de mentoring" son dos oraciones.
+  const medio = (ideo ? '[^.;!?\\n。！？；]{0,' : '[^.;!?\\n]{0,') + ventana + '}?';
+  const formas = [
+    { comprobacion: 'A', deletreo: idioma, re: new RegExp(num + medio + sus, ideo ? 'gi' : 'giu') },
+    { comprobacion: 'A', deletreo: idioma, re: new RegExp(sus + medio + num, ideo ? 'gi' : 'giu') },
+  ];
+  for (const [cuenta, valor] of Object.entries(cuentas)) {
+    if (cuenta === 'calidad') continue; // registrado arriba: veinticuatro es tambien la cuenta de peldanos
+    for (const forma of deletreos(valor, idioma)) {
+      const esc = forma.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const cuerpo = ideo
+        ? '(?<![' + IDEOGRAFO + '])' + esc + '(?![' + IDEOGRAFO + '])'
+        : '(?<!' + ANTES[idioma] + ')(?<![' + LETRA + '])' + esc + '(?![' + LETRA + '])(?!' + SIGUE[idioma] + ')';
+      formas.push({ comprobacion: 'B', deletreo: idioma, cuenta, valor, re: new RegExp(cuerpo, ideo ? 'g' : 'giu') });
+    }
+  }
+  return formas;
+}
+
 export function comprobar(arbol, cuentas) {
   const hallazgos = [];
   const usados = new Set();
+  const juegos = {};
+  const juegoDe = (idioma) => (juegos[idioma] ??= formasDe(idioma, cuentas));
   for (const f of Object.keys(arbol)) {
-    const idioma = idiomaDe(f), ideo = esIdeografico(idioma);
-    const ventana = ideo ? VENTANA.ideografico : VENTANA.latino;
-    const num = ideo ? IDEOGRAMAS : '(?<![' + LETRA + '])(?:' + GRANDE[idioma] + '|(?<![\\d\\-./])' + DIGITOS + ')(?![' + LETRA + '])';
-    const sus = ideo ? SUSTANTIVO[idioma] : '(?<![' + LETRA + '])' + SUSTANTIVO[idioma] + '(?![' + LETRA + '])';
-    // El medio de la ventana no cruza un fin de oracion: en ideografico eso incluye su propia
-    // puntuacion, porque "veinticuatro peldanos. Hay tres reglas de mentoring" son dos oraciones.
-    const medio = (ideo ? '[^.;!?\\n。！？；]{0,' : '[^.;!?\\n]{0,') + ventana + '}?';
-    const formas = [
-      { comprobacion: 'A', re: new RegExp(num + medio + sus, ideo ? 'gi' : 'giu') },
-      { comprobacion: 'A', re: new RegExp(sus + medio + num, ideo ? 'gi' : 'giu') },
-    ];
-    for (const [cuenta, valor] of Object.entries(cuentas)) {
-      if (cuenta === 'calidad') continue; // registrado arriba: veinticuatro es tambien la cuenta de peldanos
-      for (const forma of deletreos(valor, idioma)) {
-        const esc = forma.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const cuerpo = ideo
-          ? '(?<![' + IDEOGRAFO + '])' + esc + '(?![' + IDEOGRAFO + '])'
-          : '(?<!' + ANTES[idioma] + ')(?<![' + LETRA + '])' + esc + '(?![' + LETRA + '])(?!' + SIGUE[idioma] + ')';
-        formas.push({ comprobacion: 'B', cuenta, valor, re: new RegExp(cuerpo, ideo ? 'g' : 'giu') });
-      }
-    }
+    const idioma = idiomaDe(f);
+    // D-117 (PND-153): el deletreo del idioma del archivo Y el ingles, en los ocho. La pieza
+    // inglesa de cada prompt viaja adentro de los ocho archivos; hasta hoy, una cifra escrita ahi
+    // se veia, como maximo, en DOS de los ocho. El costo se midio antes de decidirlo y fue cero
+    // hallazgos nuevos sobre los 244 archivos no ingleses del universo (PND-150, el 2026-12-03).
+    const formas = idioma === 'en' ? juegoDe('en') : juegoDe(idioma).concat(juegoDe('en'));
     for (const parrafo of arbol[f].split(/\n\s*\n/)) {
       // PND-150: el prefijo del bloque de cita se saca ANTES de aplanar. Un bloque `> [es]` o un
       // prompt citado parte su texto en lineas que empiezan con ">", y al aplanar quedaba ese ">"
@@ -288,7 +313,7 @@ export function comprobar(arbol, cuentas) {
           if (vistos.has(clave)) continue;
           vistos.add(clave);
           const h = {
-            archivo: f, idioma, comprobacion: forma.comprobacion, cuenta: forma.cuenta ?? null,
+            archivo: f, idioma, deletreo: forma.deletreo, comprobacion: forma.comprobacion, cuenta: forma.cuenta ?? null,
             fragmento: m[0].replace(/\s+/g, ' '),
             despues: plano.slice(m.index + m[0].length, m.index + m[0].length + 24),
             oracion: plano.slice(Math.max(0, m.index - 140), m.index + m[0].length + 140).replace(/\s+/g, ' '),

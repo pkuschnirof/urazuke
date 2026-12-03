@@ -13449,6 +13449,81 @@ repositorio.
 
 ---
 
+## PND-153 — El deletreo inglés se busca en los ocho archivos, y no sólo en el inglés: la mitad de `PND-150` que era del dueño, con su costo medido antes de decidirla *(propia, decidida por el dueño el 2026-12-03 sobre la medición que `PND-150` dejó escrita)*
+
+- **Nodo:** `tests/cuenta-de-reglas` [nodo propuesto]
+- **Origen:** la salida (2) de `PND-150`, que cerró **sin** implementarse a propósito: su «quién decide»
+  decía el dueño, porque cambia qué idiomas se buscan en qué archivos, y lo único que ese cierre
+  tenía que entregar era el **número** —cuántos aciertos falsos cuesta— en vez de la promesa.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** **el dueño**, y ya decidió: *«todo con tus recomendaciones, adelante»* sobre la
+  opción (1) del bloque de cinco, con el cero medido sobre la mesa (D-117).
+- **Estado: CERRADO** el 2026-12-03, con el enunciado puesto, su rojo medido y el límite que queda
+  escrito en la cabecera de la guarda.
+
+**Cuál era el agujero, con las palabras de la medición que lo encontró.** La guarda de cifras busca
+el deletreo **del idioma del archivo**, y eso alcanza para la prosa, que está traducida: la cifra
+castellana vive en el archivo castellano y la japonesa en el japonés. No alcanza para los
+**prompts**, que son **una** pieza en inglés idéntica en las ocho versiones —el método lo exige y
+`build/prompts.mjs` lo verifica—: esa pieza viaja adentro de los ocho archivos, así que una cifra
+escrita ahí se veía, como máximo, en **dos** de los ocho que la llevan, el castellano por su bloque
+de cita y el inglés por su idioma. Medido el 2026-11-30: «the ten rules of the method» en
+`docs/en/EVOLUTIVO_CORRECTIVO.md` dio **un** hallazgo y la misma línea en
+`docs/ja/EVOLUTIVO_CORRECTIVO.md`, **cero**.
+
+**Qué entró.** Cada archivo del universo se mira ahora con **dos** juegos de formas: el de su idioma
+y el inglés. Las expresiones se arman una vez por deletreo y no una por archivo, así que mirar el
+doble no cuesta el doble: lo que antes se compilaba 278 veces ahora se compila ocho. Y el hallazgo
+dice **con qué deletreo** se vio cuando no es el del archivo, porque un hallazgo que no dice eso
+obliga a adivinar por qué cayó.
+
+**El cero se midió antes y no se prometió.** Era la condición del acuerdo —la entrada de `PND-150`
+decía textualmente que cuesta falsos positivos y que hay que medirlos antes de prometer nada, y el
+registro de formas de esta guarda tenía ocho exenciones y cada una nació de un acierto falso—. La
+simulación pasó los **244** archivos no ingleses del universo por el deletreo inglés: **0 hallazgos
+nuevos y ninguna exención nueva**; tres de las ocho absorbieron lo que salió. Con el cambio puesto
+sobre el árbol real, la guarda informa lo mismo que antes: **278 documentos, 0 hallazgos, 8
+exenciones, todas en uso**. O sea que el enunciado entró **sin tener que negociar ni una exención
+nueva**, que es exactamente lo que el número decía que iba a pasar.
+
+**Y el rojo es un recibo y no un relato (D-033).** Entró la mutación «la cuenta deletreada en inglés
+adentro del prompt del archivo japonés» en `tests/cuenta_de_reglas_en_rojo.test.mjs`: escribe la
+cuenta que el dato declara, deletreada en inglés y **partida por el salto de línea de la cita**,
+dentro del prompt de la estación N0 de `docs/ja/EVOLUTIVO_CORRECTIVO.md` —el caso donde ni el
+deletreo ni el sustantivo pertenecen al idioma del archivo—. Con el arreglo puesto,
+`node --test tests/cuenta_de_reglas_en_rojo.test.mjs` cerró en **12 de 12**. Sacando **sólo** la
+línea que agrega el segundo juego y dejando todo lo demás igual, cayó **1 de 12** y la que cayó fue
+**ésa** —`not ok 10 - rojo deliberado: la cuenta deletreada en ingles adentro del prompt del
+archivo japones`—, y ninguna otra.
+
+**Lo que sigue sin mirarse, escrito acá y en la cabecera de la guarda.** El deletreo de los **otros
+seis** idiomas no se busca afuera de su carpeta, y la razón es que no hay ninguna pieza en
+portugués, francés, alemán, italiano, japonés ni chino que viaje adentro del archivo de otro
+idioma: la única que viaja es la inglesa. El día que el método publique una pieza fija en otro
+idioma —una etiqueta, un nombre de clave, un término que no se traduzca— esto hay que volver a
+mirarlo. Y el cero es de **hoy**: lo que no cambia es que el universo de búsqueda se duplicó, así
+que el día que aparezca un acierto falso, aparece con su exención y su razón, como las ocho que ya
+están.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P7 (lector que adapta el método):* dado un prompt con una cifra deletreada en inglés pegada al
+  sustantivo de regla, escrita en el archivo de cualquiera de los ocho idiomas, cuando corre la
+  cadena, entonces la guarda la informa y dice con qué deletreo la vio.
+- *P1 (dueño):* dado que el enunciado entra, entonces entra con el costo medido **antes** —cero
+  aciertos falsos sobre los 244 archivos no ingleses— y no con la promesa de que va a salir bien.
+
+**Depende de:** `PND-150`, cerrada, que midió el agujero y dejó el número. Es su segunda mitad y la
+última: con ésta, las dos formas que esa medición encontró están cubiertas.
+
+**Reproducción propia (2026-12-03, sobre el árbol de `c7dc7c4`).**
+`node build/cuenta_de_reglas.mjs` → *278 documentos del universo, cuentas derivadas del dato
+(total=63 total_menos_uno=62 calidad=32 usabilidad=31 caras=77), 8 exenciones con su razón, 0
+hallazgos*, código de salida 0. `node --test tests/cuenta_de_reglas_en_rojo.test.mjs` → **12 de
+12**; sin la línea del segundo juego, **11 de 12** y la que cae es la nueva.
+
+---
+
 ---
 ---
 
@@ -13466,11 +13541,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 1 | 8 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 81 | 13 | 68 | 5 |
+| G-METODO | 82 | 13 | 69 | 5 |
 | G-TRAZABILIDAD | 9 | 2 | 7 | 0 |
-| **total** | **152** | **37** | **115** | **10** |
+| **total** | **153** | **37** | **116** | **10** |
 
-Las entradas van de `PND-001` a `PND-152`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-153`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.

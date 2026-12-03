@@ -76,6 +76,17 @@ const MUTACIONES = [
     { archivo: 'docs/EVOLUTIVO_CORRECTIVO.md', comprobacion: 'A', fragmento: /sesenta y tres reglas/ },
     (c) => { c['docs/EVOLUTIVO_CORRECTIVO.md'] = c['docs/EVOLUTIVO_CORRECTIVO.md'].replace('el método Urazuke, con\n> prerrequisitos', 'el método Urazuke y sus sesenta y tres\n> reglas, con\n> prerrequisitos'); }],
 
+  // EL DELETREO INGLES ADENTRO DE UN ARCHIVO DE OTRO IDIOMA (D-117, PND-153, medido el
+  // 2026-12-03). Es la otra mitad de lo que PND-150 midio: la pieza inglesa de cada prompt es UNA
+  // y viaja adentro de los ocho archivos, asi que una cifra escrita ahi solo se veia en el ingles
+  // --un hallazgo en docs/en/EVOLUTIVO_CORRECTIVO.md y cero en docs/ja/-- y en el castellano por
+  // su bloque de cita. La mutacion escribe la cuenta que el dato declara, deletreada en ingles y
+  // partida por el salto de linea de la cita, adentro del prompt de N0 del archivo JAPONES, que
+  // es el caso donde ni el deletreo ni el sustantivo pertenecen al idioma del archivo.
+  ['la cuenta deletreada en ingles adentro del prompt del archivo japones',
+    { archivo: 'docs/ja/EVOLUTIVO_CORRECTIVO.md', comprobacion: 'A', fragmento: /sixty-three/ },
+    (c) => { c['docs/ja/EVOLUTIVO_CORRECTIVO.md'] = c['docs/ja/EVOLUTIVO_CORRECTIVO.md'].replace('with the Urazuke method,', 'with the Urazuke method and its sixty-three\n> rules,'); }],
+
   // Un registro fechado al que le sacan la fecha deja de ser un registro fechado: es la condicion
   // exacta de la exencion, y tiene que caer sin ella.
   ['la nota apilada del anexo sin su fecha',
