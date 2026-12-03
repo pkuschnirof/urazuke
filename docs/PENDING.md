@@ -8322,7 +8322,13 @@ mueve cada vez que se cierra una.
   repositorio, no código)
 - **Quién decide:** el dueño. La recomendación es suya, está escrita abajo tal como la dictó y no la
   toco.
-- **Estado: abierto**
+- **Estado: abierto**, y con la primera mitad **ya aplicada desde el 2026-11-01** —el conjunto de
+  reglas cambió el mismo día que el dueño lo dictó y esta entrada quedó sin actualizar—. Lo que
+  faltaba era la segunda mitad del criterio, *«la fusión siguiente cierra sin bypass»*, y el
+  2026-12-03 se vio por qué no llegaba: **cambió cuál es la regla que se saltea**. Desde el
+  2026-11-08 publicamos por avance rápido y no por pull request, así que cada publicación saltea la
+  regla `pull_request`. Ese día entró D-114 y la configuración quedó completa; el recibo de la
+  fusión sin bypass está más abajo.
 
 **Qué está mal.** El conjunto de reglas que protege `main` se llama «main protegida: PR + aprobacion
 de propietario» y pide una aprobación que, para la única persona con permiso de escritura en este
@@ -8396,6 +8402,22 @@ agrega, y son de implementación y no de criterio: bajar las aprobaciones a cero
 `require_code_owner_review` y `require_last_push_approval`, que son aprobaciones con otro nombre y
 quedarían pidiendo lo mismo; y los chequeos requeridos **no existen hoy**, así que esa pata no
 reordena nada, **agrega** una compuerta que el repositorio no tiene.
+
+**La medición del 2026-12-03, que corrige esta entrada y encuentra el defecto nuevo.** Consultado
+en vivo, `gh api repos/pkuschnirof/urazuke/rulesets/25306517` ya decía lo que la recomendación del
+dueño pide: el conjunto se llama ahora **«main protegida: PR + cadena verde»**,
+`required_approving_review_count: 0`, `require_code_owner_review: false`,
+`require_last_push_approval: false`, y una regla `required_status_checks` con el chequeo `verificar`
+y `strict_required_status_checks_policy: true`. Se cambió el **2026-11-01 a las 18:30:54 (-03)**, el
+mismo día en que el dueño lo dictó, y esta entrada quedó diciendo lo de antes: la primera mitad del
+criterio (1) estaba cumplida hacía un mes y el registro no lo sabía.
+
+Pero el criterio pedía **dos** cosas, y la segunda no pasó por un motivo que no existía cuando esto
+se escribió: `allowed_merge_methods` era `["squash"]` y en el repositorio sólo estaba habilitado el
+aplanado, así que publicar por pull request **colapsaba los commits de cada lote en uno**. Desde el
+2026-11-08 se publica por **avance rápido** desde `main` local, y entonces cada publicación saltea
+la regla `pull_request`. La compuerta sigue cerrando sólo por bypass; lo que cambió es **cuál** es la
+regla que se saltea. Y la decisión que el criterio pedía no se había escrito.
 
 **Criterio de aceptación.** Una de estas dos, y la decide el dueño:
 
