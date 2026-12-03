@@ -8387,13 +8387,10 @@ mueve cada vez que se cierra una.
   repositorio, no código)
 - **Quién decide:** el dueño. La recomendación es suya, está escrita abajo tal como la dictó y no la
   toco.
-- **Estado: abierto**, y con la primera mitad **ya aplicada desde el 2026-11-01** —el conjunto de
-  reglas cambió el mismo día que el dueño lo dictó y esta entrada quedó sin actualizar—. Lo que
-  faltaba era la segunda mitad del criterio, *«la fusión siguiente cierra sin bypass»*, y el
-  2026-12-03 se vio por qué no llegaba: **cambió cuál es la regla que se saltea**. Desde el
-  2026-11-08 publicamos por avance rápido y no por pull request, así que cada publicación saltea la
-  regla `pull_request`. Ese día entró D-114 y la configuración quedó completa; el recibo de la
-  fusión sin bypass está más abajo.
+- **Estado: CERRADO** el 2026-12-03 **con la salida (1) completa**: la configuración, que ya estaba
+  desde el 2026-11-01, más el commit de fusión que D-114 habilitó, más **la fusión siguiente cerrada
+  sin bypass**, que es la mitad del criterio que faltaba y que no podía llegar mientras el único
+  método de fusión permitido colapsara los commits del lote.
 
 **Qué está mal.** El conjunto de reglas que protege `main` se llama «main protegida: PR + aprobacion
 de propietario» y pide una aprobación que, para la única persona con permiso de escritura en este
@@ -8503,6 +8500,43 @@ compuerta de este repositorio está en rojo y no cierra»— una compuerta que *
 está peor que en rojo, porque cierra sin haber hecho nada, que es el defecto de `D-057`. Cambiar la
 severidad es una línea.
 
+
+**Cómo se cerró, y el recibo es de la fusión de este lote.** Las dos mitades del criterio (1),
+medidas:
+
+1. **El conjunto de reglas.** `gh api repos/pkuschnirof/urazuke/rulesets/25306517` contesta
+   `required_approving_review_count: 0`, sin `require_code_owner_review` ni
+   `require_last_push_approval`, con `required_status_checks` exigiendo `verificar` y
+   `strict_required_status_checks_policy: true`. Eso estaba desde el 2026-11-01. Lo que se agregó hoy
+   —D-114— es `allowed_merge_methods: ["squash", "merge"]` y `allow_merge_commit: true` en el
+   repositorio, que es lo que destraba la otra mitad: **publicar por pull request ya no colapsa los
+   commits del lote**.
+2. **La fusión siguiente, sin bypass.** El pull request **#46** llevó los ocho commits de este lote,
+   el chequeo `verificar` cerró en `success`, el pull request pasó a `MERGEABLE / CLEAN` —ninguna
+   regla pendiente— y se fusionó con **commit de fusión** el 2026-12-03 a las 16:52:53 UTC
+   (`d1d9933`). Y el recibo no es mi relato: `gh api .../rulesets/rule-suites?ref=refs/heads/main`
+   devuelve **una** suite para `main`, la de esta fusión, con `result: pass`. Los ocho commits
+   llegaron a `main` **enteros**, que es por lo que nos habíamos ido del pull request.
+
+**Y el rebase quedó afuera por una razón medida, no por gusto.** El rebase reescribe los
+identificadores de los commits, y este registro **cita identificadores como evidencia de cierre**:
+cada «commiteado en `af34d80`» quedaría apuntando a un commit que no existe. El aplanado se deja
+habilitado para la contribución ajena, que es el caso que `CONTRIBUTING.md` describe y donde un
+historial ajeno sí conviene colapsar.
+
+**Lo que esta entrada corrige de sí misma.** Decía que la compuerta pedía una aprobación imposible.
+**Hoy no la pide**, y no la pedía desde el 2026-11-01: el registro quedó un mes diciendo lo de antes,
+que es el defecto que `PND-144` persigue —un pendiente cuya medición venció y no avisa—. Y el
+hallazgo nuevo es que el bypass no había desaparecido: **cambió de regla**. Dejó de saltear la
+aprobación y empezó a saltear el pull request, por una razón que no existía el día que esto se
+escribió. Una compuerta puede seguir cerrando por bypass después de que se arregle exactamente lo
+que la hacía imposible.
+
+**Lo que este cierre no promete.** Que la próxima fusión también cierre sin bypass. Lo que hay es
+una configuración que lo permite y **una** fusión que lo hizo, con su recibo; el día que alguien
+empuje directo a `main`, la regla `pull_request` se saltea otra vez y el rastro va a quedar en las
+suites de reglas, que es donde se mira. Y `D-012` no se editó: una decisión lleva las palabras de su
+día.
 ## PND-091 — Los tres recursos vivos publican un identificador de commit que no existe en ninguna rama del repositorio *(propia, medida al rebasar el lote de `D-078`)*
 
 - **Nodo:** `api/git-commit` [nodo propuesto]
@@ -13433,8 +13467,8 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-PUBLICACION | 9 | 1 | 8 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
 | G-METODO | 81 | 13 | 68 | 5 |
-| G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **152** | **38** | **114** | **10** |
+| G-TRAZABILIDAD | 9 | 2 | 7 | 0 |
+| **total** | **152** | **37** | **115** | **10** |
 
 Las entradas van de `PND-001` a `PND-152`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
