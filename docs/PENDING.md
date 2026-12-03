@@ -12967,7 +12967,9 @@ sin existir, y esta entrada es la prueba medida de que esa guarda, sola, no alca
 - **Quién decide:** **el dueño** para la segunda mitad, porque cambia qué idiomas se buscan en qué
   archivos y eso puede traer falsos positivos en los ocho. La primera mitad es un defecto de
   lectura y la arreglo yo.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-12-03, **con la salida (1) hecha y la (2) medida**: la guarda ya ve la
+  cifra partida por el bloque de cita, y el costo de la segunda mitad quedó sobre la mesa con su
+  número en vez de prometido.
 
 **Lo medido, en tres pasos, todos sobre el árbol real.**
 
@@ -13013,6 +13015,46 @@ ninguna cifra de ésas, así que esto protege lo que **venga**, no lo que hay.
 **Depende de:** nada. Es la contraparte de `PND-148`, que mide el otro agujero de la misma guarda
 —el puntero a una regla por su número, invisible de nueve para abajo—, y las dos son la misma
 lección: lo que esa guarda no mira hay que **escribirlo**, no suponerlo.
+
+**Cómo se cerró la salida (1), que no era una decisión.** `build/cuenta_de_reglas.mjs` saca el
+prefijo del bloque de cita **antes** de aplanar el párrafo: cada línea pierde sus `>` y los espacios
+que los acompañan, y entonces el número y el sustantivo quedan pegados como en la prosa. El cambio
+es una línea y su razón escrita al lado. Sobre el árbol real **no movió nada**: 278 documentos, 0
+hallazgos, las nueve exenciones usadas, antes y después. Era lo que se esperaba —el barrido de
+`PND-149` dejó el árbol sin ninguna cifra de ésas—, así que esto protege lo que **venga**.
+
+**Y el rojo es un recibo y no un relato (D-033).** Entró la mutación «la cifra partida por el salto
+de línea del bloque de cita» en `tests/cuenta_de_reglas_en_rojo.test.mjs`: escribe el deletreo de
+la cuenta que el dato declara al final de una línea y el sustantivo «reglas» al principio de la
+siguiente, cada una con su prefijo de cita, adentro del bloque `> [es]` del prompt de N0 en
+`docs/EVOLUTIVO_CORRECTIVO.md`, que es exactamente la forma medida. Con el arreglo puesto,
+`node --test tests/cuenta_de_reglas_en_rojo.test.mjs` cerró en **11 de 11**. Sacando el arreglo y
+dejando todo lo demás igual, cayó **1 de 11** y la que cayó fue **ésa** —`not ok 9 - rojo
+deliberado: la cifra partida por el salto de linea del bloque de cita`—, y ninguna otra. Es la
+comprobación que el método exige: una prueba verde que nadie vio caer no demuestra que guarde nada.
+
+**La salida (2) quedó medida, y el número es el que menos esperaba: cero.** La simulación se hizo
+con el código real y no con una lectura aparte: los **244** archivos no ingleses del universo se le
+pasaron a `comprobar` con una ruta que los hace pasar por ingleses, que es lo mismo que buscar los
+deletreos ingleses adentro de ellos. Resultado: **0 hallazgos nuevos y ninguna exención nueva**.
+Tres de las nueve exenciones —`cifra-fechada`, `cuenta-del-contrato-de-convivencia` y
+`numero-que-no-es-una-cuenta-declarada`— absorbieron lo que salió, y las otras seis no se usaron.
+Así que el miedo de esta entrada —«cuesta falsos positivos y hay que medirlos antes de prometer
+nada»— **no se verifica hoy**. Lo que la simulación no reproduce con fidelidad son las dos
+exenciones ancladas a una ruta exacta, porque la ruta simulada no es la real; las dos cubren
+archivos que ya están fuera del universo, así que no cambian el número.
+
+**Por qué el cierre no la implementa.** Porque **quién decide** dice el dueño, y lo dice por una
+razón que sigue siendo cierta: duplica el universo de búsqueda de los ocho archivos y el cero es de
+**hoy**, no de siempre. Lo que esta entrada tenía que entregar está entregado: el defecto de lectura
+arreglado con su rojo, y el límite que queda **escrito en la cabecera de la guarda** —con la
+medición y con el nombre de quién decide— en vez de descubierto cuando falle, que es textualmente
+el criterio P1 de arriba.
+
+**Reproducción propia (2026-12-03).** `node build/cuenta_de_reglas.mjs` → *278 documentos del
+universo, cuentas derivadas del dato (total=63 total_menos_uno=62 calidad=32 usabilidad=31
+caras=77), 9 exenciones con su razón, 0 hallazgos*, código de salida 0. `node --test` sobre la suite
+completa, en el recibo del lote.
 
 ---
 
@@ -13123,9 +13165,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 80 | 17 | 63 | 6 |
+| G-METODO | 80 | 16 | 64 | 6 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **151** | **43** | **108** | **11** |
+| **total** | **151** | **42** | **109** | **11** |
 
 Las entradas van de `PND-001` a `PND-151`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

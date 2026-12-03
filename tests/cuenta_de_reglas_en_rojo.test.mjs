@@ -67,6 +67,15 @@ const MUTACIONES = [
     { archivo: 'docs/ja/ANEXO_HEURISTICAS.md', comprobacion: 'A' },
     (c) => { c['docs/ja/ANEXO_HEURISTICAS.md'] = c['docs/ja/ANEXO_HEURISTICAS.md'].replace('横断的な規則——', '五十二の横断的な規則——'); }],
 
+  // LA CIFRA PARTIDA POR EL BLOQUE DE CITA (PND-150, medido el 2026-11-30). Es la forma en que una
+  // cifra viaja adentro de un prompt: el numero queda en una linea y el sustantivo en la
+  // siguiente, cada una con su prefijo ">". Hasta este cambio el aplanado dejaba ese ">" en el
+  // medio y la adyacencia que la forma A busca no existia: cero hallazgos. Por eso "las ocho
+  // reglas del metodo" vivio un mes en ocho idiomas con la guarda en verde.
+  ['la cifra partida por el salto de linea del bloque de cita',
+    { archivo: 'docs/EVOLUTIVO_CORRECTIVO.md', comprobacion: 'A', fragmento: /sesenta y tres reglas/ },
+    (c) => { c['docs/EVOLUTIVO_CORRECTIVO.md'] = c['docs/EVOLUTIVO_CORRECTIVO.md'].replace('el método Urazuke, con\n> prerrequisitos', 'el método Urazuke y sus sesenta y tres\n> reglas, con\n> prerrequisitos'); }],
+
   // Un registro fechado al que le sacan la fecha deja de ser un registro fechado: es la condicion
   // exacta de la exencion, y tiene que caer sin ella.
   ['la nota apilada del anexo sin su fecha',

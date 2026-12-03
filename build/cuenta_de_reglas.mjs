@@ -41,6 +41,17 @@
 //     N-1", que es la que midio PND-115). Una copia que el dato dejo atras por mas de uno y que no
 //     lleva el sustantivo no la ve ninguna de las dos comprobaciones: por eso la salida elegida
 //     fue (b) -- que la prosa no lleve la cifra -- y no (a) sola.
+//   - No mira la cifra INGLESA adentro de un archivo de otro idioma (PND-150, medido el
+//     2026-11-30). La forma A busca el deletreo del IDIOMA DEL ARCHIVO, y la pieza inglesa de
+//     cada prompt es una sola y viaja adentro de los ocho archivos: 'the ten rules of the method'
+//     en docs/en/EVOLUTIVO_CORRECTIVO.md dio un hallazgo y en docs/ja/EVOLUTIVO_CORRECTIVO.md,
+//     cero. Asi que una cifra escrita adentro de un prompt se ve, como maximo, en DOS de los ocho
+//     archivos que la llevan: el castellano por su bloque de cita y el ingles por su idioma. Esta
+//     escrito aca, y no se descubre cuando falle. El 2026-12-03 se midio lo que costaria cerrarlo
+//     --buscar los deletreos ingleses en los ocho-- simulando los 244 archivos no ingleses del
+//     universo como si fueran ingleses: CERO hallazgos nuevos y ninguna exencion nueva (tres de
+//     las nueve absorbieron lo que salio). El numero esta sobre la mesa y la decision es del
+//     dueno, porque cambia que idiomas se buscan en que archivos.
 //   - No mira las cuentas de otras colecciones del metodo (veinticuatro peldanos, ocho estaciones,
 //     ocho idiomas). El valor veinticuatro es hoy, a la vez, la cuenta de reglas de calidad y la
 //     de peldanos, asi que buscarlo suelto por la prosa devolveria decenas de aciertos de la otra
@@ -256,7 +267,11 @@ export function comprobar(arbol, cuentas) {
       }
     }
     for (const parrafo of arbol[f].split(/\n\s*\n/)) {
-      const plano = parrafo.replace(/\n/g, ' ');
+      // PND-150: el prefijo del bloque de cita se saca ANTES de aplanar. Un bloque `> [es]` o un
+      // prompt citado parte su texto en lineas que empiezan con ">", y al aplanar quedaba ese ">"
+      // entre el numero y el sustantivo: la adyacencia que la forma A busca no existia. Medido el
+      // 2026-11-30: la misma cifra en una linea daba dos hallazgos y partida por la cita, cero.
+      const plano = parrafo.replace(/^[ \t]*>+[ \t]?/gm, '').replace(/\n/g, ' ');
       const vistos = new Set();
       for (const forma of formas) {
         forma.re.lastIndex = 0;
