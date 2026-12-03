@@ -1629,3 +1629,46 @@ proyecto buscando cifras —para encontrarlas hay que entender qué es una cifra
 repositorio—. Así que se verifica al cierre del pendiente, con el caso manual delante, y es la
 tercera regla de la Parte A en esa condición: la oración del anexo que decía «las dos únicas» pasó a
 nombrar tres, en los ocho idiomas.
+
+
+## El puntero a una regla no lleva su número: D-112
+
+`PND-148`, y la encontró **la guarda**, no una relectura. El 2026-11-30, escribiendo la línea del
+peldaño 2 de D-108, puse en los ocho idiomas *«es la regla (10) del contrato de convivencia»*, y
+`build/cuenta_de_reglas.mjs` devolvió seis hallazgos y la suite cayó. Tenía razón por un motivo que
+no había pensado: **un número de regla escrito en otro documento es una cifra a mano que envejece**.
+Si el contrato renumera, el puntero queda apuntando a otra cosa y no hay nada que lo mire. Es lo que
+D-090 persigue, en un lugar donde yo lo estaba escribiendo de nuevo.
+
+Lo incómodo era la frontera. La misma guarda **no vio** el puntero que yo había escrito un lote
+antes —*«cuya regla (9) dice cómo se verifica una escritura»*—, porque la forma que esa comprobación
+busca es de diez para arriba. El defecto es idéntico y la visibilidad depende de cuántas reglas
+tenga el contrato el día que uno escribe el puntero. Así que había dos salidas: **sacar** el puntero
+numerado, o **extender** la guarda a cualquier cifra pegada al sustantivo de regla —y entonces
+registrar como exención el único documento que **sí** tiene que numerarlas, el contrato de
+convivencia en los ocho idiomas, con el riesgo de que esa exención se vuelva el agujero por donde
+pasa lo que la guarda vino a mirar—.
+
+Entró la primera, que es la misma decisión que D-090 ya tomó para las cuentas: **sacar la cifra en
+vez de vigilarla**. La regla se cita por lo que dice, o por el identificador estable que su
+documento declara, y el número vive sólo adentro del documento que la numera, donde es su identidad
+porque el prompt de cierre dice «acepto las reglas 1 a 10». La guarda de cifras **no se toca**.
+
+**Y el barrido encontró lo que la decisión predecía, ya pasado.** Los tres punteros numerados que el
+corpus tenía —dos en el camino heredado y uno en el manual del curso heredado, en los ocho idiomas—
+apuntaban a las reglas del contrato del legado tal como estaban numeradas el **2026-10-18**, el día
+que ese camino se escribió, cuando el método tenía seis reglas mínimas y las cinco del legado caían
+en los números siete a once. D-078 llevó el método a ocho y esos cinco se corrieron a nueve-trece:
+desde ese día *«es la regla 7 del contrato violada»* señalaba la regla del recibo de los números, y
+*«el comportamiento actual es la especificación (regla 10 del contrato)»* señalaba la del nombre de
+los archivos. Y desde `PND-149`, que les sacó la numeración al prompt, **no señalaban nada**.
+Ninguna de las dos cosas la vio ninguna guarda, por la razón que cada una declara. Los tres pasaron
+a citar el identificador que `PND-149` ya había creado para esto —`L1` y `L4`, las letras que el
+prompt usa *«porque su número es el que sigue y no uno fijo»*—, en los ocho idiomas.
+
+**Lo que esta decisión no hace, dicho acá.** No pone una compuerta. Lo único mecánico que existe
+sigue siendo la forma A de la guarda de cifras, que ve el puntero de diez para arriba y no el de
+nueve para abajo; la obligación queda escrita en `CLAUDE.md` y la evidencia es el barrido de los
+ocho idiomas con su fecha. Es deliberado y es lo que el dueño eligió: la salida que agrega una
+exención sobre el documento que la guarda vendría a cuidar deja un agujero del tamaño exacto del
+problema.

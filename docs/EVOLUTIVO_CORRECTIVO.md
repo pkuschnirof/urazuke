@@ -691,7 +691,7 @@ Qué le estoy pidiendo: que lea todo y declare lo que no pudo leer (la cláusula
 su forma de legado: el hueco se marca, no se rellena); que el relevamiento y el árbol salgan con
 **marcas de fuente** en cada afirmación, porque esa marca es lo que te permite verificar sin leer
 código; que los procesos y los estados sean **los que el código implementa**, no los que deberían
-ser, porque el comportamiento actual es la especificación (regla 10 del contrato); que incluya
+ser, porque el comportamiento actual es la especificación (la (L4) del contrato); que incluya
 los procesos programados, que son los que nadie recuerda y los que más daño hacen; y que las
 discrepancias queden listadas con la evidencia de cada lado y **sin resolver**, porque resolverlas
 es decidir, y decidir es tuyo.
@@ -1949,7 +1949,7 @@ qué de la deuda que marcamos "puede esperar" terminó costando igual.
 
 ## Señales de alarma del camino entero
 
-- El agente propone reescribir un módulo "porque así es más fácil que entenderlo". Es la regla 7
+- El agente propone reescribir un módulo "porque así es más fácil que entenderlo". Es la (L1)
   del contrato violada; en un legado, entender es el trabajo.
 - Se empezó a cambiar funcionalidad con el cinturón a medias ("la batería la terminamos después").
   Después no llega nunca, y el primer cambio sin batería es el que rompe lo que nadie sabía que

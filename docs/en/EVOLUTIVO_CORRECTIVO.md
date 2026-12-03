@@ -504,7 +504,7 @@ What I am asking for: that it read everything and declare what it could not read
 completeness clause in its legacy form: the gap is marked, not filled); that the survey and the
 tree come out with **source tags** on every statement, because that tag is what lets you verify
 without reading code; that the processes and the states be **the ones the code implements**, not
-the ones they ought to be, because current behaviour is the specification (rule 10 of the
+the ones they ought to be, because current behaviour is the specification (the (L4) of the
 agreement); that it include the scheduled jobs, which are the ones nobody remembers and the ones
 that do the most damage; and that the discrepancies be left listed with the evidence on each side
 and **unresolved**, because resolving them is deciding, and deciding is yours.
@@ -1353,7 +1353,7 @@ how much of the debt we marked "can wait" ended up costing anyway.
 ## Warning signs of the whole path
 
 - The agent proposes rewriting a module "because that is easier than understanding it". That is
-  rule 7 of the agreement violated; in a legacy system, understanding is the work.
+  (L1) of the agreement violated; in a legacy system, understanding is the work.
 - Functionality started being changed with the belt half done ("we will finish the suite later").
   Later never arrives, and the first change without a suite is the one that breaks what nobody
   knew existed.

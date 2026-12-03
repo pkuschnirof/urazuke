@@ -6592,9 +6592,9 @@ contenido.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño. Hay dos salidas y ninguna es obvia; la elección cambia qué puede
   decir la prosa del método sobre sus propios contratos.
-- **Estado: abierto.** Los seis casos medidos están arreglados en el árbol, en el mismo lote que los
-  produjo, citando la regla por su **contenido** y no por su número; lo que falta es la decisión
-  sobre la forma.
+- **Estado: CERRADO** el 2026-12-03 **con la salida (a)**, que es D-112: ningún puntero numerado
+  entre documentos, la guarda no se toca, y los tres punteros que el corpus todavía tenía —todos
+  vencidos, medido— pasan a citar el identificador estable.
 
 **Qué pasó, medido.** Escribiendo la línea del peldaño 2 de `D-108` puse, en los ocho idiomas, *«es
 la regla (10) del contrato de convivencia»*. `node build/cuenta_de_reglas.mjs` devolvió **6
@@ -6646,6 +6646,61 @@ guarda que hoy funciona.
 
 **Lo que esta entrada no incluye.** La numeración interna del contrato de convivencia, que no se
 toca: ahí el número es la identidad de la regla y el prompt de cierre la usa para aceptarlas.
+
+**Cómo se cerró: la salida (a), y entró como D-112.** La obligación quedó escrita en `CLAUDE.md`
+—una regla de otro documento se cita por lo que dice, o por el identificador estable que ese
+documento declara, nunca por su número— y el relato largo en `docs/CONTEXTO_DEL_REPOSITORIO.md`. La
+guarda de cifras **no se tocó**, que es lo que la recomendación pedía: la salida (b) obligaba a
+registrar como exención el contrato de convivencia en los ocho idiomas, y esa exención es un agujero
+del tamaño exacto del problema sobre el único documento que la guarda vendría a cuidar.
+
+**Y el barrido encontró el defecto ya pasado, en los ocho idiomas, que esta entrada sólo había
+previsto.** El corpus tenía **tres** punteros numerados hacia el contrato, todos escritos el
+2026-10-18 en el commit que creó el camino heredado (`5fd8a84`):
+
+| dónde | lo que decía | a qué apuntaba el 2026-10-18 | a qué apuntaba desde D-078 |
+|---|---|---|---|
+| `EVOLUTIVO_CORRECTIVO.md`, «qué le estoy pidiendo» de N0 | «(regla 10 del contrato)» | la del legado: *el comportamiento actual es la especificación* | la del nombre de los archivos |
+| `EVOLUTIVO_CORRECTIVO.md`, señales de alarma del camino | «es la regla 7 del contrato violada» | la del legado: *no se refactoriza nada que no se haya pedido* | la del recibo de los números |
+| `MANUAL_CURSO_EVOLUTIVO.md`, errores típicos de R1 | «: regla 7» | la misma | la misma |
+
+Ese día el método tenía **seis** reglas mínimas, así que las cinco del legado caían en los números
+siete a once y los punteros eran correctos. D-078 llevó el método a ocho el 2026-11-01 y las cinco
+se corrieron a nueve-trece: desde ese día los tres punteros señalaban **otra regla**, y nadie lo
+vio. Y desde `PND-149` —que le sacó la numeración al prompt de N1 y las nombra `L1` a `L5` *«porque
+su número es el que sigue y no uno fijo»*— no señalaban **nada**. Es el criterio P7 de arriba
+fallando en el árbol mientras la entrada lo escribía como hipótesis.
+
+**Lo que se escribió, enumerado.** Los tres punteros pasan a citar `L4` y `L1`, que es la identidad
+que `PND-149` ya había creado para esto y que viaja idéntica en las ocho versiones porque es
+protocolo: **24 reemplazos**, tres por idioma, cada uno exigido único antes de escribirse. El
+castellano, el inglés, el portugués, el francés, el alemán, el italiano, el japonés y el chino.
+
+**Lo que NO se tocó, y es la frontera de la decisión.** Las reglas que un documento numera **para
+sí** siguen citándose por su número: el contrato del peldaño 1 (donde el prompt de cierre las acepta
+por número), `docs/TRABAJO_COLABORATIVO.md` (que numera las suyas y las cita en su propia
+verificación de completitud) y el prompt de la lección 1 del curso, que enumera las reglas y después
+se refiere a la (5) que acaba de escribir. La celda del documento principal que dice «una regla de
+negocio sin escribir (6)» tampoco: ese (6) es un **peldaño**, y los ids de peldaño son append-only.
+
+**Y una exención se cayó sola, medida en el mismo acto.** Sacados los tres punteros, la
+comprobación C de la guarda de cifras denunció `referencia-a-una-regla-por-su-numero` —la que
+salteaba «la regla 10 del contrato» porque un número de regla es un identificador y no una cuenta—
+como exención que **ya no saltea nada**: los tres punteros eran lo único que la usaba. Salió del
+registro, con su razón escrita en el lugar donde vivía, que es la lección de D-086. Son **ocho**
+exenciones ahora, y el día que un documento vuelva a citar una regla por su número la guarda lo va a
+informar, que es exactamente lo que D-112 quiere. No estaba previsto: la decisión de sacar la cifra
+dejó de paso una guarda más estricta que antes.
+
+**Lo que este cierre no promete.** Nada mecánico lo vigila. La forma A de la guarda de cifras sigue
+viendo el puntero de diez para arriba y no el de nueve para abajo, y eso quedó **escrito** en la
+decisión en vez de supuesto. Si el dueño quiere la compuerta, es una entrada nueva: hoy el barrido
+con su fecha es la evidencia, y el registro de formas de la guarda no creció.
+
+**Reproducción propia (2026-12-03).** `node build/cuenta_de_reglas.mjs` → 0 hallazgos. El barrido
+del corpus entero buscando la forma «regla/rule/règle/Regel/regola/regra/规则/ルール + número» en los
+ocho idiomas, excluyendo los registros fechados, devuelve sólo los tres casos de autorreferencia de
+arriba y la celda del peldaño 6. La cadena y la suite, en el recibo del lote.
 
 ---
 
@@ -13165,9 +13220,9 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 80 | 16 | 64 | 6 |
+| G-METODO | 80 | 15 | 65 | 6 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **151** | **42** | **109** | **11** |
+| **total** | **151** | **41** | **110** | **11** |
 
 Las entradas van de `PND-001` a `PND-151`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

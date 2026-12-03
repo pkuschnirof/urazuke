@@ -697,7 +697,7 @@ completezza nella sua forma da legacy: la lacuna si marca, non si riempie); che 
 l'albero escano con le **marche di origine** su ogni affermazione, perché quella marca è ciò che
 ti permette di verificare senza leggere codice; che i processi e gli stati siano **quelli che il
 codice implementa**, non quelli che dovrebbero essere, perché il comportamento attuale è la
-specifica (regola 10 del patto); che includa i processi pianificati, che sono quelli che nessuno
+specifica (la (L4) del patto); che includa i processi pianificati, che sono quelli che nessuno
 ricorda e quelli che fanno più danno; e che le discrepanze restino elencate con la prova di
 ciascun lato e **senza risolverle**, perché risolverle è decidere, e decidere spetta a te.
 
@@ -1968,7 +1968,7 @@ quanto del debito che abbiamo marcato "può aspettare" è finito per costare lo 
 
 ## Segnali d'allarme del percorso intero
 
-- L'agente propone di riscrivere un modulo "perché così è più facile che capirlo". È la regola 7
+- L'agente propone di riscrivere un modulo "perché così è più facile che capirlo". È la (L1)
   del patto violata; in un legacy, capire è il lavoro.
 - Si è cominciato a cambiare funzionalità con la cintura a metà ("la batteria la finiamo dopo").
   Dopo non arriva mai, e la prima modifica senza batteria è quella che rompe ciò che nessuno

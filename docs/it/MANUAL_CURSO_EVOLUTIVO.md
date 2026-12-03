@@ -920,7 +920,7 @@ caratterizzazione ampliata con il test del bug.
 
 **Errori tipici.** Autorizzare la correzione senza leggere la causa radice: in Turnos, la prima
 ipotesi dell'agente è di solito "il processo gira due volte" ed è metà della verità. E lasciare
-che il "già che ci sono" metta in ordine il modulo dei messaggi: regola 7.
+che il "già che ci sono" metta in ordine il modulo dei messaggi: la (L1) del patto.
 
 **Nel progetto guida.** Il test riproduce il doppio invio con un appuntamento che era stato
 riprogrammato: il processo notturno manda un promemoria per ogni riga di appuntamento del giorno

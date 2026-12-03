@@ -689,7 +689,7 @@ O que estou pedindo: que leia tudo e declare o que não pôde ler (a cláusula d
 forma de legado: a lacuna se marca, não se preenche); que o levantamento e a árvore saiam com
 **marcas de fonte** em cada afirmação, porque essa marca é o que lhe permite verificar sem ler
 código; que os processos e os estados sejam **os que o código implementa**, não os que deveriam
-ser, porque o comportamento atual é a especificação (regra 10 do contrato); que inclua os
+ser, porque o comportamento atual é a especificação (a (L4) do contrato); que inclua os
 processos agendados, que são os de que ninguém se lembra e os que mais estrago fazem; e que as
 discrepâncias fiquem listadas com a evidência de cada lado e **sem resolver**, porque resolvê-las
 é decidir, e decidir é seu.
@@ -1941,7 +1941,7 @@ marcamos "pode esperar" acabou custando do mesmo jeito.
 
 ## Sinais de alerta do caminho inteiro
 
-- O agente propõe reescrever um módulo "porque assim é mais fácil do que entendê-lo". É a regra 7
+- O agente propõe reescrever um módulo "porque assim é mais fácil do que entendê-lo". É a (L1)
   do contrato violada; num legado, entender é o trabalho.
 - Começou-se a mudar funcionalidade com o cinto pela metade ("a bateria terminamos depois").
   Depois não chega nunca, e a primeira mudança sem bateria é a que quebra o que ninguém sabia que

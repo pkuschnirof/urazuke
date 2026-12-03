@@ -896,7 +896,7 @@ caracterización ampliada con el test del bug.
 
 **Errores típicos.** Autorizar el arreglo sin leer la causa raíz: en Turnos, la primera hipótesis
 del agente suele ser "el proceso corre dos veces" y es la mitad de la verdad. Y dejar que "ya que
-está" ordene el módulo de mensajes: regla 7.
+está" ordene el módulo de mensajes: la (L1) del contrato.
 
 **En el proyecto guía.** El test reproduce el doble envío con un turno que fue reprogramado: el
 proceso nocturno manda un recordatorio por cada fila de turno del día siguiente, y un turno

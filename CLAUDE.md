@@ -22,6 +22,11 @@ publicado lo declara y `tests/licencias_declaradas.test.mjs` lo vigila.
   `docs/COMPUERTAS.md`) va en inglés y en ASCII puro, porque no es prosa y no está traducido (D-051).
 - Cada sigla y cada expresión coloquial que aparece se explica en el glosario del documento
   principal.
+- **Ningún puntero numerado entre documentos** (D-112): una regla que vive en otro documento se cita
+  por lo que **dice**, o por el identificador estable que ese documento declara —las cinco del
+  legado son `L1` a `L5`—, nunca por su número. El número se mueve cuando la colección crece y no
+  hay guarda que lo mire; vive sólo **adentro** del documento que numera sus reglas, donde es su
+  identidad porque el prompt de cierre las acepta por número.
 - Los casos reales (fechas, commits, pendientes, incidentes) NO van en los procedimientos ni en
   los manuales: van en `docs/REFERENCIAS.md`, numerados "Ref. N", y los demás documentos los
   citan con `[Ref. N](REFERENCIAS.md#ref-N)` (desde `docs/peldanos/`, `../REFERENCIAS.md`). El

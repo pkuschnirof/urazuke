@@ -897,7 +897,7 @@ caracterização ampliada com o teste do bug.
 
 **Erros típicos.** Autorizar o conserto sem ler a causa raiz: na Turnos, a primeira hipótese do
 agente costuma ser "o processo roda duas vezes" e é metade da verdade. E deixar que o "já que
-estou aqui" organize o módulo de mensagens: regra 7.
+estou aqui" organize o módulo de mensagens: a (L1) do contrato.
 
 **No projeto-guia.** O teste reproduz o envio duplicado com uma consulta que foi reagendada: o
 processo noturno manda um lembrete por cada linha de consulta do dia seguinte, e uma consulta

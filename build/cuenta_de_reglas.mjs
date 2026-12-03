@@ -225,7 +225,14 @@ export const EXENTOS = [
   // la cifra medida sigue en el anexo y el dia que otra cuenta caiga en veintiocho va a volver a hacer falta.
   { id: 'tabla-de-la-propuesta-original', donde: '*', cuando: (h) => /^\s*\|/.test(h.parrafo) && /\|\s*D-0\d\d/.test(h.parrafo), razon: 'una fila de la tabla cuya ultima celda es la decision que la fijo es un registro fechado: dice lo que esa decision decidio el dia que se tomo, con la cifra de ese dia (D-053). Son la tabla de la propuesta original del anexo y sus correcciones.' },
   { id: 'correccion-del-conteo-de-d-061', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /CQ-18/.test(h.parrafo) && /UX-27/.test(h.parrafo), razon: 'el parrafo que registra el defecto de conteo que D-061 corrigio, con los rangos de ids que existian ese dia (CQ-01 a CQ-18, UX-01 a UX-27). Es la correccion fechada de una cifra, no una cifra vigente.' },
-  { id: 'referencia-a-una-regla-por-su-numero', donde: '*', cuando: (h) => /(?:regl|rule|r[eè]gl|Regel|regol|regra|规则|規則|ルール)[a-zäöüéèà]*\s*\d/i.test(h.fragmento), razon: 'una regla nombrada por su numero -- "la regla 10 del contrato", "las reglas 7, 9 y 10" -- es un identificador y no una cuenta. El contrato de convivencia numera sus reglas y la prosa las cita por ese numero.' },
+  // La exencion "referencia-a-una-regla-por-su-numero" vivio aca desde el 2026-11-07 y salio el
+  // 2026-12-03 con D-112: existia porque la prosa del metodo citaba una regla de otro documento por
+  // su numero ("la regla 10 del contrato"), y eso es un identificador y no una cuenta. D-112 saco
+  // esos punteros --los tres que el corpus tenia, en los ocho idiomas, todos vencidos desde D-078--
+  // y la exencion dejo de saltear algo: eso es justo lo que la comprobacion C denuncia, asi que
+  // sale en vez de quedarse apagando una guarda sobre un texto que ya no existe (la leccion de
+  // D-086). Queda escrita aca porque el dia que un documento vuelva a citar una regla por su
+  // numero, la guarda lo va a informar, que es exactamente lo que D-112 quiere.
   { id: 'numero-que-no-es-una-cuenta-declarada', donde: '*', cuando: (h) => /^\d+/.test(h.fragmento) && !Object.values(h.cuentas).includes(Number.parseInt(h.fragmento, 10)), razon: 'un numero que abre el fragmento y que NO es ninguna de las cuentas que el dato declara es el numero de una seccion, de un peldano o de una celda de tabla ("el tablero de la seccion 12 cuenta caras", "| 11 Simetria | la regla si"). La condicion se deriva del dato: si el valor fuera una cuenta declarada, el hallazgo sale igual.' },
   { id: 'cuenta-de-hallazgos-del-lote', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /\bonce\b|\beleven\b|\bonze\b|\belf\b|\bundici\b|十一/i.test(h.fragmento), razon: 'once fallos medidos que se volvieron dos reglas (D-078): es la cuenta de los hallazgos de un lote, no de la coleccion.' },
 ];
