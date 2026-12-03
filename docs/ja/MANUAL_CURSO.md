@@ -266,7 +266,9 @@ WhatsAppまたはメールによる自動リマインダー。特定の予約に
 ることを防ぐ。「負債ゼロ」は「後で直す」を防ぐ。「正確な範囲」は「ついでに」物を追加される
 ことを防ぐ。「同じコミットでの文書」は古いマニュアルを防ぐ。「検証していないことを決して
 完了と報告しない」は完了ではなかった「完了」を防ぐ。「私の言語で話せ」はプロンプトが英語
-だったからと英語で答えられることを防ぐ。
+だったからと英語で答えられることを防ぐ。「書いたものをディスクから読み直す」は、書かれな
+かったのに「もう書いた」と言うことを防ぐ。「ファイルの名前は訳さない」は、仕事が済んでいる
+のに段が赤のまま残ることを防ぐ。
 
 **課題。**
 
@@ -294,6 +296,14 @@ WhatsAppまたはメールによる自動リマインダー。特定の予約に
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 
@@ -311,12 +321,20 @@ WhatsAppまたはメールによる自動リマインダー。特定の予約に
 > 同じに読めるなら、それは数字ではありません。(8) 読み取り
 > 専用として提示するコマンドは書き込みの許可なしで走らせ、破壊的な操作を行使する確認は、その命令
 > が着地できない場所で走らせてください。何も変わらなかったことは測るのであり、約束するのでは
-> ありません。このプロジェクトに必要だと思うルールを、提案と
+> ありません。(9) ファイルを書いたあとは、ディスクから読み直し、書いた内容ではなく読んだ内容を
+> 報告してください。存在すること、予期した大きさであること、始まりと終わりがあるべきところに
+> あること、誰も置いていないバイトがないこと。これはルール(5)の仕組みであって、その隣に並ぶ別の
+> ルールではありません。書き込む層はディスクではなく、その返事は読み取りではありません。(10)
+> 方法やゲートがあなたに求めるファイルの名前はプロトコルであり、訳しません。名前はデータが
+> 宣言する言語で旅をし、訳されるのは中にあるものです。私が自分の言語でドキュメントを求めるとき、
+> それは中身のことです。私の言語に改名されたファイルは、仕事が済んでいるのに段を赤のまま残し、
+> しかも誰にもその理由が見えません。
+> このプロジェクトに必要だと思うルールを、提案と
 > して印して追加してください。これを書くために私の働き方について知る必要があれば、私に聞い
 > てください。
 
-   求めているのは、それぞれが防ぐ失敗付きの八つのルール、あなたが受け入れるか拒否できる
-   よう提案と印された固有のルール、そしてあなたについて質問すること。
+   求めているのは、それぞれが防ぐ失敗付きのプロンプトのルール、あなたが受け入れるか拒否
+   できるよう提案と印された固有のルール、そしてあなたについて質問すること。
 
 2. 質問に答えること。提案を読むこと：役立つものを受け入れ、役立たないものを拒否する。常に
    一行の理由とともに。
@@ -327,19 +345,19 @@ WhatsAppまたはメールによる自動リマインダー。特定の予約に
 
 3. こう締めること：
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
-> agreement with today's date and a version number. Then add to the project file the
-> instruction to read this agreement at the start of every session.
+> I accept all the rules of this agreement and your proposals [X, Y]; I reject [Z] because
+> [reason]. Finalize the agreement with today's date and a version number. Then add to the
+> project file the instruction to read this agreement at the start of every session.
 
 > [ja]
-> ルール1から6とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。今日の日付
-> とバージョン番号で約束を確定してください。その後、プロジェクトファイルに、毎セッションの
-> 最初にこの約束を読むという指示を追加してください。
+> この約束のすべてのルールとあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。
+> 今日の日付とバージョン番号で約束を確定してください。その後、プロジェクトファイルに、毎
+> セッションの最初にこの約束を読むという指示を追加してください。
 
    まだプロジェクトファイルがなければ（レッスン2で作る）、その指示を持つ最小限のものを作る。
    それでよい。
 
-**完全性の検証。** 八つのルールが、それぞれ防ぐ失敗とともにあるか？ 願望として書かれたもの
+**完全性の検証。** プロンプトのどのルールも、それぞれ防ぐ失敗とともにあるか？ 願望として書かれたもの
 があるか（「…するよう努める」）？ プロジェクトファイルは毎セッションの最初にこれを読むよう
 命じているか？ あなたの働き方について少なくとも一つ質問したか？
 
@@ -347,7 +365,7 @@ WhatsAppまたはメールによる自動リマインダー。特定の予約に
 結び付けられて。
 
 **典型的な誤り。** すべて良さそうに聞こえるからと二十のルールを受け入れること：誰も二十は
-守らない。六つか八つなら守られる。エージェントが約束を変えられると言うルールを残すこと：
+守らない。守られるのは、具体的な失敗が背後にある少数だけだ。エージェントが約束を変えられると言うルールを残すこと：
 だめ。そして最も静かなもの：読んでいるかを一度も試さないこと。レッスン2でその方法を見る。
 
 **ガイドプロジェクトでは。** Turneraのためにエージェントがよく提案し、受け入れる価値のある

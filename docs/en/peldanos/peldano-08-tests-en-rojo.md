@@ -158,6 +158,19 @@ being tested; and the completeness clause adapted to this step: if something is 
 end to end, **ask for it, do not simulate it**. The commit message with the counts leaves the
 evidence where the code lives.
 
+**Each receipt is addressed by the object it is a fact about, and the three are not addressed
+alike.** The red and the green are facts **about the pending item**: that test failed and then
+passed. The regression is not: it is a fact **about a state of the tree**, and the same state is the
+same fact for every pending item that closes in it. If you give it the address of the pending item,
+a batch that closes three leaves you two roads and both are bad: run the same suite three times over
+the same tree, expensive and with no new information, or leave two pending items with no regression
+receipt, which is the worse one because it **does not warn** -- the item closes, the summary shows
+no regression and nothing says "missing": it says nothing. So the regression is handed over
+**addressed by the state of the tree** -- the commit, or whatever identifies that state -- and
+**declaring which pending items it backs**, because a set that is not declared reads as "covers
+everything". And the state of the receipt has to be **the one being handed over**: yesterday's
+regression over today's tree is not a regression, it is a photograph. (Decision D-113.)
+
 **At the close of each block and before every deployment to production:**
 
 **Before sending the prompt**, you have to have this at hand:
@@ -262,7 +275,8 @@ beginning of a pending item. Non-testability is debt, and debt gets recorded.
 - The new test in the repository, named after the pending item it closes.
 - In the agent's report and in the commit message: the red output as a receipt (the command, the
   version it ran against, how many fail, the exit code), the green output, and the regression in
-  green with its counts.
+  green with its counts, the state of the tree it ran over and the pending items it
+  backs, enumerated.
 - The end-to-end test of the flow touched, with the evidence that the backend changed (the row,
   the record, the state).
 - At the close of each block and before production: the complete end-to-end suite in green, per
@@ -275,7 +289,11 @@ beginning of a pending item. Non-testability is debt, and debt gets recorded.
 - Is the red a receipt or a story? It has to have the exact command, the version it ran against,
   the counts and the exit code. Once per block, pick a pending item at random and run that command
   yourself: the red has to show up again.
-- Did the regression run in the same session? How many tests, how many green?
+- Does the regression say which state of the tree it ran over and which pending items it backs?
+  If the batch closes three, the regression is **one** and has to name the three; if it names
+  only one, the other two were left with no receipt and that does not show. And that state has
+  to be the one being handed over: if it is not the one being promoted, it is a photograph of
+  another tree.
 - Is any part "mocked" right where the change is? Ask the agent what it mocked and why.
 - Does the commit cite the pending item and say "proved red"?
 - Does the screen test also verify the effect in the backend?

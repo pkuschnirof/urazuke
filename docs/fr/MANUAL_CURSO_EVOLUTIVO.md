@@ -956,7 +956,7 @@ caractérisation élargie avec le test du bug.
 
 **Erreurs typiques.** Autoriser la réparation sans lire la cause racine : dans Turnos, la première
 hypothèse de l'agent est souvent « le processus tourne deux fois », et c'est la moitié de la
-vérité. Et laisser le « tant qu'on y est » ranger le module des messages : règle 7.
+vérité. Et laisser le « tant qu'on y est » ranger le module des messages : la (L1) du contrat.
 
 **Dans le projet-guide.** Le test reproduit le double envoi avec un rendez-vous qui a été
 reprogrammé : le processus nocturne envoie un rappel par ligne de rendez-vous du lendemain, et un

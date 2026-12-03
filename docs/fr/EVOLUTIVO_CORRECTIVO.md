@@ -723,7 +723,7 @@ complétude dans sa forme legacy : le trou se marque, il ne se remplit pas) ; qu
 l'arbre sortent avec des **marques de source** sur chaque affirmation, parce que cette marque est
 ce qui vous permet de vérifier sans lire de code ; que les processus et les états soient **ceux
 que le code implémente**, pas ceux qu'ils devraient être, parce que le comportement actuel est la
-spécification (règle 10 du contrat) ; qu'il inclue les processus programmés, qui sont ceux dont
+spécification (la (L4) du contrat) ; qu'il inclue les processus programmés, qui sont ceux dont
 personne ne se souvient et ceux qui font le plus de dégâts ; et que les divergences restent
 listées avec la preuve de chaque côté et **sans être résolues**, parce que les résoudre c'est
 décider, et décider vous appartient.
@@ -2041,7 +2041,7 @@ propre : combien a coûté la normalisation, et quelle part de la dette que nous
 ## Signaux d'alarme du chemin entier
 
 - L'agent propose de réécrire un module « parce que c'est plus facile que de le comprendre ».
-  C'est la règle 7 du contrat violée ; dans un legacy, comprendre est le travail.
+  C'est la (L1) du contrat violée ; dans un legacy, comprendre est le travail.
 - On a commencé à changer de la fonctionnalité avec la ceinture à moitié faite (« la batterie, on
   la finira après »). L'après n'arrive jamais, et le premier changement sans batterie est celui
   qui casse ce que personne ne savait exister.

@@ -733,7 +733,7 @@ Vollständigkeitsklausel in ihrer Altsystem-Form: die Lücke wird markiert, nich
 Erhebung und der Baum mit **Quellenmarken** an jeder Behauptung herauskommen, denn diese Marke ist
 das, was dir erlaubt, ohne Code zu lesen zu prüfen; dass die Prozesse und die Zustände die sind,
 **die der Code umsetzt**, nicht die, die sein sollten, denn das aktuelle Verhalten ist die
-Spezifikation (Regel 10 der Vereinbarung); dass er die geplanten Prozesse einschließt, die niemand
+Spezifikation (die (L4) der Vereinbarung); dass er die geplanten Prozesse einschließt, die niemand
 erinnert und die am meisten Schaden anrichten; und dass die Diskrepanzen mit dem Beleg jeder Seite
 und **ungelöst** aufgelistet bleiben, denn sie zu lösen heißt zu entscheiden, und entscheiden ist
 deine Sache.
@@ -2062,7 +2062,7 @@ gekostet hat.
 ## Warnsignale des ganzen Weges
 
 - Der Agent schlägt vor, ein Modul neu zu schreiben, „weil das einfacher ist, als es zu
-  verstehen“. Das ist die verletzte Regel 7 der Vereinbarung; in einem Altsystem ist Verstehen die
+  verstehen“. Das ist die verletzte (L1) der Vereinbarung; in einem Altsystem ist Verstehen die
   Arbeit.
 - Man hat angefangen, Funktionalität zu ändern, mit halb fertigem Gurt („die Batterie machen wir
   später fertig“). Später kommt nie, und die erste Änderung ohne Batterie ist die, die kaputt

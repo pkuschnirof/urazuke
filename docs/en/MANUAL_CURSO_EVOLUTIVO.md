@@ -746,7 +746,7 @@ characterization suite extended with the test for the bug.
 
 **Typical mistakes.** Authorising the fix without reading the root cause: in Turnos, the agent's
 first hypothesis is usually "the job runs twice" and that is half the truth. And letting a "while I
-am at it" tidy up the messages module: rule 7.
+am at it" tidy up the messages module: the (L1) of the agreement.
 
 **In the guide project.** The test reproduces the double send with an appointment that was
 rescheduled: the nightly job sends one reminder per appointment row for the next day, and a

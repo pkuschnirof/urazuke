@@ -6592,9 +6592,9 @@ contenido.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño. Hay dos salidas y ninguna es obvia; la elección cambia qué puede
   decir la prosa del método sobre sus propios contratos.
-- **Estado: abierto.** Los seis casos medidos están arreglados en el árbol, en el mismo lote que los
-  produjo, citando la regla por su **contenido** y no por su número; lo que falta es la decisión
-  sobre la forma.
+- **Estado: CERRADO** el 2026-12-03 **con la salida (a)**, que es D-112: ningún puntero numerado
+  entre documentos, la guarda no se toca, y los tres punteros que el corpus todavía tenía —todos
+  vencidos, medido— pasan a citar el identificador estable.
 
 **Qué pasó, medido.** Escribiendo la línea del peldaño 2 de `D-108` puse, en los ocho idiomas, *«es
 la regla (10) del contrato de convivencia»*. `node build/cuenta_de_reglas.mjs` devolvió **6
@@ -6646,6 +6646,61 @@ guarda que hoy funciona.
 
 **Lo que esta entrada no incluye.** La numeración interna del contrato de convivencia, que no se
 toca: ahí el número es la identidad de la regla y el prompt de cierre la usa para aceptarlas.
+
+**Cómo se cerró: la salida (a), y entró como D-112.** La obligación quedó escrita en `CLAUDE.md`
+—una regla de otro documento se cita por lo que dice, o por el identificador estable que ese
+documento declara, nunca por su número— y el relato largo en `docs/CONTEXTO_DEL_REPOSITORIO.md`. La
+guarda de cifras **no se tocó**, que es lo que la recomendación pedía: la salida (b) obligaba a
+registrar como exención el contrato de convivencia en los ocho idiomas, y esa exención es un agujero
+del tamaño exacto del problema sobre el único documento que la guarda vendría a cuidar.
+
+**Y el barrido encontró el defecto ya pasado, en los ocho idiomas, que esta entrada sólo había
+previsto.** El corpus tenía **tres** punteros numerados hacia el contrato, todos escritos el
+2026-10-18 en el commit que creó el camino heredado (`5fd8a84`):
+
+| dónde | lo que decía | a qué apuntaba el 2026-10-18 | a qué apuntaba desde D-078 |
+|---|---|---|---|
+| `EVOLUTIVO_CORRECTIVO.md`, «qué le estoy pidiendo» de N0 | «(regla 10 del contrato)» | la del legado: *el comportamiento actual es la especificación* | la del nombre de los archivos |
+| `EVOLUTIVO_CORRECTIVO.md`, señales de alarma del camino | «es la regla 7 del contrato violada» | la del legado: *no se refactoriza nada que no se haya pedido* | la del recibo de los números |
+| `MANUAL_CURSO_EVOLUTIVO.md`, errores típicos de R1 | «: regla 7» | la misma | la misma |
+
+Ese día el método tenía **seis** reglas mínimas, así que las cinco del legado caían en los números
+siete a once y los punteros eran correctos. D-078 llevó el método a ocho el 2026-11-01 y las cinco
+se corrieron a nueve-trece: desde ese día los tres punteros señalaban **otra regla**, y nadie lo
+vio. Y desde `PND-149` —que le sacó la numeración al prompt de N1 y las nombra `L1` a `L5` *«porque
+su número es el que sigue y no uno fijo»*— no señalaban **nada**. Es el criterio P7 de arriba
+fallando en el árbol mientras la entrada lo escribía como hipótesis.
+
+**Lo que se escribió, enumerado.** Los tres punteros pasan a citar `L4` y `L1`, que es la identidad
+que `PND-149` ya había creado para esto y que viaja idéntica en las ocho versiones porque es
+protocolo: **24 reemplazos**, tres por idioma, cada uno exigido único antes de escribirse. El
+castellano, el inglés, el portugués, el francés, el alemán, el italiano, el japonés y el chino.
+
+**Lo que NO se tocó, y es la frontera de la decisión.** Las reglas que un documento numera **para
+sí** siguen citándose por su número: el contrato del peldaño 1 (donde el prompt de cierre las acepta
+por número), `docs/TRABAJO_COLABORATIVO.md` (que numera las suyas y las cita en su propia
+verificación de completitud) y el prompt de la lección 1 del curso, que enumera las reglas y después
+se refiere a la (5) que acaba de escribir. La celda del documento principal que dice «una regla de
+negocio sin escribir (6)» tampoco: ese (6) es un **peldaño**, y los ids de peldaño son append-only.
+
+**Y una exención se cayó sola, medida en el mismo acto.** Sacados los tres punteros, la
+comprobación C de la guarda de cifras denunció `referencia-a-una-regla-por-su-numero` —la que
+salteaba «la regla 10 del contrato» porque un número de regla es un identificador y no una cuenta—
+como exención que **ya no saltea nada**: los tres punteros eran lo único que la usaba. Salió del
+registro, con su razón escrita en el lugar donde vivía, que es la lección de D-086. Son **ocho**
+exenciones ahora, y el día que un documento vuelva a citar una regla por su número la guarda lo va a
+informar, que es exactamente lo que D-112 quiere. No estaba previsto: la decisión de sacar la cifra
+dejó de paso una guarda más estricta que antes.
+
+**Lo que este cierre no promete.** Nada mecánico lo vigila. La forma A de la guarda de cifras sigue
+viendo el puntero de diez para arriba y no el de nueve para abajo, y eso quedó **escrito** en la
+decisión en vez de supuesto. Si el dueño quiere la compuerta, es una entrada nueva: hoy el barrido
+con su fecha es la evidencia, y el registro de formas de la guarda no creció.
+
+**Reproducción propia (2026-12-03).** `node build/cuenta_de_reglas.mjs` → 0 hallazgos. El barrido
+del corpus entero buscando la forma «regla/rule/règle/Regel/regola/regra/规则/ルール + número» en los
+ocho idiomas, excluyendo los registros fechados, devuelve sólo los tres casos de autorreferencia de
+arriba y la celda del peldaño 6. La cadena y la suite, en el recibo del lote.
 
 ---
 
@@ -7929,7 +7984,8 @@ del lado de la decisión y no del lado del descuido.
   el contador de ese proyecto.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** el dueño, y ya decidió: **no se busca el número**. Lo que falta es escribirlo.
-- **Estado: abierto.** Nada tocado: la señal de alarma del peldaño 1 sigue diciendo lo que decía.
+- **Estado: CERRADO** el 2026-12-03, con las cuatro piezas escritas en los ocho idiomas, que es
+  D-115. La señal de alarma ya no da una cifra: da la propiedad.
 
 **La medición que volteó la pregunta.** El contrato de convivencia de ese proyecto tiene
 **veintidós reglas en vigencia** —quince obligatorias, ocho propuestas y una de ellas rechazada—, y
@@ -7966,6 +8022,37 @@ fallo que la hizo necesaria, y el total lo cuenta una compuerta»* y no *«el pr
 gastado»*. (4) La verificación de completitud del peldaño 1 pregunta por el contador y no por el
 número.
 
+**Cómo se cerró, pieza por pieza, en los ocho idiomas.** Las cuatro, y entró como D-115.
+
+1. **La señal de alarma** dejó de decir «el contrato tiene más de veinte reglas» y dice *«el contrato
+   tiene una regla sin el fallo medido que la hizo necesaria»*. Con la razón adentro: lo que vuelve
+   irrespetable a un contrato no es cuántas reglas tiene sino tener alguna que nadie puede
+   justificar; una cifra puesta como techo dejaría en infracción al proyecto que aplicó el método con
+   más cuidado, **por haber hecho lo que el método le pidió**; y el camino de un sistema heredado
+   nacería en rojo el día uno. Y cierra con la mitad mecánica: el total lo cuenta una compuerta.
+2. **El prompt de cierre** —la pieza inglesa, idéntica en las ocho versiones— pide ahora que cada
+   propuesta que queda venga con el fallo medido que la hizo necesaria, en su línea, y dice que una
+   regla sin su fallo **no queda, sea la que sea la cuenta**.
+3. **La invitación** del prompt de escritura dice que cada regla propia entra con el fallo medido que
+   la hizo necesaria y que **no hay presupuesto de reglas**: lo que necesita motivo escrito es una
+   regla sin nada detrás, no la novena.
+4. **La verificación de completitud** pregunta por el **contador** y no por el número, y la pregunta
+   lleva la medición que la justifica: el único contrato real que el método midió decía una cifra y
+   tenía otra, hasta que una compuerta las contó.
+
+**Lo que NO se tocó, y es deliberado.** La cifra no se reemplazó por otra cifra en ninguna de las
+cuatro piezas: ninguna dice cuántas reglas aguanta un contrato, porque la decisión del dueño fue que
+**esa pregunta no tiene respuesta numérica**. Y el umbral viejo sigue en los dos manuales del curso,
+donde D-085 declara que el prompt es la versión del curso: la lección enseña el peldaño, y lo que
+cambió acá es el contrato, que es el que se usa para un sistema de verdad.
+
+**Reproducción propia (2026-12-03).** `node build/prompts.mjs` → *55 prompts en 24 contratos,
+traducciones verificadas en los siete idiomas, 0 errores*: las dos piezas inglesas que cambiaron
+—la invitación y el prompt de cierre— siguen siendo idénticas en las ocho versiones.
+`node build/cuenta_de_reglas.mjs` → 0 hallazgos, ocho exenciones.
+`node build/prompts_didacticos.mjs` → *192 lecciones con prompt, 376 prompts, 192 punteros al
+contrato, 0 hallazgos*. La cadena y la suite, en el recibo del lote.
+
 ## PND-086 — Los tres tipos de recibo no tienen la misma cardinalidad, así que un lote en tres pendientes paga tres veces la misma regresión o deja dos sin ninguna *(lo trajo la herramienta sobre su propio trabajo; `M+19`)*
 
 - **Nodo:** `corpus/peldano-08` [nodo propuesto]
@@ -7976,7 +8063,10 @@ número.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método (el enunciado) y consumidor
   (la dirección del recibo)
 - **Quién decide:** el dueño, porque es el enunciado del peldaño 8 y toca `D-033`.
-- **Estado: abierto.**
+- **Estado: CERRADO** el 2026-12-03 **en la mitad que vive en este repositorio**, que es D-113: el
+  enunciado, la cardinalidad y la verificación humana, en los ocho idiomas. La mitad del consumidor
+  —la dirección del recibo y la compuerta del commit— **se nombra y queda abierta** en `PND-152`,
+  con su repositorio, en vez de quedar como una promesa adentro de un cierre.
 
 **El enunciado.** **Un recibo se direcciona por el objeto del que es un hecho, y la regresión es un
 hecho sobre un estado del árbol y no sobre un pendiente.** El método pide tres recibos —el rojo
@@ -8005,6 +8095,38 @@ los tres recibos con su objeto y su cardinalidad; y, del lado del consumidor —
 repositorio y no acá—, la dirección por estado del árbol con el conjunto declarado y la compuerta
 que exige que el commit del recibo sea el entregado.
 
+**Cómo se cerró, y qué quedó afuera a propósito.** Entró D-113 con el enunciado completo en el
+contrato del peldaño 8 de los ocho idiomas, en tres lugares: un párrafo propio pegado a la cláusula
+que enumera los tres recibos —el que dice que cada recibo se direcciona por el objeto del que es un
+hecho, que el rojo y el verde son hechos sobre el pendiente y la regresión es un hecho sobre un
+estado del árbol, y que el mismo estado es el mismo hecho para todos los pendientes que cierran en
+él—; el resultado esperado, que ahora pide la regresión **con el estado del árbol sobre el que
+corrió y los pendientes que respalda, enumerados**; y la verificación de completitud, con la
+pregunta que una persona puede hacer sin leer código: *si el lote cierra tres, la regresión es una y
+tiene que nombrar los tres; si nombra uno solo, los otros dos quedaron sin recibo y eso no se ve*.
+Y la última cláusula del enunciado es la que el dueño midió: el estado del recibo tiene que ser **el
+que se entrega**, porque una regresión de ayer sobre un árbol de hoy no es una regresión, es una
+foto.
+
+**Por qué el conjunto se declara en vez de inferirse.** Un conjunto que no se declara se lee como
+«cubre todo», que es `CQ-19.3` —el universo en las dos direcciones— aplicado al recibo. Y la rama
+que esto cierra es la que `CQ-19.1` persigue: dejar dos pendientes sin recibo **no avisa**, porque
+el pendiente cierra, el resumen no muestra regresión y nada dice «falta». Dice nada, y un silencio
+se lee igual que la salud.
+
+**Lo que este cierre NO hace, dicho acá y no cuando falle.** No hay compuerta. Lo que entró es
+prosa del contrato y una pregunta de la verificación humana, porque la dirección del recibo —el
+campo singular que el dueño verificó en el código del consumidor el 2026-11-01— vive en **otro
+repositorio**, donde ninguna guarda de este método mira. Eso es `PND-152`, abierta hoy con ese
+alcance exacto: el campo que pasa de uno a un conjunto declarado, y la comprobación de que el commit
+del recibo sea el que se entrega. Partirlo así es la única forma honesta de cerrar la mitad que acá
+se puede medir sin afirmar nada sobre la que no.
+
+**Reproducción propia (2026-12-03).** `node build/prompts.mjs` → *55 prompts en 24 contratos,
+traducciones verificadas en los siete idiomas, 0 errores*: el párrafo entró como **prosa** y no tocó
+ninguna pieza inglesa candada. `node build/cuenta_de_reglas.mjs` → 0 hallazgos con ocho exenciones.
+La cadena y la suite, en el recibo del lote.
+
 ## PND-087 — La regla (5) del contrato de convivencia parte en dos lo que el propio método parte en tres *(propia, medida al reportar PND-081; el dueño decidió el nombre y la forma rectificando los suyos)*
 
 - **Nodo:** `corpus/peldano-01` [nodo propuesto]
@@ -8017,7 +8139,9 @@ que exige que el commit del recibo sea el entregado.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** el dueño, **y ya decidió**: el nombre, la forma y las dos obligaciones. Lo que
   falta es escribirlo.
-- **Estado: abierto.** Nada tocado: la regla (5) sigue diciendo lo que decía.
+- **Estado: CERRADO** el 2026-12-03, con los tres valores y las dos obligaciones adentro de la regla
+  (5) en los ocho idiomas, que es D-116. No entró ninguna regla nueva: creció el vocabulario de una
+  que ya existía.
 
 **El binario, y las dos salidas malas.** La regla (5) del contrato de convivencia pide *«nunca
 reportes como hecho algo que no verificaste; separá siempre lo que verificaste de lo que creés»*.
@@ -8081,6 +8205,37 @@ acá puede verificar, dicho de frente: **si una afirmación concreta está en el
 juzga el dueño**. Lo que sí se puede exigir por máquina es que los tres valores estén en el prompt
 del peldaño 1 en los ocho idiomas y que la pieza inglesa siga siendo idéntica, que es lo que
 `build/prompts.mjs` ya hace.
+
+**Cómo se cerró, y es D-116.** La regla (5) del prompt del peldaño 1 ya no parte en dos: parte en
+**tres casilleros y no en dos**, y cada uno nombra lo que tiene o lo que le falta —*verificado por
+una máquina*; *verificado sin guarda*, que es una medición humana que cualquiera puede repetir y que
+ninguna compuerta cuida; y *creído*—. Las **dos obligaciones están adentro del enunciado** y no en
+una nota al pie, que era la pieza (2) del criterio: lo que caiga en el casillero del medio **nombra
+la compuerta que lo volvería verde** y **dice quién lo midió y cuándo**, y la frase termina diciendo
+qué pasa si faltan —*sin esas dos cosas es una creencia con mejor nombre*—, que es lo que impide que
+el casillero nuevo se use como puerta de escape.
+
+La pieza (3): la verificación de completitud del peldaño 1 pregunta por los tres casilleros y por las
+dos obligaciones, en los ocho idiomas. Y la (4) está escrita **ahí mismo**, donde la lee quien
+verifica: *si una afirmación concreta está en el casillero correcto lo juzgás vos; eso no lo puede
+ver ninguna comprobación*. Es la forma que D-095 y D-096 ya le dieron a las reglas de la
+conversación: lo que una máquina mira es la **declaración**, y la verdad de la declaración la decide
+una persona leyendo.
+
+**Y no movió la cuenta de reglas, que era la tensión con `PND-085`.** Entró como tercer valor de una
+regla que ya existía desde el primer día, así que el contrato sigue teniendo las mismas reglas
+mínimas. Los dos cerraron en el mismo lote a propósito: uno saca la cifra y el otro agrega
+vocabulario sin agregar reglas, que es el mismo movimiento visto de los dos lados.
+
+**Lo que este cierre no promete.** Que una afirmación concreta esté bien clasificada. Ninguna
+comprobación de este árbol lo puede ver, y está dicho en el contrato en vez de simulado. Lo que sí
+se exige por máquina es que los tres valores viajen en el prompt de los ocho idiomas y que la pieza
+inglesa siga siendo una sola.
+
+**Reproducción propia (2026-12-03).** `node build/prompts.mjs` → *55 prompts en 24 contratos,
+traducciones verificadas en los siete idiomas, 0 errores*, con la regla (5) nueva adentro de la
+pieza inglesa candada. `node build/forma_de_la_pregunta.mjs` → *8 idiomas, 3 cláusulas, 584 prompts,
+511 traducciones, 0 hallazgos*. La cadena y la suite, en el recibo del lote.
 
 ## PND-088 — Un instrumento informó «anotada» las dos veces que corrió, y la segunda duplicó: no miró el estado que iba a cambiar *(la herramienta sobre su propio trabajo; el dueño pidió las dos lecturas sin desempate)*
 
@@ -8232,7 +8387,13 @@ mueve cada vez que se cierra una.
   repositorio, no código)
 - **Quién decide:** el dueño. La recomendación es suya, está escrita abajo tal como la dictó y no la
   toco.
-- **Estado: abierto**
+- **Estado: abierto**, y con la primera mitad **ya aplicada desde el 2026-11-01** —el conjunto de
+  reglas cambió el mismo día que el dueño lo dictó y esta entrada quedó sin actualizar—. Lo que
+  faltaba era la segunda mitad del criterio, *«la fusión siguiente cierra sin bypass»*, y el
+  2026-12-03 se vio por qué no llegaba: **cambió cuál es la regla que se saltea**. Desde el
+  2026-11-08 publicamos por avance rápido y no por pull request, así que cada publicación saltea la
+  regla `pull_request`. Ese día entró D-114 y la configuración quedó completa; el recibo de la
+  fusión sin bypass está más abajo.
 
 **Qué está mal.** El conjunto de reglas que protege `main` se llama «main protegida: PR + aprobacion
 de propietario» y pide una aprobación que, para la única persona con permiso de escritura en este
@@ -8306,6 +8467,22 @@ agrega, y son de implementación y no de criterio: bajar las aprobaciones a cero
 `require_code_owner_review` y `require_last_push_approval`, que son aprobaciones con otro nombre y
 quedarían pidiendo lo mismo; y los chequeos requeridos **no existen hoy**, así que esa pata no
 reordena nada, **agrega** una compuerta que el repositorio no tiene.
+
+**La medición del 2026-12-03, que corrige esta entrada y encuentra el defecto nuevo.** Consultado
+en vivo, `gh api repos/pkuschnirof/urazuke/rulesets/25306517` ya decía lo que la recomendación del
+dueño pide: el conjunto se llama ahora **«main protegida: PR + cadena verde»**,
+`required_approving_review_count: 0`, `require_code_owner_review: false`,
+`require_last_push_approval: false`, y una regla `required_status_checks` con el chequeo `verificar`
+y `strict_required_status_checks_policy: true`. Se cambió el **2026-11-01 a las 18:30:54 (-03)**, el
+mismo día en que el dueño lo dictó, y esta entrada quedó diciendo lo de antes: la primera mitad del
+criterio (1) estaba cumplida hacía un mes y el registro no lo sabía.
+
+Pero el criterio pedía **dos** cosas, y la segunda no pasó por un motivo que no existía cuando esto
+se escribió: `allowed_merge_methods` era `["squash"]` y en el repositorio sólo estaba habilitado el
+aplanado, así que publicar por pull request **colapsaba los commits de cada lote en uno**. Desde el
+2026-11-08 se publica por **avance rápido** desde `main` local, y entonces cada publicación saltea
+la regla `pull_request`. La compuerta sigue cerrando sólo por bypass; lo que cambió es **cuál** es la
+regla que se saltea. Y la decisión que el criterio pedía no se había escrito.
 
 **Criterio de aceptación.** Una de estas dos, y la decide el dueño:
 
@@ -12734,7 +12911,9 @@ arreglar la cifra sin la guarda es volver a empezar: el defecto no es el número
 - **Quién decide:** nadie: es trabajo y se hace. Lo único que hay que acordar es **cuándo**, porque
   el arreglo vive en el repositorio del portal y éste es el árbol donde ninguna guarda del método
   mira.
-- **Estado: abierto.**
+- **Estado: CERRADO** el 2026-12-03: la cifra se **deriva** en el generador del portal, el mapa
+  quedó en una sola copia que leen el generador y el verificador, y está servido en producción,
+  medido por red.
 
 **Qué está mal.** La celda de la tabla de material que enlaza el Anexo H dice la cuenta de reglas
 **escrita a mano**, en los ocho vocabularios de la portada castellana, y las nueve portadas
@@ -12956,6 +13135,57 @@ manda.
 **Depende de:** nada, y `PND-081` queda abierta al lado: su criterio de aceptación —la guarda— sigue
 sin existir, y esta entrada es la prueba medida de que esa guarda, sola, no alcanza.
 
+
+**Cómo se cerró, y la cifra ya no se escribe.** `build/prerender-urazuke.mjs` del portal deriva ahora
+la cifra de `counts` del catálogo espejado, en las **diez** portadas, y el que decide a qué colección
+pertenece cada cifra es **el documento que el enlace nombra** —no una lista de palabras en diez
+idiomas—. Dos cosas más, y son las que vuelven esto un arreglo y no un parche:
+
+1. **El mapa quedó en una sola copia.** Vivía adentro de `build/verify-urazuke-homes.mjs` y ahora
+   está en `build/urazuke-cifras.mjs`, que leen **los dos**: el generador para derivar y el
+   verificador para comprobar. Una segunda copia del mapa habría sido el mismo defecto un nivel más
+   arriba.
+2. **No poder mirar es rojo** (D-057). Sin catálogo espejado, o con uno sin `counts`, el generador
+   **aborta con código 1** en vez de hornear diez portadas que copian lo que la fuente dijera.
+
+Y el verificador **no cambió**, que es lo que la entrada pedía: su rojo deja de significar «alguien
+se olvidó» y pasa a significar «el espejo del dato se rompió», que es para lo que sirve.
+
+**El recibo, con el rojo primero (D-033).** Mutando las ocho celdas del Anexo a **11** en
+`index.html` —las ocho, incluidas la japonesa y la china, que no comparten ni una palabra con las
+otras seis—, `node build/verify-urazuke-homes.mjs` cayó con **8 hallazgos**, uno por celda. Después
+`node build/prerender-urazuke.mjs` informó *figures derived from api/gates.json: 80 (counts:
+rules=63 steps=24)* —ocho celdas por diez portadas— y dejó la fuente en 63 **sola**; y el
+verificador volvió a *PASS -- every page is baked, linked, canonical and reciprocal*. Sacando
+`api/gates.json` del árbol, el generador salió con **código 1** y el mensaje de que no poder mirar es
+rojo; con el dato, **0**.
+
+**Y apareció un defecto propio en el mismo acto, arreglado en el mismo lote.** Mudar el mapa dejó
+vieja una de las dieciséis mutaciones de la prueba en rojo de las portadas: la que agrega una entrada
+al registro de exenciones apuntaba al archivo donde el registro ya no estaba. **Lo dijo la propia
+prueba** —*«el ancla quedó vieja»*, que es exactamente la comprobación que tiene para eso— y cayó
+en 15 de 16. Apuntada al archivo nuevo, `node build/redproof-urazuke-homes.mjs` cerró en **16 de 16:
+PRUEBA EN ROJO OK**. Es la misma lección que la comprobación C de la guarda de cifras de este
+repositorio: una mutación que no muta nada da verde para siempre.
+
+**La cadena del despliegue del portal, completa y local, antes de empujar.** `verify-deploy-htaccess`
+0, `verify-nac-spec-indexable` 0, `verify-urazuke-homes` 0, `redproof-urazuke-homes` 16 de 16,
+`redproof-arbol-propio` 0, `redproof-sitemap-eol` 0.
+
+**Servido no es publicado, así que se le preguntó a producción por red (D-094).** El despliegue del
+portal cerró en verde con `565f3be`, y después la medición: `https://yujin.app/urazuke/api/gates.json`
+contestó 200 con `counts.rules = 63` y `counts.steps = 24`, y las **diez** portadas —las ocho del
+método más el hindi y el árabe— contestaron 200 con sus **ocho** celdas del Anexo cada una y la
+cifra **63** en las ochenta, sin una sola desfasada. Eso es el criterio de P3 y de P5 cumplido donde
+una persona lo lee: la cuenta que el dato declara el día que entra, y recomputable contra la interfaz
+publicada en la misma visita.
+
+**Lo que esta entrada no promete, y sigue sin prometer.** Que el defecto sea del portal y no del
+método. El método publica el dato con su cuenta y anuncia por escrito que una cifra que se mueve pone
+en rojo el despliegue del portal; lo que no tiene es ninguna forma de verificar que un consumidor la
+**derive**, y éste era el tercero medido que no lo hacía. Lo que cambió hoy es que el consumidor más
+visible ya la deriva; la pregunta de si el método tendría que publicar la cifra de manera que
+copiarla sea más caro que derivarla **queda sin responder**, y no la responde este cierre.
 ---
 
 ## PND-150 — La guarda de cifras no ve un número partido por el salto de línea de un bloque de cita, ni una cifra inglesa adentro de un archivo de otro idioma *(propia, medida el 2026-11-30 arreglando `PND-149`)*
@@ -12967,7 +13197,9 @@ sin existir, y esta entrada es la prueba medida de que esa guarda, sola, no alca
 - **Quién decide:** **el dueño** para la segunda mitad, porque cambia qué idiomas se buscan en qué
   archivos y eso puede traer falsos positivos en los ocho. La primera mitad es un defecto de
   lectura y la arreglo yo.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-12-03, **con la salida (1) hecha y la (2) medida**: la guarda ya ve la
+  cifra partida por el bloque de cita, y el costo de la segunda mitad quedó sobre la mesa con su
+  número en vez de prometido.
 
 **Lo medido, en tres pasos, todos sobre el árbol real.**
 
@@ -13014,6 +13246,46 @@ ninguna cifra de ésas, así que esto protege lo que **venga**, no lo que hay.
 —el puntero a una regla por su número, invisible de nueve para abajo—, y las dos son la misma
 lección: lo que esa guarda no mira hay que **escribirlo**, no suponerlo.
 
+**Cómo se cerró la salida (1), que no era una decisión.** `build/cuenta_de_reglas.mjs` saca el
+prefijo del bloque de cita **antes** de aplanar el párrafo: cada línea pierde sus `>` y los espacios
+que los acompañan, y entonces el número y el sustantivo quedan pegados como en la prosa. El cambio
+es una línea y su razón escrita al lado. Sobre el árbol real **no movió nada**: 278 documentos, 0
+hallazgos, las nueve exenciones usadas, antes y después. Era lo que se esperaba —el barrido de
+`PND-149` dejó el árbol sin ninguna cifra de ésas—, así que esto protege lo que **venga**.
+
+**Y el rojo es un recibo y no un relato (D-033).** Entró la mutación «la cifra partida por el salto
+de línea del bloque de cita» en `tests/cuenta_de_reglas_en_rojo.test.mjs`: escribe el deletreo de
+la cuenta que el dato declara al final de una línea y el sustantivo «reglas» al principio de la
+siguiente, cada una con su prefijo de cita, adentro del bloque `> [es]` del prompt de N0 en
+`docs/EVOLUTIVO_CORRECTIVO.md`, que es exactamente la forma medida. Con el arreglo puesto,
+`node --test tests/cuenta_de_reglas_en_rojo.test.mjs` cerró en **11 de 11**. Sacando el arreglo y
+dejando todo lo demás igual, cayó **1 de 11** y la que cayó fue **ésa** —`not ok 9 - rojo
+deliberado: la cifra partida por el salto de linea del bloque de cita`—, y ninguna otra. Es la
+comprobación que el método exige: una prueba verde que nadie vio caer no demuestra que guarde nada.
+
+**La salida (2) quedó medida, y el número es el que menos esperaba: cero.** La simulación se hizo
+con el código real y no con una lectura aparte: los **244** archivos no ingleses del universo se le
+pasaron a `comprobar` con una ruta que los hace pasar por ingleses, que es lo mismo que buscar los
+deletreos ingleses adentro de ellos. Resultado: **0 hallazgos nuevos y ninguna exención nueva**.
+Tres de las nueve exenciones —`cifra-fechada`, `cuenta-del-contrato-de-convivencia` y
+`numero-que-no-es-una-cuenta-declarada`— absorbieron lo que salió, y las otras seis no se usaron.
+Así que el miedo de esta entrada —«cuesta falsos positivos y hay que medirlos antes de prometer
+nada»— **no se verifica hoy**. Lo que la simulación no reproduce con fidelidad son las dos
+exenciones ancladas a una ruta exacta, porque la ruta simulada no es la real; las dos cubren
+archivos que ya están fuera del universo, así que no cambian el número.
+
+**Por qué el cierre no la implementa.** Porque **quién decide** dice el dueño, y lo dice por una
+razón que sigue siendo cierta: duplica el universo de búsqueda de los ocho archivos y el cero es de
+**hoy**, no de siempre. Lo que esta entrada tenía que entregar está entregado: el defecto de lectura
+arreglado con su rojo, y el límite que queda **escrito en la cabecera de la guarda** —con la
+medición y con el nombre de quién decide— en vez de descubierto cuando falle, que es textualmente
+el criterio P1 de arriba.
+
+**Reproducción propia (2026-12-03).** `node build/cuenta_de_reglas.mjs` → *278 documentos del
+universo, cuentas derivadas del dato (total=63 total_menos_uno=62 calidad=32 usabilidad=31
+caras=77), 9 exenciones con su razón, 0 hallazgos*, código de salida 0. `node --test` sobre la suite
+completa, en el recibo del lote.
+
 ---
 
 ## PND-151 — El prompt de la lección 1 del curso enseña ocho reglas y el contrato ya tiene diez: la divergencia está declarada, pero la parte 2 ahora manda al contrato completo *(propia, medida el 2026-11-30 al cerrar `PND-149`)*
@@ -13025,7 +13297,9 @@ lección: lo que esa guarda no mira hay que **escribirlo**, no suponerlo.
   enfrente.
 - **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** **el dueño**: es un prompt y los prompts son corpus.
-- **Estado: abierto**
+- **Estado: CERRADO** el 2026-12-01, **con la salida (2) y una vuelta más**: las dos reglas
+  entraron al prompt de la lección 1 y la lección **dejó de llevar la cuenta**, que no estaba en
+  ninguna de las tres salidas que esta entrada escribió y es lo que el dueño eligió.
 
 **Qué pasa, y no es un defecto: es una decisión que quedó pendiente.** La lección 1 enseña ocho
 reglas y cierra con «acepto las reglas 1 a 8»; el contrato del peldaño 1 tiene diez desde el
@@ -13061,6 +13335,86 @@ idiomas y deja el curso coherente de punta a punta.
 
 **Depende de:** `PND-149`, cerrada: es la que cambió el lado de enfrente.
 
+**Cómo se cerró, y la salida fue la (2) con una vuelta más.** Las dos reglas entraron al prompt de
+la lección 1 **verbatim del contrato**: el programa que las insertó las extrae del contrato del
+peldaño 1 **de cada idioma**, así que no hay una segunda redacción que se pueda desincronizar, y la
+pieza inglesa es la del contrato castellano en las ocho versiones. Y la lección **dejó de llevar la
+cuenta**: donde decía «las ocho reglas» dice «las reglas del prompt», y el prompt de cierre pasó de
+«acepto las reglas 1 a 8» a «acepto **todas** las reglas de este contrato». Eso no estaba en ninguna
+de las tres salidas de arriba: es la razón de D-090 —una cifra pegada al nombre de una colección
+nace envejecida— aplicada por primera vez a una cuenta que el **dato no declara**, así que no hay
+guarda que la pueda vigilar y la única salida que no se vence es que no esté escrita. La próxima
+regla mínima que entre al contrato ya no vence el curso.
+
+**Lo que se tocó en los ocho manuales, enumerado.** El prompt inglés de la lección 1 —con las reglas
+(9) y (10) insertadas—, su traducción `> [xx]`, el prompt de cierre en inglés y su traducción, el
+párrafo de «qué tenés que entender» —que ahora glosa las dos reglas nuevas con el fallo que cada una
+evita, que es lo único que la lección hace bien y lo que la salida (3) le habría quitado—, la
+verificación de completitud, y la señal de los errores típicos, que decía «seis u ocho se respetan»
+y habría quedado contradiciéndose sola. Cuarenta y siete reemplazos, cada uno exigido único antes de
+escribirse.
+
+**Y apareció un desfase que esta entrada no había medido.** El prompt de cierre en **japonés y en
+chino** decía «acepto las reglas 1 a **6**». Quedó atrás el 2026-11-01, cuando D-078 llevó el
+contrato de seis reglas mínimas a ocho, y nadie lo vio en **un mes exacto**. Lo arregló el mismo acto
+que sacó la cuenta, y es el argumento más corto a favor de la salida elegida: una cifra escrita en
+una traducción no la mira ninguna guarda, porque la pieza que `build/prompts.mjs` canda byte a byte
+es la inglesa.
+
+**Lo que NO se tocó, y es deliberado.** El contrato del peldaño 1 **conserva** su cuenta —«las reglas
+1 a 10»—, porque es la única copia y la fuente de la que todo lo demás sale; los dos manuales de
+práctica siguen diciendo «las ocho reglas del método», porque son el relato fechado del 19 de octubre
+de 2026; y la divergencia que D-085 declara **sigue siendo cierta y ahora es más chica**: lo que la
+lección se ahorra son las tres cláusulas de la conversación (`UX-28`, `UX-29`, `UX-31`), que es
+exactamente lo que su propia declaración dice que se ahorra.
+
+**Una exención ajena quedó al día, medida.** La razón de `cuenta-del-contrato-de-convivencia` —el
+registro de formas de `build/cuenta_de_reglas.mjs`— decía que lo que saltea vive «en el contrato y en
+el manual del curso»; del manual del curso ya sólo saltea el umbral de su señal de alarma («más de
+veinte reglas»). Y `MANUAL_CURSO_EVOLUTIVO.md` **salió del patrón**: apuntándolo sólo a ese archivo,
+la comprobación C lo denuncia como exención que ya no saltea nada, que es el defecto de D-086.
+
+**Reproducción propia (2026-12-01).** `node build/build.mjs` cerró en verde con sus líneas medidas
+—`prompts didacticos` en 376 prompts y 192 punteros al contrato, `punteros de contrato` en 576
+punteros, `cuenta de reglas` en 0 hallazgos con nueve exenciones— y `node --test` en **627 de 627**.
+
+## PND-152 — La dirección del recibo de regresión, del lado del consumidor: el campo es singular y el resumen filtra por igualdad exacta *(partida de `PND-086` al cerrar su mitad del método, el 2026-12-03)*
+
+- **Nodo:** `consumidor/recibos` [nodo propuesto]
+- **Origen:** es la mitad de `PND-086` que no vive acá. La observó la herramienta sobre su propio
+  trabajo y el dueño la verificó en el código del consumidor el 2026-11-01: el campo del pendiente
+  en el recibo es **singular** y el resumen filtra por **igualdad exacta**, así que una regresión no
+  puede respaldar a más de un pendiente aunque el árbol sea el mismo.
+- **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** **consumidor** (no este)
+- **Quién decide:** el dueño, y la medición es en el otro repositorio.
+- **Estado: abierto.** Bloqueada por el repositorio: acá no se puede ni implementar ni medir.
+
+**Qué se pide, con el enunciado ya escrito.** D-113 ya dice qué tiene que pasar —la regresión se
+direcciona por el estado del árbol y declara a cuáles pendientes respalda, y ese estado tiene que
+ser el que se entrega— y está en el contrato del peldaño 8 de los ocho idiomas. Lo que falta es el
+lado que lo ejerce: que el campo pase de **uno** a un **conjunto declarado**, que el resumen deje de
+filtrar por igualdad exacta y empiece a mirar la pertenencia, y que una comprobación exija que el
+commit del recibo sea el del árbol que se entrega. Una regresión de ayer sobre un árbol de hoy no es
+una regresión.
+
+**Por qué se registra acá si no se arregla acá.** Porque la alternativa es que el cierre de
+`PND-086` diga «y el consumidor lo hará», que es una promesa adentro de un cierre, que es lo que el
+método prohíbe. El enunciado se cumple del lado del método; el incumplimiento vive en otro árbol y
+tiene que estar **nombrado** para que alguien lo pueda cerrar.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P1 (dueño):* dado un lote que cierra tres pendientes con una sola corrida de regresión, cuando
+  mira el resumen de cada uno de los tres, entonces los tres muestran esa regresión y ninguno
+  muestra el silencio que hoy se lee igual que la salud.
+- *P7 (lector que adapta el método):* dado un recibo de regresión, cuando lo lee, entonces sabe
+  sobre qué estado del árbol corrió y a qué pendientes respalda, sin inferirlo.
+
+**Depende de:** `PND-086`, cerrada, que dejó el enunciado escrito. No depende de nada de este
+repositorio.
+
+---
+
 ---
 ---
 
@@ -13076,13 +13430,13 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-API | 26 | 7 | 19 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
 | G-IDIOMA | 19 | 14 | 5 | 3 |
-| G-PUBLICACION | 9 | 2 | 7 | 1 |
+| G-PUBLICACION | 9 | 1 | 8 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 80 | 18 | 62 | 6 |
+| G-METODO | 81 | 13 | 68 | 5 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **151** | **44** | **107** | **11** |
+| **total** | **152** | **38** | **114** | **10** |
 
-Las entradas van de `PND-001` a `PND-151`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-152`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.

@@ -241,6 +241,20 @@ geprüft wird; und die Vollständigkeitsklausel, angepasst an diesen Schritt: we
 Ende zu Ende zu testen, **darum bitten, nicht simulieren**. Die Commit-Nachricht mit den Zahlen
 hinterlässt den Beleg dort, wo der Code lebt.
 
+**Jeder Beleg wird über das Objekt adressiert, von dem er eine Tatsache ist, und die drei
+werden nicht gleich adressiert.** Das Rot und das Grün sind Tatsachen **über den offenen Posten**:
+dieser Test schlug fehl und ging dann durch. Die Regression nicht: sie ist eine Tatsache **über
+einen Zustand des Baums**, und derselbe Zustand ist dieselbe Tatsache für alle offenen Posten, die
+darin schließen. Gibst du ihr die Adresse des Postens, lässt ein Bündel, das drei schließt, zwei
+Wege offen und beide sind schlecht: dieselbe Suite dreimal über denselben Baum laufen lassen, teuer
+und ohne neue Information, oder zwei Posten ohne Regressionsbeleg lassen, was der schlimmere ist,
+weil er **nicht warnt** — der Posten schließt, die Zusammenfassung zeigt keine Regression und
+nichts sagt „fehlt“: sie sagt nichts —. Also wird die Regression **über den Zustand des Baums
+adressiert** übergeben — den Commit, oder was diesen Zustand identifiziert — und **erklärt, welche
+offenen Posten sie deckt**, denn eine Menge, die nicht erklärt wird, liest sich als „deckt alles“.
+Und der Zustand des Belegs muss **der übergebene** sein: eine Regression von gestern über einen
+Baum von heute ist keine Regression, sie ist eine Fotografie. (Entscheidung D-113.)
+
 **Beim Abschluss jedes Blocks und vor jedem Deployment in die Produktion:**
 
 **Bevor du den Prompt schickst**, musst du das hier zur Hand haben:
@@ -420,7 +434,8 @@ der Anfang eines offenen Postens. Nicht-Testbarkeit ist Schuld, und Schulden wer
 - Der neue Test im Repository, benannt nach dem offenen Posten, den er schließt.
 - Im Bericht des Agenten und in der Commit-Nachricht: die rote Ausgabe als Beleg (der Befehl, die
   Version, gegen die er lief, wie viele fehlschlagen, der Exit-Code), die grüne Ausgabe und die
-  grüne Regression mit ihren Zahlen.
+  grüne Regression mit ihren Zahlen, der Zustand des Baums, über den sie lief, und die
+  offenen Posten, die sie deckt, aufgezählt.
 - Der Ende-zu-Ende-Test des berührten Flusses, mit dem Beleg, dass sich das Backend geändert hat
   (die Zeile, der Eintrag, der Zustand).
 - Beim Abschluss jedes Blocks und vor der Produktion: die vollständige Ende-zu-Ende-Batterie in
@@ -433,7 +448,11 @@ der Anfang eines offenen Postens. Nicht-Testbarkeit ist Schuld, und Schulden wer
 - Ist das Rot ein Beleg oder eine Erzählung? Es muss den exakten Befehl, die Version, gegen die er
   lief, die Zahlen und den Exit-Code enthalten. Einmal pro Block wähl einen offenen Posten
   zufällig aus und lass diesen Befehl selbst laufen: das Rot muss wieder erscheinen.
-- Lief die Regression in derselben Sitzung? Wie viele Tests, wie viele grün?
+- Sagt die Regression, über welchen Zustand des Baums sie lief und welche offenen Posten sie
+  deckt? Schließt das Bündel drei, ist die Regression **eine** und muss die drei nennen; nennt
+  sie nur einen, blieben die anderen zwei ohne Beleg, und das sieht man nicht. Und dieser
+  Zustand muss der übergebene sein: ist es nicht der beförderte, ist es eine Fotografie eines
+  anderen Baums.
 - Gibt es einen „simulierten“ Teil (Mock) genau dort, wo die Änderung ist? Frag den Agenten, was
   er simuliert hat und warum.
 - Zitiert der Commit den offenen Posten und sagt „rot bewiesen“?

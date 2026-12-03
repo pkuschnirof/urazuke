@@ -41,6 +41,17 @@
 //     N-1", que es la que midio PND-115). Una copia que el dato dejo atras por mas de uno y que no
 //     lleva el sustantivo no la ve ninguna de las dos comprobaciones: por eso la salida elegida
 //     fue (b) -- que la prosa no lleve la cifra -- y no (a) sola.
+//   - No mira la cifra INGLESA adentro de un archivo de otro idioma (PND-150, medido el
+//     2026-11-30). La forma A busca el deletreo del IDIOMA DEL ARCHIVO, y la pieza inglesa de
+//     cada prompt es una sola y viaja adentro de los ocho archivos: 'the ten rules of the method'
+//     en docs/en/EVOLUTIVO_CORRECTIVO.md dio un hallazgo y en docs/ja/EVOLUTIVO_CORRECTIVO.md,
+//     cero. Asi que una cifra escrita adentro de un prompt se ve, como maximo, en DOS de los ocho
+//     archivos que la llevan: el castellano por su bloque de cita y el ingles por su idioma. Esta
+//     escrito aca, y no se descubre cuando falle. El 2026-12-03 se midio lo que costaria cerrarlo
+//     --buscar los deletreos ingleses en los ocho-- simulando los 244 archivos no ingleses del
+//     universo como si fueran ingleses: CERO hallazgos nuevos y ninguna exencion nueva (tres de
+//     las nueve absorbieron lo que salio). El numero esta sobre la mesa y la decision es del
+//     dueno, porque cambia que idiomas se buscan en que archivos.
 //   - No mira las cuentas de otras colecciones del metodo (veinticuatro peldanos, ocho estaciones,
 //     ocho idiomas). El valor veinticuatro es hoy, a la vez, la cuenta de reglas de calidad y la
 //     de peldanos, asi que buscarlo suelto por la prosa devolveria decenas de aciertos de la otra
@@ -203,7 +214,7 @@ export const EXENTOS = [
   { id: 'cifra-fechada', donde: '*', cuando: (h) => FECHA.test(h.oracion), razon: 'una cifra con su fecha al lado es un registro fechado y lleva las palabras de su dia (D-053, D-061). Son las notas apiladas del anexo ("Y desde el 2026-11-07 son cincuenta y dos") en los ocho idiomas: la forma que se fecha a si misma no se vence.' },
   { id: 'unidad-y-no-cuenta', donde: '*', cuando: (h) => UNIDAD.test(h.fragmento + ' ' + h.despues), razon: 'un numero seguido de su unidad -- segundos, lineas, por ciento -- no es la cuenta de una coleccion. Entra porque la ventana de treinta caracteres lo alcanza cuando el sustantivo esta cerca ("esta cara va a recibir: una corrida, quince segundos"). El 2026-11-28 se le agregaron los anos y los usuarios en los ocho idiomas (PND-092): con la cuenta de usabilidad en treinta, "durante treinta anos" y "son treinta usuarios" eran los dos unicos aciertos que quedaban del arbol real, y una cuenta de reglas no lleva nunca ninguna de esas dos unidades al lado. '
     + 'El 2026-11-29 se le agregaron el por ciento portugues y el japones (PND-140): con el total en sesenta, la oracion del tablero --"sesenta por ciento medicion y cuarenta por ciento opinion"-- salia como si la prosa hubiera escrito la cuenta de la coleccion, y salia en DOS de los ocho idiomas y no en los ocho, porque la lista llevaba el por ciento de cinco idiomas y le faltaban el portugues y el japones. La unidad era la misma; lo que estaba incompleto era la lista.' },
-  { id: 'cuenta-del-contrato-de-convivencia', donde: /peldano-01-contrato-de-convivencia\.md$|MANUAL_CURSO(_EVOLUTIVO)?\.md$/, razon: 'la cuenta de reglas minimas del contrato de convivencia y el umbral de su senal de alarma ("mas de veinte reglas") NO los declara el dato: viven en una sola copia, en la prosa del peldano 1, asi que no hay dos copias que se desincronicen. Paso de seis a ocho con D-078 y de ocho a diez con D-107 y D-108, siempre en su unica fuente. El camino heredado ya NO lleva ninguna cuenta: desde PND-149 su prompt manda al contrato del peldano 1 en vez de copiar las reglas, que es la salida que D-090 ya habia medido, asi que lo que esta exencion saltea hoy vive en el contrato y en el manual del curso.' },
+  { id: 'cuenta-del-contrato-de-convivencia', donde: /peldano-01-contrato-de-convivencia\.md$|MANUAL_CURSO\.md$/, razon: 'la cuenta de reglas minimas del contrato de convivencia y el umbral de su senal de alarma ("mas de veinte reglas") NO los declara el dato: viven en una sola copia, en la prosa del peldano 1, asi que no hay dos copias que se desincronicen. Paso de seis a ocho con D-078 y de ocho a diez con D-107 y D-108, siempre en su unica fuente. Ni el camino heredado ni el curso llevan ya la cuenta: desde PND-149 el prompt de N1 manda al contrato del peldano 1 en vez de copiar las reglas, y desde PND-151 la leccion 1 del curso tampoco la cuenta -- habla de las reglas del prompt --, que es la salida que D-090 ya habia medido. Asi que del manual del curso esta exencion saltea HOY el umbral de la senal de alarma y nada mas. MANUAL_CURSO_EVOLUTIVO.md salio del patron el 2026-12-01, medido: apuntandolo solo a ese archivo, la comprobacion C lo denuncia como exencion que ya no saltea nada, que es el defecto de D-086.' },
   { id: 'hecho-historico-de-pnd-039', donde: /ESCALERA_METODOLOGICA\.md$/, cuando: (h) => /veintisiete|twenty-seven|vinte e sete|vingt-sept|siebenundzwanzig|ventisette|二十七/i.test(h.fragmento), razon: 'el lector que adapto el metodo omitio veintisiete de las cuarenta y cinco reglas que existian ESE DIA (PND-039, D-061). Es un hecho fechado: derivarlo seria reescribir lo que paso.' },
   // La exencion "medicion-de-pnd-111" vivio aca desde el 2026-11-07 y salio el 2026-11-28 con D-097: existia
   // porque la medicion que trajo CQ-24.1 --veintiocho elementos del registro del brazo que nombran el cierre
@@ -214,7 +225,14 @@ export const EXENTOS = [
   // la cifra medida sigue en el anexo y el dia que otra cuenta caiga en veintiocho va a volver a hacer falta.
   { id: 'tabla-de-la-propuesta-original', donde: '*', cuando: (h) => /^\s*\|/.test(h.parrafo) && /\|\s*D-0\d\d/.test(h.parrafo), razon: 'una fila de la tabla cuya ultima celda es la decision que la fijo es un registro fechado: dice lo que esa decision decidio el dia que se tomo, con la cifra de ese dia (D-053). Son la tabla de la propuesta original del anexo y sus correcciones.' },
   { id: 'correccion-del-conteo-de-d-061', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /CQ-18/.test(h.parrafo) && /UX-27/.test(h.parrafo), razon: 'el parrafo que registra el defecto de conteo que D-061 corrigio, con los rangos de ids que existian ese dia (CQ-01 a CQ-18, UX-01 a UX-27). Es la correccion fechada de una cifra, no una cifra vigente.' },
-  { id: 'referencia-a-una-regla-por-su-numero', donde: '*', cuando: (h) => /(?:regl|rule|r[eè]gl|Regel|regol|regra|规则|規則|ルール)[a-zäöüéèà]*\s*\d/i.test(h.fragmento), razon: 'una regla nombrada por su numero -- "la regla 10 del contrato", "las reglas 7, 9 y 10" -- es un identificador y no una cuenta. El contrato de convivencia numera sus reglas y la prosa las cita por ese numero.' },
+  // La exencion "referencia-a-una-regla-por-su-numero" vivio aca desde el 2026-11-07 y salio el
+  // 2026-12-03 con D-112: existia porque la prosa del metodo citaba una regla de otro documento por
+  // su numero ("la regla 10 del contrato"), y eso es un identificador y no una cuenta. D-112 saco
+  // esos punteros --los tres que el corpus tenia, en los ocho idiomas, todos vencidos desde D-078--
+  // y la exencion dejo de saltear algo: eso es justo lo que la comprobacion C denuncia, asi que
+  // sale en vez de quedarse apagando una guarda sobre un texto que ya no existe (la leccion de
+  // D-086). Queda escrita aca porque el dia que un documento vuelva a citar una regla por su
+  // numero, la guarda lo va a informar, que es exactamente lo que D-112 quiere.
   { id: 'numero-que-no-es-una-cuenta-declarada', donde: '*', cuando: (h) => /^\d+/.test(h.fragmento) && !Object.values(h.cuentas).includes(Number.parseInt(h.fragmento, 10)), razon: 'un numero que abre el fragmento y que NO es ninguna de las cuentas que el dato declara es el numero de una seccion, de un peldano o de una celda de tabla ("el tablero de la seccion 12 cuenta caras", "| 11 Simetria | la regla si"). La condicion se deriva del dato: si el valor fuera una cuenta declarada, el hallazgo sale igual.' },
   { id: 'cuenta-de-hallazgos-del-lote', donde: /ANEXO_HEURISTICAS\.md$/, cuando: (h) => /\bonce\b|\beleven\b|\bonze\b|\belf\b|\bundici\b|十一/i.test(h.fragmento), razon: 'once fallos medidos que se volvieron dos reglas (D-078): es la cuenta de los hallazgos de un lote, no de la coleccion.' },
 ];
@@ -256,7 +274,11 @@ export function comprobar(arbol, cuentas) {
       }
     }
     for (const parrafo of arbol[f].split(/\n\s*\n/)) {
-      const plano = parrafo.replace(/\n/g, ' ');
+      // PND-150: el prefijo del bloque de cita se saca ANTES de aplanar. Un bloque `> [es]` o un
+      // prompt citado parte su texto en lineas que empiezan con ">", y al aplanar quedaba ese ">"
+      // entre el numero y el sustantivo: la adyacencia que la forma A busca no existia. Medido el
+      // 2026-11-30: la misma cifra en una linea daba dos hallazgos y partida por la cita, cero.
+      const plano = parrafo.replace(/^[ \t]*>+[ \t]?/gm, '').replace(/\n/g, ' ');
       const vistos = new Set();
       for (const forma of formas) {
         forma.re.lastIndex = 0;

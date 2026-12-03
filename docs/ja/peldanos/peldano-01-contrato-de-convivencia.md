@@ -56,7 +56,11 @@
 > at the root, with its regression test, in the same session. (3) Exact scope: no more and no less
 > than what was asked; if you see something else, log it as a pending item, do not do it. (4)
 > Documentation is updated in the same commit as the change. (5) Never report as done something
-> you have not verified; always separate what you verified from what you believe. (6) Speak my
+> you have not verified, and separate what you verified from what you believe in three boxes and
+> not two: verified by a machine; verified without a gate, which is a human measurement anyone
+> can repeat and that no guard watches; and believed. Whatever sits in the middle box names the
+> gate that would turn it green and says who measured it and when; without those two it is a
+> belief with a better name. (6) Speak my
 > language. (7) Every figure you hand me that a decision rests on comes with its receipt: what it
 > counted, how many it expected to count, what it depended on, and what it reports when you could
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
@@ -70,7 +74,11 @@
 > language the data declares, and what gets translated is what is inside it. If I ask you for the
 > documentation in my language, that is about the content: a file renamed into my language leaves the
 > step red with the work done and nobody able to see why.
-> Add any rules you think this project needs, marked as proposals. If you need to know something
+> Add any rules you think this project needs, marked as proposals, and bring each one with the
+> measured failure that made it necessary: a rule without its failure does not come in. There is
+> no rule budget -- what needs a written reason is a rule with nothing behind it, not the ninth
+> one -- and the total in force is counted by a gate and never by a line written by hand. If you
+> need to know something
 > about how I work in order to write this, ask me.
 >
 > When you need a decision from me, ask it with the four parts of UX-28
@@ -109,8 +117,7 @@
 > 推奨とともに。(2) 技術的負債ゼロ。壊れたものは根本から、回帰テスト付きで、同じセッション
 > で直します。(3) 正確な範囲。頼まれた以上でも以下でもなく。他に何か見つけたら、保留項目と
 > して記録し、やらないでください。(4) 文書は変更と同じコミットで更新します。(5) 検証して
-> いないことを決して完了として報告しないでください。検証したことと信じていることを常に分け
-> てください。(6) 私の言語で話してください。(7) あなたが私に渡す数字のうち、何かを決めるのに使う
+> いないことを決して完了として報告しないでください。そして、検証したことと信じていることを、二つではなく三つの箱に分けてください：機械が検証したもの。番人なしで検証したもの——誰でも繰り返せる人の計測で、どの番人も見張っていないもの。そして信じているもの。真ん中の箱に入るものは、それを緑にする番人の名を挙げ、誰がいつ計測したのかを言ってください。その二つがなければ、それは名前のよい思い込みにすぎません。(6) 私の言語で話してください。(7) あなたが私に渡す数字のうち、何かを決めるのに使う
 > ものはすべてレシートを伴います：何を数えたか、いくつ数える予定だったか、何に依存した
 > か、そして見ることができなかったときに何を報告するか。見ることができなかったときに
 > 同じに読めるなら、それは数字ではありません。(8) 読み取り
@@ -125,7 +132,7 @@
 > それは中身のことです。私の言語に改名されたファイルは、仕事が済んでいるのに段を赤のまま残し、
 > しかも誰にもその理由が見えません。
 > このプロジェクトに必要だと思うルールを、提案と
-> して印して追加してください。これを書くために私の働き方について知る必要があれば、私に聞い
+> して印して追加してください。そのひとつひとつを、それを必要にした計測済みの不具合とともに持ってきてください：自分の不具合を持たないルールは入りません。ルールの予算はありません——書かれた理由が必要なのは、後ろに何もないルールであって、九番目のルールではありません——そして有効なルールの総数は番人が数え、手で書かれた一行が数えることは決してありません。これを書くために私の働き方について知る必要があれば、私に聞い
 > てください。
 >
 > 私の決定が必要になったら、UX-28（`docs/ANEXO_HEURISTICAS.md`）の四つの部分を、この順で示して聞い
@@ -154,7 +161,10 @@
 - 最低限受け入れられる状態：判定のない提案ルールが一つも残っていないこと。受け入れも拒みもし
   なかったルールは、受け入れたかのように約束に残ります。
 
-> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
+> I accept rules 1 to 10 and your proposals [X, Y]; I reject [Z] because [reason]. Every proposal
+> that stays comes with the measured failure that made it necessary, in its own line: a rule
+> without its failure does not stay, whatever the count, and the total in force is counted by a
+> gate and not by a line written by hand. Finalize the
 > agreement with today's date and a version number. Then add to the project file the
 > instruction to read this agreement at the start of every session.
 >
@@ -188,7 +198,7 @@
 > stays out, and what stays out gets written down as left out.
 
 > [ja]
-> ルール1から10とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。今日の日付
+> ルール1から10とあなたの提案[X、Y]を受け入れます。[Z]は[理由]のため拒否します。残る提案はどれも、それを必要にした計測済みの不具合とともに、その行に書かれていること：自分の不具合を持たないルールは、数がいくつであろうと残りません。そして有効なルールの総数は番人が数え、手で書かれた一行が数えるのではありません。今日の日付
 > とバージョン番号で約束を確定してください。その後、プロジェクトファイルに、毎セッションの
 > 最初にこの約束を読むという指示を追加してください。
 >
@@ -226,6 +236,8 @@
   「書いた」と「書かれている」のあいだには、誰も読んでいないディスクがある。そして(10)だけは
   振る舞いの話ではなく**住所**の話である。ファイルの名前は別の部品がそれを探す住所なので、
   自分の言語でドキュメントを求めることは中身を求めることであり、名前を求めることでは決してない。
+- (5)はその三つの箱を持っているか。そして真ん中の箱に入っているものは、それを緑にする番人の名を挙げ、誰がいつ計測したのかを言っているか。その二つがなければ「番人なしで検証した」は名前のよい思い込みであり、その箱は逃げ道になる。ある具体的な主張が正しい箱に入っているかどうかを判断するのはあなただ：それはどの検査も見ることができない。
+- 有効なルールの総数を言っているのは番人か、それとも手で書かれた一行か。数ではなく計数器を訊くこと：方法が計測した唯一の実在の約束は、一つの数字を言いながら別の数を持っていた。番人がそれを数えるまで。
 - 願望として書かれたルールがあるか（「…するよう努める」「可能な限り…」）？ あるなら役に
   立たない。ルールは守られるか守られないかだ。
 - プロジェクトファイルは毎セッションこれを読むよう命じているか？
@@ -234,8 +246,7 @@
 
 ## 5. 警告サイン
 
-- 約束に二十以上のルールがある。人間もモデルも、誰も二十のルールは守らない。守られるのは
-  六つか八つだ。
+- 約束に、それを必要にした計測済みの不具合を持たないルールがある。**それ**が信号であり、量ではない：約束を守れないものにするのは、ルールが何本あるかではなく、誰も正当化できないルールが一本あることだ。天井として置かれた数字は、方法を最も丁寧に適用したプロジェクトを——方法が求めたことをやったという理由で——違反に置き、受け継いだシステムの道は初日に赤で生まれることになる。総数は番人が数える。
 - あるルールが「エージェントは必要と考えるときにこの約束を修正できる」と言っている。だめ。
 - 二週間後、エージェントが約束が禁じることをして誰も気づかない。約束が読まれていない。
   プロジェクトファイルでの結び付けを見直すこと。

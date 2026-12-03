@@ -283,7 +283,9 @@ Each of the minimum rules has a failure behind it: "my time is sacred" prevents 
 consulting you on every detail; "zero debt" prevents the "I'll fix it later"; "exact scope"
 prevents it from adding things "while it is at it"; "documentation in the same commit" prevents
 old manuals; "never report as done what was not verified" prevents the "done" that was not; "speak
-my language" prevents it from answering you in English because the prompt was in English.
+my language" prevents it from answering you in English because the prompt was in English;
+"re-read from disk what you wrote" prevents the "I already wrote it" that never landed; "the name
+of a file does not get translated" prevents the step left red with all the work done.
 
 **The task.**
 
@@ -311,11 +313,19 @@ my language" prevents it from answering you in English because the prompt was in
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 
-   You are asking it for the eight rules with the failure each one prevents, rules of its own
-   marked as proposals so that you accept or reject them, and to ask you about yourself.
+   You are asking it for the rules in the prompt, each with the failure it prevents, rules of its
+   own marked as proposals so that you accept or reject them, and to ask you about yourself.
 
 2. Answer its questions. Read the proposals: accept the ones that are useful to you, reject the
    ones that are not, always with a one-line reason.
@@ -326,22 +336,22 @@ It goes into the gaps of the prompt, and you are the one who fills them in.
 
 3. Close with:
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
-> agreement with today's date and a version number. Then add to the project file the
-> instruction to read this agreement at the start of every session.
+> I accept all the rules of this agreement and your proposals [X, Y]; I reject [Z] because
+> [reason]. Finalize the agreement with today's date and a version number. Then add to the
+> project file the instruction to read this agreement at the start of every session.
 
    If there is no project file yet (you make it in lesson 2), it is going to create a minimal one
    with that instruction; that is fine.
 
-**Completeness check.** Are the eight rules there, each with the failure it prevents? Is any of them
-written as an aspiration ("try to…")? Does the project file order it to be read at the start of
+**Completeness check.** Is every rule of the prompt there, each with the failure it prevents? Is
+any of them written as an aspiration ("try to…")? Does the project file order it to be read at the start of
 every session? Did it ask you at least one question about how you work?
 
 **Deliverable.** `docs/WORKING_AGREEMENT.md` with date and version, hooked into the project
 file.
 
 **Typical mistakes.** Accepting twenty rules because they all sound good: nobody respects twenty;
-six or eight get respected. Leaving a rule that says the agent may change the agreement: no. And
+the ones that get respected are the few that have a concrete failure behind them. Leaving a rule that says the agent may change the agreement: no. And
 the quietest one: never testing whether it reads it. In lesson 2 you are going to see how.
 
 **In the guide project.** A rule of its own that the agent tends to propose for Turnera, and that

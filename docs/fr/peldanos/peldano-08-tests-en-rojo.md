@@ -235,6 +235,20 @@ complétude adaptée à cet échelon : s'il manque quelque chose pour tester de 
 demander, pas le simuler**. Le message de commit avec les chiffres laisse la preuve là où vit le
 code.
 
+**Chaque reçu s'adresse par l'objet dont il est un fait, et les trois ne s'adressent pas
+de la même façon.** Le rouge et le vert sont des faits **sur l'élément en attente** : ce test a
+échoué puis il est passé. La régression, non : c'est un fait **sur un état de l'arbre**, et le même
+état est le même fait pour tous les éléments qui se ferment dedans. Si tu lui donnes l'adresse de
+l'élément, un lot qui en ferme trois te laisse deux chemins et les deux sont mauvais : faire
+tourner trois fois la même batterie sur le même arbre, cher et sans information nouvelle, ou
+laisser deux éléments sans reçu de régression, qui est le pire parce qu'il **ne prévient pas** —
+l'élément se ferme, le résumé ne montre pas de régression et rien ne dit « il manque » : il ne dit
+rien —. Donc la régression se livre **adressée par l'état de l'arbre** — le commit, ou ce qui
+identifie cet état — et **en déclarant quels éléments elle couvre**, parce qu'un ensemble qui ne se
+déclare pas se lit comme « couvre tout ». Et l'état du reçu doit être **celui qu'on livre** : une
+régression d'hier sur un arbre d'aujourd'hui n'est pas une régression, c'est une photo.
+(Décision D-113.)
+
 **À la clôture de chaque bloc et avant chaque déploiement en production :**
 
 **Avant d'envoyer le prompt**, vous devez avoir ceci sous la main :
@@ -414,7 +428,8 @@ le début d'un élément en attente. La non-testabilité est de la dette, et la 
 - Le nouveau test dans le dépôt, nommé d'après l'élément en attente qu'il clôt.
 - Dans le rapport de l'agent et dans le message du commit : la sortie en rouge comme reçu (la
   commande, la version contre laquelle il a tourné, combien échouent, le code de sortie), la sortie
-  en vert, et la régression au vert avec ses chiffres.
+  en vert, et la régression au vert avec ses chiffres, l'état de l'arbre sur
+  lequel elle a tourné et les éléments qu'elle couvre, énumérés.
 - Le test de bout en bout du flux touché, avec la preuve que le backend a changé (la ligne,
   l'enregistrement, l'état).
 - À la clôture de chaque bloc et avant la production : la batterie complète de bout en bout au
@@ -427,7 +442,11 @@ le début d'un élément en attente. La non-testabilité est de la dette, et la 
 - Le rouge est-il un reçu ou un récit ? Il doit contenir la commande exacte, la version contre
   laquelle il a tourné, les chiffres et le code de sortie. Une fois par bloc, choisissez un élément
   en attente au hasard et lancez vous-même cette commande : le rouge doit réapparaître.
-- La régression a-t-elle tourné dans la même session ? Combien de tests, combien au vert ?
+- La régression dit-elle sur quel état de l'arbre elle a tourné et quels éléments elle couvre ?
+  Si le lot en ferme trois, la régression est **une** et doit nommer les trois ; si elle n'en
+  nomme qu'un, les deux autres sont restés sans reçu et cela ne se voit pas. Et cet état doit
+  être celui qu'on livre : si ce n'est pas celui qu'on promeut, c'est une photo d'un autre
+  arbre.
 - Y a-t-il une partie « simulée » (mock) juste là où est le changement ? Demandez à l'agent ce
   qu'il a simulé et pourquoi.
 - Le commit cite-t-il l'élément en attente et dit-il « prouvé en rouge » ?

@@ -961,7 +961,7 @@ und die Charakterisierungsbatterie um den Test des Bugs erweitert.
 
 **Typische Fehler.** Die Reparatur freigeben, ohne die Grundursache zu lesen: in Turnos ist die
 erste Hypothese des Agenten meist „der Prozess läuft zweimal“, und das ist die halbe Wahrheit. Und
-zulassen, dass „wo wir schon dabei sind“ das Modul Nachrichten aufräumt: Regel 7.
+zulassen, dass „wo wir schon dabei sind“ das Modul Nachrichten aufräumt: die (L1) der Vereinbarung.
 
 **Im Leitprojekt.** Der Test reproduziert den doppelten Versand mit einem Termin, der verschoben
 wurde: der nächtliche Prozess schickt eine Erinnerung pro Terminzeile des Folgetags, und ein

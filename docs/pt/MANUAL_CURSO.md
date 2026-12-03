@@ -287,7 +287,9 @@ As regras mínimas têm cada uma uma falha por trás: "meu tempo é sagrado" evi
 consulte cada detalhe; "zero dívida" evita o "depois eu arrumo"; "escopo exato" evita que "já que
 está aí" ele lhe acrescente coisas; "documentação no mesmo commit" evita os manuais velhos;
 "nunca relatar como feito o não verificado" evita o "pronto" que não era; "fale o meu idioma"
-evita que ele responda em inglês porque o prompt estava em inglês.
+evita que ele responda em inglês porque o prompt estava em inglês; "reler do disco o que
+escreveu" evita o "já escrevi" que não ficou escrito; "o nome de um arquivo não se traduz" evita
+o degrau em vermelho com todo o trabalho feito.
 
 **A tarefa.**
 
@@ -315,6 +317,14 @@ evita que ele responda em inglês porque o prompt estava em inglês.
 > not look; if it reads the same when you could not look, it is not a figure. (8) A command you
 > present as read-only runs without permission to write, and a check that exercises a destructive
 > operation runs where its statement cannot land: that nothing changed is measured, not promised.
+> (9) After writing a file, read it back from disk and report what you read and not what you wrote:
+> that it exists, that it has the size you expected, that it starts and ends where it should, and
+> that it has no bytes nobody put there. It is the mechanism of rule (5) and not a rule beside it:
+> the layer that writes is not the disk, and its answer is not a reading. (10) The name of a file
+> that the method or a gate asks you for is protocol and does not get translated: it travels in the
+> language the data declares, and what gets translated is what is inside it. If I ask you for the
+> documentation in my language, that is about the content: a file renamed into my language leaves the
+> step red with the work done and nobody able to see why.
 > Add any rules you think this project needs, marked as proposals. If you need to know something
 > about how I work in order to write this, ask me.
 
@@ -331,12 +341,19 @@ evita que ele responda em inglês porque o prompt estava em inglês.
 > contar, de que dependeu e o que informa quando você não pôde olhar; se é lido igual quando você
 > não pôde olhar, não é um número. (8) Um comando que você apresenta como de somente leitura corre
 > sem permissão de escrever, e uma comprovação que exerce uma operação destrutiva corre onde a sua
-> sentença não pode aterrissar: que nada mudou mede-se, não se promete. Acrescente as regras que
-> achar que este projeto precisa, marcadas como propostas. Se precisar saber algo sobre como eu
-> trabalho para escrever isto, pergunte-me.
+> sentença não pode aterrissar: que nada mudou mede-se, não se promete. (9) Depois de escrever um
+> arquivo, leia-o de volta do disco e relate o que leu e não o que escreveu: que exista, que tenha o
+> tamanho que você esperava, que comece e termine onde deve, e que não tenha bytes que ninguém
+> colocou. É o mecanismo da regra (5) e não uma regra ao lado: a camada que escreve não é o disco, e
+> a resposta dela não é uma leitura. (10) O nome de um arquivo que o método ou uma comporta lhe
+> pedem é protocolo e não se traduz: viaja no idioma que o dado declara, e o que se traduz é o que
+> está dentro. Se eu lhe pedir a documentação no meu idioma, isso é sobre o conteúdo: um arquivo
+> renomeado para o meu idioma deixa o degrau em vermelho com o trabalho feito e sem que ninguém
+> possa ver por quê. Acrescente as regras que achar que este projeto precisa, marcadas como
+> propostas. Se precisar saber algo sobre como eu trabalho para escrever isto, pergunte-me.
 
-   Você está pedindo as oito regras com a falha que cada uma evita, regras próprias marcadas como
-   propostas para que você as aceite ou rejeite, e que ele pergunte sobre você.
+   Você está pedindo as regras do prompt, cada uma com a falha que evita, regras próprias marcadas
+   como propostas para que você as aceite ou rejeite, e que ele pergunte sobre você.
 
 2. Responda às perguntas. Leia as propostas: aceite as que lhe servirem, rejeite as que não,
    sempre com uma razão de uma linha.
@@ -347,27 +364,28 @@ buracos do prompt, e quem os preenche é você.
 
 3. Feche com:
 
-> I accept rules 1 to 8 and your proposals [X, Y]; I reject [Z] because [reason]. Finalize the
-> agreement with today's date and a version number. Then add to the project file the
-> instruction to read this agreement at the start of every session.
+> I accept all the rules of this agreement and your proposals [X, Y]; I reject [Z] because
+> [reason]. Finalize the agreement with today's date and a version number. Then add to the
+> project file the instruction to read this agreement at the start of every session.
 
 > [pt]
-> Aceito as regras 1 a 8 e as suas propostas [X, Y]; rejeito [Z] porque [razão]. Feche o contrato
-> com a data de hoje e um número de versão. Depois acrescente ao arquivo de projeto a instrução
-> de ler este contrato ao começar cada sessão.
+> Aceito todas as regras deste contrato e as suas propostas [X, Y]; rejeito [Z] porque [razão].
+> Feche o contrato com a data de hoje e um número de versão. Depois acrescente ao arquivo de
+> projeto a instrução de ler este contrato ao começar cada sessão.
 
    Se ainda não há arquivo de projeto (você faz isso na lição 2), ele vai criar um mínimo com
    essa instrução; está bem.
 
-**Verificação de completude.** Estão as oito regras, cada uma com a falha que evita? Há alguma
+**Verificação de completude.** Está cada regra do prompt, com a falha que evita? Há alguma
 escrita como aspiração ("tentar…")? O arquivo de projeto ordena lê-lo ao começar cada sessão?
 Ele lhe fez pelo menos uma pergunta sobre como você trabalha?
 
 **Entrega.** `docs/WORKING_AGREEMENT.md` com data e versão, engatado ao arquivo de projeto.
 
-**Erros típicos.** Aceitar vinte regras porque todas soam bem: ninguém respeita vinte; seis ou
-oito se respeitam. Deixar uma regra que diga que o agente pode mudar o contrato: não. E o mais
-silencioso: nunca provar se ele o lê. Na lição 2 você vai ver como.
+**Erros típicos.** Aceitar vinte regras porque todas soam bem: ninguém respeita vinte; as que se
+respeitam são as poucas que têm uma falha concreta por trás. Deixar uma regra que diga que o
+agente pode mudar o contrato: não. E o mais silencioso: nunca provar se ele o lê. Na lição 2 você
+vai ver como.
 
 **No projeto-guia.** Uma regra própria que o agente costuma propor para a Turnera, e que vale a
 pena aceitar: "nunca envio uma mensagem real a um paciente a partir de um ambiente que não seja
