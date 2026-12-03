@@ -8031,7 +8031,10 @@ número.
 - **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** método (el enunciado) y consumidor
   (la dirección del recibo)
 - **Quién decide:** el dueño, porque es el enunciado del peldaño 8 y toca `D-033`.
-- **Estado: abierto.**
+- **Estado: CERRADO** el 2026-12-03 **en la mitad que vive en este repositorio**, que es D-113: el
+  enunciado, la cardinalidad y la verificación humana, en los ocho idiomas. La mitad del consumidor
+  —la dirección del recibo y la compuerta del commit— **se nombra y queda abierta** en `PND-152`,
+  con su repositorio, en vez de quedar como una promesa adentro de un cierre.
 
 **El enunciado.** **Un recibo se direcciona por el objeto del que es un hecho, y la regresión es un
 hecho sobre un estado del árbol y no sobre un pendiente.** El método pide tres recibos —el rojo
@@ -8059,6 +8062,38 @@ a qué afirmación**.
 los tres recibos con su objeto y su cardinalidad; y, del lado del consumidor —que se mide en su
 repositorio y no acá—, la dirección por estado del árbol con el conjunto declarado y la compuerta
 que exige que el commit del recibo sea el entregado.
+
+**Cómo se cerró, y qué quedó afuera a propósito.** Entró D-113 con el enunciado completo en el
+contrato del peldaño 8 de los ocho idiomas, en tres lugares: un párrafo propio pegado a la cláusula
+que enumera los tres recibos —el que dice que cada recibo se direcciona por el objeto del que es un
+hecho, que el rojo y el verde son hechos sobre el pendiente y la regresión es un hecho sobre un
+estado del árbol, y que el mismo estado es el mismo hecho para todos los pendientes que cierran en
+él—; el resultado esperado, que ahora pide la regresión **con el estado del árbol sobre el que
+corrió y los pendientes que respalda, enumerados**; y la verificación de completitud, con la
+pregunta que una persona puede hacer sin leer código: *si el lote cierra tres, la regresión es una y
+tiene que nombrar los tres; si nombra uno solo, los otros dos quedaron sin recibo y eso no se ve*.
+Y la última cláusula del enunciado es la que el dueño midió: el estado del recibo tiene que ser **el
+que se entrega**, porque una regresión de ayer sobre un árbol de hoy no es una regresión, es una
+foto.
+
+**Por qué el conjunto se declara en vez de inferirse.** Un conjunto que no se declara se lee como
+«cubre todo», que es `CQ-19.3` —el universo en las dos direcciones— aplicado al recibo. Y la rama
+que esto cierra es la que `CQ-19.1` persigue: dejar dos pendientes sin recibo **no avisa**, porque
+el pendiente cierra, el resumen no muestra regresión y nada dice «falta». Dice nada, y un silencio
+se lee igual que la salud.
+
+**Lo que este cierre NO hace, dicho acá y no cuando falle.** No hay compuerta. Lo que entró es
+prosa del contrato y una pregunta de la verificación humana, porque la dirección del recibo —el
+campo singular que el dueño verificó en el código del consumidor el 2026-11-01— vive en **otro
+repositorio**, donde ninguna guarda de este método mira. Eso es `PND-152`, abierta hoy con ese
+alcance exacto: el campo que pasa de uno a un conjunto declarado, y la comprobación de que el commit
+del recibo sea el que se entrega. Partirlo así es la única forma honesta de cerrar la mitad que acá
+se puede medir sin afirmar nada sobre la que no.
+
+**Reproducción propia (2026-12-03).** `node build/prompts.mjs` → *55 prompts en 24 contratos,
+traducciones verificadas en los siete idiomas, 0 errores*: el párrafo entró como **prosa** y no tocó
+ninguna pieza inglesa candada. `node build/cuenta_de_reglas.mjs` → 0 hallazgos con ocho exenciones.
+La cadena y la suite, en el recibo del lote.
 
 ## PND-087 — La regla (5) del contrato de convivencia parte en dos lo que el propio método parte en tres *(propia, medida al reportar PND-081; el dueño decidió el nombre y la forma rectificando los suyos)*
 
@@ -13203,6 +13238,43 @@ la comprobación C lo denuncia como exención que ya no saltea nada, que es el d
 —`prompts didacticos` en 376 prompts y 192 punteros al contrato, `punteros de contrato` en 576
 punteros, `cuenta de reglas` en 0 hallazgos con nueve exenciones— y `node --test` en **627 de 627**.
 
+## PND-152 — La dirección del recibo de regresión, del lado del consumidor: el campo es singular y el resumen filtra por igualdad exacta *(partida de `PND-086` al cerrar su mitad del método, el 2026-12-03)*
+
+- **Nodo:** `consumidor/recibos` [nodo propuesto]
+- **Origen:** es la mitad de `PND-086` que no vive acá. La observó la herramienta sobre su propio
+  trabajo y el dueño la verificó en el código del consumidor el 2026-11-01: el campo del pendiente
+  en el recibo es **singular** y el resumen filtra por **igualdad exacta**, así que una regresión no
+  puede respaldar a más de un pendiente aunque el árbol sea el mismo.
+- **Grupo:** G-METODO · **Severidad:** bloquea · **Repositorio:** **consumidor** (no este)
+- **Quién decide:** el dueño, y la medición es en el otro repositorio.
+- **Estado: abierto.** Bloqueada por el repositorio: acá no se puede ni implementar ni medir.
+
+**Qué se pide, con el enunciado ya escrito.** D-113 ya dice qué tiene que pasar —la regresión se
+direcciona por el estado del árbol y declara a cuáles pendientes respalda, y ese estado tiene que
+ser el que se entrega— y está en el contrato del peldaño 8 de los ocho idiomas. Lo que falta es el
+lado que lo ejerce: que el campo pase de **uno** a un **conjunto declarado**, que el resumen deje de
+filtrar por igualdad exacta y empiece a mirar la pertenencia, y que una comprobación exija que el
+commit del recibo sea el del árbol que se entrega. Una regresión de ayer sobre un árbol de hoy no es
+una regresión.
+
+**Por qué se registra acá si no se arregla acá.** Porque la alternativa es que el cierre de
+`PND-086` diga «y el consumidor lo hará», que es una promesa adentro de un cierre, que es lo que el
+método prohíbe. El enunciado se cumple del lado del método; el incumplimiento vive en otro árbol y
+tiene que estar **nombrado** para que alguien lo pueda cerrar.
+
+**Criterios de aceptación por perfil (Anexo H, ancla 1).**
+
+- *P1 (dueño):* dado un lote que cierra tres pendientes con una sola corrida de regresión, cuando
+  mira el resumen de cada uno de los tres, entonces los tres muestran esa regresión y ninguno
+  muestra el silencio que hoy se lee igual que la salud.
+- *P7 (lector que adapta el método):* dado un recibo de regresión, cuando lo lee, entonces sabe
+  sobre qué estado del árbol corrió y a qué pendientes respalda, sin inferirlo.
+
+**Depende de:** `PND-086`, cerrada, que dejó el enunciado escrito. No depende de nada de este
+repositorio.
+
+---
+
 ---
 ---
 
@@ -13220,11 +13292,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-IDIOMA | 19 | 14 | 5 | 3 |
 | G-PUBLICACION | 9 | 2 | 7 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 80 | 15 | 65 | 6 |
+| G-METODO | 81 | 15 | 66 | 6 |
 | G-TRAZABILIDAD | 9 | 3 | 6 | 0 |
-| **total** | **151** | **41** | **110** | **11** |
+| **total** | **152** | **41** | **111** | **11** |
 
-Las entradas van de `PND-001` a `PND-151`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-152`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.

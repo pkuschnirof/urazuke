@@ -228,6 +228,18 @@ backend à vista; (6) não simular justamente o que se testa; e a cláusula de c
 este degrau: se falta algo para testar de ponta a ponta, **pedir, não simular**. A mensagem de
 commit com os números deixa a evidência onde vive o código.
 
+**Cada recibo se endereça pelo objeto do qual é um fato, e os três não se endereçam
+igual.** O vermelho e o verde são fatos **sobre a pendência**: esse teste falhou e depois passou. A
+regressão não: é um fato **sobre um estado da árvore**, e o mesmo estado é o mesmo fato para todas
+as pendências que fecham nele. Se você lhe der o endereço da pendência, um lote que fecha três
+deixa dois caminhos e os dois são ruins: rodar três vezes a mesma bateria sobre a mesma árvore,
+caro e sem informação nova, ou deixar duas pendências sem recibo de regressão, que é o pior porque
+**não avisa** —a pendência fecha, o resumo não mostra regressão e nada diz «falta»: diz nada—.
+Então a regressão se entrega **endereçada pelo estado da árvore** —o commit, ou o que identifique
+esse estado— e **declarando quais pendências respalda**, porque um conjunto que não se declara se
+lê como «cobre tudo». E o estado do recibo tem que ser **o que se entrega**: uma regressão de
+ontem sobre uma árvore de hoje não é uma regressão, é uma foto. (Decisão D-113.)
+
 **No fechamento de cada bloco e antes de cada implantação em produção:**
 
 **Antes de enviar o prompt**, você tem que ter isto à mão:
@@ -401,7 +413,8 @@ pendência. A não-testabilidade é dívida, e a dívida se registra.
 - O teste novo no repositório, nomeado com a pendência que fecha.
 - No relatório do agente e na mensagem do commit: a saída em vermelho como recibo (o comando, a
   versão contra a qual rodou, quantos falham, o código de saída), a saída em verde, e a regressão
-  em verde com seus números.
+  em verde com seus números, o estado da árvore sobre o qual rodou e as pendências que
+  respalda, enumeradas.
 - O teste de ponta a ponta do fluxo tocado, com a evidência de que o backend mudou (a linha, o
   registro, o estado).
 - No fechamento de cada bloco e antes da produção: a bateria completa de ponta a ponta em verde,
@@ -414,7 +427,10 @@ pendência. A não-testabilidade é dívida, e a dívida se registra.
 - O vermelho é um recibo ou um relato? Tem que ter o comando exato, a versão contra a qual rodou,
   os números e o código de saída. Uma vez por bloco, escolha uma pendência ao acaso e rode você
   mesmo esse comando: o vermelho tem que voltar a aparecer.
-- A regressão rodou na mesma sessão? Quantos testes, quantos em verde?
+- A regressão diz sobre qual estado da árvore rodou e quais pendências respalda? Se o lote
+  fecha três, a regressão é **uma** e tem que nomear as três; se nomeia só uma, as outras duas
+  ficaram sem recibo e isso não se vê. E esse estado tem que ser o que se entrega: se não é o
+  que se promove, é uma foto de outra árvore.
 - Há alguma parte "simulada" (mock) justo onde está a mudança? Pergunte ao agente o que simulou
   e por quê.
 - O commit cita a pendência e diz "provado em vermelho"?

@@ -230,6 +230,18 @@ cláusula de completitud adaptada a este peldaño: si falta algo para probar de 
 **pedirlo, no simularlo**. El mensaje de commit con los números deja la evidencia donde vive el
 código.
 
+**Cada recibo se direcciona por el objeto del que es un hecho, y los tres no se direccionan
+igual.** El rojo y el verde son hechos **sobre el pendiente**: ese test falló y después pasó. La
+regresión no: es un hecho **sobre un estado del árbol**, y el mismo estado es el mismo hecho para
+todos los pendientes que cierran en él. Si le das la dirección del pendiente, un lote que cierra
+tres te deja dos caminos y los dos son malos: correr tres veces la misma batería sobre el mismo
+árbol, caro y sin información nueva, o dejar dos pendientes sin recibo de regresión, que es el peor
+porque **no avisa** —el pendiente cierra, el resumen no muestra regresión y nada dice «falta»: dice
+nada—. Así que la regresión se entrega **direccionada por el estado del árbol** —el commit, o lo que
+identifique ese estado— y **declarando a cuáles pendientes respalda**, porque un conjunto que no se
+declara se lee como «cubre todo». Y el estado del recibo tiene que ser **el que se entrega**: una
+regresión de ayer sobre un árbol de hoy no es una regresión, es una foto. (Decisión D-113.)
+
 **Al cierre de cada bloque y antes de cada despliegue a producción:**
 
 **Antes de enviar el prompt**, tenés que tener esto a mano:
@@ -403,7 +415,8 @@ principio de un pendiente. La no-testeabilidad es deuda, y la deuda se registra.
 - El test nuevo en el repositorio, nombrado con el pendiente que cierra.
 - En el reporte del agente y en el mensaje del commit: la salida en rojo como recibo (el comando,
   la versión contra la que corrió, cuántos fallan, el código de salida), la salida en verde, y la
-  regresión en verde con sus números.
+  regresión en verde con sus números, el estado del árbol sobre el que corrió y los
+  pendientes que respalda, enumerados.
 - La prueba de punta a punta del flujo tocado, con la evidencia de que el backend cambió (la
   fila, el registro, el estado).
 - Al cierre de cada bloque y antes de producción: la batería completa de punta a punta en verde,
@@ -416,7 +429,10 @@ principio de un pendiente. La no-testeabilidad es deuda, y la deuda se registra.
 - ¿El rojo es un recibo o un relato? Tiene que tener el comando exacto, la versión contra la que
   corrió, los números y el código de salida. Una vez por bloque, elegí un pendiente al azar y
   corré vos ese comando: el rojo tiene que volver a aparecer.
-- ¿La regresión corrió en la misma sesión? ¿Cuántos tests, cuántos en verde?
+- ¿La regresión dice sobre qué estado del árbol corrió y a cuáles pendientes respalda? Si el
+  lote cierra tres, la regresión es **una** y tiene que nombrar los tres; si nombra uno solo,
+  los otros dos quedaron sin recibo y eso no se ve. Y ese estado tiene que ser el que se
+  entrega: si no es el que se promueve, es una foto de otro árbol.
 - ¿Hay alguna parte "simulada" (mock) justo donde está el cambio? Preguntale al agente qué simuló
   y por qué.
 - ¿El commit cita el pendiente y dice "probado en rojo"?

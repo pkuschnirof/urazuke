@@ -232,6 +232,19 @@ nel backend in vista; (6) non simulare proprio ciò che si prova; e la clausola 
 adattata a questo gradino: se manca qualcosa per provare end to end, **chiederlo, non simularlo**.
 Il messaggio di commit con i numeri lascia la prova dove vive il codice.
 
+**Ogni ricevuta si indirizza per l'oggetto di cui è un fatto, e le tre non si indirizzano
+allo stesso modo.** Il rosso e il verde sono fatti **sulla voce**: quel test è caduto e poi è
+passato. La regressione no: è un fatto **su uno stato dell'albero**, e lo stesso stato è lo stesso
+fatto per tutte le voci che chiudono lì. Se le dai l'indirizzo della voce, un lotto che ne chiude
+tre ti lascia due strade e sono entrambe cattive: eseguire tre volte la stessa batteria sullo
+stesso albero, caro e senza informazione nuova, o lasciare due voci senza ricevuta di regressione,
+che è la peggiore perché **non avvisa** —la voce chiude, il riassunto non mostra regressione e
+niente dice «manca»: dice niente—. Quindi la regressione si consegna **indirizzata per lo stato
+dell'albero** —il commit, o ciò che identifica quello stato— e **dichiarando quali voci copre**,
+perché un insieme che non si dichiara si legge come «copre tutto». E lo stato della ricevuta deve
+essere **quello che si consegna**: una regressione di ieri su un albero di oggi non è una
+regressione, è una fotografia. (Decisione D-113.)
+
 **Alla chiusura di ogni blocco e prima di ogni deployment in produzione:**
 
 **Prima di inviare il prompt**, devi avere questo a portata di mano:
@@ -406,7 +419,8 @@ di una voce in sospeso. La non testabilità è debito, e il debito si registra.
 - Il test nuovo nel repository, nominato con la voce in sospeso che chiude.
 - Nel rapporto dell'agente e nel messaggio del commit: l'output in rosso come ricevuta (il
   comando, la versione contro cui è stato eseguito, quanti falliscono, il codice di uscita),
-  l'output in verde, e la regressione in verde con i suoi numeri.
+  l'output in verde, e la regressione in verde con i suoi numeri, lo stato dell'albero
+  su cui è stata eseguita e le voci che copre, enumerate.
 - Il test end to end del flusso toccato, con la prova che il backend è cambiato (la riga, il
   record, lo stato).
 - Alla chiusura di ogni blocco e prima della produzione: la batteria completa end to end in verde,
@@ -419,7 +433,11 @@ di una voce in sospeso. La non testabilità è debito, e il debito si registra.
 - Il rosso è una ricevuta o un racconto? Deve avere il comando esatto, la versione contro cui è
   stato eseguito, i numeri e il codice di uscita. Una volta per blocco, scegli una voce in sospeso
   a caso ed esegui tu quel comando: il rosso deve ricomparire.
-- La regressione è stata eseguita nella stessa sessione? Quanti test, quanti in verde?
+- La regressione dice su quale stato dell'albero è stata eseguita e quali voci copre? Se il
+  lotto ne chiude tre, la regressione è **una** e deve nominarle tutte e tre; se ne nomina una
+  sola, le altre due sono rimaste senza ricevuta e questo non si vede. E quello stato deve
+  essere quello che si consegna: se non è quello che si promuove, è una fotografia di un altro
+  albero.
 - C'è qualche parte "simulata" (mock) proprio dove sta la modifica? Chiedi all'agente cosa ha
   simulato e perché.
 - Il commit cita la voce in sospeso e dice "provato in rosso"?
