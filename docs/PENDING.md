@@ -7627,8 +7627,9 @@ no verifica que los tres valores signifiquen lo que la prosa del anexo dice que 
 - **Quién decide:** **el dueño**, y la pregunta es binaria: la prosa entra al universo de la guarda,
   o la exclusión se declara con su razón. Las dos salidas son aceptables; **ninguna declaración no
   lo es**.
-- **Estado: abierto** — el defecto está medido y las cifras de hoy quedaron corregidas a mano en el
-  mismo commit; lo que falta es la guarda o la exclusión escrita.
+- **Estado: CERRADO** el 2026-12-03 con **D-121**, por la salida (2) y con la medición que el dueño
+  pidió **antes** de decidir: la exclusión queda declarada con su razón, su alcance y qué protege en
+  su lugar, que ya no es «nada».
 
 **Qué falta, completo.** `D-077` dejó una regla que no se negocia: una cifra escrita junto al nombre
 de una colección que el dato declara **se deriva**. Y dejó una guarda que la exige,
@@ -7677,6 +7678,48 @@ mañana entra otra regla y el mismo defecto vuelve, porque **nada mira la prosa*
 Y una tercera cosa que vale en las dos salidas: la decisión que la resuelva **cita esta medición**,
 porque una exclusión declarada sin el daño que ya ocurrió se lee como una comodidad.
 
+**Lo primero, porque cambia la pregunta: la segunda mitad del criterio de aceptación estaba
+vencida.** Esta entrada pedía que la exclusión dijera «qué protege en su lugar —hoy, nada—», y eso
+dejó de ser cierto con **D-090**: desde el 2026-11-07 hay una guarda que **sí** mira la prosa de los
+278 documentos de los ocho idiomas, `build/cuenta_de_reglas.mjs`, pero sólo para las cuentas del
+Anexo H. O sea que la colección que originó D-077 es la única que tiene su cifra vigilada en prosa, y
+por una guarda que no es ésta.
+
+**La medición que el dueño pidió antes de decidir, del 2026-12-03.** La pregunta era cuántas de las
+colecciones que el dato declara aparecen en la prosa con su cifra al lado —«si son dos, se extiende
+la guarda que ya existe; si son veinte, es un lote»—. El resultado: de las **23** colecciones que el
+dato declara, **siete** llevan su cuenta escrita en la prosa —`anchors`, `families`, `groups`,
+`instruments`, `prose versions`, `stations` y `steps`—, con **49** afirmaciones en el árbol inglés y
+alrededor de **94** en el castellano. Los otros seis idiomas no se midieron, y el corpus lleva ocho
+versiones de la misma prosa, así que el total es del orden de varios cientos **[hipótesis]** —se dice
+como hipótesis y no se suma a la cuenta, que es la cara del denominador de `CQ-19.1` aplicada a la
+propia medición—. Y una corrección a lo que informé antes de medir: dije «veinticuatro colecciones» y
+son **23**; las 25 que la guarda informa incluyen los dos alias.
+
+**Por qué eso no se resolvió extendiendo esta guarda, que era la otra salida.** Tres de las siete
+—los ocho idiomas, las ocho estaciones y los veinticuatro peldaños— son la **identidad del método** y
+están en la prosa a propósito, y para ellas la salida de D-090 —sacar la cifra— no está disponible:
+«la escalera tiene veinticuatro peldaños» es lo que el documento principal dice de sí mismo. Y el
+valor veinticuatro es hoy, a la vez, la cuenta de peldaños y la de reglas de calidad, así que
+buscarlo suelto por la prosa devuelve decenas de aciertos de la otra colección. Con la cifra medida
+sobre la mesa no es una extensión: es un lote, y queda **nombrado** en `PND-154` en vez de prometido
+adentro de un cierre.
+
+**Dónde quedó escrita la exclusión, y por qué no en el registro de exenciones.** Intenté ponerla ahí
+y **la propia guarda la rechazó**: su comprobación D exige que toda exención siga salteando algo
+**real del universo**, y la prosa no se saltea adentro del universo —está afuera de él—. El lugar de
+una exclusión de universo es donde el universo se declara, así que vive en
+`build/cifras_derivadas.mjs` como `PROSA_EXCLUIDA`, con su razón, lo que la cubre hoy, las siete
+colecciones sin cubrir, las dos cifras medidas con su fecha y el argumento de la salida descartada.
+Y el informe de la guarda lo **dice en voz alta** en su línea medida, para que un lector que confía
+en ella no crea que mira lo que no mira. Tres pruebas lo fijan, y una de ellas compara el total
+contra el dato: si el número de colecciones se mueve, cae y pide **volver a medir**, no actualizar la
+cifra.
+
+**Y la tercera cosa que esta entrada pedía está cumplida:** la decisión cita la medición del
+2026-11-01 —las catorce líneas vivas y falsas en siete idiomas durante cuatro días—, porque una
+exclusión declarada sin el daño que ya ocurrió se lee como una comodidad.
+
 ## PND-081 — La traducción china del prompt del camino heredado numeraba sus cinco reglas 8, 11, 7, 12 y 13 *(propia, medida al renumerar por D-078)*
 
 - **Nodo:** `corpus/evolutivo` [nodo propuesto]
@@ -7684,7 +7727,9 @@ porque una exclusión declarada sin el daño que ya ocurrió se lee como una com
   nadie: apareció al leer el bloque que había que reescribir.
 - **Grupo:** G-IDIOMA · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** nadie: es un defecto medido y su arreglo es mecánico.
-- **Estado: abierto** — el defecto que esta entrada midió está **arreglado y servido**: el bloque
+- **Estado: CERRADO** el 2026-12-03 con **D-119**: entró la guarda que su criterio de aceptación
+  pedía, con el bloque chino del 2026-11-01 como rojo deliberado. Lo que sigue abajo era su estado
+  anterior: el defecto que esta entrada midió está **arreglado y servido**: el bloque
   chino quedó con `9` a `13` en orden, igual que los otros siete idiomas, y las ocho copias están
   en producción. Pero la entrada **no cierra**, por dos razones medidas el 2026-11-30 al intentar
   cerrarla y escritas al final: su criterio de aceptación es una **guarda que todavía no existe**, y
@@ -7762,6 +7807,46 @@ lo del 2026-11-30, porque la pieza inglesa es una sola, está candada byte a byt
 idéntico en las ocho versiones. Así que el criterio sigue siendo necesario y ya está medido que no
 es suficiente: hace falta además que la numeración del camino heredado no se escriba por valor. Las
 dos salidas están en `PND-149`.
+
+**Qué entró (2026-12-03, D-119).** `build/numeros_del_prompt.mjs`, con su paso en la cadena y su
+línea medida. Para cada prompt del universo compara la **secuencia de números** del bloque de
+traducción que lo sigue contra la de la pieza inglesa: los mismos números, en el **mismo orden**.
+El orden importa y no es rigor de más —el desorden chino tenía cuatro de los cinco valores y el
+lector igual se quedaba sin la regla 9—.
+
+**Lo medido antes de escribir el enunciado.** **511 pares** prompt/traducción en 216 archivos de los
+ocho idiomas, **0 hallazgos** y **0 exenciones**: la guarda entra sin negociar una sola exención, y
+el registro arranca vacío a propósito, porque una exención escrita por si las dudas es lo que D-086
+dejó prohibido. Los **73** prompts sin bloque traducido al lado son los **73 del árbol inglés** y
+ninguno de los otros siete, que es la forma correcta: ahí el prompt ya está en el idioma del lector.
+Se dice porque una cuenta de pares que no cierra con la de prompts se lee como una guarda que dejó
+algo afuera.
+
+**El rojo deliberado, extraído y no transcrito.** El par del bloque 5 de
+`docs/zh/EVOLUTIVO_CORRECTIVO.md` tal como estaba commiteado en `deb06ce`, guardado entero en
+`tests/fixture/numeros_del_prompt_2026-11-01.json`. El inglés lleva `7 8 9 10 11 28`; el bloque
+chino, `8 11 7 12 13 28`. La guarda lo ve y dice exactamente qué le falta —`9` y `10`— y qué tiene
+de más —`12` y `13`—. Y hay un segundo caso que fija que el rojo cae por lo que tiene que caer: el
+mismo bloque con la numeración derecha **pasa**. **7 de 7** en ese archivo.
+
+**Una corrección a mi propia lectura, medida.** Escribí que la normalización de los anchos impedía
+que el chino diera «verde sobre un universo vacío». Fui a mirar: los dígitos del bloque chino son
+**ASCII** y lo ancho son los paréntesis, así que esa mitad de la lectura **no atrapa nada hoy**.
+Medido sobre el universo entero: **66** números entre paréntesis anchos en 17 archivos y **cero**
+dígitos anchos. Entra igual, y la razón está escrita en la cabecera: `\d` de JavaScript es ASCII y
+sólo ASCII, así que el día que una traducción escriba un dígito ancho, una guarda sin normalizar no
+vería ese número y daría verde informando que las secuencias coinciden. Lo que no se hace es afirmar
+que guarda algo que hoy no guarda.
+
+**Lo que esta guarda NO ve, y es la razón de que esta entrada quedara abierta un mes.** Un desfase
+que está en las **ocho** versiones. Cuando la pieza inglesa es la que está mal, la traducción la
+sigue y esta guarda informa que coinciden, que es la verdad. Eso fue lo del 2026-11-30 —el prompt
+del camino heredado pidiendo «las ocho reglas» con el contrato ya en diez— y lo cubre
+`build/punteros_de_contrato.mjs`, que le sacó la cifra al prompt (`PND-149`). Las dos mitades del
+criterio de aceptación están entonces cubiertas, cada una por su guarda.
+
+**Y lo que ninguna de las dos hace:** leer lo que el número **significa**. Un bloque que lleva los
+mismos números en el mismo orden y les atribuye otra regla pasa, y eso lo juzga una persona leyendo.
 
 ## PND-082 — Las cinco comprobaciones de CQ-18 no tienen identificador, así que no se puede apagar una sola *(propia, consecuencia declarada de D-078)*
 
@@ -7868,8 +7953,9 @@ solo—. Si una pantalla es accesible lo sigue decidiendo el instrumento más un
   está escrito en algún lado, escribilo."*
 - **Grupo:** G-IDIOMA · **Severidad:** bloquea · **Repositorio:** método
 - **Quién decide:** el dueño, porque es una regla del método y no un arreglo.
-- **Estado: abierto.** Los dos casos medidos están arreglados en el árbol; lo que falta es el
-  enunciado en el corpus y su verificación.
+- **Estado: CERRADO** el 2026-12-03 con **D-120**: el enunciado está en el corpus en los ocho
+  idiomas y la guarda bidireccional existe, con el `README.md` de antes de D-061 como rojo
+  deliberado.
 
 **El enunciado.** **Una regla de precedencia sin verificación cruzada convierte un error de la
 fuente en ocho errores, y las copias correctas no tienen manera de defenderse.** `D-013` dice que el
@@ -7917,6 +8003,62 @@ en las dos direcciones lo que hoy se compara en una sola, con su rojo deliberado
 como estaba antes de `D-061` y la ficha del glosario tal como estaba commiteada en `1a373c8`, que
 tienen que volver a caer si alguien los reintroduce. Mientras la guarda no exista, lo que vale es el
 enunciado: un lector que sabe que la fuente puede estar mal lee distinto.
+
+**El enunciado, en el corpus y en los ocho idiomas (D-120).** Entró donde la doctrina de los
+idiomas se lee: el párrafo «La traducción» de la sección 12 del Anexo H, que es el que decía *«el
+castellano sigue siendo el canónico: si alguna vez una traducción y el castellano discrepan, gana el
+castellano»* y no decía qué pasa cuando el castellano está mal. Ahora dice, además, que **una
+divergencia entre el castellano y una traducción es un hallazgo, y el hallazgo no presume cuál de
+los dos lados está mal**; que la precedencia **se queda** —sin ella hay ocho fuentes— y que lo que
+cambia es que la divergencia se detecta en las dos direcciones y la resuelve el dueño, que es la
+forma que D-072 ya eligió para el vocabulario de la portada. Los ocho párrafos nombran la guarda y
+lo que ninguna comprobación puede hacer: verificar que un párrafo diga lo mismo en los ocho idiomas.
+
+**La guarda: `build/simetria_entre_idiomas.mjs`,** con su paso en la cadena. Compara, para cada
+documento que existe en los ocho árboles, tres dimensiones: la cantidad de encabezados, la cantidad
+de filas de tabla y el **conjunto de documentos del método** que cada versión nombra. Y no toma al
+castellano de patrón: informa el reparto de las ocho contra la **unión** de las ocho, que es la
+única forma de que un error de la fuente no salga verde. Medido: **35** documentos con sus ocho
+versiones, **13** sin las ocho y por lo tanto no comparados —se cuentan y se informan, para que el
+verde no se lea más grande de lo que es—, **0 hallazgos** y **0 exenciones**.
+
+**El rojo deliberado, y lo que midiéndolo aprendí sobre mi propio diseño.** El `README.md` tal como
+estaba commiteado en `1a02cd3^` —castellano sin el Anexo H en su tabla, las siete traducciones con
+él— guardado entero en `tests/fixture/`. Lo importante es **por qué** la primera versión de la
+guarda no lo veía: las dos tablas tenían **dieciséis filas, las mismas**, y lo que difería era
+**cuál** documento nombraba cada fila —el castellano llevaba una para `docs/EVALUACIONES_DE_IA.md`
+donde el inglés llevaba la del anexo—. O sea que una guarda de **cuentas** habría dado verde sobre el
+caso que la justifica. De ahí la tercera dimensión, y hay una prueba que lo fija: con las dos
+primeras solas, cero hallazgos sobre el rojo. **11 de 11** en ese archivo.
+
+**Y la explicación de las ausencias legítimas se deriva, no se registra, y tuvo que corregirse dos
+veces.** Una fila que habla de un documento del método que no está en los ocho árboles está
+legítimamente ausente de las versiones que no lo tienen —ponerla sería publicar un puntero colgante
+(D-069)—. Las dos formas que descarté, medidas: «el documento no está en este árbol» descontaba
+**156** filas, porque los contratos nombran los artefactos que el **lector** escribe —`PROJECT.md`,
+`CODE_QUALITY.md`— y ésos no existen en ningún árbol a propósito; y «el documento no está en el
+árbol de este idioma» sólo podía descontar del lado de las traducciones, y eso **inventaba dos
+hallazgos** —la escalera y el camino heredado llevan 77 y 28 filas en los ocho, iguales—. Una
+explicación que no es simétrica no explica: desplaza. Las dos formas están escritas en la cabecera
+con su cifra, y hay un caso que fija cada una.
+
+**El segundo caso de esta entrada ya estaba cubierto, y se verificó en vez de duplicarse.** La ficha
+del glosario con una cuenta de reglas vencida en seis de los ocho idiomas, con el francés y el
+italiano **bien** y el castellano mal, la cubre `build/cuenta_de_reglas.mjs` desde D-090: su
+comprobación A prohíbe cualquier cifra de diez o más pegada al sustantivo de regla **en el idioma
+del archivo y en inglés**, sin importar la dirección. Medirlo dos veces habría sido una segunda
+copia de la misma guarda. Queda un caso en
+`tests/simetria_entre_idiomas.test.mjs` que **fija** esa cobertura: si alguien la apaga, cae ahí y
+el hueco no vuelve a quedar cubierto por nadie en silencio.
+
+**Lo que este cierre no promete.** Que las ocho versiones digan lo mismo. Esta guarda compara la
+**forma** —que es donde cayeron los dos casos medidos— y no la prosa; pretender comparar prosa sería
+el defecto que `CQ-19.3` persigue. Lo que cambió es que un lector que sabe que la fuente puede estar
+mal lee distinto, y que una asimetría estructural ya no pasa sin que nadie la vea.
+
+**Y la tercera forma que esta entrada anotó** —dos copias de una obligación en documentos distintos
+del **mismo** idioma, que fue como apareció— sigue sin tener quién las compare. No entra en este
+cierre y no se da por resuelta: es el residuo declarado de esta entrada.
 
 ## PND-084 — Un estado del veredicto significa a la vez «el método declaró que esto no lo abarca» y «nadie declaró el medidor» *(lo trajo el consumidor; `M+17`, reescrita por el dueño)*
 
@@ -8546,7 +8688,10 @@ día.
 - **Grupo:** G-API · **Severidad:** avisa · **Repositorio:** método
 - **Quién decide:** se hace y se reporta —es una cláusula en un campo que la huella no cubre—; el
   dueño decide sólo si prefiere la segunda salida, que es dejar de emitir el campo.
-- **Estado: abierto, y la medición se rehizo el 2026-11-30** — el universo se encogió de **25**
+- **Estado: CERRADO** el 2026-12-03 con **D-118**, con la medición hecha **después** de empujar
+  —que es como esta entrada pedía que se hiciera— y con la cláusula adentro igual. Lo que sigue
+  abajo era su estado anterior y se deja porque es el relato de cómo la causa se disolvió: el
+  universo se encogió de **25**
   archivos a **4** cuando D-103 colapsó las copias inmutables que nunca se sirvieron (`PND-142`).
   En ese universo nuevo quedan **2** recursos con identificador de commit —`gates.json` y
   `labels.json`, los dos con `560eef5`— y los dos son inalcanzables desde el remoto, pero por una
@@ -8619,6 +8764,49 @@ de cada lote— le quita al campo la forma que lo hacía nombrar huérfanos: con
 commit anterior al que contiene el archivo queda en la rama publicada. Así que lo que esta entrada
 describe como defecto estructural se disolvió por una decisión que no se tomó por él, y lo que queda
 por hacer es la cláusula del campo y la medición después del empuje.
+
+**La medición de cierre, hecha después de empujar y no antes (2026-12-03).** Los tres recursos
+vivos —`gates.json`, `labels.json` y `prompts.json`— llevan `7f3344f`, y los tres son
+**alcanzables desde `refs/remotes/origin/main`**, comprobado con `git merge-base --is-ancestor`
+contra cada puntero del remoto. `index.json` no lleva sha, así que son tres de tres. Y hay una
+corrección a esta entrada: decía que `prompts.json` no lleva sha, y **sí lo lleva**, en el campo
+`version`; son tres recursos y no dos.
+
+**Y la causa se disolvió por una decisión que no se tomó por esto.** El defecto original era un
+commit que un **rebase** dejaba huérfano. Desde **D-114** —de ayer— la publicación va por pedido de
+fusión con commit de fusión, así que los commits del lote entran enteros a `main` y el commit
+anterior al que contiene el archivo es siempre un ancestro. O sea: lo que esta entrada describía
+como defecto estructural ya no reproduce.
+
+**La cláusula entró igual, y eso fue la decisión.** Le pregunté al dueño si cerraba con la medición
+sola o si la cláusula entraba de todos modos, y eligió lo segundo sobre mi recomendación: *«Tus
+recomendaciones. Implementa, fusiona y despliega»*. El argumento es el que la hace valer: la
+alcanzabilidad de hoy **depende de que la norma de publicación siga siendo ésa**, y una norma no es
+una guarda. Alguien puede cambiar la forma de fusionar mañana sin mirar este campo, y el consumidor
+que imprime el sha no tiene manera de enterarse.
+
+**Qué dice ahora, y en una sola copia.** Las tres notas —`git_commit_note` de `gates.json` y
+`labels.json`, `version_note` de `prompts.json`— decían el mismo texto escrito **tres veces**, que
+es el defecto que el método persigue en todas las otras capas. Ahora la cláusula vive una vez, en
+`build/gates_lib.mjs` (`NOTA_DEL_SHA_INFORMATIVO`), y las tres la toman de ahí. Lo que agrega:
+*«It may also name a change that the published repository does not contain at all: nothing
+guarantees that this sha survives the way a line of work is folded into the published one, so do
+not treat it as a pointer that resolves»*, más la identidad que **sí** resuelve —`catalog_version`
+más `content_hash`— nombrada en los tres.
+
+**Lo que no subió ninguna versión, medido antes de escribirlo.** `git_commit_note` está en
+`hash_excludes` de `gates/schema.json#version_scheme` y `version_note` en el de
+`prompts/catalog.json`, así que la cláusula **no toca ninguna huella y no sube ninguna versión**.
+
+**El rojo deliberado.** `tests/version_declarada.test.mjs` exige las cuatro partes de la cláusula en
+los tres recursos publicados y que las tres contengan la **copia única** —si alguien vuelve a
+escribir el texto a mano, cae—; y tiene el texto exacto que los tres publicaban hasta hoy, que falla
+tres de las cuatro comprobaciones. Medido: **19 de 19** en ese archivo, y los dos rojos que vi caer
+antes de regenerar fueron los que pedían la cláusula en lo publicado.
+
+**Lo que este cierre no promete, dicho de frente.** Que el sha resuelva. Eso depende del remoto y de
+qué punteros existan el día que alguien mire, y desde acá no se puede verificar: lo que se exige es
+que la cláusula **esté**. Está escrito en la cabecera de la constante y lo fija una prueba.
 
 ## PND-092 — La preferencia por auditar con otro modelo no tenía piso: el informe salió incompleto y el auditor lo había elegido un vencimiento *(del experimento A/B del método; el dueño pidió el lote)*
 
@@ -12910,7 +13098,8 @@ el **contenido** y sobre la dirección en que se corrige; éste es sobre la **es
 - **Grupo:** G-API · **Severidad:** avisa · **Repositorio:** **herramienta** (no es este árbol)
 - **Quién decide:** nadie: es trabajo y se hace. Lo único que hay que acordar es cuándo, porque
   toca otro repositorio.
-- **Estado: abierto.**
+- **Estado: CERRADO** el 2026-12-03 con **D-121**, del lado del método: el trabajo está hecho y
+  verde en el árbol de la herramienta, **sin empujar**, porque ese árbol lo mira el dueño.
 
 **Qué está mal.** La compuerta de la herramienta afirma la cuenta de reglas del Anexo H **a mano**:
 dice *«las 45 reglas»*. El dato publicado declaraba cuarenta y nueve el día en que se midió y hoy
@@ -12935,6 +13124,59 @@ arreglar la cifra sin la guarda es volver a empezar: el defecto no es el número
 **Depende de:** nada.
 
 ---
+
+**La reproducción propia, con fecha de hoy, que es lo primero que esta entrada pedía.** El árbol de
+la herramienta **sí es accesible** desde esta sesión —corrijo lo que esta entrada afirmaba— y el
+defecto reproduce. Pero no son seis lugares: son **doce**, y los seis que faltaban son la lección de
+D-090 repitiéndose. El barrido de esta entrada buscó la cifra en dígitos; una guarda que busca
+también el **deletreo** encontró seis más: `forty-five rules` en el catálogo de evaluadores, en el
+encabezado de `heuristics.ts` y en el del veredicto humano, y `cuarenta y cinco reglas` en **dos
+textos que el usuario lee** —el título del informe del anexo y el párrafo del informe de reglas—.
+Es exactamente lo que D-090 ya había medido en este repositorio: la forma que falla es la que no
+lleva el sustantivo pegado al dígito.
+
+**Los dos peores de los doce, y conviene no perderlos.** El párrafo del informe de reglas decía
+*«Veintisiete de las cuarenta y cinco reglas del anexo son de usabilidad»* —una proporción, en el
+texto que una persona lee para decidir— y el párrafo de `heuristics.ts` **argumentaba** con la cifra:
+decía cuántas reglas difieren el medidor al adaptador y cuántas celdas cubre el puntero, medido
+contra el dato del 2026-10-27. Un lector que quisiera saber cuánto del anexo queda sin medidor leía
+una proporción que el dato ya había desmentido.
+
+**Qué se hizo, y es el criterio de aceptación de esta entrada.** La cifra **sale del dato o no se
+dice**. Donde la cuenta es alcanzable, se **deriva**: el título del informe del anexo ahora dice
+cuántas reglas declara la definición en vigor leyéndolo del conjunto resuelto, y el párrafo del
+informe de reglas deriva las dos cifras con un `filter` sobre `rs.rules`. Donde no es alcanzable
+—la etiqueta de la compuerta de heurísticas, que se emite **justamente** cuando la definición en
+vigor no trae el catálogo— se **saca**, porque ahí no hay dato del que derivarla. Y los comentarios
+dicen de dónde sale la cuenta en vez de escribirla.
+
+**La guarda, que es la mitad que impide volver a empezar.**
+`tests/urazuke-cuenta-de-reglas.test.ts` en el árbol de la herramienta: ninguna cifra —en dígitos o
+deletreada, en castellano o en inglés— pegada al sustantivo de regla en todo `src/**`, con su
+registro de exenciones y su comprobación de simetría. Una sola exención: las **notas de novedades**,
+que son un registro fechado y append-only por la misma razón por la que el método exime el changelog
+de su catálogo. Y su rojo deliberado: la etiqueta de la compuerta y el párrafo que argumentaba, tal
+como estaban, tienen que volver a caer.
+
+**Un defecto de la guarda que la propia guarda delató, y vale escribirlo.** La primera versión usaba
+una expresión global como constante, y una expresión global comparte `lastIndex` entre llamadas: con
+un `.test()` en una comprobación, la siguiente arrancaba a mitad del texto y el **rojo deliberado
+daba cero aciertos** sobre el texto que tiene que atrapar. Una guarda con estado es una guarda que da
+verde por el orden en que se la corrió. Quedó como fábrica, con la medición escrita al lado.
+
+**Lo medido en ese árbol.** `tests/urazuke-cuenta-de-reglas.test.ts`: **5 de 5**. `tsc --noEmit`:
+limpio. Y la batería completa, porque los cambios tocan ocho archivos de producción:
+**557 archivos, 6474 de 6474**.
+
+**Lo que NO se hizo, y es deliberado: no se empujó.** Es otro repositorio, con su propia cadena y su
+propio registro, y así se lo dije al dueño antes de tomarla. El árbol quedó con nueve archivos
+tocados —ocho modificados y la guarda nueva— y nada commiteado: el commit y el empuje son suyos.
+Esta entrada cierra del lado del método porque el trabajo que le correspondía está hecho y medido;
+si al mirarlo el dueño pide cambios, entran como entrada nueva.
+
+**Y la familia queda completa.** Son los tres consumidores que D-090 había dejado nombrados: la
+portada del portal (`PND-100` y `PND-147`), la prosa del propio método (`PND-104`, `PND-115`) y la
+herramienta (ésta).
 
 ## PND-147 — La cifra de la portada del portal se sigue escribiendo a mano: lo que `PND-100` cerró como «cifra derivada del dato» es una guarda que la **verifica**, y desde entonces se venció tres veces *(propia, medida al arreglar el despliegue que la fusión de `edacad1` puso en rojo; destino: los dos)*
 
@@ -13527,6 +13769,69 @@ hallazgos*, código de salida 0. `node --test tests/cuenta_de_reglas_en_rojo.tes
 ---
 ---
 
+## PND-154 — Siete colecciones que el dato declara llevan su cuenta escrita en la prosa, y para tres de ellas la salida de D-090 no está disponible *(propia, medida al cerrar `PND-080`; el dueño pidió medir antes de decidir)*
+
+- **Nodo:** `corpus/cifras` [nodo propuesto]
+- **Origen:** propia, el 2026-12-03. No la trajo una relectura: la trajo la **medición** que el dueño
+  pidió antes de decidir `PND-080`. Su frase fijó el orden: *«mido cuáles aparecen en la prosa con su
+  cifra al lado: si son dos, se extiende la guarda que ya existe; si son veinte, es un lote»*. Son
+  siete, y es un lote.
+- **Grupo:** G-METODO · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** **el dueño**, y la decisión no es si se hace sino **qué se hace con cada una**,
+  porque las siete no son la misma cosa.
+- **Estado: abierto.** Nada está arreglado: es el residuo declarado de `PND-080`, nombrado en vez de
+  prometido adentro de su cierre.
+
+**La medición, completa, del 2026-12-03.** De las **23** colecciones que el dato declara —toda clave
+de arreglo a profundidad 2 o menos de `gates/*.json`, derivada y no enumerada—, **siete** tienen su
+cuenta escrita en la prosa del método: `anchors` (5), `families` (6), `groups` (2), `instruments` (4),
+`prose versions` (8), `stations` (8) y `steps` (24). **49** afirmaciones en el árbol inglés y
+alrededor de **94** en el castellano, contando los aciertos del barrido. Las otras dieciséis no
+aparecen en prosa con su cifra al lado. Los **otros seis idiomas no se midieron**, y como el corpus
+lleva ocho versiones de la misma prosa el total es del orden de varios cientos **[hipótesis]**: se
+dice como hipótesis y no se suma, que es la cara del denominador de `CQ-19.1`.
+
+**Qué le pasa a cada una si nadie hace nada.** `rules` —la que originó todo— está cubierta desde
+D-090. Estas siete no: el día que una se mueva, sus afirmaciones quedan vencidas en los ocho idiomas
+y nada se pone en rojo, que es exactamente el mecanismo que D-077, D-086 y D-090 persiguen. Y ya
+pasó: la escalera tuvo **dieciséis** peldaños antes de D-025 y hoy tiene veinticuatro, así que la
+cuenta de `steps` **sí se movió**, y las afirmaciones de entonces se corrigieron a mano.
+
+**Por qué son dos grupos y no uno, que es lo que hay que decidir.**
+
+- **Las cuatro del anexo** —`anchors`, `families`, `groups`, `instruments`— viven casi todas adentro
+  de `ANEXO_HEURISTICAS.md`, al lado del dato que las declara, y son ~10 afirmaciones en castellano.
+  Para éstas la salida de D-090 **está** disponible: sacar la cifra, y el anexo dice una vez de dónde
+  sale. Es el camino ya recorrido dos veces.
+- **Las tres de la identidad** —los ocho idiomas, las ocho estaciones, los veinticuatro peldaños—
+  son otra cosa. *«La escalera tiene veinticuatro peldaños y cuatro tramos»* es lo que el método dice
+  **de sí mismo**, en su documento principal, en su portada y en su README: sacarle la cifra sería
+  mutilar la prosa para proteger una guarda. Y vigilarla es más caro de lo que parece: el valor
+  veinticuatro es hoy, a la vez, la cuenta de peldaños y la de reglas de calidad, así que la
+  comprobación «sin sustantivo» de D-090 no sirve, y la comprobación «con sustantivo» necesita el
+  sustantivo de cada colección en los ocho idiomas —siete palabras por ocho idiomas, con el japonés
+  y el chino, que es donde el registro de formas de D-090 ya tiene exenciones—.
+
+**Criterio de aceptación, por perfil.**
+
+- *P5 (auditor que quiere probar que su copia es la buena):* dado el auditor, esa persona lee en la
+  prosa del método una cuenta que el dato publicado sostiene **el día que la lee**, o no lee ninguna
+  cuenta; y en los dos casos puede saber **cuál de las dos** es el caso sin leer el código, porque la
+  guarda lo declara.
+- *P3 (lector humano que llega por la portada):* dado el lector, esa persona no encuentra en la
+  portada ni en el documento principal una cifra que el dato ya desmintió.
+- *P8 (dueño del método):* dado el dueño, esa persona no vuelve a mover afirmaciones a mano cuando
+  una colección crece —veinte el 2026-11-03, noventa y seis el 2026-11-07, que son las dos
+  mediciones de `PND-115`—.
+
+**Lo que esta entrada NO pide, y se dice para que el lote no crezca solo.** No pide vigilar las
+cifras de los registros fechados: una cifra con su fecha al lado es la forma que no se vence, y el
+registro de formas de D-090 ya lo tiene escrito con diez exenciones y su razón.
+
+**Depende de:** nada. `PND-080` quedó cerrada con la exclusión declarada, así que hoy un lector que
+confía en `build/cifras_derivadas.mjs` ya sabe que esto no está cubierto.
+
+
 # Resumen del estado
 
 *Contado por máquina y no a mano: `tests/pending_resumen.test.mjs` cuenta las entradas del propio
@@ -13536,16 +13841,16 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 
 | grupo | entradas | abiertos | cerrados | bloqueantes abiertos |
 |---|---:|---:|---:|---:|
-| G-API | 26 | 7 | 19 | 1 |
+| G-API | 26 | 5 | 21 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
-| G-IDIOMA | 19 | 14 | 5 | 3 |
+| G-IDIOMA | 19 | 12 | 7 | 1 |
 | G-PUBLICACION | 9 | 1 | 8 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
-| G-METODO | 82 | 13 | 69 | 5 |
+| G-METODO | 83 | 13 | 70 | 4 |
 | G-TRAZABILIDAD | 9 | 2 | 7 | 0 |
-| **total** | **153** | **37** | **116** | **10** |
+| **total** | **154** | **33** | **121** | **7** |
 
-Las entradas van de `PND-001` a `PND-153`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-154`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.

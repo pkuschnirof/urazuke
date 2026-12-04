@@ -12,7 +12,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { raiz, cargarFuentes, extraerAnexo, armarContenido, huellaDeContenido } from '../build/gates_lib.mjs';
+import { raiz, cargarFuentes, extraerAnexo, armarContenido, huellaDeContenido, NOTA_DEL_SHA_INFORMATIVO } from '../build/gates_lib.mjs';
 import { armarPublicado, verificar } from '../build/prompts_api.mjs';
 
 const fuentes = cargarFuentes();
@@ -60,6 +60,59 @@ test('la version declarada no es un sha de git, en ninguno de los dos archivos',
   }
   assert.match(publicadoGates.git_commit_note, /BEFORE/, 'el sha de git viaja diciendo que es informativo');
   assert.match(publicadoPrompts.version_note, /BEFORE/);
+});
+
+/* ------------------------------------------------------------------ *
+ * La clausula del sha informativo (D-118, PND-091)
+ * ------------------------------------------------------------------ *
+ * Lo que el campo no decia es que el identificador puede NO EXISTIR. Medido el 2026-11-01: de
+ * los veinticuatro recursos que llevaban sha, trece nombraban un cambio que ningun puntero del
+ * remoto contenia, y entre ellos los tres vivos. Lo que se puede exigir desde aca es que la
+ * clausula ESTE en los tres y que viaje en una sola copia; que el sha resuelva no, porque
+ * depende del remoto y de que punteros existan el dia que alguien mire.
+ */
+
+/** La clausula, por lo que DICE y no por su texto exacto: una nota la lleva o no la lleva. */
+export const CLAUSULA = [
+  /sha of the change BEFORE/,
+  /may also name a change that the published repository does not contain/,
+  /nothing guarantees that this sha survives/,
+  /do not treat it as a pointer that resolves/,
+];
+
+const faltantes = (nota) => CLAUSULA.filter((re) => !re.test(nota ?? '')).map(String);
+
+test('los tres recursos que publican el sha dicen que puede no existir', () => {
+  const publicadoLabels = JSON.parse(readFileSync(join(raiz, 'docs', 'html', 'api', 'labels.json'), 'utf8'));
+  for (const [nombre, nota] of [
+    ['gates.json#git_commit_note', publicadoGates.git_commit_note],
+    ['labels.json#git_commit_note', publicadoLabels.git_commit_note],
+    ['prompts.json#version_note', publicadoPrompts.version_note],
+  ]) {
+    assert.deepEqual(faltantes(nota), [], nombre + ' publica el sha sin la clausula de D-118: ' + nota);
+  }
+  // Y la identidad que SI resuelve, nombrada en los tres, que es la otra mitad de la salida.
+  assert.match(publicadoGates.git_commit_note, /catalog_version plus content_hash/);
+  assert.match(publicadoPrompts.version_note, /corpus_version plus content_hash/);
+});
+
+test('la clausula viaja en una sola copia: los tres la toman del mismo lugar', () => {
+  assert.deepEqual(faltantes(NOTA_DEL_SHA_INFORMATIVO), [], 'la copia unica es la que tiene que llevarla');
+  for (const nota of [publicadoGates.git_commit_note, publicadoPrompts.version_note]) {
+    assert.ok(nota.includes(NOTA_DEL_SHA_INFORMATIVO),
+      'la nota no contiene la copia unica: alguien volvio a escribir el texto a mano');
+  }
+});
+
+test('rojo: una nota que vuelve a decir solo lo de antes se detecta', () => {
+  // El texto EXACTO que los tres recursos publicaban hasta el 2026-12-03. Tiene que volver a
+  // caer si alguien lo reintroduce, que es lo unico que vuelve a esto una guarda.
+  const comoEstaba = 'Informative. It is the sha of the change BEFORE the one that contains this '
+    + 'file, because it is computed before saving: it is not the identity of what is published '
+    + 'and no comparison looks at it.';
+  const vistos = faltantes(comoEstaba);
+  assert.equal(vistos.length, 3, 'la nota vieja pasa las cuatro: la guarda no mira nada');
+  assert.ok(!comoEstaba.includes(NOTA_DEL_SHA_INFORMATIVO));
 });
 
 /* ------------------------------------------------------------------ *

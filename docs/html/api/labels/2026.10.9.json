@@ -25,9 +25,9 @@
     "value": "364278b1cac88d031744b8fc3fbcbce2b4a69179fda77f3acb112a429b79b928",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "git_commit": "c7dc7c4",
-  "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.",
-  "generated_at": "2026-12-03T20:29:13.648Z",
+  "git_commit": "3c30aee",
+  "git_commit_note": "Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving. It may also name a change that the published repository does not contain at all: nothing guarantees that this sha survives the way a line of work is folded into the published one, so do not treat it as a pointer that resolves. It is not the identity of what is published and no comparison looks at it: what identifies this file is catalog_version plus content_hash, and that pair does resolve.",
+  "generated_at": "2026-12-04T00:39:52.942Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "counts": {
