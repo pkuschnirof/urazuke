@@ -20,7 +20,7 @@ import { cargarFuentes, cardinal, Cardinal } from '../build/gates_lib.mjs';
 import {
   comprobar, leerArbol, colecciones, coleccionesConAlias, menciones, numeroDe, corridasDe,
   candidatoDe, identificadoresDeclarados, arreglosDe, sustantivoDe,
-  UNIVERSO, EXENTOS, ALIAS, FUENTES_DE_COLECCIONES,
+  UNIVERSO, EXENTOS, ALIAS, FUENTES_DE_COLECCIONES, PROSA_EXCLUIDA,
 } from '../build/cifras_derivadas.mjs';
 
 const { arbol, presentes } = leerArbol();
@@ -215,4 +215,45 @@ test('el scope del catalogo de textos cuenta los evaluadores que el dato declara
   assert.ok(exclusion, 'la exclusion del vocabulario de evaluadores desaparecio del scope');
   assert.match(exclusion.measured, new RegExp('^' + Cardinal(fuentes.evaluators.evaluators.length) + ' evaluator names'),
     'la exclusion declara una cuenta que el dato no sostiene, adentro de lo que cubre la huella');
+});
+
+/* ------------------------------------------------------------------ *
+ * La exclusion de la prosa, con su alcance y con que la cubre hoy (D-121, PND-080)
+ * ------------------------------------------------------------------ *
+ * La entrada pedia una de dos: que la prosa entre al universo, o que la exclusion se declare con
+ * su razon y con QUE PROTEGE EN SU LUGAR, "hoy nada". Entro la segunda, y la segunda mitad habia
+ * quedado vieja: desde D-090 la prosa SI tiene una guarda, para las cuentas del Anexo H. Estas
+ * pruebas fijan la declaracion para que no se pueda vencer en silencio, que es el defecto de D-086
+ * aplicado a una exclusion en vez de a una exencion.
+ */
+
+test('la exclusion de la prosa esta declarada con su razon y con su alcance', () => {
+  assert.ok(PROSA_EXCLUIDA.razon.length > 80, 'una exclusion sin razon escrita es una condicion escondida');
+  assert.match(PROSA_EXCLUIDA.que, /ocho idiomas/);
+  assert.match(PROSA_EXCLUIDA.cubierto_por, /cuenta_de_reglas\.mjs/,
+    'la exclusion tiene que nombrar lo que cubre la prosa hoy, que ya no es "nada"');
+  assert.match(PROSA_EXCLUIDA.cubierto_por, /Anexo H/, 'y hasta donde llega esa cobertura');
+});
+
+test('lo que la prosa NO tiene cubierto esta MEDIDO, con su fecha y su universo', () => {
+  const sc = PROSA_EXCLUIDA.sin_cubrir;
+  assert.match(sc.medido, /^\d{4}-\d\d-\d\d$/, 'una medicion sin fecha no se puede rehacer');
+  assert.ok(sc.afirmaciones_en_el_arbol_ingles > 0 && sc.afirmaciones_en_el_arbol_castellano > 0,
+    'la cifra que decide es la cantidad de afirmaciones, y va medida');
+  assert.ok(sc.los_otros_seis_idiomas.includes('[hipotesis]'),
+    'lo que no se midio va marcado como hipotesis y no sumado a la cuenta (CQ-19.1)');
+  assert.ok(sc.por_que_no_se_extendio_esta_guarda.length > 200,
+    'la salida descartada se argumenta, no se omite');
+});
+
+test('las colecciones sin cubrir que la exclusion nombra son colecciones que el dato declara', () => {
+  const mapa = colecciones(fuentesParseadas);
+  for (const nombre of PROSA_EXCLUIDA.sin_cubrir.colecciones) {
+    assert.ok(mapa.has(nombre), 'la exclusion nombra "' + nombre + '", que el dato ya no declara: '
+      + 'una exclusion que apunta a una coleccion inexistente es un puntero colgante (D-069)');
+  }
+  assert.equal(mapa.size, PROSA_EXCLUIDA.sin_cubrir.de_un_total_de,
+    'el total contra el que la medicion se lee se movio: el dato declara ' + mapa.size
+    + ' colecciones y la exclusion dice ' + PROSA_EXCLUIDA.sin_cubrir.de_un_total_de + '. '
+    + 'Volver a medir, no actualizar la cifra.');
 });

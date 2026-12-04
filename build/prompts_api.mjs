@@ -27,7 +27,7 @@
 // Uso: node build/prompts_api.mjs
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { raiz, huellaDeContenido, gitCommitCorto, esLineaDeComandos, ALCANCE_DE_LA_HUELLA } from './gates_lib.mjs';
+import { raiz, huellaDeContenido, gitCommitCorto, esLineaDeComandos, ALCANCE_DE_LA_HUELLA, NOTA_DEL_SHA_INFORMATIVO } from './gates_lib.mjs';
 
 const dirPrompts = join(raiz, 'prompts');
 const dirContratos = join(raiz, 'docs', 'en', 'peldanos');
@@ -130,7 +130,7 @@ export function armarPublicado() {
       note: 'Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable.',
     },
     version: gitCommitCorto(),
-    version_note: 'Informative, and kept for the consumers that already print it. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: the identity of what is published is corpus_version + content_hash, and no comparison looks at this.',
+    version_note: 'Informative, and kept for the consumers that already print it. ' + NOTA_DEL_SHA_INFORMATIVO + ' The identity of what is published is corpus_version plus content_hash, and no comparison looks at this.',
     generated_at: new Date().toISOString(),
     source: 'https://github.com/pkuschnirof/urazuke',
     license: 'CC BY-SA 4.0',

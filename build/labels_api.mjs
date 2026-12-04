@@ -41,7 +41,7 @@
 // Uso: node build/labels_api.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { raiz, leerAnexo, huellaDeContenido, gitCommitCorto, esLineaDeComandos, ALCANCE_DE_LA_HUELLA, cardinal, Cardinal } from './gates_lib.mjs';
+import { raiz, leerAnexo, huellaDeContenido, gitCommitCorto, esLineaDeComandos, ALCANCE_DE_LA_HUELLA, cardinal, Cardinal, NOTA_DEL_SHA_INFORMATIVO } from './gates_lib.mjs';
 import { dirDe } from './anexo_simetria.mjs';
 
 export const DIR = join(raiz, 'docs', 'html', 'api');
@@ -387,7 +387,7 @@ export function armarPublicado() {
       note: 'Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable.',
     },
     git_commit: gitCommitCorto(),
-    git_commit_note: 'Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.',
+    git_commit_note: 'Informative. ' + NOTA_DEL_SHA_INFORMATIVO + ' It is not the identity of what is published and no comparison looks at it: what identifies this file is catalog_version plus content_hash, and that pair does resolve.',
     generated_at: new Date().toISOString(),
     source: 'https://github.com/pkuschnirof/urazuke',
     license: 'CC BY-SA 4.0',

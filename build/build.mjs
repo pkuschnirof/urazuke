@@ -33,6 +33,13 @@ execFileSync(process.execPath, [join(raiz, 'build', 'prompts_didacticos.mjs')], 
 // contrato de TODO el universo .md, que es lo que hace falta desde que el prompt del camino
 // heredado dejo de copiar las reglas minimas y manda al contrato del peldano 1 por su nombre.
 execFileSync(process.execPath, [join(raiz, 'build', 'punteros_de_contrato.mjs')], { stdio: 'inherit' });
+// La secuencia de numeros de un prompt traducido es la del ingles (D-119, PND-081). Va al lado de
+// las otras dos de prompts y DESPUES de prompts.mjs por la misma razon: esa es la que canda la
+// pieza inglesa byte a byte en las ocho versiones, y lo que esta agrega es lo que esa no mira --la
+// numeracion de los bloques TRADUCIDOS, que son prosa de cada idioma--. El bloque chino que
+// numeraba las cinco reglas del legado (8), (11), (7), (12) y (13) paso un mes por la cadena
+// entera en verde, y lo encontro una persona leyendo.
+execFileSync(process.execPath, [join(raiz, 'build', 'numeros_del_prompt.mjs')], { stdio: 'inherit' });
 // La API estatica de prompts (docs/html/api/prompts.json), para Forge y cualquier herramienta.
 execFileSync(process.execPath, [join(raiz, 'build', 'prompts_api.mjs')], { stdio: 'inherit' });
 // Las compuertas como datos (docs/html/api/gates.json): valida gates/ contra su esquema
@@ -61,6 +68,13 @@ execFileSync(process.execPath, [join(raiz, 'build', 'gates_doc.mjs'), '--check']
 // la que lo demostro vivia en un archivo que dice de si mismo "no lo edites".
 execFileSync(process.execPath, [join(raiz, 'build', 'cifras_derivadas.mjs')], { stdio: 'inherit' });
 execFileSync(process.execPath, [join(raiz, 'build', 'cuenta_de_reglas.mjs')], { stdio: 'inherit' });
+// La simetria entre los ocho idiomas, en las DOS direcciones (D-120, PND-083). Va DESPUES de la
+// cuenta de reglas porque las dos miran el corpus y aquella cubre el segundo caso de esa entrada
+// --la cifra pegada al sustantivo, sin importar la direccion--; lo que esta agrega es la forma: los
+// encabezados, las filas y el conjunto de documentos que cada version nombra. Un error del
+// castellano salia VERDE OCHO VECES, porque la unica verificacion era "la traduccion coincide con
+// la fuente".
+execFileSync(process.execPath, [join(raiz, 'build', 'simetria_entre_idiomas.mjs')], { stdio: 'inherit' });
 // El codigo de terceros que el sitio EJECUTA (D-093). Va ANTES de convertir las paginas, porque
 // la copia que el sitio sirve tiene que estar en su lugar cuando el conversor escribe la etiqueta
 // que la carga, y DESPUES se vuelve a mirar: la comprobacion de que ninguna pagina publicada
