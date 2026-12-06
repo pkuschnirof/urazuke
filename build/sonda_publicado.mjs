@@ -59,10 +59,43 @@
 // deliberados puedan alimentarla con una produccion mentida. Una guarda que nadie vio caer no
 // demuestra que guarde nada, y en este proyecto ya paso cinco veces.
 //
+// LAS RONDAS, Y POR QUE TIENE QUE TENERLAS (D-122, PND-155). Medido el 2026-12-06 publicando el
+// lote de D-118 a D-121: esta sonda corrio CINCO SEGUNDOS despues de que el paso anterior
+// empujara al portal, vio ocho paginas sirviendo la version de antes --el parrafo que ese mismo
+// lote acababa de escribir-- y dijo "lo servido no es el arbol". Era falso: a los dos minutos
+// quedaban 3 y a los tres minutos 0. Tres minutos de propagacion del hospedaje informados como
+// divergencia, y un rojo que aparece cada vez que todo sale bien es la forma mas eficiente de
+// enseñarle a una persona a ignorar los rojos.
+//
+// La salida ya estaba escrita dos pasos mas arriba: build/portal_verify.mjs resolvio esta misma
+// clase el 2026-10-23 separando "otra_huella" --el despliegue del portal es otro flujo y puede
+// estar corriendo-- de "ilegible". Esta sonda hace lo mismo con una diferencia: no clasifica el
+// hallazgo por su cara, lo clasifica por SU VIDA. Se vuelve a preguntar hasta el umbral y:
+//
+//   desaparecio dentro del umbral  -> AVISO, nombrando el hallazgo y la ronda en que se fue.
+//                                     Era propagacion, y queda escrito que la hubo.
+//   sigue en la ultima ronda       -> ROJO igual. El umbral no perdona nada: lo unico que hace
+//                                     es no llamar divergencia a lo que todavia esta viajando.
+//
+// Dos cosas que esto NO ablanda, y conviene decirlas aca y no cuando alguien las discuta. (1)
+// Ninguna cara se apaga: un tercero sin declarar que sigue ahi a los cinco minutos es rojo como
+// antes, y uno que desaparecio en tres minutos no era un tercero, era la pagina vieja. (2)
+// D-057 queda intacta: no haber podido mirar sigue siendo rojo y nunca verde --si la pagina
+// nunca contesto, el hallazgo esta en la ultima ronda y el codigo es 1--. Lo que el umbral
+// cambia es que ahora se mira VARIAS VECES antes de afirmar que no se pudo.
+//
+// El umbral es el mismo que el del paso que vigila la misma propagacion (quince vueltas, veinte
+// segundos entre una y otra), y no es una coincidencia: si el portal tarda mas que eso, los dos
+// pasos tienen que caer juntos y no uno por su cuenta. Desde la segunda ronda se vuelve a pedir
+// SOLO lo que fallo, asi que una corrida limpia --el caso normal-- cuesta exactamente lo mismo
+// que antes: una vuelta y nada mas.
+//
 // Uso:
 //   node build/sonda_publicado.mjs
 //   node build/sonda_publicado.mjs --base https://otro/extremo/docs
 //   node build/sonda_publicado.mjs --timeout 45
+//   node build/sonda_publicado.mjs --rondas 1          <- una sola vuelta, para mirar rapido
+//   node build/sonda_publicado.mjs --rondas 15 --espera 20
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -73,6 +106,12 @@ import { leerInventario, referenciasQueEjecuta, esAjena } from './terceros.mjs';
 export const BASE = 'https://yujin.app/urazuke/docs';
 export const RAIZ_PUBLICADA = 'docs/html';
 export const VENTANA = 100;
+// El umbral de propagacion, declarado como dato y no escrito en el medio del codigo: quince
+// vueltas con veinte segundos entre una y otra. Son los mismos numeros que build/portal_verify.mjs
+// porque las dos cosas esperan la misma propagacion del mismo hospedaje (D-122, PND-155), y un
+// umbral que el dueño no declaro no se inventa: estos los declaro el paso 11 el 2026-10-23.
+export const RONDAS = 15;
+export const ESPERA = 20;
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
@@ -147,28 +186,42 @@ export function resolver(rutaPagina, url) {
  *   publicados:  las rutas que el arbol publicado tiene, relativas a RAIZ_PUBLICADA
  *   inmutables:  [ { recurso, version, ruta, declarada, servido: { status, huella } | { error } } ]
  */
-export function comprobar({ paginas, recursos = [], inyecciones = [], publicados = [], inmutables = [] }) {
-  const h = [];
+export function comprobar(estado) {
+  return comprobarDetallado(estado).map((x) => x.texto);
+}
+
+/**
+ * La misma comprobacion, con el hallazgo abierto en sus partes: su cara, QUE COSA hay que volver
+ * a pedirle a produccion para saber si sigue ahi (`clase` y `ruta`) y el texto que se imprime.
+ * Existe por las rondas: para no volver a pedir las ochenta y cuatro paginas cuando divergen
+ * ocho hay que saber cuales fueron, y sacarlo del texto del hallazgo a fuerza de expresiones
+ * regulares es la clase de atajo que este repositorio ya pago. `comprobar` es esto, aplanado.
+ */
+export function comprobarDetallado({ paginas, recursos = [], inyecciones = [], publicados = [], inmutables = [] }) {
+  const d = [];
+  // La identidad de un hallazgo para las rondas es su cara mas lo que mira, NO su texto: el
+  // texto trae el byte en que divergen y ese byte se mueve mientras el portal propaga.
+  const hallar = (cara, clase, ruta, texto) => d.push({ cara, clase, ruta, clave: cara + ' ' + ruta, texto: '[' + cara + '] ' + texto });
   const enElArbol = new Set(publicados);
   const vistas = vistasPorInyeccion(paginas, inyecciones);
 
   for (const p of paginas) {
     // S1. legible. Un fallo de red no es un verde ni un silencio.
     if (p.servido.error) {
-      h.push('[S1] ' + p.ruta + ': no se pudo leer de produccion (' + p.servido.error
+      hallar('S1', 'pagina', p.ruta, p.ruta + ': no se pudo leer de produccion (' + p.servido.error
         + '): no haber podido mirar es rojo y nunca verde');
       continue;
     }
     if (p.servido.status !== 200) {
-      h.push('[S1] ' + p.ruta + ': produccion contesto ' + p.servido.status + ' y no 200');
+      hallar('S1', 'pagina', p.ruta, p.ruta + ': produccion contesto ' + p.servido.status + ' y no 200');
       continue;
     }
     if (!p.servido.texto) {
-      h.push('[S1] ' + p.ruta + ': produccion contesto 200 con el cuerpo vacio');
+      hallar('S1', 'pagina', p.ruta, p.ruta + ': produccion contesto 200 con el cuerpo vacio');
       continue;
     }
     if (p.arbol == null) {
-      h.push('[S2] ' + p.ruta + ': produccion lo sirve y el arbol publicado no lo tiene');
+      hallar('S2', 'pagina', p.ruta, p.ruta + ': produccion lo sirve y el arbol publicado no lo tiene');
       continue;
     }
 
@@ -176,15 +229,15 @@ export function comprobar({ paginas, recursos = [], inyecciones = [], publicados
     let limpio = p.servido.texto;
     for (const iny of inyecciones) limpio = descontar(limpio, iny.snippet).texto;
     if (limpio !== p.arbol) {
-      const d = divergencia(limpio, p.arbol);
+      const dif = divergencia(limpio, p.arbol);
       const lado = limpio.length > p.arbol.length
         ? 'lo servido trae ' + (limpio.length - p.arbol.length) + ' bytes que nadie commiteo'
         : limpio.length < p.arbol.length
           ? 'a lo servido le faltan ' + (p.arbol.length - limpio.length) + ' bytes que si estan commiteados'
           : 'mismo tamano y contenido distinto';
-      h.push('[S2] ' + p.ruta + ': descontado lo que el inventario declara, lo servido no es el arbol -- '
-        + lado + ', divergen en el byte ' + d.offset
-        + '; servido ' + JSON.stringify(d.a) + ' / arbol ' + JSON.stringify(d.b));
+      hallar('S2', 'pagina', p.ruta, p.ruta + ': descontado lo que el inventario declara, lo servido no es el arbol -- '
+        + lado + ', divergen en el byte ' + dif.offset
+        + '; servido ' + JSON.stringify(dif.a) + ' / arbol ' + JSON.stringify(dif.b));
     }
 
     // S3 y S4. lo que la pagina SERVIDA ejecuta.
@@ -192,14 +245,14 @@ export function comprobar({ paginas, recursos = [], inyecciones = [], publicados
       if (esAjena(r.url)) {
         const quien = host(r.url);
         if (!inyecciones.some((i) => i.host && i.host === quien)) {
-          h.push('[S3] ' + p.ruta + ' ejecuta codigo de un host que el inventario no declara ('
+          hallar('S3', 'pagina', p.ruta, p.ruta + ' ejecuta codigo de un host que el inventario no declara ('
             + r.kind + ' ' + r.url + '): lo que el lector recibe tiene un tercero sin declarar');
         }
         continue;
       }
       const normal = resolver(p.ruta, r.url);
       if (!enElArbol.has(normal)) {
-        h.push('[S4] ' + p.ruta + ' ejecuta ' + r.url + ' y el arbol publicado no tiene ese archivo ('
+        hallar('S4', 'pagina', p.ruta, p.ruta + ' ejecuta ' + r.url + ' y el arbol publicado no tiene ese archivo ('
           + normal + ')');
       }
     }
@@ -209,10 +262,10 @@ export function comprobar({ paginas, recursos = [], inyecciones = [], publicados
   for (const iny of inyecciones) {
     const cuantas = vistas[iny.id];
     if (cuantas === 0) {
-      h.push('[S5] el inventario declara la inyeccion ' + iny.id + ' (' + iny.host
+      hallar('S5', 'inventario', iny.id, 'el inventario declara la inyeccion ' + iny.id + ' (' + iny.host
         + ') y no aparecio en ninguna pagina servida: la declaracion quedo vencida');
     } else if (iny.pages === 'every_published_page' && cuantas !== paginas.length) {
-      h.push('[S5] el inventario declara que ' + iny.id + ' esta en todas las paginas publicadas y aparecio en '
+      hallar('S5', 'inventario', iny.id, 'el inventario declara que ' + iny.id + ' esta en todas las paginas publicadas y aparecio en '
         + cuantas + ' de ' + paginas.length + ': la declaracion quedo vencida');
     }
   }
@@ -220,13 +273,13 @@ export function comprobar({ paginas, recursos = [], inyecciones = [], publicados
   // S6. los recursos publicados, con su huella, pedidos por red.
   for (const r of recursos) {
     if (r.servido.error) {
-      h.push('[S6] ' + r.ruta + ': no se pudo leer de produccion (' + r.servido.error + ')');
+      hallar('S6', 'recurso', r.ruta, r.ruta + ': no se pudo leer de produccion (' + r.servido.error + ')');
     } else if (r.servido.status !== 200) {
-      h.push('[S6] ' + r.ruta + ': produccion contesto ' + r.servido.status + ' y no 200');
+      hallar('S6', 'recurso', r.ruta, r.ruta + ': produccion contesto ' + r.servido.status + ' y no 200');
     } else if (!r.arbol) {
-      h.push('[S6] ' + r.ruta + ': el arbol no tiene el archivo con el que comparar');
+      hallar('S6', 'recurso', r.ruta, r.ruta + ': el arbol no tiene el archivo con el que comparar');
     } else if (r.servido.sha256 !== r.arbol.sha256) {
-      h.push('[S6] ' + r.ruta + ': produccion sirve la huella ' + r.servido.sha256.slice(0, 12)
+      hallar('S6', 'recurso', r.ruta, r.ruta + ': produccion sirve la huella ' + r.servido.sha256.slice(0, 12)
         + ' (' + r.servido.bytes + ' bytes) y el arbol declara ' + r.arbol.sha256.slice(0, 12)
         + ' (' + r.arbol.bytes + ' bytes): lo que el lector ejecuta no es lo auditado');
     }
@@ -235,20 +288,74 @@ export function comprobar({ paginas, recursos = [], inyecciones = [], publicados
   // S7. la version SERVIDA tiene su direccion inmutable, y devuelve lo que su huella cubre.
   for (const x of inmutables) {
     if (x.servido.error) {
-      h.push('[S7] ' + x.ruta + ': no se pudo leer de produccion (' + x.servido.error
+      hallar('S7', 'inmutable', x.ruta, x.ruta + ': no se pudo leer de produccion (' + x.servido.error
         + '): no haber podido mirar es rojo y nunca verde');
     } else if (x.servido.status !== 200) {
-      h.push('[S7] ' + x.recurso + ': produccion sirve la version ' + x.version + ' y su direccion inmutable ('
+      hallar('S7', 'inmutable', x.ruta, x.recurso + ': produccion sirve la version ' + x.version + ' y su direccion inmutable ('
         + x.ruta + ') contesta ' + x.servido.status + ': una version servida sin direccion que la devuelva deja '
         + 'al proyecto que la fijo sin de donde releerla, que es la mitad de la obligacion de fijacion (D-103)');
     } else if (x.servido.huella !== x.declarada) {
-      h.push('[S7] ' + x.recurso + ': la direccion inmutable de ' + x.version + ' devuelve la huella '
+      hallar('S7', 'inmutable', x.ruta, x.recurso + ': la direccion inmutable de ' + x.version + ' devuelve la huella '
         + String(x.servido.huella).slice(0, 12) + ' y la version servida declara ' + String(x.declarada).slice(0, 12)
         + ': la direccion promete el contenido que su version registro, no otro');
     }
   }
 
-  return h;
+  return d;
+}
+
+/**
+ * El veredicto de una corrida de varias rondas. Pura, como la comprobacion y por el mismo
+ * motivo: los dos casos que importan --uno que se va dentro del umbral y uno que se queda-- no
+ * se pueden pedir por red, porque pedirlos pide un hospedaje propagando a pedido.
+ *   porRonda: [ hallazgosDetallados de la ronda 1, de la 2, ... ]
+ * Devuelve:
+ *   persistentes  los de la ULTIMA ronda. Son rojo: el umbral no perdona nada.
+ *   propagadas    los que estuvieron y ya no estan, con la ronda en que se vieron por ultima
+ *                 vez. Son aviso, y quedan nombrados: hubo propagacion y eso se registra.
+ *   codigo        1 si algo persistio, 2 si solo hubo propagacion, 0 si nunca hubo nada.
+ * Ilegible no tiene trato especial y es a proposito (D-057): si la pagina nunca contesto, su
+ * hallazgo esta en la ultima ronda y el codigo es 1.
+ */
+export function clasificarRondas(porRonda) {
+  const ultima = porRonda[porRonda.length - 1] ?? [];
+  const vivas = new Set(ultima.map((x) => x.clave));
+  const propagadas = [];
+  const ya = new Set();
+  for (let i = 0; i < porRonda.length - 1; i++) {
+    for (const x of porRonda[i]) {
+      if (vivas.has(x.clave) || ya.has(x.clave)) continue;
+      // La ultima ronda en que se vio, que es la que dice cuanto tardo en irse.
+      let ultimaVez = i + 1;
+      for (let j = i + 1; j < porRonda.length - 1; j++) {
+        if (porRonda[j].some((y) => y.clave === x.clave)) ultimaVez = j + 1;
+      }
+      ya.add(x.clave);
+      propagadas.push({ ...x, visto_hasta: ultimaVez, desaparecio_en: ultimaVez + 1 });
+    }
+  }
+  return {
+    persistentes: ultima,
+    propagadas,
+    codigo: ultima.length ? 1 : propagadas.length ? 2 : 0,
+  };
+}
+
+/**
+ * Que hay que volver a pedirle a produccion en la ronda siguiente: SOLO lo que fallo. Una
+ * corrida limpia --el caso normal-- no pide nada de nuevo y cuesta lo mismo que antes de las
+ * rondas. Un hallazgo del inventario (S5) no tiene una direccion propia: se cuenta sobre todas
+ * las paginas servidas, asi que la unica forma de volver a mirarlo es volver a pedirlas.
+ */
+export function objetivos(hallazgos) {
+  const o = { paginas: new Set(), recursos: new Set(), inmutables: false, todasLasPaginas: false };
+  for (const x of hallazgos) {
+    if (x.clase === 'pagina') o.paginas.add(x.ruta);
+    else if (x.clase === 'recurso') o.recursos.add(x.ruta);
+    else if (x.clase === 'inmutable') o.inmutables = true;
+    else if (x.clase === 'inventario') o.todasLasPaginas = true;
+  }
+  return o;
 }
 
 /** Los archivos del arbol publicado, relativos a docs/html. */
@@ -283,8 +390,11 @@ export async function pedir(url, timeoutMs) {
   }
 }
 
-export function informe(estado, hallazgos) {
-  const l = hallazgos.map((x) => '  ' + x);
+export function informe(estado, hallazgos, propagadas = []) {
+  const l = propagadas.map((x) => '  [propagacion] ' + x.texto
+    + ' -- SE FUE SOLO: visto hasta la ronda ' + x.visto_hasta + ', ya no estaba en la ronda '
+    + x.desaparecio_en + ', dentro del umbral declarado; era el portal propagando y no una divergencia');
+  for (const x of hallazgos) l.push('  ' + x);
   const encontradas = estado.inyecciones.map((i) => i.id + ' en ' + estado.vistas[i.id] + ' paginas');
   l.push('sonda de lo publicado: comprobado -- ' + estado.paginas.length + ' paginas pedidas por red a '
     + estado.base + ', ' + estado.legibles + ' legibles, ' + estado.bytes + ' bytes leidos, '
@@ -292,6 +402,8 @@ export function informe(estado, hallazgos) {
     + '), ' + estado.recursos.length + ' recursos con su huella recalculada, '
     + (estado.inmutables ?? []).length + ' direcciones inmutables de la version servida pedidas por red ('
     + ((estado.inmutables ?? []).map((x) => x.recurso + ' ' + x.version).join(', ') || 'ninguna') + '), '
+    + (estado.rondas ?? 1) + ' rondas de un umbral de ' + (estado.umbral ?? RONDAS) + ' cada '
+    + (estado.espera ?? ESPERA) + ' s, ' + propagadas.length + ' avisos de propagacion, '
     + hallazgos.length + ' hallazgos');
   return l.join('\n');
 }
@@ -301,44 +413,40 @@ const argumento = (bandera, defecto) => {
   return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : defecto;
 };
 
-async function principal() {
-  const base = argumento('--base', BASE).replace(/\/$/, '');
-  const timeout = Number(argumento('--timeout', '30')) * 1000;
-  const inv = leerInventario();
-  const inyecciones = inyeccionesDeclaradas(inv);
-  const publicados = archivosDelArbol();
-  const rutas = publicados.filter((r) => r.endsWith('.html'));
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  const paginas = [];
-  let bytes = 0;
-  for (const ruta of rutas) {
-    const s = await pedir(base + '/' + ruta, timeout);
-    if (s.buf) bytes += s.buf.length;
-    paginas.push({
-      ruta,
-      arbol: readFileSync(join(raiz, RAIZ_PUBLICADA, ruta), 'utf8'),
-      servido: s.error ? { error: s.error } : { status: s.status, texto: s.buf.toString('utf8') },
-    });
-  }
+/** Una pagina del arbol publicado, pedida a produccion. */
+async function sondearPagina(base, timeout, ruta) {
+  const s = await pedir(base + '/' + ruta, timeout);
+  return {
+    ruta,
+    arbol: readFileSync(join(raiz, RAIZ_PUBLICADA, ruta), 'utf8'),
+    servido: s.error ? { error: s.error } : { status: s.status, texto: s.buf.toString('utf8') },
+    bytes: s.buf ? s.buf.length : 0,
+  };
+}
 
-  const recursos = [];
-  for (const e of inv.entries.filter((x) => x.published_as)) {
-    const ruta = e.published_as.replace(/^docs\/html\//, '');
-    const s = await pedir(base + '/' + ruta, timeout);
-    const abs = join(raiz, e.published_as);
-    const propio = existsSync(abs) ? readFileSync(abs) : null;
-    recursos.push({
-      ruta,
-      arbol: propio ? { sha256: sha256(propio), bytes: propio.length } : null,
-      servido: s.error ? { error: s.error } : { status: s.status, sha256: sha256(s.buf), bytes: s.buf.length },
-      cuerpo: s.buf ?? null,   // lo usa S7: la version servida se lee de lo servido
-    });
-    if (s.buf) bytes += s.buf.length;
-  }
+/** Un recurso que el inventario publica, pedido a produccion con su huella recalculada. */
+async function sondearRecurso(base, timeout, publicado) {
+  const ruta = publicado.replace(/^docs\/html\//, '');
+  const s = await pedir(base + '/' + ruta, timeout);
+  const abs = join(raiz, publicado);
+  const propio = existsSync(abs) ? readFileSync(abs) : null;
+  return {
+    ruta,
+    arbol: propio ? { sha256: sha256(propio), bytes: propio.length } : null,
+    servido: s.error ? { error: s.error } : { status: s.status, sha256: sha256(s.buf), bytes: s.buf.length },
+    cuerpo: s.buf ?? null,   // lo usa S7: la version servida se lee de lo servido
+    bytes: s.buf ? s.buf.length : 0,
+  };
+}
 
-  // S7. a la version que produccion sirve se le pide su direccion inmutable. La version y la
-  // huella salen de lo SERVIDO y no del arbol: preguntarle al arbol que version esta servida es
-  // justo el lado equivocado del cable (D-094).
+/**
+ * S7. A la version que produccion sirve se le pide su direccion inmutable. La version y la
+ * huella salen de lo SERVIDO y no del arbol: preguntarle al arbol que version esta servida es
+ * justo el lado equivocado del cable (D-094).
+ */
+async function sondearInmutables(base, timeout, recursos) {
   const inmutables = [];
   for (const r of RECURSOS_DEL_INDICE) {
     const ruta = 'api/' + r.name;
@@ -351,7 +459,6 @@ async function principal() {
     if (!version || !declarada) continue;
     const rutaInmutable = 'api/' + caminoInmutable(r.name, version);
     const s = await pedir(base + '/' + rutaInmutable, timeout);
-    if (s.buf) bytes += s.buf.length;
     let huella = null;
     if (s.buf) {
       try {
@@ -362,21 +469,69 @@ async function principal() {
     inmutables.push({
       recurso: r.name, version, ruta: rutaInmutable, declarada,
       servido: s.error ? { error: s.error } : { status: s.status, huella },
+      bytes: s.buf ? s.buf.length : 0,
     });
   }
+  return inmutables;
+}
 
-  const hallazgos = comprobar({ paginas, recursos, inyecciones, publicados, inmutables });
+async function principal() {
+  const base = argumento('--base', BASE).replace(/\/$/, '');
+  const timeout = Number(argumento('--timeout', '30')) * 1000;
+  const rondas = Math.max(1, Number(argumento('--rondas', String(RONDAS))));
+  const espera = Number(argumento('--espera', String(ESPERA))) * 1000;
+  const inv = leerInventario();
+  const inyecciones = inyeccionesDeclaradas(inv);
+  const publicados = archivosDelArbol();
+  const publicadosDeRecursos = inv.entries.filter((x) => x.published_as).map((x) => x.published_as);
+
+  const paginas = [];
+  for (const ruta of publicados.filter((r) => r.endsWith('.html'))) paginas.push(await sondearPagina(base, timeout, ruta));
+  const recursos = [];
+  for (const p of publicadosDeRecursos) recursos.push(await sondearRecurso(base, timeout, p));
+  let inmutables = await sondearInmutables(base, timeout, recursos);
+
+  // Los bytes leidos se acumulan a lo largo de TODAS las rondas: todas se pidieron por red, y
+  // una cuenta que solo informara la primera estaria diciendo menos de lo que se midio.
+  let bytes = [...paginas, ...recursos, ...inmutables].reduce((a, x) => a + x.bytes, 0);
+
+  const porRonda = [];
+  for (let ronda = 1; ; ronda++) {
+    porRonda.push(comprobarDetallado({ paginas, recursos, inyecciones, publicados, inmutables }));
+    const ultimos = porRonda[porRonda.length - 1];
+    if (!ultimos.length || ronda >= rondas) break;
+    const o = objetivos(ultimos);
+    console.log('ronda ' + ronda + ': ' + ultimos.length + ' hallazgos; se vuelve a preguntar en '
+      + (espera / 1000) + ' s por ' + (o.todasLasPaginas ? paginas.length : o.paginas.size) + ' paginas, '
+      + o.recursos.size + ' recursos' + (o.inmutables ? ' y las direcciones inmutables' : ''));
+    await dormir(espera);
+    for (let i = 0; i < paginas.length; i++) {
+      if (!o.todasLasPaginas && !o.paginas.has(paginas[i].ruta)) continue;
+      paginas[i] = await sondearPagina(base, timeout, paginas[i].ruta);
+      bytes += paginas[i].bytes;
+    }
+    for (let i = 0; i < recursos.length; i++) {
+      if (!o.recursos.has(recursos[i].ruta)) continue;
+      recursos[i] = await sondearRecurso(base, timeout, publicadosDeRecursos[i]);
+      bytes += recursos[i].bytes;
+    }
+    if (o.inmutables || o.recursos.size) {
+      inmutables = await sondearInmutables(base, timeout, recursos);
+      bytes += inmutables.reduce((a, x) => a + x.bytes, 0);
+    }
+  }
+
+  const v = clasificarRondas(porRonda);
   console.log(informe({
-    base,
-    paginas,
-    recursos,
-    inmutables,
-    inyecciones,
+    base, paginas, recursos, inmutables, inyecciones,
     vistas: vistasPorInyeccion(paginas, inyecciones),
     bytes,
+    rondas: porRonda.length,
+    umbral: rondas,
+    espera: espera / 1000,
     legibles: paginas.filter((p) => p.servido.status === 200 && p.servido.texto).length,
-  }, hallazgos));
-  process.exit(hallazgos.length === 0 ? 0 : 1);
+  }, v.persistentes.map((x) => x.texto), v.propagadas));
+  process.exit(v.codigo);
 }
 
 if (esLineaDeComandos(import.meta.url)) await principal();

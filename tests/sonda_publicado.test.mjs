@@ -16,7 +16,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  comprobar, descontar, divergencia, resolver, host, inyeccionesDeclaradas, hostsDeclarados,
+  comprobar, comprobarDetallado, clasificarRondas, objetivos, informe, descontar, divergencia, resolver,
+  host, inyeccionesDeclaradas, hostsDeclarados, RONDAS, ESPERA,
 } from '../build/sonda_publicado.mjs';
 import { leerInventario, esAjena } from '../build/terceros.mjs';
 
@@ -136,4 +137,91 @@ test('la entrada impuesta dice que el metodo no la escribio, no la sirve y no pu
 test('hostsDeclarados junta los hosts de todas las entradas, cualquiera sea su procedencia', () => {
   const hosts = hostsDeclarados(leerInventario());
   assert.ok(hosts.includes('img1.wsimg.com'));
+});
+
+/* ------------------------------------------------------------------ *
+ * Las rondas: el umbral de propagacion (D-122, PND-155)
+ * ------------------------------------------------------------------ */
+
+// Un hallazgo de laboratorio, con la forma que comprobarDetallado devuelve.
+const hallazgo = (cara, clase, ruta) => ({ cara, clase, ruta, clave: cara + ' ' + ruta, texto: '[' + cara + '] ' + ruta + ': lo que sea' });
+
+test('una corrida de una ronda sin hallazgos es verde y no informa ninguna propagacion', () => {
+  const v = clasificarRondas([[]]);
+  assert.equal(v.codigo, 0);
+  assert.deepEqual(v.persistentes, []);
+  assert.deepEqual(v.propagadas, []);
+});
+
+test('un hallazgo que desaparece dentro del umbral es AVISO, y dice hasta que ronda se vio', () => {
+  // El caso medido el 2026-12-06: ocho paginas divergiendo a los cinco segundos, tres a los dos
+  // minutos, ninguna a los tres. Aca comprimido a tres rondas.
+  const a = hallazgo('S2', 'pagina', 'es/ESCALERA.html');
+  const b = hallazgo('S2', 'pagina', 'en/LADDER.html');
+  const v = clasificarRondas([[a, b], [a], []]);
+  assert.equal(v.codigo, 2, 'una propagacion que se fue sola no es rojo');
+  assert.deepEqual(v.persistentes, []);
+  assert.equal(v.propagadas.length, 2);
+  const porRuta = Object.fromEntries(v.propagadas.map((x) => [x.ruta, x]));
+  assert.equal(porRuta['en/LADDER.html'].visto_hasta, 1);
+  assert.equal(porRuta['en/LADDER.html'].desaparecio_en, 2);
+  assert.equal(porRuta['es/ESCALERA.html'].visto_hasta, 2, 'el que sobrevivio una ronda mas tiene que decirlo');
+  assert.equal(porRuta['es/ESCALERA.html'].desaparecio_en, 3);
+});
+
+test('la identidad de un hallazgo entre rondas es su cara y su ruta, NO su texto', () => {
+  // El texto de S2 trae el byte en que divergen, y ese byte se mueve mientras el portal
+  // propaga. Si la identidad fuera el texto, el mismo hallazgo contaria como uno que se fue y
+  // otro que nacio, y el que nacio estaria en la ultima ronda: rojo por un byte que se corrio.
+  const r1 = [{ ...hallazgo('S2', 'pagina', 'a.html'), texto: '[S2] a.html: divergen en el byte 100' }];
+  const r2 = [{ ...hallazgo('S2', 'pagina', 'a.html'), texto: '[S2] a.html: divergen en el byte 740' }];
+  // Sigue ahi en la ultima ronda, con otro texto: es UNO que persiste, no uno que se fue mas
+  // otro que nacio. Y el que nacio estaria en la ultima ronda, o sea rojo por un byte corrido.
+  const sigue = clasificarRondas([r1, r2]);
+  assert.equal(sigue.codigo, 1);
+  assert.equal(sigue.persistentes.length, 1);
+  assert.deepEqual(sigue.propagadas, [], 'el mismo hallazgo con otro byte no es uno que se fue');
+  // Y cuando de verdad se va, se cuenta una vez y con la ronda en que se lo vio por ultima vez.
+  const v = clasificarRondas([r1, r2, []]);
+  assert.equal(v.propagadas.length, 1, 'dos textos del mismo hallazgo no son dos hallazgos');
+  assert.equal(v.propagadas[0].visto_hasta, 2);
+});
+
+test('los objetivos de la ronda siguiente son SOLO lo que fallo, y un S5 obliga a pedir todas las paginas', () => {
+  const o = objetivos([
+    hallazgo('S2', 'pagina', 'a.html'),
+    hallazgo('S6', 'recurso', 'api/gates.json'),
+    hallazgo('S7', 'inmutable', 'api/gates-2026.11.09.json'),
+  ]);
+  assert.deepEqual([...o.paginas], ['a.html']);
+  assert.deepEqual([...o.recursos], ['api/gates.json']);
+  assert.equal(o.inmutables, true);
+  assert.equal(o.todasLasPaginas, false, 'una corrida limpia no puede costar mas que antes de las rondas');
+  // S5 se cuenta sobre todas las paginas servidas: no hay forma de volver a mirarlo sin pedirlas.
+  assert.equal(objetivos([hallazgo('S5', 'inventario', 'inyeccion-del-hospedaje')]).todasLasPaginas, true);
+});
+
+test('comprobarDetallado abre el hallazgo en sus partes y comprobar es exactamente eso aplanado', () => {
+  const e = sana();
+  e.paginas[0].servido = { status: 200, texto: 'otra cosa' };
+  const d = comprobarDetallado(e);
+  assert.ok(d.length >= 1);
+  assert.equal(d[0].cara, 'S2');
+  assert.equal(d[0].clase, 'pagina');
+  assert.equal(d[0].ruta, 'a.html');
+  assert.deepEqual(comprobar(e), d.map((x) => x.texto));
+});
+
+test('el informe nombra la propagacion, la ronda en que se fue y el umbral declarado', () => {
+  const estado = {
+    base: 'https://ejemplo', paginas: [], recursos: [], inmutables: [], inyecciones: [], vistas: {},
+    bytes: 0, legibles: 0, rondas: 3, umbral: RONDAS, espera: ESPERA,
+  };
+  const texto = informe(estado, [], [{ ...hallazgo('S2', 'pagina', 'a.html'), visto_hasta: 2, desaparecio_en: 3 }]);
+  assert.match(texto, /\[propagacion\] \[S2\] a\.html/);
+  assert.match(texto, /visto hasta la ronda 2, ya no estaba en la ronda 3/);
+  assert.match(texto, /3 rondas de un umbral de 15 cada 20 s, 1 avisos de propagacion, 0 hallazgos/);
+  // Y la linea medida sigue empezando como el flujo la busca: un paso que no imprimio su linea
+  // no corrio, y el grep del workflow la busca con ancla.
+  assert.match(texto, /^sonda de lo publicado: comprobado/m);
 });
