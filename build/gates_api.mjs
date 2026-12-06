@@ -20,7 +20,7 @@
 // Uso: node build/gates_api.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { raiz, cargarFuentes, extraerAnexo, armarContenido, huellaDeContenido, gitCommitCorto } from './gates_lib.mjs';
+import { raiz, cargarFuentes, extraerAnexo, armarContenido, huellaDeContenido, gitCommitCorto, NOTA_DEL_SHA_INFORMATIVO } from './gates_lib.mjs';
 import { validar } from './gates_validate.mjs';
 
 const fuentes = cargarFuentes();
@@ -51,7 +51,7 @@ const salida = {
     note: 'Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable.',
   },
   git_commit: gitCommitCorto(),
-  git_commit_note: 'Informative. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving: it is not the identity of what is published and no comparison looks at it.',
+  git_commit_note: 'Informative. ' + NOTA_DEL_SHA_INFORMATIVO + ' It is not the identity of what is published and no comparison looks at it: what identifies this file is catalog_version plus content_hash, and that pair does resolve.',
   generated_at: new Date().toISOString(),
   source: 'https://github.com/pkuschnirof/urazuke',
   // Apache-2.0 y no la licencia de la prosa: esto es la definicion mecanica que una

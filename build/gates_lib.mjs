@@ -380,6 +380,31 @@ export function gitCommitCorto() {
 }
 
 /**
+ * La nota del sha informativo, en UNA sola copia (D-044). La llevan los tres recursos que
+ * publican el campo -- gates.json, labels.json y prompts.json --, y hasta el 2026-12-03 estaba
+ * escrita tres veces, que es el defecto que el metodo persigue en todas las otras capas.
+ *
+ * La segunda oracion entro con D-118 (PND-091) y es lo que la nota no decia. El campo nunca
+ * mintio: decia la verdad y menos de lo que el lector necesita, asi que el lector completaba solo
+ * la parte que no estaba escrita, que es que el identificador EXISTE. Medido el 2026-11-01: de
+ * los veinticuatro recursos que llevaban sha, TRECE nombraban un cambio que ningun puntero del
+ * remoto contenia, y entre esos trece estaban los tres vivos. La causa era la forma de doblar una
+ * linea de trabajo sobre la publicada: la que estaba en uso dejaba huerfano justo al cambio
+ * anterior al que contiene el archivo. Desde D-114 la linea se dobla conservando cada cambio, asi
+ * que hoy los tres resuelven --medido el 2026-12-03, los tres alcanzables desde el remoto--, y la
+ * clausula entra IGUAL: la salud de un dato publicado no se apoya en una decision de proceso que
+ * se puede cambiar manana sin mirar este campo.
+ *
+ * Lo que la clausula NO promete, y por eso lo dice en vez de prometerlo: que el sha resuelva. Eso
+ * depende del remoto y de que punteros existan el dia que alguien mire, y desde aca no se puede
+ * verificar. Lo que se puede exigir es que la clausula ESTE, y eso lo exige una prueba.
+ */
+export const NOTA_DEL_SHA_INFORMATIVO = 'It is the sha of the change BEFORE the one that contains '
+  + 'this file, because it is computed before saving. It may also name a change that the published '
+  + 'repository does not contain at all: nothing guarantees that this sha survives the way a line '
+  + 'of work is folded into the published one, so do not treat it as a pointer that resolves.';
+
+/**
  * ?Se llamo a este modulo desde la linea de comandos?
  *
  * Existe porque el idiom que habia antes en los tres programas que tienen modo de

@@ -32,6 +32,32 @@
 // una cifra esta BIEN DERIVADA en el programa que la escribe: mira el resultado publicado, que es
 // lo que un consumidor lee.
 //
+// LA EXCLUSION DE LA PROSA, CON SU ALCANCE Y CON QUE LA CUBRE HOY (D-121, PND-080). Esa exclusion
+// de arriba ya estaba escrita con su razon, y lo que le faltaba era la otra mitad que la entrada
+// pedia: QUE PROTEGE EN SU LUGAR. Cuando PND-080 se escribio, la respuesta era "nada". Hoy no:
+//   - Lo que SI esta cubierto. build/cuenta_de_reglas.mjs mira la prosa de los 278 documentos de
+//     los ocho idiomas desde D-090, y prohibe ahi las cuentas del ANEXO H --el total, el total
+//     menos uno, la de calidad, la de usabilidad y las caras-- en dos formas, con sustantivo y sin
+//     el, derivadas del dato. O sea que la coleccion que origino todo esto es la unica que tiene su
+//     cifra vigilada en prosa, y por una guarda que no es esta.
+//   - Lo que NO esta cubierto, MEDIDO el 2026-12-03 y no estimado. De las 23 colecciones que el
+//     dato declara, SIETE tienen su cuenta escrita en la prosa: anchors, families, groups,
+//     instruments, prose versions, stations y steps. Son 49 afirmaciones en el arbol ingles y
+//     alrededor de 94 en el castellano; el resto de los idiomas no se midio y el corpus lleva ocho
+//     versiones de la misma prosa, asi que el total es del orden de varios cientos [hipotesis]. Las
+//     otras dieciseis colecciones no aparecen en prosa con su cifra al lado.
+//   - Por que eso NO se resolvio extendiendo esta guarda, que era la otra salida que la entrada
+//     ofrecia. Tres de las siete --los ocho idiomas, las ocho estaciones y los veinticuatro
+//     peldanos-- son la identidad del metodo y estan en la prosa a proposito, y para ellas la
+//     salida de D-090 (sacar la cifra) no esta disponible: "la escalera tiene veinticuatro
+//     peldanos" es lo que el documento principal dice de si mismo. Y el valor veinticuatro es hoy,
+//     a la vez, la cuenta de peldanos y la de reglas de calidad, asi que buscarlo suelto por la
+//     prosa devuelve decenas de aciertos de la otra coleccion. Con la cifra medida sobre la mesa,
+//     no es una extension: es un lote, y queda nombrado en el registro de pendientes en vez de
+//     prometido adentro de un cierre.
+// El registro de abajo lleva esto mismo como entrada, para que un lector que confia en esta guarda
+// no crea que mira lo que no mira.
+//
 // Uso: node build/cifras_derivadas.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,6 +70,42 @@ import { raiz, esLineaDeComandos, cardinal } from './gates_lib.mjs';
  * arreglo de raiz es distinto en cada una: en un programa la cifra se calcula, en un json que una
  * persona edita no se puede, y ahi la guarda ES el arreglo.
  */
+/**
+ * LO QUE EL UNIVERSO DE ARRIBA DEJA AFUERA, con su razon, su alcance y QUE LO CUBRE HOY (D-121,
+ * PND-080). No es una entrada del registro de exenciones y la propia guarda lo rechazo cuando lo
+ * intente: su comprobacion D exige que toda exencion siga salteando algo REAL del universo, y la
+ * prosa no se saltea adentro del universo, esta afuera de el. El lugar de una exclusion de universo
+ * es donde el universo se declara.
+ */
+export const PROSA_EXCLUIDA = {
+  que: 'los 278 documentos .md del corpus del metodo, en los ocho idiomas',
+  razon: 'la prosa es voz del autor y sus cifras son parte de lo que cuenta (D-051). Esta guarda '
+    + 'mira el nivel de datos y el documento que se genera de el, que es lo que un consumidor lee '
+    + 'como autoridad.',
+  cubierto_por: 'build/cuenta_de_reglas.mjs, desde D-090, y SOLO para las cuentas del Anexo H: el '
+    + 'total, el total menos uno, la de calidad, la de usabilidad y las caras, en dos formas --con '
+    + 'sustantivo y sin el-- y derivadas del dato. La coleccion que origino D-077 es la unica que '
+    + 'tiene su cifra vigilada en prosa, y por una guarda que no es esta.',
+  sin_cubrir: {
+    medido: '2026-12-03',
+    colecciones: ['anchors', 'families', 'groups', 'instruments', 'prose versions', 'stations', 'steps'],
+    de_un_total_de: 23,
+    afirmaciones_en_el_arbol_ingles: 49,
+    afirmaciones_en_el_arbol_castellano: 94,
+    los_otros_seis_idiomas: 'no se midieron. El corpus lleva ocho versiones de la misma prosa, asi '
+      + 'que el total es del orden de varios cientos [hipotesis], y se dice como hipotesis y no '
+      + 'como cuenta.',
+    por_que_no_se_extendio_esta_guarda: 'tres de las siete --los ocho idiomas, las ocho estaciones '
+      + 'y los veinticuatro peldanos-- son la identidad del metodo y estan en la prosa a proposito, '
+      + 'asi que la salida de D-090 (sacar la cifra) no esta disponible para ellas: "la escalera '
+      + 'tiene veinticuatro peldanos" es lo que el documento principal dice de si mismo. Y el valor '
+      + 'veinticuatro es hoy, a la vez, la cuenta de peldanos y la de reglas de calidad, asi que '
+      + 'buscarlo suelto por la prosa devuelve decenas de aciertos de la otra coleccion. Con la '
+      + 'cifra medida sobre la mesa no es una extension, es un lote, y queda NOMBRADO en el '
+      + 'registro de pendientes en vez de prometido adentro de un cierre.',
+  },
+};
+
 export const UNIVERSO = [
   { ruta: 'gates/catalog.json', clase: 'fuente' },
   { ruta: 'gates/schema.json', clase: 'fuente' },
@@ -501,7 +563,7 @@ if (esLineaDeComandos(import.meta.url)) {
   const { arbol, presentes } = leerArbol();
   const { hallazgos, mapa, mirados, mediciones } = comprobar(arbol, presentes);
   const resumen = mirados + ' archivos del universo, ' + mapa.size + ' colecciones derivadas del dato, '
-    + mediciones + ' cifras medidas, ' + EXENTOS.length + ' exenciones con su razon';
+    + mediciones + ' cifras medidas, ' + EXENTOS.length + ' exenciones con su razon, mas la PROSA afuera del universo (la cubre cuenta_de_reglas y solo para el Anexo H: 7 de 23 colecciones con su cifra en prosa quedan sin guarda, medido)';
   if (!hallazgos.length) {
     console.log('cifras derivadas: comprobado -- ' + resumen + ', 0 hallazgos');
     process.exit(0);

@@ -1,0 +1,24 @@
+{
+ "que": "El par prompt/traduccion de docs/zh/EVOLUTIVO_CORRECTIVO.md tal como estaba commiteado en deb06ce (2026-11-01), que es el defecto que PND-081 midio: el bloque chino numeraba las cinco reglas del legado (8), (11), (7), (12) y (13).",
+ "commit": "deb06ce",
+ "archivo": "docs/zh/EVOLUTIVO_CORRECTIVO.md",
+ "bloque": 5,
+ "secuencia_esperada": [
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "28"
+ ],
+ "secuencia_commiteada": [
+  "8",
+  "11",
+  "7",
+  "12",
+  "13",
+  "28"
+ ],
+ "prompt_en": "Before we touch anything, we are going to set the working agreement between you and me for a system that already exists and has users. Write `docs/WORKING_AGREEMENT.md` with the six rules of the method (my time is sacred; zero technical debt; exact scope; documentation in the same commit; never report as done what you have not verified; speak my language), each with one line explaining what it prevents, and these five rules for an inherited system: (7) Nothing is refactored that was not asked for, and no module is rewritten. (8) Code you do not understand is read before it is touched, and what you learn goes into the system map. (9) Anything strange you find (a secret in the code, a dead path, a duplicated rule, a query without an index) is logged as a pending item with its evidence, never fixed in passing. (10) Current behaviour is the specification until the owner says otherwise: a difference between what the code does and what the business says is a discrepancy for me to decide, not a bug for you to fix silently. (11) No change reaches the test environment without the characterization suite green. Add any rules you think this system needs, marked as proposals. If you need to know something about how I work in order to write this, ask me. When you need a decision from me, ask it with the four parts of UX-28 (`docs/ANEXO_HEURISTICAS.md`) and in this order: the data that makes the question necessary, listed; one paragraph of at most five lines that links that data and lets the question be seen; the question itself with its possible answers numbered; and your recommendation. Say it at the technical depth the project declared in `communication_depth` -- `beginner`, `decision_maker` or `technical`; if the project declared none, use `decision_maker`.",
+ "traduccion_zh": "[zh] 在我们动任何东西之前，要为一个已经存在、而且有用户的系统，定下你和我之间的协作契约。写 `docs/WORKING_AGREEMENT.md`，包含方法的六条规则（我的时间是神圣的；零技术债务；精确的范围； 文档在同一次提交里；绝不把没验证过的东西报告为已完成；说我的语言），每条附一行说明它避免了什 么，再加上这五条针对继承来的系统的规则：（8）不重构任何没被要求的东西，不重写任何模块。（11） 你不理解的代码，先读再动，而你学到的东西要进系统地图。（7）你发现的任何怪事（代码里的一个密 钥、一条死路径、一条重复的规则、一个没有索引的查询）都作为带证据的待办项记下来，绝不顺手修掉。 （12）当前行为就是规格，直到所有者另有说法为止：代码做的事和业务说的事之间的差异，是一条由我 来决定的不一致，不是一个由你悄悄修掉的 bug。（13）表征测试套件不绿，任何改动都不许进测试环境。 你认为这个系统还需要什么规则，就加上，标为提案。如果你需要知道我是怎么工作的才能写出这份契约， 就问我。 当你需要我做决定时，用 UX-28（`docs/ANEXO_HEURISTICAS.md`）的四个部分来问，并按这个顺序：让这个 问题成为必要的数据，列举出来；不超过五行的一段话，把这些数据连起来并让问题显现；问题本身，可能的 答案逐一编号；以及你的推荐。用项目在 `communication_depth` 中声明的技术深度来说——`beginner`、`de cision_maker` 或 `technical`——；项目没有声明就用 `decision_maker`。"
+}
