@@ -25,9 +25,9 @@
     "value": "fafb414624786cef518e5f699ed9315297f901def912d3792bf6f7783b7ef7fe",
     "note": "Recompute it over the canonicalised payload and compare. If you only read it, a frozen copy edited by hand or truncated by a merge is undetectable."
   },
-  "version": "9fd497a",
+  "version": "4cd7acb",
   "version_note": "Informative, and kept for the consumers that already print it. It is the sha of the change BEFORE the one that contains this file, because it is computed before saving. It may also name a change that the published repository does not contain at all: nothing guarantees that this sha survives the way a line of work is folded into the published one, so do not treat it as a pointer that resolves. The identity of what is published is corpus_version plus content_hash, and no comparison looks at this.",
-  "generated_at": "2026-12-06T13:47:32.473Z",
+  "generated_at": "2026-12-06T13:56:08.429Z",
   "source": "https://github.com/pkuschnirof/urazuke",
   "license": "CC BY-SA 4.0",
   "language": "en",

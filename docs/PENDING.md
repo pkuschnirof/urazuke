@@ -13832,6 +13832,87 @@ registro de formas de D-090 ya lo tiene escrito con diez exenciones y su razón.
 confía en `build/cifras_derivadas.mjs` ya sabe que esto no está cubierto.
 
 
+## PND-155 — La sonda de lo publicado no tiene rondas, así que los tres minutos de propagación del portal se informan como divergencia y ponen el lote en rojo *(propia, medida el 2026-12-06 publicando el lote de `D-118` a `D-121`)*
+
+- **Nodo:** `cadena/publicacion` [nodo propuesto]
+- **Origen:** propia, el 2026-12-06. No la trajo una relectura ni una auditoría: la trajo la
+  publicación de este lote. Fusioné por pull request con commit de fusión, el trabajo que publica
+  cerró sus once primeros pasos en verde —incluido el empuje al portal— y el último paso, el que le
+  pregunta a producción qué ejecuta el navegador del lector, dejó la corrida en **rojo**. La
+  publicación había sido correcta.
+- **Grupo:** G-PUBLICACION · **Severidad:** avisa · **Repositorio:** método
+- **Quién decide:** **el dueño**, porque toca la única parte de la cadena donde ablandar un rojo es
+  peligroso: `D-057` dice que *servido no es publicado* y que *no haber podido mirar es rojo y nunca
+  verde*. Lo que esta entrada propone **no** es ablandar ese rojo, sino **separar una situación que
+  hoy se colapsa en él**; y esa separación ya existe, hecha, dos pasos más arriba.
+- **Estado: abierto.** Nada está arreglado. La corrida quedó verde porque **volví a correr el paso
+  tres minutos después**, que es exactamente el remedio manual que una guarda no debería necesitar.
+
+**La medición, completa, del 2026-12-06.** Corrida `47657243137` sobre `main`, trabajo *publicar en
+el portal*:
+
+- `13:50:30` — el paso *Preguntar a produccion que ejecuta el navegador del lector* corre
+  `node build/sonda_publicado.mjs`. Segundos antes, el paso 10 había empujado al portal.
+- `13:50:35` — la sonda cierra con su línea medida: **84 páginas pedidas por red, 84 legibles, 8
+  hallazgos**. Los ocho son el mismo párrafo —el de `D-120`, el que este lote acaba de escribir— en
+  `ANEXO_HEURISTICAS.html` y sus siete traducciones. El texto del hallazgo dice *«lo servido no es el
+  arbol»*, y el del flujo que lo lee dice *«lo que produccion sirve no es lo que este repositorio
+  publico»*. Las dos frases describen un defecto que no existía.
+- `13:52` aproximadamente — la misma sonda, desde mi máquina, sin que nada cambiara en el árbol:
+  **3 hallazgos**. Quedaban el castellano, el alemán y el inglés.
+- `13:53:18` — la misma sonda, en el mismo trabajo re-ejecutado: **0 hallazgos**, 84 páginas,
+  17.463.402 bytes leídos.
+
+O sea: **tres minutos de propagación del hospedaje, informados como una divergencia entre lo servido
+y el árbol**. El árbol nunca divergió.
+
+**Por qué esto no es un caso nuevo, y acá está el argumento más fuerte.** El paso 11 del mismo
+trabajo —*Verificar que produccion sirve estas huellas*— **ya resolvió este problema**, el
+2026-10-23, después de la corrida `39952871636`, y su remedio está escrito en el comentario que lo
+precede: `build/portal_verify.mjs` hace **rondas** y distingue **tres** situaciones en vez de una,
+porque colapsarlas tiraba a la basura la única señal que las separa. Coincide, verde;
+`otra_huella`, **aviso**, y el aviso dice literalmente *«el despliegue del portal es otro flujo y
+puede estar corriendo»*; ilegible, rojo, con el código HTTP a la vista. La sonda del paso 13 no tiene
+ni rondas ni esa distinción: toda discrepancia es un hallazgo, y un hallazgo es el rojo. Es la misma
+asimetría entre un productor y su consumidor que este registro persigue en el nivel de datos,
+bajada al flujo que publica: **dos pasos consecutivos le preguntan a la misma producción por la misma
+publicación y uno sabe esperar y el otro no**.
+
+**Qué cuesta si nadie hace nada.** No cuesta una publicación: cuesta la **lectura** de los rojos. Un
+rojo que aparece cada vez que la publicación sale bien entrena a mirar para otro lado, y el día que
+la divergencia sea real va a estar escrito con las mismas palabras que las veces que no lo fue. Es
+el daño que `D-057` quiere evitar, por el camino de adentro.
+
+**Criterio de aceptación, por perfil.**
+
+- *P8 (dueño de proyecto que aplica el método):* dado el dueño leyendo la corrida de una
+  publicación, esa persona distingue **sin abrir el código** si lo que pasó es que producción
+  todavía está propagando o que lo servido no es lo que el repositorio publicó, porque el flujo lo
+  dice con dos palabras distintas; y en el primer caso no tiene que volver a correr nada a mano.
+- *P5 (auditor que quiere probar que su copia es la buena):* dado el auditor, esa persona sigue
+  teniendo un rojo cuando lo servido difiere del árbol de verdad —el umbral de rondas se agota y la
+  discrepancia persiste— y **sigue teniendo un rojo cuando no se pudo mirar**: ninguna de las dos
+  caras de `D-057` se apaga.
+- *P3 (lector humano que llega por la portada):* no cambia nada para esta persona, y se dice: este
+  defecto no afecta lo que el lector recibe. Afecta lo que el dueño cree de su propia cadena.
+
+**Las salidas, que son las que hay que decidir.**
+
+1. La sonda recibe **rondas** con su umbral declarado, como `portal_verify.mjs`, y una discrepancia
+   que desaparece dentro del umbral se informa como **aviso con su nombre** —todavía propaga— y no
+   como hallazgo. Pasado el umbral, rojo igual.
+2. La sonda queda como está y el paso del flujo la corre **después** de que el despliegue del portal
+   haya cerrado, en vez de a los cinco segundos del empuje.
+3. Queda escrito como límite conocido en la cabecera de la sonda, y el rojo se lee a mano.
+
+**Lo que esta entrada NO pide.** No pide que una página ilegible sea un aviso, ni que una divergencia
+persistente sea un aviso, ni tocar el texto de `D-057`: una decisión lleva las palabras de su día
+(`D-061`). Pide una situación más, nombrada, en un paso que hoy tiene una sola.
+
+**Depende de:** nada. La pieza que resuelve la mitad difícil —hacer rondas contra producción sin
+`curl` y poder correrlo igual desde una máquina cualquiera— ya está escrita y en uso en
+`build/portal_verify.mjs`.
+
 # Resumen del estado
 
 *Contado por máquina y no a mano: `tests/pending_resumen.test.mjs` cuenta las entradas del propio
@@ -13844,13 +13925,13 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-API | 26 | 5 | 21 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
 | G-IDIOMA | 19 | 12 | 7 | 1 |
-| G-PUBLICACION | 9 | 1 | 8 | 1 |
+| G-PUBLICACION | 10 | 2 | 8 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
 | G-METODO | 83 | 13 | 70 | 4 |
 | G-TRAZABILIDAD | 9 | 2 | 7 | 0 |
-| **total** | **154** | **33** | **121** | **7** |
+| **total** | **155** | **34** | **121** | **7** |
 
-Las entradas van de `PND-001` a `PND-154`, y **ninguna cuenta se escribe acá**: la tabla de arriba
+Las entradas van de `PND-001` a `PND-155`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición
 que lo pidió está en `PND-089`). De la **auditoría externa** vienen las de `U-01` a `U-22`. Del
 **propio método** midiendo su cadena y su publicación, `PND-001`, `PND-035`, `PND-037` y `PND-038`.
