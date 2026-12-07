@@ -13845,8 +13845,11 @@ confía en `build/cifras_derivadas.mjs` ya sabe que esto no está cubierto.
   peligroso: `D-057` dice que *servido no es publicado* y que *no haber podido mirar es rojo y nunca
   verde*. Lo que esta entrada propone **no** es ablandar ese rojo, sino **separar una situación que
   hoy se colapsa en él**; y esa separación ya existe, hecha, dos pasos más arriba.
-- **Estado: abierto.** Nada está arreglado. La corrida quedó verde porque **volví a correr el paso
-  tres minutos después**, que es exactamente el remedio manual que una guarda no debería necesitar.
+- **Decisión del dueño** (2026-12-06): la salida 1, con sus palabras —*«Elijo 1»*—. Y antes, el
+  argumento que la ordena, que es suyo: un rojo que aparece cada vez que todo sale bien es la forma
+  más eficiente de enseñarle a una persona a ignorar los rojos.
+- **Estado: CERRADO** el 2026-12-06, con `D-122`. La sonda tiene rondas con umbral declarado y la
+  divergencia que se va sola queda escrita como aviso.
 
 **La medición, completa, del 2026-12-06.** Corrida `47657243137` sobre `main`, trabajo *publicar en
 el portal*:
@@ -13913,6 +13916,71 @@ persistente sea un aviso, ni tocar el texto de `D-057`: una decisión lleva las 
 `curl` y poder correrlo igual desde una máquina cualquiera— ya está escrita y en uso en
 `build/portal_verify.mjs`.
 
+**Cómo quedó, y por qué así y no de las otras dos maneras.** La sonda vuelve a preguntar hasta un
+umbral declarado como dato —`RONDAS` 15 y `ESPERA` 20 segundos, los **mismos números** que
+`build/portal_verify.mjs` declaró el 2026-10-23— y clasifica el hallazgo **por su vida y no por su
+cara**. Esa distinción es la decisión fina del lote y conviene leerla despacio: clasificar por cara
+habría hecho negociable, por ejemplo, un tercero sin declarar, y entonces el umbral sí estaría
+ablandando una cara. Clasificar por vida no ablanda ninguna: *el que sigue en la última ronda es
+rojo, cualquiera sea su cara*, y el que desapareció se informa como `[propagacion]` con el hallazgo
+completo, la ronda en que se lo vio por última vez y la ronda en que ya no estaba. El aviso no se
+traga el hecho: queda escrito que hubo propagación, porque una propagación que se repite todas las
+corridas con el árbol quieto es un dato y no un ruido. Desde la segunda ronda se vuelve a pedir
+**sólo lo que falló** (`objetivos()`), así que la corrida limpia —el caso normal— cuesta exactamente
+lo mismo que antes: una vuelta y nada más. Las otras dos salidas quedaron descartadas con su razón
+escrita: la 2 depende de adivinar cuánto tarda el despliegue de **otro** repositorio, y la 3 deja
+parado el rojo que el propio pendiente dice que no hay que dejar parado.
+
+**Lo medido, en este orden.**
+
+1. *Las dos mutaciones, primero, porque un verde que nadie vio ponerse rojo no es un recibo.*
+   Mutación A, el aviso gana sobre la persistencia (`codigo: propagadas.length ? 2 : ...`):
+   `20 pass, 1 fail` en `tests/sonda_publicado_en_rojo.test.mjs`, y la que cae es *«un hallazgo que
+   sigue en la última ronda es rojo igual»*. Mutación B, la identidad del hallazgo entre rondas es
+   su **texto** y no su cara más su ruta: `15 pass, 1 fail` en `tests/sonda_publicado.test.mjs`, y
+   cae *«la identidad de un hallazgo entre rondas es su cara y su ruta, NO su texto»*. La mutación B
+   es la que importa más de lo que parece: el texto de un hallazgo `S2` trae **el byte en que
+   divergen**, y ese byte se mueve mientras el portal propaga, así que con la identidad puesta en el
+   texto el mismo hallazgo contaría como uno que se fue más otro que nació —y el que nació está en
+   la última ronda, o sea rojo por un byte corrido—. La primera versión de esa prueba **no veía la
+   mutación** (15 de 15 en verde con el código mutado) porque la escribí con la última ronda vacía:
+   se corrigió para que el hallazgo **persista** con otro texto, que es el caso donde las dos
+   lecturas difieren. Eso es `CQ-19` aplicado a una prueba propia, y queda registrado porque pasó.
+2. *Las pruebas.* `tests/sonda_publicado.test.mjs` **15 de 15** (seis nuevas: el verde de una
+   ronda, el aviso con sus dos rondas, la identidad, los objetivos acotados, `comprobarDetallado`
+   contra `comprobar` y el informe) y `tests/sonda_publicado_en_rojo.test.mjs` **20 de 20** (cuatro
+   rojos nuevos: el que persiste, el tercero sin declarar que no se vuelve aviso por haber esperado,
+   la página que nunca contestó —`D-057` intacta— y el hallazgo nuevo en la última ronda cuando el
+   de la primera ya se fue).
+3. *La sonda contra producción, por red, una vuelta:* `84 páginas pedidas, 84 legibles,
+   17.463.402 bytes, 1 rondas de un umbral de 1, 0 avisos de propagación, 0 hallazgos`, código de
+   salida 0.
+4. *El lazo de rondas contra un extremo que no contesta:* tres rondas, `86 hallazgos` en las tres,
+   código de salida **1**. Es la mitad de `D-057` que no se podía mirar desde la función pura: una
+   página que nunca contestó sigue siendo rojo después de mirarla tres veces.
+5. *El camino del aviso, de punta a punta y por red.* Lo que faltaba era el recibo del aviso
+   **completo**, y para eso hace falta una producción que propague a pedido, que no existe: se
+   levantó una de laboratorio en `127.0.0.1` que sirve el árbol publicado con la inyección declarada
+   y devuelve **la versión de antes** en las dos primeras pedidas de una sola página. Resultado:
+   `ronda 1: 1 hallazgos; se vuelve a preguntar en 2 s por 1 paginas` —una página, no ochenta y
+   cuatro, que es el recibo de que el reintento es acotado—, `ronda 2: 1 hallazgos`, y el cierre:
+   `[propagacion] [S2] ESCALERA_METODOLOGICA.html: ... -- SE FUE SOLO: visto hasta la ronda 2, ya no
+   estaba en la ronda 3`, con `3 rondas de un umbral de 5 cada 2 s, 1 avisos de propagacion, 0
+   hallazgos` y **código de salida 2**. El servidor de laboratorio no entra al repositorio: es un
+   instrumento de una medición, no corpus (`D-066`).
+6. *El flujo.* Los dos pasos que corren la sonda —el de la publicación en `compuertas.yml` y el del
+   calendario en `sonda.yml`— pasaron a leer **el código de salida** con las tres situaciones, igual
+   que el paso 11, en vez de buscar la frase `0 hallazgos` en la salida. El `grep` que queda es el
+   que exige la **línea medida**: un paso que no imprimió su línea no corrió y no es un verde.
+
+**Lo que este cierre NO promete, y está escrito en la cabecera de la sonda.** El umbral no perdona
+nada: lo único que hace es no llamar divergencia a lo que todavía está viajando. Y no hay ninguna
+guarda que verifique que los quince de la sonda y los quince de `portal_verify.mjs` sigan siendo el
+mismo número: son dos constantes en dos archivos, cada una con su razón escrita, y si alguien mueve
+una sola los dos pasos dejan de esperar lo mismo. Queda dicho acá porque es la forma exacta del
+defecto que este registro persigue desde `D-077` —dos copias del mismo dato, mantenidas a mano— y la
+salida barata, derivar una de la otra, cruzaría dos programas que hoy no se importan entre sí.
+
 # Resumen del estado
 
 *Contado por máquina y no a mano: `tests/pending_resumen.test.mjs` cuenta las entradas del propio
@@ -13925,11 +13993,11 @@ eran ocho—, así que la cuenta ya no depende de que alguien se acuerde de reha
 | G-API | 26 | 5 | 21 | 1 |
 | G-ALCANCE | 5 | 0 | 5 | 0 |
 | G-IDIOMA | 19 | 12 | 7 | 1 |
-| G-PUBLICACION | 10 | 2 | 8 | 1 |
+| G-PUBLICACION | 10 | 1 | 9 | 1 |
 | G-ECOSISTEMA | 3 | 0 | 3 | 0 |
 | G-METODO | 83 | 13 | 70 | 4 |
 | G-TRAZABILIDAD | 9 | 2 | 7 | 0 |
-| **total** | **155** | **34** | **121** | **7** |
+| **total** | **155** | **33** | **122** | **7** |
 
 Las entradas van de `PND-001` a `PND-155`, y **ninguna cuenta se escribe acá**: la tabla de arriba
 las cuenta por máquina y este párrafo dice **de dónde vienen**, no cuántas son (D-090, y la medición

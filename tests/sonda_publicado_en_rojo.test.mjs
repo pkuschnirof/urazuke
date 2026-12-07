@@ -17,7 +17,7 @@
 // Uso: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { comprobar } from '../build/sonda_publicado.mjs';
+import { comprobar, clasificarRondas } from '../build/sonda_publicado.mjs';
 
 const BLOQUE = "<script>_trfd.push({'tccl.baseHost':'ajeno.example'})</script>"
   + "<script src='https://ajeno.example/traffic.js'></script>";
@@ -190,4 +190,45 @@ test('VERDE que fija el limite: la sonda NO ve lo que un script agrega en tiempo
   e.paginas[0].servido = servir(e.paginas[0].arbol);
   assert.deepEqual(comprobar(e), [],
     'si esto empieza a dar un hallazgo, la sonda gano una capacidad y su cabecera miente al decir que no la tiene');
+});
+
+/* ------------------------------------------------------------------ *
+ * Los rojos del umbral de propagacion (D-122, PND-155)
+ * ------------------------------------------------------------------ *
+ * El umbral es lo unico de esta sonda que puede ABLANDAR un rojo, asi que es lo que mas
+ * necesita verse caer. Las tres de abajo son las tres formas de ablandarlo mal.
+ */
+
+test('ROJO: un hallazgo que sigue en la ultima ronda es rojo igual -- el umbral no perdona nada', () => {
+  const a = { cara: 'S2', clase: 'pagina', ruta: 'a.html', clave: 'S2 a.html', texto: '[S2] a.html: no es el arbol' };
+  const v = clasificarRondas([[a], [a], [a]]);
+  assert.equal(v.codigo, 1, 'tres rondas con el mismo hallazgo es divergencia, no propagacion');
+  assert.equal(v.persistentes.length, 1);
+  assert.deepEqual(v.propagadas, [], 'un hallazgo que no se fue no puede figurar como propagacion');
+});
+
+test('ROJO: un tercero sin declarar que persiste no se vuelve aviso por haber esperado', () => {
+  // Ninguna cara se apaga: lo que el umbral cambia es cuantas veces se mira, no que se exige.
+  const t = { cara: 'S3', clase: 'pagina', ruta: 'a.html', clave: 'S3 a.html', texto: '[S3] a.html ejecuta codigo de un host que el inventario no declara' };
+  assert.equal(clasificarRondas([[t], [t]]).codigo, 1);
+});
+
+test('ROJO: una pagina que nunca contesto sigue siendo rojo y nunca verde (D-057 intacta)', () => {
+  // Mirar quince veces antes de afirmar que no se pudo mirar no es lo mismo que informarlo como
+  // demora de otro: si en la ultima ronda sigue ilegible, el codigo es 1.
+  const i = { cara: 'S1', clase: 'pagina', ruta: 'a.html', clave: 'S1 a.html', texto: '[S1] a.html: no se pudo leer de produccion (ETIMEDOUT): no haber podido mirar es rojo y nunca verde' };
+  const v = clasificarRondas([[i], [i], [i], [i]]);
+  assert.equal(v.codigo, 1);
+  assert.match(v.persistentes[0].texto, /rojo y nunca verde/);
+});
+
+test('ROJO: un hallazgo nuevo en la ultima ronda es rojo aunque el de la primera se haya ido', () => {
+  // La trampa que la clasificacion por VIDA podria tener: contar "hubo propagacion" y mirar la
+  // cuenta en vez de la ultima ronda. Lo que decide es quien quedo vivo.
+  const viejo = { cara: 'S2', clase: 'pagina', ruta: 'a.html', clave: 'S2 a.html', texto: '[S2] a.html' };
+  const nuevo = { cara: 'S3', clase: 'pagina', ruta: 'b.html', clave: 'S3 b.html', texto: '[S3] b.html' };
+  const v = clasificarRondas([[viejo], [nuevo]]);
+  assert.equal(v.codigo, 1);
+  assert.equal(v.persistentes[0].clave, 'S3 b.html');
+  assert.equal(v.propagadas.length, 1);
 });

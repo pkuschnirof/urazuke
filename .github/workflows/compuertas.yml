@@ -413,15 +413,29 @@ jobs:
       # -- con razon -- la misma manana en que las 84 paginas SERVIDAS ejecutaban un script
       # que el hospedaje inyecta.
       #
-      # Va DESPUES de la verificacion de huellas y es rojo duro, con su suposicion escrita:
-      # las paginas y la interfaz de datos viajan en el mismo commit al portal y las despliega
-      # el mismo enganche, asi que si las huellas de la interfaz ya coinciden, el HTML tambien
-      # es el de esta corrida. Si cae por una demora del portal y no por un tercero, se repite
-      # a mano en un minuto: node build/sonda_publicado.mjs
+      # Va DESPUES de la verificacion de huellas, y desde el 2026-12-06 con rondas (D-122,
+      # PND-155). La suposicion de que las paginas viajan en el mismo commit que la interfaz de
+      # datos es cierta y no alcanzaba: el 2026-12-06 este paso corrio cinco segundos despues
+      # del empuje al portal, vio ocho paginas con la version de antes y lo informo como
+      # divergencia. Era propagacion del hospedaje: a los tres minutos no quedaba ninguna. Ahora
+      # vuelve a preguntar hasta el umbral y distingue, con el mismo vocabulario que el paso de
+      # arriba:
+      #   0 -> verde;
+      #   2 -> aviso: hubo divergencia y se fue sola dentro del umbral. Queda nombrada, con la
+      #        ronda en que se fue, porque una propagacion que se repite todos los dias es un
+      #        dato y no un ruido;
+      #   1 -> ROJO: algo sigue ahi en la ultima ronda. Ninguna cara se ablando por esperar.
+      # A mano, y en una sola vuelta: node build/sonda_publicado.mjs --rondas 1
       - name: Preguntar a produccion que ejecuta el navegador del lector
         run: |
-          set -o pipefail
+          set +e
           node build/sonda_publicado.mjs | tee sonda.txt
+          CODIGO=${PIPESTATUS[0]}
+          set -e
           grep -q '^sonda de lo publicado: comprobado' sonda.txt || { echo "::error::la sonda no dijo que comprobo: no corrio, y un paso que no corrio no es un verde"; exit 1; }
-          grep -q '0 hallazgos' sonda.txt || { echo "::error::lo que produccion sirve no es lo que este repositorio publico, o una pagina ejecuta un host que el inventario no declara (el detalle, arriba)"; exit 1; }
           rm sonda.txt
+          case "$CODIGO" in
+            0) echo "Produccion sirve, byte a byte, lo que este repositorio publico." ;;
+            2) echo "::warning::Produccion tardo en propagar y la divergencia se fue sola dentro del umbral (que hallazgo y en que ronda, arriba). Era el despliegue del portal, que es otro flujo. Si pasa en todas las corridas, lo que hay que mirar es el umbral." ;;
+            *) echo "::error::lo que produccion sirve no es lo que este repositorio publico, o una pagina ejecuta un host que el inventario no declara, y sigue ahi despues de todas las rondas del umbral (el detalle, arriba)"; exit 1 ;;
+          esac

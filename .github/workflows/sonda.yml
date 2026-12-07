@@ -49,11 +49,19 @@ jobs:
       #
       # Y corre contra el ARBOL DE main, que es lo que el portal espeja: si esta sonda cae con una
       # diferencia de bytes que no es una inyeccion, lo primero a mirar es si el portal termino de
-      # desplegar la ultima fusion.
+      # desplegar la ultima fusion. Desde el 2026-12-06 eso lo mira la sonda sola, con rondas y
+      # un umbral declarado (D-122, PND-155): una divergencia que se va dentro del umbral es
+      # AVISO con su nombre, y una que se queda es rojo igual.
       - name: Preguntar a produccion que ejecuta el navegador del lector
         run: |
-          set -o pipefail
+          set +e
           node build/sonda_publicado.mjs | tee sonda.txt
+          CODIGO=${PIPESTATUS[0]}
+          set -e
           grep -q '^sonda de lo publicado: comprobado' sonda.txt || { echo "::error::la sonda no dijo que comprobo: no corrio, y un paso que no corrio no es un verde"; exit 1; }
-          grep -q '0 hallazgos' sonda.txt || { echo "::error::lo que produccion sirve dejo de ser lo que este repositorio publico: un tercero sin declarar, una inyeccion que cambio, o una declarada que ya no esta (el detalle, arriba). Repetilo a mano con: node build/sonda_publicado.mjs"; exit 1; }
           rm sonda.txt
+          case "$CODIGO" in
+            0) echo "Produccion sirve, byte a byte, lo que este repositorio publico." ;;
+            2) echo "::warning::Hubo una divergencia y se fue sola dentro del umbral (que hallazgo y en que ronda, arriba): el portal estaba propagando una fusion. Si pasa en todas las corridas con el repositorio quieto, no era propagacion." ;;
+            *) echo "::error::lo que produccion sirve dejo de ser lo que este repositorio publico y sigue asi despues de todas las rondas del umbral: un tercero sin declarar, una inyeccion que cambio, o una declarada que ya no esta (el detalle, arriba). Repetilo a mano con: node build/sonda_publicado.mjs --rondas 1"; exit 1 ;;
+          esac
